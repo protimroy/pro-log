@@ -10,7 +10,7 @@ template: article.html
 
 Research protocol · November 30, 2026
 
-The earlier [partial negative result](/pro-log/function-space-programming-conclusion/) remains intact. This investigation asks a narrower question: can an LLM author a function that improves computation already acquired through training?
+The earlier [partial negative result](/pro-log/function-space-programming-conclusion/) remains intact. **Does an LLM's understanding of learned neural computation allow it to find better functions than conventional optimization and random search?**
 
 ## Hypothesis
 
@@ -22,6 +22,12 @@ B-181 begins with a frozen MNIST MLP. The pilot compares assistant-authored acti
 
 ## Status
 
-Implementation prepared; no results yet. The pilot is not self-FSP. Progress to pretrained language models and recursive self-editing is contingent on evidence.
+Phase I completed: mean test cross-entropy was 0.101300 (baseline), 0.100768 (authored), 0.101008 (random weights), and 0.100142 (random functions). Authored replacements improved all three seeds but lost to random function search on all three. This is not evidence of an LLM-specific advantage. The pilot is not self-FSP. Progress to pretrained language models and recursive self-editing is contingent on evidence.
 
 [Research code](https://github.com/protimroy/function_space_programming/tree/research/b-181-learned-function-replacement) · [Research thread](/pro-log/function-space-programming-thread/)
+
+## Phase II — Structural synthesis
+
+Central question: Does an LLM's understanding of learned neural computation allow it to find better functions than conventional optimization and random search? Phase II structure pilot cf10f7f: reuse three checkpoints; 8 neurons per seed, 4 proposals each; bounded two-operation residual grammar over 10 basis functions. Real, shuffled, blind independent Ollama contexts; random, gradient-ranked + projected Adam, exhaustive 45-pair + Adam. Select on editor split, inspect second development partition; both exploratory due to Phase I reuse. Report tokens, gradient steps, wall time, loss and accuracy. No fresh confirmation or claim of local-minimum escape. Full WSP and unrestricted synthesis remain future work.
+
+[Implementation](https://github.com/protimroy/function_space_programming/blob/research/b-181-learned-function-replacement/experiments/b181_structure.py)
