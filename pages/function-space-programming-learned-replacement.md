@@ -222,13 +222,77 @@ The best observed conventional in-domain result is about 51.8 times worse than f
 
 These references motivate future experiments, not a novelty claim or a direct comparison of benchmark scores. The current literature assessment is preliminary.
 
-## Next experiment: active mechanism verification
+## CF04c: Active mechanism verification
 
-A property screen cannot tell whether a growing function is correct. We propose comparing plausible candidates at inputs where their predictions disagree. On a separately allocated probe budget, an available task oracle can distinguish candidate hypotheses. Queries to the trained network must be evaluated separately: they test fidelity to its learned computation, not correctness of the unknown task.
+The retrospective experiment tested whether candidate disagreement is a more informative acquisition policy than random observations. The candidate banks and fitted coefficients were frozen, with no new language-model generation. A total logical budget of 8, 16 or 32 observations was split equally between candidate ranking and an independent acceptance gate. The acquisition pool contained 512 unlabeled points from the extrapolation shell.
 
-For fresh hidden tasks, freeze candidate banks, probe policies, selection rules and evaluation metrics before opening independent test data. Compare disagreement-selected probes with matched random probes, generic property screens, and abstention. Measure coverage, errors of accepted replacements, tail risk, search and oracle cost. Do not let test labels choose thresholds.
+Two evidence sources were kept separate: the true task target minus the frozen B branch, and the original learned A branch. The first supplies privileged task supervision; the second tests fidelity to learned computation.
 
-Only then should we test recursive local synthesis and capacity reallocation in small Transformers. The Noise and nanoGPT applications remain prospective.
+<figure class="article-figure" style="margin:1.6rem 0">
+<svg viewBox="0 0 660 340" role="img" aria-labelledby="cf04c-chart-title cf04c-chart-desc" style="display:block;width:100%;height:auto;color:inherit">
+<title id="cf04c-chart-title">CF04c frontier IO ungated extrapolation error</title>
+<desc id="cf04c-chart-desc">Random probes at budgets 8, 16 and 32: MSE 36.259066, 35.651095 and 14.707029. Active probes: 14.707029 at all three budgets. Both gated methods yield 9.886075.</desc>
+<g stroke="currentColor" stroke-opacity=".15">
+<path d="M70 50H625 M70 105H625 M70 160H625 M70 215H625 M70 270H625"/>
+</g>
+<g fill="currentColor" font-size="14" text-anchor="end">
+<text x="59" y="55">40</text><text x="59" y="110">30</text><text x="59" y="165">20</text><text x="59" y="220">10</text><text x="59" y="275">0</text>
+</g>
+<g fill="currentColor" font-size="14" text-anchor="middle">
+<text x="105" y="294">8</text><text x="347" y="294">16</text><text x="590" y="294">32</text>
+<text x="347" y="321">Total logical observations (ranking + gate)</text>
+</g>
+<text x="70" y="22" fill="currentColor" font-size="15">Mean extrapolation MSE (lower is better)</text>
+<path d="M105 70.575L347 73.919L590 189.111" fill="none" stroke="#d97706" stroke-width="3.5"/>
+<g fill="#d97706"><circle cx="105" cy="70.575" r="5"/><circle cx="347" cy="73.919" r="5"/><circle cx="590" cy="189.111" r="6"/></g>
+<path d="M105 189.111H590" stroke="#168d80" stroke-width="3" fill="none" stroke-dasharray="8 5"/>
+<g fill="#168d80"><rect x="101" y="185.111" width="8" height="8"/><rect x="343" y="185.111" width="8" height="8"/><rect x="586" y="185.111" width="8" height="8"/></g>
+<path d="M70 215.626H625" stroke="currentColor" opacity=".65" stroke-width="1.5" stroke-dasharray="3 5"/>
+<g fill="currentColor" font-size="14"><text x="110" y="62">Random</text><text x="110" y="180">Disagreement-driven</text><text x="110" y="236">Gated: both methods, 25% coverage</text></g>
+</svg>
+<figcaption>CF04c, four reused synthetic tasks. Ungated arms use only the ranking half of the indicated budget; the other half is reserved for the matched acceptance gate. Active acquisition reaches the IO random 32-observation result at eight total allocated observations, but the deployed gated outcomes are identical. See the linked raw data.</figcaption>
+</figure>
+
+<div class="fsp-table-scroll" role="region" aria-label="CF04c ranking and deployment results" tabindex="0">
+<table class="fsp-data-table">
+<thead><tr><th scope="col">Method</th><th scope="col" class="fsp-number">Mean OOD MSE</th><th scope="col" class="fsp-number">Coverage</th></tr></thead>
+<tbody>
+<tr><td>Original network</td><td class="fsp-number">10.128372</td><td>—</td></tr>
+<tr><td>Continued AdamW</td><td class="fsp-number">9.994427</td><td>—</td></tr>
+<tr><td>Frontier IO, random ranking (8)</td><td class="fsp-number">36.259066</td><td class="fsp-number">100%</td></tr>
+<tr><td>Frontier IO, active ranking (8)</td><td class="fsp-number">14.707029</td><td class="fsp-number">100%</td></tr>
+<tr><td>Frontier IO, either ranking (32)</td><td class="fsp-number">14.707029</td><td class="fsp-number">100%</td></tr>
+<tr><td>Frontier, task gate (all budgets)</td><td class="fsp-number">9.886075</td><td class="fsp-number">25%</td></tr>
+<tr><td>Frontier, learned-reference gate</td><td class="fsp-number">10.128372</td><td class="fsp-number">0%</td></tr>
+<tr><td>Evolution, trace bank (1,024), task random ranking (32)</td><td class="fsp-number">4.030921</td><td class="fsp-number">100%</td></tr>
+<tr><td>Evolution, trace bank (1,024), task active ranking (32)</td><td class="fsp-number">4.360940</td><td class="fsp-number">100%</td></tr>
+</tbody></table></div>
+
+The apparent IO ranking-efficiency advantage did not generalize across all evidence conditions. At 32 allocated observations, random ranking on the frontier trace bank yielded 118.720532 versus 135.649316 for active ranking; the shuffled bank yielded 15.049024 for either policy. All 18 frontier task-gated configurations retained Case 01 only; all 18 learned-reference gated configurations abstained on all four tasks. The best conventional ranking result improved upon the original network in all four cases and had 59.67% lower mean extrapolation MSE than continued AdamW, but this configuration was selected retrospectively, and candidate counts are not compute-matched.
+
+### Why absolute verification fails
+
+In Case 02, the equivalent mechanism selected from the shuffled frontier bank achieved normalized squared error 0.0591566 on the same 16 independent gate points where the incumbent achieved 1.234765. This is a 95.21% reduction, yet the fixed 0.05 acceptance threshold rejected it. Branch B remains frozen, so exact recovery of A does not guarantee zero network error. In contrast, the selected Case 03 candidate had normalized gate MSE 95.190471 against incumbent 26.777237 and was correctly rejected.
+
+Learned-circuit verification also favors fidelity to existing errors. On Case 01, all learned-reference frontier rankings at budget 32 selected <code>abs(y+z*cos(sin(x)))</code> with full-network extrapolation MSE 1.833972, rather than the task-informed equivalent mechanism <code>abs(y+z*cos(x))</code> at 0.017207. The incumbent scored 0.986395. This separates the computational mechanism the network learned from the mechanism that solves the task.
+
+**Lessons:** boundedness is not correctness; discovery and verification are distinct; active probing has not established a selective-deployment advantage; and conventional search with task evidence is a competitive alternative. The four reused tasks, single probe seed, privileged task labels, and post hoc comparisons prevent confirmatory claims.
+
+[CF04c raw results](https://github.com/protimroy/function_space_programming/blob/research/cf04c-active-verification/runs/cf04c-20261202T103105Z/cf04c-results.json)
+
+## Next experiment: CF04d, prospective incumbent-relative verification
+
+The next test freezes the decision rule before generating 12 fresh same-family hidden tasks. The frontier editor receives 32 attempted IO candidate slots per task; random, beam, evolutionary and genetic-programming search receive 32 and 1,024 slots with two search seeds. Candidate coefficients are frozen before verification.
+
+Each full verification arm receives 16 discovery observations and 48 independent task-gate observations (32 extrapolation, 16 in-domain). Discovery compares random and disagreement-driven probes, with task and learned-circuit labels treated as separate evidence sources. Gate-only and rank-only controls report their lower logical costs. All deployment decisions in the new paired gate use true task evidence; learned-only acquisition is not represented as proof of task correctness.
+
+Let <code>d_i = loss(incumbent, y_i) - loss(replacement, y_i)</code>. The incumbent-relative gate requires at least 10% mean extrapolation improvement, positive empirical 10th percentile of 2,000 paired bootstrap means, a candidate 95th-percentile squared error no more than 1.25 times the incumbent's, and an in-domain MSE increase no greater than 0.01 times the development residual mean square. These are frozen empirical rules, not formal safety or confidence guarantees.
+
+The primary arm is frontier IO with task-random acquisition and relative gating. The exploratory progression criterion is mean held-out extrapolation MSE no more than 90% of both original and continued AdamW, at least 50% replacement coverage, and zero catastrophic accepts (greater than ten times the incumbent error). Report per-case outcomes, median and worst-case error, query costs, and conventional controls regardless of the result. Active versus random is a secondary contrast. The 12-task sample is not justified by a formal power calculation and the grammar and circuit boundaries remain known.
+
+[CF04d implementation and protocol](https://github.com/protimroy/function_space_programming/tree/research/cf04d-relative-verification). No fresh outcomes yet; runtime validation pending.
+
+CF04d closes this verification series. Recursive local synthesis (CF05) and capacity reallocation remain subsequent investigations; if verification fails, preserve that negative result rather than continuing to tune thresholds on the old cases.
 
 ## What the evidence establishes
 
@@ -238,4 +302,4 @@ The key unresolved question is whether the synthesis process can preserve the di
 
 [Research repository](https://github.com/protimroy/function_space_programming) · [Research thread](/pro-log/function-space-programming-thread/)
 
-*Evidence note: the report was assembled from committed workstation artifacts and their recorded evaluation outputs, not independent reruns. CF04 is retrospective; the next experiment requires fresh tasks.*
+*Evidence note: the report was assembled from committed workstation artifacts and their recorded evaluation outputs, not independent reruns. CF04a–c are retrospective; CF04d requires fresh tasks. The CF04c chart is derived from the committed result JSON.*
