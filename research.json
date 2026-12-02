@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "site": "Pro-Log",
+  "url": "https://www.protimroy.com/pro-log/",
+  "author": {
+    "@type": "Person",
+    "@id": "https://www.protimroy.com/#person",
+    "name": "Protim Roy",
+    "url": "https://www.protimroy.com/",
+    "sameAs": [
+      "https://github.com/protimroy"
+    ]
+  },
+  "pages": [
+    {
+      "title": "Pro-Log",
+      "url": "https://www.protimroy.com/pro-log/",
+      "markdown": "https://www.protimroy.com/pro-log/index.md",
+      "description": "Research notes and experimental reports on neural computation and machine learning.",
+      "published": null,
+      "updated": null,
+      "type": "CollectionPage"
+    },
+    {
+      "title": "Activation-Space ALOPEX",
+      "url": "https://www.protimroy.com/pro-log/activation-space-alopex/",
+      "markdown": "https://www.protimroy.com/pro-log/activation-space-alopex/index.md",
+      "description": "What happens when correlative learning measures consequences inside a neural network?",
+      "published": null,
+      "updated": null,
+      "type": "TechArticle"
+    },
+    {
+      "title": "ALOPEX: A Partial Negative Result",
+      "url": "https://www.protimroy.com/pro-log/alopex-partial-negative-result/",
+      "markdown": "https://www.protimroy.com/pro-log/alopex-partial-negative-result/index.md",
+      "description": "From correlative neural learning to an unresolved small-language-model scale test.",
+      "published": null,
+      "updated": null,
+      "type": "TechArticle"
+    },
+    {
+      "title": "ALOPEX — Research Thread",
+      "url": "https://www.protimroy.com/pro-log/alopex-thread/",
+      "markdown": "https://www.protimroy.com/pro-log/alopex-thread/index.md",
+      "description": "A linked research sequence on correlative optimization, activation-space credit, and measured limitations.",
+      "published": null,
+      "updated": null,
+      "type": "CollectionPage"
+    },
+    {
+      "title": "Research Archive",
+      "url": "https://www.protimroy.com/pro-log/archive/",
+      "markdown": "https://www.protimroy.com/pro-log/archive/index.md",
+      "description": "",
+      "published": null,
+      "updated": null,
+      "type": "CollectionPage"
+    },
+    {
+      "title": "Function Space Programming: A Partial Negative Result",
+      "url": "https://www.protimroy.com/pro-log/function-space-programming-conclusion/",
+      "markdown": "https://www.protimroy.com/pro-log/function-space-programming-conclusion/index.md",
+      "description": "What explicit neural function construction achieved, where stronger controls prevailed, and why the training-replacement investigation is concluding.",
+      "published": null,
+      "updated": null,
+      "type": "TechArticle"
+    },
+    {
+      "title": "Frozen Functions Before Backpropagation",
+      "url": "https://www.protimroy.com/pro-log/function-space-programming-frozen-functions/",
+      "markdown": "https://www.protimroy.com/pro-log/function-space-programming-frozen-functions/index.md",
+      "description": "R19–R28: frozen function programs, spatial placement, and controlled AdamW initialization studies.",
+      "published": null,
+      "updated": null,
+      "type": "TechArticle"
+    },
+    {
+      "title": "CF04c frontier IO ungated extrapolation error",
+      "url": "https://www.protimroy.com/pro-log/function-space-programming-learned-replacement/",
+      "markdown": "https://www.protimroy.com/pro-log/function-space-programming-learned-replacement/index.md",
+      "description": "An exploratory study of LLM-guided circuit synthesis, compositional search, and the limits of mathematical verification.",
+      "published": null,
+      "updated": null,
+      "type": "TechArticle"
+    },
+    {
+      "title": "Function Synthesis Between Sharing and Compilation",
+      "url": "https://www.protimroy.com/pro-log/function-space-programming-r14-r18/",
+      "markdown": "https://www.protimroy.com/pro-log/function-space-programming-r14-r18/index.md",
+      "description": "R14–R18: Transformer injection, MNIST function proposals, reconstruction, teacher-free synthesis, and control design.",
+      "published": null,
+      "updated": null,
+      "type": "TechArticle"
+    },
+    {
+      "title": "Shared Functions, Lost Information",
+      "url": "https://www.protimroy.com/pro-log/function-space-programming-shared-functions/",
+      "markdown": "https://www.protimroy.com/pro-log/function-space-programming-shared-functions/index.md",
+      "description": "R12 and R13: suffix distribution sharing, KL clustering, and sparse residuals in character prediction.",
+      "published": null,
+      "updated": null,
+      "type": "TechArticle"
+    },
+    {
+      "title": "Function Space Programming — Research Thread",
+      "url": "https://www.protimroy.com/pro-log/function-space-programming-thread/",
+      "markdown": "https://www.protimroy.com/pro-log/function-space-programming-thread/index.md",
+      "description": "A linked research sequence from exact neural constructions to language-model function compilation.",
+      "published": null,
+      "updated": null,
+      "type": "CollectionPage"
+    },
+    {
+      "title": "Function Space Programming",
+      "url": "https://www.protimroy.com/pro-log/function-space-programming/",
+      "markdown": "https://www.protimroy.com/pro-log/function-space-programming/index.md",
+      "description": "An exact XOR construction, a fixed-feature MNIST baseline, and a controlled experiment for LLM-proposed behavior edits.",
+      "published": null,
+      "updated": null,
+      "type": "TechArticle"
+    },
+    {
+      "title": "Mechanisms of Neural Computation",
+      "url": "https://www.protimroy.com/pro-log/mechanisms-of-neural-computation/",
+      "markdown": "https://www.protimroy.com/pro-log/mechanisms-of-neural-computation/index.md",
+      "description": "A research program on learned algorithms, neural representations, causal equivalence, and function construction.",
+      "published": null,
+      "updated": null,
+      "type": "TechArticle"
+    }
+  ]
+}

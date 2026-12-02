@@ -4,7 +4,7 @@
     <title>Function Space Programming</title>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="canonical" href="https://www.protimroy.com/pro-log/function-space-programming/"><meta name="description" content="An exact XOR construction, a fixed-feature MNIST baseline, and a controlled experiment for LLM-proposed behavior edits."><meta property="og:title" content="Function Space Programming"><meta property="og:type" content="article"><meta property="og:url" content="https://www.protimroy.com/pro-log/function-space-programming/"><meta property="og:description" content="An exact XOR construction, a fixed-feature MNIST baseline, and a controlled experiment for LLM-proposed behavior edits."><meta name="twitter:description" content="An exact XOR construction, a fixed-feature MNIST baseline, and a controlled experiment for LLM-proposed behavior edits."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Function Space Programming">
+    <meta name="description" content="An exact XOR construction, a fixed-feature MNIST baseline, and a controlled experiment for LLM-proposed behavior edits."><meta property="og:title" content="Function Space Programming"><meta property="og:type" content="article"><meta property="og:description" content="An exact XOR construction, a fixed-feature MNIST baseline, and a controlled experiment for LLM-proposed behavior edits."><meta name="twitter:description" content="An exact XOR construction, a fixed-feature MNIST baseline, and a controlled experiment for LLM-proposed behavior edits."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Function Space Programming">
     <link rel="stylesheet" type="text/css" href="/pro-log/bulma.css" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.10.0/styles/github.min.css">
     <link rel="stylesheet" type="text/css" href="/pro-log/component.css" />
@@ -167,7 +167,15 @@
         .margin-figure { float: right; clear: right; width: 16rem; margin-right: -18rem; margin-left: 1.5rem; margin-top: 0.35rem; }
       }
     </style>
-  </head>
+    <link rel="stylesheet" href="/pro-log/assets/scientific-publishing-246c9300836e.css">
+  
+<!-- goku-discovery:start -->
+<link rel="canonical" href="https://www.protimroy.com/pro-log/function-space-programming/">
+<meta property="og:url" content="https://www.protimroy.com/pro-log/function-space-programming/">
+<link rel="alternate" type="text/markdown" href="https://www.protimroy.com/pro-log/function-space-programming/index.md" title="Agent-readable article text">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://www.protimroy.com/#person", "name": "Protim Roy", "url": "https://www.protimroy.com/", "sameAs": ["https://github.com/protimroy"]}, {"@type": "WebSite", "@id": "https://www.protimroy.com/pro-log/#website", "name": "Pro-Log", "url": "https://www.protimroy.com/pro-log/", "publisher": {"@id": "https://www.protimroy.com/#person"}}, {"@type": "TechArticle", "@id": "https://www.protimroy.com/pro-log/function-space-programming/#page", "url": "https://www.protimroy.com/pro-log/function-space-programming/", "name": "Function Space Programming", "isPartOf": {"@id": "https://www.protimroy.com/pro-log/#website"}, "description": "An exact XOR construction, a fixed-feature MNIST baseline, and a controlled experiment for LLM-proposed behavior edits.", "headline": "Function Space Programming", "author": {"@id": "https://www.protimroy.com/#person"}}]}</script>
+<!-- goku-discovery:end -->
+</head>
   <body>
     <div class="article-shell">
       <div class="article-topbar">
@@ -187,7 +195,7 @@
           <nav class="table-of-contents"><p class="menu-label">Contents</p><ul class="menu-list"><li class="toc-level-6"><a href="#specify-the-change-in-behavior">Specify the change in behavior</a></li><li class="toc-level-6"><a href="#xor-construct-a-function-exactly">XOR: construct a function exactly</a></li><li class="toc-level-6"><a href="#mnist-compare-three-fixed-feature-maps">MNIST: compare three fixed feature maps</a></li><li class="toc-level-6"><a href="#r01-local-edits-on-continuous-xor">R01: local edits on continuous XOR</a></li><li class="toc-level-6"><a href="#prior-work-and-the-next-test">Prior work and the next test</a></li><li class="toc-level-6"><a href="#r02-discover-and-compile-a-function">R02 · Discover and compile a function</a></li><li class="toc-level-6"><a href="#r02-follow-up-give-backpropagation-the-same-structure">R02 follow-up · Give backpropagation the same structure</a></li><li class="toc-level-6"><a href="#r03-semantic-routing-on-held-out-compositions">R03 · Semantic routing on held-out compositions</a></li><li class="toc-level-6"><a href="#r04-teach-a-frozen-transformer-a-new-command">R04 · Teach a frozen Transformer a new command</a></li><li class="toc-level-6"><a href="#r06-from-examples-to-an-untrained-transformer">R06 · From examples to an untrained Transformer</a></li><li class="toc-level-6"><a href="#r07-distinguish-competing-functions">R07 · Distinguish competing functions</a></li><li class="toc-level-6"><a href="#r08-guide-search-in-a-larger-function-grammar">R08 · Guide search in a larger function grammar</a></li><li class="toc-level-6"><a href="#r09-compile-a-predictor-fit-on-real-text">R09 · Compile a predictor fit on real text</a></li><li class="toc-level-6"><a href="#r10-longer-context-at-the-same-parameter-budget">R10 · Longer context at the same parameter budget</a></li><li class="toc-level-6"><a href="#r11-prune-longer-suffixes-and-compare-build-cost">R11 · Prune longer suffixes and compare build cost</a></li><li class="toc-level-6"><a href="#code-evidence-and-reproduction">Code, evidence and reproduction</a></li></ul></nav>
         </aside>
         <main class="article-content">
-          <div class="content">
+          <div class="content" id="content">
             <p>
 <a href="/pro-log/pro-log/function-space-programming-thread/">← Research thread index</a> · <a href="/pro-log/pro-log/function-space-programming-shared-functions/">Next chapter: Shared functions →</a></p><p>
 <strong>Protim Roy · November 21, 2026</strong></p><h6 id="specify-the-change-in-behavior">Specify the change in behavior</h6>

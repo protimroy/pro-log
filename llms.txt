@@ -1,0 +1,22 @@
+# Pro-Log
+
+> Research notes and experimental reports on neural computation and machine learning.
+
+## Public pages
+- [Pro-Log](https://www.protimroy.com/pro-log/index.md): Research notes and experimental reports on neural computation and machine learning. (canonical: https://www.protimroy.com/pro-log/)
+- [Activation-Space ALOPEX](https://www.protimroy.com/pro-log/activation-space-alopex/index.md): What happens when correlative learning measures consequences inside a neural network? (canonical: https://www.protimroy.com/pro-log/activation-space-alopex/)
+- [ALOPEX: A Partial Negative Result](https://www.protimroy.com/pro-log/alopex-partial-negative-result/index.md): From correlative neural learning to an unresolved small-language-model scale test. (canonical: https://www.protimroy.com/pro-log/alopex-partial-negative-result/)
+- [ALOPEX — Research Thread](https://www.protimroy.com/pro-log/alopex-thread/index.md): A linked research sequence on correlative optimization, activation-space credit, and measured limitations. (canonical: https://www.protimroy.com/pro-log/alopex-thread/)
+- [Research Archive](https://www.protimroy.com/pro-log/archive/index.md): Public page (canonical: https://www.protimroy.com/pro-log/archive/)
+- [Function Space Programming: A Partial Negative Result](https://www.protimroy.com/pro-log/function-space-programming-conclusion/index.md): What explicit neural function construction achieved, where stronger controls prevailed, and why the training-replacement investigation is concluding. (canonical: https://www.protimroy.com/pro-log/function-space-programming-conclusion/)
+- [Frozen Functions Before Backpropagation](https://www.protimroy.com/pro-log/function-space-programming-frozen-functions/index.md): R19–R28: frozen function programs, spatial placement, and controlled AdamW initialization studies. (canonical: https://www.protimroy.com/pro-log/function-space-programming-frozen-functions/)
+- [CF04c frontier IO ungated extrapolation error](https://www.protimroy.com/pro-log/function-space-programming-learned-replacement/index.md): An exploratory study of LLM-guided circuit synthesis, compositional search, and the limits of mathematical verification. (canonical: https://www.protimroy.com/pro-log/function-space-programming-learned-replacement/)
+- [Function Synthesis Between Sharing and Compilation](https://www.protimroy.com/pro-log/function-space-programming-r14-r18/index.md): R14–R18: Transformer injection, MNIST function proposals, reconstruction, teacher-free synthesis, and control design. (canonical: https://www.protimroy.com/pro-log/function-space-programming-r14-r18/)
+- [Shared Functions, Lost Information](https://www.protimroy.com/pro-log/function-space-programming-shared-functions/index.md): R12 and R13: suffix distribution sharing, KL clustering, and sparse residuals in character prediction. (canonical: https://www.protimroy.com/pro-log/function-space-programming-shared-functions/)
+- [Function Space Programming — Research Thread](https://www.protimroy.com/pro-log/function-space-programming-thread/index.md): A linked research sequence from exact neural constructions to language-model function compilation. (canonical: https://www.protimroy.com/pro-log/function-space-programming-thread/)
+- [Function Space Programming](https://www.protimroy.com/pro-log/function-space-programming/index.md): An exact XOR construction, a fixed-feature MNIST baseline, and a controlled experiment for LLM-proposed behavior edits. (canonical: https://www.protimroy.com/pro-log/function-space-programming/)
+- [Mechanisms of Neural Computation](https://www.protimroy.com/pro-log/mechanisms-of-neural-computation/index.md): A research program on learned algorithms, neural representations, causal equivalence, and function construction. (canonical: https://www.protimroy.com/pro-log/mechanisms-of-neural-computation/)
+
+## Related sites
+- [Protim Roy](https://www.protimroy.com/llms.txt)
+- [Engineering Log](https://www.protimroy.com/engineering-log/llms.txt)
