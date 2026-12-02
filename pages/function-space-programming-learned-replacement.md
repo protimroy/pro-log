@@ -8,52 +8,6 @@ options_toc: true
 template: article.html
 ---
 
-<style>
-  .article-content .content .fsp-table-scroll {
-    max-width: 100%;
-    overflow-x: auto;
-    margin: 1.25rem 0 1.5rem;
-  }
-  .article-content .content .fsp-table-scroll:focus-visible {
-    outline: 2px solid var(--article-link);
-    outline-offset: 2px;
-  }
-  .article-content .content table.fsp-data-table {
-    display: table;
-    width: 100%;
-    max-width: none;
-    border-collapse: collapse;
-    margin: 0;
-    color: var(--article-fg);
-    background: transparent;
-    font-size: .94rem;
-    line-height: 1.45;
-  }
-  .article-content .content .fsp-data-table th,
-  .article-content .content .fsp-data-table td {
-    border: 0;
-    border-bottom: 1px solid var(--article-line);
-    padding: .55rem .65rem;
-    vertical-align: top;
-    color: var(--article-fg);
-    text-align: left;
-  }
-  .article-content .content .fsp-data-table th {
-    font-weight: 600;
-    background: var(--article-panel);
-    border-bottom: 2px solid var(--article-line);
-  }
-  .article-content .content .fsp-data-table .fsp-number {
-    text-align: right;
-    white-space: nowrap;
-    font-variant-numeric: tabular-nums;
-  }
-  @media (max-width: 600px) {
-    .article-content .content .fsp-data-table th,
-    .article-content .content .fsp-data-table td { padding: .45rem .5rem; }
-  }
-</style>
-
 <div class="research-thread-nav"><a href="/pro-log/function-space-programming-thread/">Function Space Programming</a> · Part VI <span class="research-thread-meta">Research report · December 2, 2026 · Exploratory results</span><a href="/pro-log/function-space-programming-conclusion/">Previous: A partial negative result</a></div>
 
 Can an LLM identify a computational mechanism that a neural network would otherwise acquire through backpropagation, express it as an executable function, and replace the learned computation?
