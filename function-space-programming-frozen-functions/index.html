@@ -1,5 +1,5 @@
 <!doctype html>
-<html>
+<html lang="en">
   <head>
     <title>Frozen Functions Before Backpropagation</title>
     <meta charset="utf-8">
@@ -167,7 +167,7 @@
         .margin-figure { float: right; clear: right; width: 16rem; margin-right: -18rem; margin-left: 1.5rem; margin-top: 0.35rem; }
       }
     </style>
-    <link rel="stylesheet" href="/pro-log/assets/scientific-publishing-246c9300836e.css">
+    <link rel="stylesheet" href="/pro-log/assets/scientific-publishing-46ef7ac043ef.css">
   
 <!-- goku-discovery:start -->
 <link rel="canonical" href="https://www.protimroy.com/pro-log/function-space-programming-frozen-functions/">
@@ -192,9 +192,11 @@
         </div>
       </header>
       <div class="article-grid">
-        <aside class="article-toc">
-          <nav class="table-of-contents"><p class="menu-label">Contents</p><ul class="menu-list"><li class="toc-level-2"><a href="#can-predicted-functions-substitute-for-learned-features">Can predicted functions substitute for learned features?</a></li><li class="toc-level-2"><a href="#the-first-ten-functions-were-insufficient">The first ten functions were insufficient</a></li><li class="toc-level-2"><a href="#a-compact-teacher-representation-is-possible-but-not-free">A compact teacher representation is possible, but not free</a></li><li class="toc-level-2"><a href="#r24-thirty-two-executable-local-functions">R24: thirty-two executable local functions</a></li><li class="toc-level-2"><a href="#r25-perturb-the-structure-not-just-the-weights">R25: perturb the structure, not just the weights</a></li><li class="toc-level-2"><a href="#r25-final-independently-proposed-geometric-variants-did-not-beat-position-controls">R25 final: independently proposed geometric variants did not beat position controls</a></li><li class="toc-level-2"><a href="#r26-optimize-spatial-placement-without-changing-the-functions">R26: optimize spatial placement without changing the functions</a></li><li class="toc-level-2"><a href="#r27-r28-inject-functions-then-train-with-adamw">R27–R28: inject functions, then train with AdamW</a></li><li class="toc-level-2"><a href="#open-questions-and-research-transition">Open questions and research transition</a></li></ul></nav>
-        </aside>
+        <details class="article-toc" open>
+          <summary>Contents</summary>
+          <div class="toc-inner"><nav class="table-of-contents"><p class="menu-label">Contents</p><ul class="menu-list"><li class="toc-level-2"><a href="#can-predicted-functions-substitute-for-learned-features">Can predicted functions substitute for learned features?</a></li><li class="toc-level-2"><a href="#the-first-ten-functions-were-insufficient">The first ten functions were insufficient</a></li><li class="toc-level-2"><a href="#a-compact-teacher-representation-is-possible-but-not-free">A compact teacher representation is possible, but not free</a></li><li class="toc-level-2"><a href="#r24-thirty-two-executable-local-functions">R24: thirty-two executable local functions</a></li><li class="toc-level-2"><a href="#r25-perturb-the-structure-not-just-the-weights">R25: perturb the structure, not just the weights</a></li><li class="toc-level-2"><a href="#r25-final-independently-proposed-geometric-variants-did-not-beat-position-controls">R25 final: independently proposed geometric variants did not beat position controls</a></li><li class="toc-level-2"><a href="#r26-optimize-spatial-placement-without-changing-the-functions">R26: optimize spatial placement without changing the functions</a></li><li class="toc-level-2"><a href="#r27-r28-inject-functions-then-train-with-adamw">R27–R28: inject functions, then train with AdamW</a></li><li class="toc-level-2"><a href="#open-questions-and-research-transition">Open questions and research transition</a></li></ul></nav></div>
+        </details>
+        <script>if (matchMedia('(max-width: 1023px)').matches) document.querySelector('.article-toc').open = false;</script>
         <main class="article-content">
           <div class="content" id="content">
             <p>

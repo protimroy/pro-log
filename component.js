@@ -39,7 +39,7 @@ document.querySelectorAll('.family-evidence').forEach(function(root) {
   };
 
   const contents = document.querySelector('.article-toc .table-of-contents');
-  if (contents) {
+  if (contents && !contents.closest('details.article-toc')) {
     const list = contents.querySelector('ul');
     const label = contents.querySelector('.menu-label');
     if (list && label) {
