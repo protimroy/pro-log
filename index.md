@@ -23,6 +23,8 @@ Research notes on neural computation, mechanistic interpretability, and machine 
 
   | 
 
+  | Nano-Looped Transformer (https://www.protimroy.com/pro-log/nano-looped-transformer/) Foundations of recurrent depth and mechanistic literature audit Updated December 2, 2026
+
 June 2025
 
   |  Basis (https://github.com/protimroy/basis) Laboratory version for building neural networks from scratch in low-level PyTorch  
