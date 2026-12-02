@@ -9,7 +9,7 @@ Rendered public text (figures and interactive behavior may be omitted):
 
 ## ALOPEX Research Thread
 
- Research series · Updated November 22, 2026
+ Research series · Updated December 2, 2026
 
  Can perturbation-based correlation provide useful neural-network credit assignment without the full machinery of backpropagation, and at what cost?
 
@@ -17,8 +17,10 @@ Rendered public text (figures and interactive behavior may be omitted):
 
 ## Read the articles
 
--  Activation-Space ALOPEX (https://www.protimroy.com/pro-log/pro-log/activation-space-alopex/) — How hidden-activation interventions, paired consequence measurements, and local evidence were tested. Includes bounded experiments and important comparisons with gradient-based controls.
--  ALOPEX: A Partial Negative Result (https://www.protimroy.com/pro-log/pro-log/alopex-partial-negative-result/) — A wider synthesis of the historical line, experimental branches, scaling questions, and the limits of the measured results.
+-  Activation-Space ALOPEX (https://www.protimroy.com/pro-log/activation-space-alopex/) — How hidden-activation interventions, paired consequence measurements, and local evidence were tested. Includes bounded experiments and important comparisons with gradient-based controls.
+-  ALOPEX: A Partial Negative Result (https://www.protimroy.com/pro-log/alopex-partial-negative-result/) — A wider synthesis of the historical line, experimental branches, scaling questions, and the limits of the measured results.
+
+- [One-Shot Gradient Seeding in Binary Correlative Optimization: Dimensional and Spectral Limits](https://www.protimroy.com/pro-log/alopex-one-shot-gradient-seeding/) — The S00 quadratic audit and STOP decision for one-shot binary gradient seeding.
 
 ## Evidence and limitations
 

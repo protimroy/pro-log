@@ -1,0 +1,269 @@
+<!doctype html>
+<html>
+  <head>
+    <title>One-Shot Gradient Seeding in Binary Correlative Optimization: Dimensional and Spectral Limits</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A controlled quadratic audit of binary ALOPEX: curvature, directional reuse, and the limits of one-shot gradient seeding."><meta property="og:title" content="One-Shot Gradient Seeding in Binary Correlative Optimization: Dimensional and Spectral Limits"><meta property="og:type" content="article"><meta property="og:description" content="A controlled quadratic audit of binary ALOPEX: curvature, directional reuse, and the limits of one-shot gradient seeding."><meta name="twitter:description" content="A controlled quadratic audit of binary ALOPEX: curvature, directional reuse, and the limits of one-shot gradient seeding."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="One-Shot Gradient Seeding in Binary Correlative Optimization: Dimensional and Spectral Limits">
+    <link rel="stylesheet" type="text/css" href="/pro-log/bulma.css" />
+    
+    <link rel="stylesheet" type="text/css" href="/pro-log/component.css" />
+    <style>
+      :root { color-scheme: light dark; --article-fg: #24272d; --article-muted: #555e6b; --article-line: #d7dce3; --article-panel: #f6f7f9; --article-paper: #fff; --article-accent: #304d72; --article-link: #245b9a; }
+      @media (prefers-color-scheme: dark) { :root { --article-fg: #e7ebf1; --article-muted: #b9c2cf; --article-line: #485363; --article-panel: #242c37; --article-paper: #1b222d; --article-accent: #a5c4ec; --article-link: #9ac7ff; } }
+      /* The global theme and frozen ALOPEX CSS can both set .content colors.
+         Give the article surface an explicit readable foreground in each scheme. */
+      .article-shell .article-content .content { color: var(--article-fg); }
+      .article-shell .article-toc a { color: var(--article-muted); }
+      .article-shell .article-toc a:hover,
+      .article-shell .article-toc a:focus-visible { color: var(--article-link); }
+      .article-shell .article-content .content .research-thread-nav { color: var(--article-fg); }
+      .article-shell .article-content .content .research-thread-nav a { color: var(--article-link); }
+      @media (prefers-color-scheme: dark) {
+        /* Activation-Space ALOPEX inherits the frozen ALOPEX ink variables,
+           which are light-only. Override those at the article boundary. */
+        .article-shell .article-content .content { color: #e7ebf1 !important; }
+        .article-shell .article-content .content p,
+        .article-shell .article-content .content li { color: inherit; }
+        .article-shell .article-toc a { color: #b9c2cf !important; }
+        .article-shell .article-toc a:hover,
+        .article-shell .article-toc a:focus-visible { color: #9ac7ff !important; }
+      }
+      .article-shell { color: var(--article-fg); }
+      .article-shell a { color: var(--article-link); }
+      .article-shell .article-topbar a { color: var(--article-fg); }
+      .article-shell .article-toc, .article-shell .admonition, .article-shell .details-block, .article-shell .interactive-figure-frame, .article-shell pre { color: var(--article-fg); }
+      .article-shell {
+        width: 100%;
+        box-sizing: border-box;
+        max-width: 72rem;
+        margin: 0 auto;
+        padding: 2.5rem 1.5rem 4rem;
+      }
+      .article-topbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 2rem;
+        padding-bottom: 0.75rem;
+        border-bottom: 1px solid var(--article-line);
+        font-size: 0.95rem;
+      }
+      .article-topbar a {
+        color: inherit;
+      }
+      .article-header {
+        margin-bottom: 2rem;
+      }
+      .article-kicker {
+        margin-bottom: 0.75rem;
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--article-muted);
+      }
+      .article-title {
+        margin-bottom: 1rem;
+        line-height: 1.05;
+      }
+      .article-dek {
+        max-width: 44rem;
+        margin: 0;
+        color: var(--article-muted);
+        font-size: 1.15rem;
+      }
+      .article-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem 1.5rem;
+        margin-top: 1rem;
+        font-size: 0.9rem;
+        color: var(--article-muted);
+      }
+      .article-grid {
+        min-width: 0;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2rem;
+      }
+      .article-toc {
+        padding: 1rem 1.1rem;
+        border: 1px solid var(--article-line);
+        background: var(--article-panel);
+      }
+      .article-toc:empty {
+        display: none;
+      }
+      .article-toc ul {
+        margin: 0;
+      }
+      .article-toc li + li {
+        margin-top: 0.45rem;
+      }
+      .article-content {
+        min-width: 0;
+        width: 100%;
+        max-width: 46rem;
+      }
+      /* The ALOPEX synthesis contains wide figures and data tables. */
+      .article-shell:has(.paper-section) { max-width: 90rem; }
+      .article-shell:has(.paper-section) .article-content { max-width: none; }
+      .article-content .content { min-width: 0; overflow-wrap: anywhere; }
+      .article-content .content img, .article-content .content svg { max-width: 100%; height: auto; }
+      .article-content .content table { display: block; max-width: 100%; overflow-x: auto; }
+      .article-content .content pre { max-width: 100%; overflow-x: auto; }
+      .article-content .content .research-thread-nav { box-sizing: border-box; width: 100%; margin: 0 0 1.5rem; padding: .85rem 1rem; border-left: 3px solid var(--article-accent); background: var(--article-panel); font: 14px/1.65 'Inter', sans-serif; }
+      .article-content .content .research-thread-nav a { text-decoration: underline; text-underline-offset: 2px; }
+      .article-content .content .research-thread-nav .research-thread-meta { display: block; font-size: 12px; opacity: .8; margin-top: .25rem; }
+      @media(max-width: 600px) { .article-shell { padding: 1.5rem 1rem 3rem; } .article-grid { gap: 1rem; } .article-content .content .research-thread-nav { padding: .7rem .8rem; } }
+      .article-content .content {
+        font-size: 1rem;
+        line-height: 1.7;
+      }
+      .article-content .content > h6 {
+        margin-top: 2.4rem;
+        margin-bottom: 0.8rem;
+        font-size: 0.85rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .article-content .content > p:first-child {
+        font-size: 1.08rem;
+      }
+      .article-content pre {
+        padding: 1rem 1.15rem;
+        overflow-x: auto;
+        border: 1px solid var(--article-line);
+        background: var(--article-panel);
+      }
+      .admonition { margin: 1.5rem 0; padding: 1rem; border-left: 0.35rem solid var(--article-accent); background: var(--article-panel); }
+      .admonition-title { margin-bottom: 0.5rem; font-weight: 700; text-transform: uppercase; font-size: 0.8rem; }
+      .details-block { margin: 1.5rem 0; padding: 0; border: 1px solid var(--article-line); border-radius: 0; overflow: hidden; }
+      .details-block > summary { display: block; list-style: none; position: relative; margin: 0; padding: 0.85rem 2.75rem 0.85rem 1rem; cursor: pointer; font-weight: 700; background: var(--article-panel); user-select: none; }
+      .details-block > summary::-webkit-details-marker { display: none; }
+      .details-block > summary::after { content: "+"; position: absolute; top: 50%; right: 1rem; transform: translateY(-50%); font-size: 1rem; font-weight: 400; }
+      .details-block[open] > summary { border-bottom: 1px solid var(--article-line); }
+      .details-block[open] > summary::after { content: "-"; }
+      .details-block > :not(summary) { margin: 0; padding: 0.85rem 1rem 1rem; }
+      .article-figure, .margin-figure, .interactive-figure { margin: 2rem 0; }
+      .article-figure img, .margin-figure img { display: block; width: 100%; border: 0; background: transparent; }
+      .interactive-figure img, .interactive-figure svg { display: block; width: 100%; border: 0; background: transparent; }
+      .article-figure figcaption, .margin-figure figcaption, .interactive-figure figcaption { margin-top: 0.75rem; color: var(--article-muted); font-size: 0.95rem; }
+      .interactive-figure-frame { padding: 1rem; border: 1px solid var(--article-line); background: var(--article-paper); }
+      .citation-group, .footnote-ref { font-size: 0.9em; }
+      .sidenote { display: inline-block; margin: 0.15rem 0.35rem; padding-left: 0.75rem; border-left: 2px solid var(--article-line); color: var(--article-muted); font-size: 0.9rem; }
+      .sidenote-number { margin-right: 0.35rem; font-weight: 700; }
+      @media screen and (min-width: 1024px) {
+        .article-grid {
+          grid-template-columns: minmax(0, 12rem) minmax(0, 1fr);
+          align-items: start;
+        }
+      }
+      @media screen and (min-width: 1216px) {
+        .sidenote { float: right; clear: right; width: 14rem; margin-right: -16rem; margin-left: 1rem; margin-top: 0.25rem; }
+        .margin-figure { float: right; clear: right; width: 16rem; margin-right: -18rem; margin-left: 1.5rem; margin-top: 0.35rem; }
+      }
+    </style>
+    <link rel="stylesheet" href="/pro-log/assets/scientific-publishing-246c9300836e.css">
+  
+<!-- goku-discovery:start -->
+<link rel="canonical" href="https://www.protimroy.com/pro-log/alopex-one-shot-gradient-seeding/">
+<meta property="og:url" content="https://www.protimroy.com/pro-log/alopex-one-shot-gradient-seeding/">
+<link rel="alternate" type="text/markdown" href="https://www.protimroy.com/pro-log/alopex-one-shot-gradient-seeding/index.md" title="Agent-readable article text">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://www.protimroy.com/#person", "name": "Protim Roy", "url": "https://www.protimroy.com/", "sameAs": ["https://github.com/protimroy"]}, {"@type": "WebSite", "@id": "https://www.protimroy.com/pro-log/#website", "name": "Pro-Log", "url": "https://www.protimroy.com/pro-log/", "publisher": {"@id": "https://www.protimroy.com/#person"}}, {"@type": "TechArticle", "@id": "https://www.protimroy.com/pro-log/alopex-one-shot-gradient-seeding/#page", "url": "https://www.protimroy.com/pro-log/alopex-one-shot-gradient-seeding/", "name": "One-Shot Gradient Seeding in Binary Correlative Optimization: Dimensional and Spectral Limits", "isPartOf": {"@id": "https://www.protimroy.com/pro-log/#website"}, "description": "A controlled quadratic audit of binary ALOPEX: curvature, directional reuse, and the limits of one-shot gradient seeding.", "headline": "One-Shot Gradient Seeding in Binary Correlative Optimization: Dimensional and Spectral Limits", "author": {"@id": "https://www.protimroy.com/#person"}}]}</script>
+<!-- goku-discovery:end -->
+<meta name="author" content="Protim Roy"><meta property="article:published_time" content="2026-12-02"><script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['$$','$$']]},svg:{fontCache:'global'}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script><style>.article-content .content .table-container{overflow-x:auto;max-width:100%;margin:1.5rem 0}.article-content .content .table-container table{display:table;width:100%;font-variant-numeric:tabular-nums;font-size:.9rem}.article-content .content .table-container td,.article-content .content .table-container th{white-space:normal;overflow-wrap:normal;min-width:3rem}.article-content .content .equation{margin:1rem 0;max-width:100%}.s00-chart{margin:1.5rem 0}.s00-chart svg{width:100%;height:auto}.s00-chart figcaption{font-size:.9rem;color:var(--article-muted)}</style></head><body><div class="article-shell"><nav class="article-topbar"><a href="https://www.protimroy.com/">Back home</a><a href="/pro-log/">Pro-Log</a></nav><header class="article-header"><p class="article-kicker">Research post-mortem</p><h1 class="title article-title">One-Shot Gradient Seeding in Binary Correlative Optimization: Dimensional and Spectral Limits</h1><p class="article-dek">A controlled quadratic audit of binary ALOPEX: curvature, directional reuse, and the limits of one-shot gradient seeding.</p><div class="article-meta"><span>Protim Roy</span><time datetime="2026-12-02">December 2, 2026</time></div></header><div class="article-grid"><aside class="article-toc"><nav aria-label="Contents"><p class="menu-label">Contents</p><ul><li class="toc-level-2"><a href="#abstract">Abstract</a></li><li class="toc-level-2"><a href="#1-motivation-and-scope">1. Motivation and scope</a></li><li class="toc-level-2"><a href="#2-the-mechanism">2. The mechanism</a></li><li class="toc-level-2"><a href="#3-exact-structural-results">3. Exact structural results</a></li><li class="toc-level-3"><a href="#3-1-conditional-mean-collinearity">3.1 Conditional-mean collinearity</a></li><li class="toc-level-3"><a href="#3-2-persistence-exploration-conservation">3.2 Persistence–exploration conservation</a></li><li class="toc-level-3"><a href="#3-3-the-curvature-tax">3.3 The curvature tax</a></li><li class="toc-level-3"><a href="#3-4-a-deterministic-feedback-trap">3.4 A deterministic feedback trap</a></li><li class="toc-level-2"><a href="#4-a-scaling-diagnostic-not-an-impossibility-theorem">4. A scaling diagnostic, not an impossibility theorem</a></li><li class="toc-level-2"><a href="#5-experimental-design">5. Experimental design</a></li><li class="toc-level-2"><a href="#6-what-survives-screening">6. What survives screening?</a></li><li class="toc-level-2"><a href="#7-the-decisive-benchmark-reuse-the-gradient-without-quantizing-it">7. The decisive benchmark: reuse the gradient without quantizing it</a></li><li class="toc-level-2"><a href="#8-where-did-the-binary-ray-advantage-come-from">8. Where did the binary-ray advantage come from?</a></li><li class="toc-level-2"><a href="#9-what-the-study-establishes-and-what-it-does-not">9. What the study establishes and what it does not</a></li><li class="toc-level-2"><a href="#10-decision">10. Decision</a></li><li class="toc-level-2"><a href="#reproducibility-and-references">Reproducibility and references</a></li></ul></nav></aside><main class="article-content"><article class="content paper-section" id="content"><p><a href="/pro-log/alopex-thread/">ALOPEX research thread</a> · <a href="index.md">Markdown</a></p><p><em>Research post-mortem · December 2, 2026</em></p>
+<h2 id="abstract">Abstract</h2>
+<p>Can scalar correlative feedback extend the useful lifetime of a single exact gradient? We study a fixed-radius binary keep/flip rule inspired by ALOPEX, seeded once with the sign of an exact gradient and subsequently driven only by objective differences. The rule has collinear conditional drift and a fixed persistence–exploration energy budget. On quadratic objectives, its stochastic exploration incurs an exact curvature penalty relative to a deterministic conditional-mean step. We evaluate 117 combinations of dimension and curvature using ten paired evaluation seeds and ten mechanisms (11,700 trajectories). Seven configurations pass a multi-control screening gate, all on low-rank misaligned curvature at dimensions 128 or 1,024. None passes at dimension 12,730. Retrospective exact-ray comparisons show that all seven outperform optimal binary-direction reuse, but none passes the stronger continuous-gradient-ray criterion. Endpoint decomposition shows that these apparent improvements primarily arise from beneficial off-plane displacements, not in-plane reconstruction of the continuous gradient. The gains fail to offset the initial sign-quantization disadvantage. We terminate this weight-space optimization direction while retaining the bounded mechanistic evidence.</p>
+<h2 id="1-motivation-and-scope">1. Motivation and scope</h2>
+<p>ALOPEX originated in adaptive visual receptive-field measurement (Harth and Tzanakou, 1974). Its motivation is particularly natural when only a scalar measurement is available. The question in this study is narrower: after a neural optimizer has already acquired a gradient, is a global scalar feedback rule a useful way of extending that information without further backward passes?</p>
+<p>We isolate a specific binary global keep/flip mechanism. It is not a claim about every historical ALOPEX variant, every black-box algorithm, or the general possibility of learning from scalar feedback. SPSA and MeZO provide relevant alternatives in settings where gradient acquisition is expensive or unavailable; neither is directly benchmarked in S00.</p>
+<h2 id="2-the-mechanism">2. The mechanism</h2>
+<p>Let L be the loss, w the parameter vector, and d its dimension. Obtain one exact gradient g_0 and set</p>
+<div class="equation" style="overflow-x:auto">$$D_0=-\operatorname{sign}(g_0),\qquad w_1=w_0+\epsilon D_0.$$</div>
+<p>After observing the objective difference from the preceding step, use</p>
+<div class="equation" style="overflow-x:auto">$$p_t=\sigma(-\Delta L_t/T),\qquad D_{t+1,i}=D_{t,i}\xi_{t,i},$$</div>
+<p>where the flips are conditionally independent and each \(\xi_{t,i}\) equals +1 with probability \(p_t\), and -1 otherwise. The next displacement is \(\epsilon D_{t+1}\). Temperature is fixed within a trajectory and calibrated by the first-order drop, not the realized loss difference:</p>
+<div class="equation" style="overflow-x:auto">$$T=\frac{\epsilon\|g_0\|_1}{\operatorname{logit}(p_0^{\rm nominal})}.$$</div>
+<p>This remains positive even when the initial step overshoots. At finite curvature, the nominal and actual keep probabilities differ.</p>
+<h2 id="3-exact-structural-results">3. Exact structural results</h2>
+<h3 id="3-1-conditional-mean-collinearity">3.1 Conditional-mean collinearity</h3>
+<p>Let \(m_t=2p_t-1\). Conditional on the available history \(\mathcal F_t\),</p>
+<div class="equation" style="overflow-x:auto">$$\mathbb E[D_{t+1}\mid\mathcal F_t]=m_tD_t,$$</div>
+<div class="equation" style="overflow-x:auto">$$\operatorname{Cov}(D_{t+1}\mid\mathcal F_t)=(1-m_t^2)I.$$</div>
+<p>Thus the next conditional mean can preserve or reverse the previous direction but cannot explicitly steer orthogonally to it. A realized stochastic trajectory need not be collinear. Its subsequent feedback can select for useful stochastic directions, and its state can implicitly retain history. What is absent is a separate coordinate-wise confidence accumulator.</p>
+<h3 id="3-2-persistence-exploration-conservation">3.2 Persistence–exploration conservation</h3>
+<p>Writing \(D_{t+1}=m_t D_t+\eta_t\), the conditional expected squared norms are \(dm_t^2\) and \(d(1-m_t^2)\). Hence</p>
+<div class="equation" style="overflow-x:auto">$$m_t^2+(1-m_t^2)=1.$$</div>
+<p>The total squared step norm is always \(\epsilon^2d\). When \(p_t=1/2\), coherent drift vanishes but random exploration remains full-radius. The mechanism does not independently cool exploration or shrink the update magnitude.</p>
+<h3 id="3-3-the-curvature-tax">3.3 The curvature tax</h3>
+<p>For a quadratic objective with Hessian H and pre-update gradient g, the expected loss change is exactly</p>
+<div class="equation" style="overflow-x:auto">$$
+\mathbb E[\Delta L\mid\mathcal F_t]=
+\epsilon m_tg^\top D_t+
+\frac{\epsilon^2m_t^2}{2}D_t^\top HD_t+
+\frac{\epsilon^2(1-m_t^2)}{2}\operatorname{tr}(H).
+$$</div>
+<p>The deterministic displacement \(\epsilon m_tD_t\) has the same conditional mean. The stochastic rule's excess expected loss relative to this displacement is</p>
+<div class="equation" style="overflow-x:auto">$$\frac{\epsilon^2(1-m_t^2)}2\operatorname{tr}(H).$$</div>
+<p>For positive-semidefinite H the penalty is nonnegative; on a general smooth objective the analogous expression is a local second-order approximation. This is a one-step penalty, not a bound excluding longer-horizon exploratory benefits.</p>
+<h3 id="3-4-a-deterministic-feedback-trap">3.4 A deterministic feedback trap</h3>
+<p>Replacing stochastic flips with the deterministic conditional-mean rule is a useful control, but its raw-feedback temperature must be tuned independently. On a downhill linear ramp with directional slope \(-c\), the normalized positive step length follows</p>
+<div class="equation" style="overflow-x:auto">$$x_{t+1}=\tanh(\lambda x_t),\qquad \lambda=\epsilon c/(2T).$$</div>
+<p>For \(0&lt;\lambda&lt;1\), steps decay exponentially to zero; at \(\lambda=1\), \(x_t\sim\sqrt{3/(2t)}\); for \(\lambda&gt;1\) a positive initial step approaches a positive fixed point. The normalized-feedback variant divides the objective change by the previous step magnitude and removes the raw-step-length feedback loop in the ideal ramp regime. The exact zero-step state remains absorbing in the implemented deterministic rule.</p>
+<h2 id="4-a-scaling-diagnostic-not-an-impossibility-theorem">4. A scaling diagnostic, not an impossibility theorem</h2>
+<p>An isotropic unit probe has RMS cosine alignment \(1/\sqrt d\) with a fixed nonzero gradient. This is not a universal bound on zeroth-order estimators.</p>
+<p>For a descent-aligned binary vector D in positive curvature, the optimal coherent ray step is</p>
+<div class="equation" style="overflow-x:auto">$$\epsilon_{\rm exploit}^*=\frac{|g^\top D|}{D^\top HD}.$$</div>
+<p>Using a fixed orthogonal projector relative to the current direction, compare typical random orthogonal linear variation with the full expected stochastic curvature tax. Their crossover scale is</p>
+<div class="equation" style="overflow-x:auto">$$\epsilon_{\rm discover}=\frac{2\|g_\perp\|}{\sqrt{1-m^2}\operatorname{tr}(H)}.$$</div>
+<p>With \(c=|\cos(D,g)|\), \(\chi=\|g_\perp\|/\|g\|\), and \(\rho_H=D^\top HD/\operatorname{tr}(H)\), the ratio is</p>
+<div class="equation" style="overflow-x:auto">$$\frac{\epsilon_{\rm exploit}^*}{\epsilon_{\rm discover}}=\frac{c\sqrt{1-m^2}}{2\chi\rho_H}\sqrt d.$$</div>
+<p>This diagnostic compares two scales, not two optimal algorithms. Rare useful perturbations, structured exploration, changing curvature and feedback selection are not excluded. In the experiment the orthogonal component is evaluated relative to the initial seed plane and the crossover is used for offline step-size grid design. It is not adaptive oracle information supplied to the optimizer.</p>
+<h2 id="5-experimental-design">5. Experimental design</h2>
+<p>S00 uses noiseless positive-definite quadratics with a unit-norm initial gradient and matrix-free Hessian operators. Dimensions: 128, 1,024, 12,730. Q0 is isotropic; Q1 has bulk anisotropy; Q2 and Q3 have dense low-rank outliers with aligned (30°, 45°) or misaligned (75°, 85°) leading axes. Outlier ranks are 1, 4 and 16; ratios of additive outlier curvature to bulk curvature are 10, 100 and 1,000.</p>
+<p>For rank one, \(H=I+\kappa uu^\top\), with \(u=\cos\theta\,D_0/\sqrt d+\sin\theta\,v_\perp\), where \(v_\perp\) is orthogonal to the seed plane. Higher-rank cases add dense orthogonal axes outside the span of the seed plane and first outlier. This construction avoids an aligned rank-one degeneracy, and means the extra axes do not change the exact seed-plane geometry.</p>
+<p>There are five tuning seeds, ten evaluation seeds and ten separate donor seeds. The ten arms are cold ALOPEX (A), seeded binary ALOPEX (B), identical parameter initialization with cold state (C), independently yoked keep probabilities (D), frozen direction (F1), hard stop and hard reversal (F2), deterministic raw-feedback controls with matched and independently tuned temperatures, and a step-normalized deterministic control (G-norm). Controls share B's selected seed step length. This is a shared-initialization mechanism test, not a fully independently optimized algorithm competition.</p>
+<p>The horizon is 64 updates after the seed step, i.e. 65 updates from the initial point. B records 66 objective evaluations including both initial and seed evaluations, and one gradient acquisition. Diagnostics are excluded from the optimizer budget. Q0 is a negative control for seed-plane escape.</p>
+<p>The original screen requires a paired percentile bootstrap lower bound exceeding 1% of initial objective for B versus every control, positive lower bounds for the endpoint orthogonal contribution and its advantage over D. Intervals are unadjusted and descriptive; the 117 scenarios share evaluation seed identifiers and are not independent replications. No confirmatory seeds were used after screening.</p>
+<h2 id="6-what-survives-screening">6. What survives screening?</h2>
+<p>Seven of 117 scenarios pass. All are Q3, with nominal initial keep probability 0.999 (the upper tested boundary).</p>
+<div class="table-container" role="region" aria-label="Research results table" tabindex="0"><table class="table is-fullwidth is-striped"><thead><tr><th scope="col">Dimension</th><th scope="col">Q0</th><th scope="col">Q1</th><th scope="col">Q2</th><th scope="col">Q3</th></tr></thead><tbody><tr><td>128</td><td>0/1</td><td>0/2</td><td>0/18</td><td>4/18</td></tr><tr><td>1,024</td><td>0/1</td><td>0/2</td><td>0/18</td><td>3/18</td></tr><tr><td>12,730</td><td>0/1</td><td>0/2</td><td>0/18</td><td>0/18</td></tr></tbody></table></div>
+<p>Across all geometries 110/117 have positive mean advantage over yoked feedback and 74/117 have a positive descriptive bootstrap lower bound. Positive mean net orthogonal contribution occurs in 28/117 cases. These findings are evidence of a candidate mechanism under screening, not independent confirmation of useful optimization or proof that feedback transfers to another objective.</p>
+<h2 id="7-the-decisive-benchmark-reuse-the-gradient-without-quantizing-it">7. The decisive benchmark: reuse the gradient without quantizing it</h2>
+<p>Let f_0=L(w_0) and \(v=-g_0\). For a positive-definite quadratic,</p>
+<div class="equation" style="overflow-x:auto">$$L(w_0+av)=f_0+a\,g_0^\top v+\frac12a^2v^\top Hv.$$</div>
+<p>With f_0 and g_0 already known, evaluate one nonzero probe a. Its value determines</p>
+<div class="equation" style="overflow-x:auto">$$v^\top Hv=\frac{2[L(w_0+av)-f_0-a\,g_0^\top v]}{a^2}.$$</div>
+<p>Then take \(a^*=-g_0^\top v/(v^\top Hv)\). In exact arithmetic the ray minimizer follows from one extra objective probe; a separate endpoint evaluation verifies its loss. Numerical cancellation requires a suitable probe scale. This benchmark is not an inaccessible Hessian oracle in the deterministic quadratic setting. It can be implemented with the information already acquired and one extra probe. A general nonlinear line search does not have a universal one-to-three-evaluation guarantee.</p>
+<p>The retrospective analysis computes the exact ray minima from known quadratic geometry. It is not a timed run of the probe implementation; the evaluation-count comparison is analytical.</p>
+<p>All entries below are percentage points of initial objective; positive values favor B.</p>
+<div class="table-container" role="region" aria-label="Research results table" tabindex="0"><table class="table is-fullwidth is-striped"><thead><tr><th scope="col">d</th><th scope="col">r</th><th scope="col">kappa</th><th scope="col">theta</th><th scope="col">B vs binary ray</th><th scope="col">B vs raw ray</th><th scope="col">B vs seed-plane optimum</th></tr></thead><tbody><tr><td>128</td><td>1</td><td>100</td><td>75°</td><td>+5.79</td><td>-5.18</td><td>-31.45</td></tr><tr><td>128</td><td>1</td><td>1000</td><td>85°</td><td>+7.53</td><td>-2.04</td><td>-28.31</td></tr><tr><td>128</td><td>4</td><td>100</td><td>75°</td><td>+8.26</td><td>-2.71</td><td>-28.98</td></tr><tr><td>128</td><td>4</td><td>1000</td><td>85°</td><td>+4.46</td><td>-5.12</td><td>-31.38</td></tr><tr><td>1024</td><td>1</td><td>100</td><td>75°</td><td>+1.90</td><td>-9.15</td><td>-35.65</td></tr><tr><td>1024</td><td>1</td><td>1000</td><td>85°</td><td>+4.15</td><td>-5.50</td><td>-31.98</td></tr><tr><td>1024</td><td>4</td><td>1000</td><td>85°</td><td>+3.55</td><td>-6.10</td><td>-32.59</td></tr></tbody></table></div>
+<figure class="s00-chart"><svg viewBox="0 0 600 290" role="img" aria-label="Seven screened candidates: positive binary ray advantages and negative raw gradient ray advantages"><line x1="375" y1="12" x2="375" y2="232" stroke="currentColor" opacity=".5"/><text x="4" y="34" fill="currentColor" font-size="12">128 · 1 · 100 · 75°</text><rect x="375" y="18" width="86.85" height="11" fill="#357e72"/><rect x="297.3" y="31" width="77.69999999999999" height="11" fill="#b0654d"/><text x="466.85" y="28" fill="currentColor" font-size="11">+5.79</text><text x="292.3" y="41" text-anchor="end" fill="currentColor" font-size="11">-5.18</text><text x="4" y="64" fill="currentColor" font-size="12">128 · 1 · 1000 · 85°</text><rect x="375" y="48" width="112.95" height="11" fill="#357e72"/><rect x="344.4" y="61" width="30.6" height="11" fill="#b0654d"/><text x="492.95" y="58" fill="currentColor" font-size="11">+7.53</text><text x="339.4" y="71" text-anchor="end" fill="currentColor" font-size="11">-2.04</text><text x="4" y="94" fill="currentColor" font-size="12">128 · 4 · 100 · 75°</text><rect x="375" y="78" width="123.89999999999999" height="11" fill="#357e72"/><rect x="334.35" y="91" width="40.65" height="11" fill="#b0654d"/><text x="503.9" y="88" fill="currentColor" font-size="11">+8.26</text><text x="329.35" y="101" text-anchor="end" fill="currentColor" font-size="11">-2.71</text><text x="4" y="124" fill="currentColor" font-size="12">128 · 4 · 1000 · 85°</text><rect x="375" y="108" width="66.9" height="11" fill="#357e72"/><rect x="298.2" y="121" width="76.8" height="11" fill="#b0654d"/><text x="446.9" y="118" fill="currentColor" font-size="11">+4.46</text><text x="293.2" y="131" text-anchor="end" fill="currentColor" font-size="11">-5.12</text><text x="4" y="154" fill="currentColor" font-size="12">1024 · 1 · 100 · 75°</text><rect x="375" y="138" width="28.5" height="11" fill="#357e72"/><rect x="237.75" y="151" width="137.25" height="11" fill="#b0654d"/><text x="408.5" y="148" fill="currentColor" font-size="11">+1.90</text><text x="232.75" y="161" text-anchor="end" fill="currentColor" font-size="11">-9.15</text><text x="4" y="184" fill="currentColor" font-size="12">1024 · 1 · 1000 · 85°</text><rect x="375" y="168" width="62.25000000000001" height="11" fill="#357e72"/><rect x="292.5" y="181" width="82.5" height="11" fill="#b0654d"/><text x="442.25" y="178" fill="currentColor" font-size="11">+4.15</text><text x="287.5" y="191" text-anchor="end" fill="currentColor" font-size="11">-5.50</text><text x="4" y="214" fill="currentColor" font-size="12">1024 · 4 · 1000 · 85°</text><rect x="375" y="198" width="53.25" height="11" fill="#357e72"/><rect x="283.5" y="211" width="91.5" height="11" fill="#b0654d"/><text x="433.25" y="208" fill="currentColor" font-size="11">+3.55</text><text x="278.5" y="221" text-anchor="end" fill="currentColor" font-size="11">-6.10</text><rect x="14" y="255" width="12" height="12" fill="#357e72"/><text x="32" y="265" font-size="12" fill="currentColor">Binary ray</text><rect x="170" y="255" width="12" height="12" fill="#b0654d"/><text x="188" y="265" font-size="12" fill="currentColor">Raw gradient ray</text></svg><figcaption>Objective advantage in percentage points. Labels: dimension · rank · outlier ratio · angle. Exact values are in the table.</figcaption></figure>
+<p>All seven selected cases lose on mean to the continuous-gradient ray; five have entirely negative descriptive intervals, and two intervals include zero. None satisfies the 1% lower-bound threshold against the raw ray.</p>
+<p>Importantly, outside this selected set eight of 117 scenarios have positive raw-ray mean advantage, three have positive unadjusted lower bounds, and one clears the 1% lower-bound threshold (Q2, dimension 128, rank 1, ratio 1,000, angle 45°). That case fails the original multi-control gate, including cold ALOPEX and initialization-only comparisons. No scenario passes both gates; none has positive mean seed-plane escape. This is not evidence of uniform inferiority at every geometry.</p>
+<p>Selection for a favorable original screen can inflate apparent gains; it does not guarantee the direction of bias for a different raw-ray metric. Negative performance in the selected set supports the resource-allocation decision, while positive claims remain exploratory.</p>
+<p>At d=12,730 the three recurrent Q3 spectral configurations show raw-ray gaps of -12.39, -9.28 and -9.53 percentage points respectively. Their binary-ray margins are -1.14, +0.55 and +0.29 points.</p>
+<h2 id="8-where-did-the-binary-ray-advantage-come-from">8. Where did the binary-ray advantage come from?</h2>
+<p>Let Q be an orthonormal basis for the span of g_0 and D_0, and define \(w_H^\parallel=w_0+QQ^\top(w_H-w_0)\). The advantage over the optimal binary ray telescopes exactly:</p>
+<div class="equation" style="overflow-x:auto">$$
+\frac{L_D^*-L(w_H)}{L(w_0)}
+=\frac{L_D^*-L(w_H^\parallel)}{L(w_0)}
++\frac{L(w_H^\parallel)-L(w_H)}{L(w_0)}.
+$$</div>
+<p>The first term compares the realized projected endpoint to the binary-ray optimum; it does not by itself prove that a specific quantization residual was recovered. The second measures the conditional contribution of the realized out-of-plane displacement, including cross-curvature interactions. Neither term is an independent causal effect.</p>
+<div class="table-container" role="region" aria-label="Research results table" tabindex="0"><table class="table is-fullwidth is-striped"><thead><tr><th scope="col">d</th><th scope="col">r</th><th scope="col">kappa</th><th scope="col">theta</th><th scope="col">In-plane</th><th scope="col">Out-of-plane</th></tr></thead><tbody><tr><td>128</td><td>1</td><td>100</td><td>75°</td><td>+0.43</td><td>+5.37</td></tr><tr><td>128</td><td>1</td><td>1000</td><td>85°</td><td>-0.48</td><td>+8.01</td></tr><tr><td>128</td><td>4</td><td>100</td><td>75°</td><td>+2.00</td><td>+6.27</td></tr><tr><td>128</td><td>4</td><td>1000</td><td>85°</td><td>-0.34</td><td>+4.80</td></tr><tr><td>1024</td><td>1</td><td>100</td><td>75°</td><td>+0.07</td><td>+1.83</td></tr><tr><td>1024</td><td>1</td><td>1000</td><td>85°</td><td>-0.15</td><td>+4.30</td></tr><tr><td>1024</td><td>4</td><td>1000</td><td>85°</td><td>+0.13</td><td>+3.42</td></tr></tbody></table></div>
+<p>Off-plane contribution accounts for 76–108% of the mean binary-ray improvement (above 100% when in-plane contribution is negative). The result contradicts a purely in-plane recovery story. Binary perturbation and adaptive feedback can yield useful off-plane endpoint displacements in screening; however, the initial binary-ray disadvantage relative to the continuous ray is about 9.58–11.06 percentage points here, and the final gains do not close it.</p>
+<p>The gap between the raw ray and the exact seed-plane optimum is 26.26–26.50 points across these candidates. This near invariance partly reflects the controlled construction: within each dimension and leading tilt/outlier pair, extra outlier axes are orthogonal to the seed plane. It is not independent evidence of a universal spectral law.</p>
+<h2 id="9-what-the-study-establishes-and-what-it-does-not">9. What the study establishes and what it does not</h2>
+<div class="table-container" role="region" aria-label="Research results table" tabindex="0"><table class="table is-fullwidth is-striped"><thead><tr><th scope="col">Claim</th><th scope="col">Evidence</th></tr></thead><tbody><tr><td>Conditional-mean collinearity and fixed-radius energy coupling</td><td>Exact for the specified binary rule</td></tr><tr><td>Curvature tax</td><td>Exact on quadratics; nonnegative for PSD curvature</td></tr><tr><td>Dimensionality–curvature squeeze</td><td>Scaling diagnostic, not impossibility theorem</td></tr><tr><td>Improvement over binary ray and beneficial off-plane displacement in seven candidates</td><td>Observed in screening; unconfirmed post-selection</td></tr><tr><td>Advantage over the continuous-gradient ray and all controls</td><td>No passing case in the completed screen</td></tr><tr><td>Compute competitiveness on neural networks</td><td>Not tested; no claim</td></tr></tbody></table></div>
+<p>The full experiment did not compare against SPSA, MeZO or AdamW at matched compute. It does not establish that all correlative algorithms fail. Exact loss feedback on deterministic quadratics is a clean test of this mechanism, not a strict performance upper bound for every stochastic nonlinear objective. Only endpoint metrics were decomposed here; they do not identify causal mediation by a particular flip sequence.</p>
+<h2 id="10-decision">10. Decision</h2>
+<p>Stop one-shot binary gradient seeding as a high-dimensional neural weight-space optimizer development direction. Cancel the independent confirmation, MNIST and minibatch CRN stages. Preserve both the positive screening observations and the stronger negative benchmark rather than continuing a sequence of cosmetic modifications.</p>
+<p>A low-dimensional nonstationary controller with unavailable gradients poses a different problem. OC-R00 remains subject to its own predeclared gates and competing controllers. Physically constrained scalar-feedback substrates may also be relevant, but that is an untested hypothesis. Decoupling step size, directional memory and exploration would constitute a different mechanism and must be assessed against existing black-box methods rather than inherit claims from this experiment.</p>
+<h2 id="reproducibility-and-references">Reproducibility and references</h2>
+<p>The internal archive contains the protocol, source, raw compressed trajectory, tuning and summary tables, source hashes, paired exact-ray audit and the paired endpoint decomposition. The audit reports 748,800 records and 11,700 unique trajectories with matching source hash. The original execution has not been independently replicated. The underlying research repository is private. The aggregate tables in this article are public; the full raw trajectory archive and code are not publicly accessible.</p>
+<ul><li>Harth, E., and Tzanakou, E. (1974). <a href="https://pubmed.ncbi.nlm.nih.gov/4446379/">Alopex: a stochastic method for determining visual receptive fields</a>. Vision Research 14, 1475–1482.</li><li>Spall, J. C. (1992). <a href="https://doi.org/10.1109/9.119632">Multivariate stochastic approximation using a simultaneous perturbation gradient approximation</a>. IEEE Transactions on Automatic Control 37, 332–341.</li><li>Malladi, S., et al. (2023). <a href="https://arxiv.org/abs/2305.17333">Fine-Tuning Language Models with Just Forward Passes</a>. NeurIPS.</li></ul><p><a href="/pro-log/alopex-thread/">Back to research thread</a></p></article></main></div></div></body></html>
