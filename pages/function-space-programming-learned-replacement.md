@@ -1,65 +1,165 @@
 ---
 slug: /function-space-programming-learned-replacement
-title: "Beyond Weight Editing: Learned Function Replacement"
-description: "A controlled test of executable function replacement in trained networks."
+title: "Beyond Weight Editing: Discovering and Verifying Neural Computation"
+description: "An exploratory study of LLM-guided circuit synthesis, compositional search, and the limits of mathematical verification."
 canonical_url: "https://www.protimroy.com/pro-log/function-space-programming-learned-replacement/"
 allow_html: true
 options_toc: true
 template: article.html
 ---
 
-Research protocol · November 30, 2026
+<div class="research-thread-nav"><a href="/pro-log/function-space-programming-thread/">Function Space Programming</a> · Part VI <span class="research-thread-meta">Research report · December 2, 2026 · Exploratory results</span><a href="/pro-log/function-space-programming-conclusion/">Previous: A partial negative result</a></div>
 
-The earlier [partial negative result](/pro-log/function-space-programming-conclusion/) remains intact. **Does an LLM's understanding of learned neural computation allow it to find better functions than conventional optimization and random search?**
+Can an LLM identify a computational mechanism that a neural network would otherwise acquire through backpropagation, express it as an executable function, and replace the learned computation?
 
-## Hypothesis
+Our [previous investigation](/pro-log/function-space-programming-conclusion/) did not establish an LLM-specific training advantage. This report reopens the question at the level of learned computation, rather than treating the earlier negative results as resolved. Across neuron edits, sparse circuit synthesis, and nested programs, the evidence distinguishes three different problems: finding a function, recovering a mechanism, and verifying that a replacement is suitable.
 
-A trained neuron computes f(x) = activation(w·x+b). Weight editing modifies its parameters; function replacement can alter the computational form while preserving the interface. The relevant endpoint is network-level held-out loss, not isolated neuron fidelity.
+**Two algebraically equivalent mechanisms were found in four synthetic compositional tasks. A third task admitted useful approximations; a fourth produced catastrophic extrapolation. Generic verification reduced the latter risk by abstaining, but also rejected correct mechanisms.** These are exploratory observations, not evidence of general-purpose neural circuit discovery or end-to-end training savings.
 
-## Protocol
+## From weight edits to circuits
 
-B-181 begins with a frozen MNIST MLP. The pilot compares assistant-authored activation replacements, random weight edits and random nonlinear functions, using equal candidate counts and development-only selection. It does not establish an LLM-specific advantage: independent editor generations, LLM weight editing, gradient controls and matched complexity remain required. The full protocol will report paired seeds, loss, accuracy, latency and compute, including editor costs.
+In B-181, a frozen MNIST MLP was modified one neuron at a time. The three-seed Phase I mean test cross-entropy was 0.101300 for the original model, 0.100768 for authored functions, 0.101008 for random weight edits, and 0.100142 for random functions. Authored functions lost to random functions on all three seeds.
 
-## Status
+Phase II constrained proposals to a two-operation residual grammar, comparing correct, shuffled and absent neuron diagnostics. All 288 proposals were structurally valid. On a second development partition (not a fresh confirmatory test), the mean cross-entropy was:
 
-Phase I completed: mean test cross-entropy was 0.101300 (baseline), 0.100768 (authored), 0.101008 (random weights), and 0.100142 (random functions). Authored replacements improved all three seeds but lost to random function search on all three. This is not evidence of an LLM-specific advantage. The pilot is not self-FSP. Progress to pretrained language models and recursive self-editing is contingent on evidence.
+| Method | Mean cross-entropy |
+| --- | ---: |
+| Baseline | 0.113934 |
+| Correct diagnostics | 0.113522 |
+| Shuffled diagnostics | 0.117934 |
+| Blind editor | 0.113823 |
+| Random functions | 0.113239 |
+| Gradient-ranked | 0.112854 |
+| Exhaustive pair search | 0.114052 |
 
-[Research code](https://github.com/protimroy/function_space_programming/tree/research/b-181-learned-function-replacement) · [Research thread](/pro-log/function-space-programming-thread/)
+Correct diagnostics beat shuffled diagnostics on three of three seeds, blind proposals on two of three, and gradient ranking on none. The data suggest that diagnostics may matter, but do not establish a specific advantage for LLM editing.
 
-## Phase II — Structural synthesis
+[Phase I and II implementation](https://github.com/protimroy/function_space_programming/tree/research/b-181-learned-function-replacement) · [Phase II raw results](https://github.com/protimroy/function_space_programming/blob/research/b-181-learned-function-replacement/runs/b181-structure-v3-20261201T065900Z/results.json)
 
-Central question: Does an LLM's understanding of learned neural computation allow it to find better functions than conventional optimization and random search? Phase II structure pilot cf10f7f: reuse three checkpoints; 8 neurons per seed, 4 proposals each; bounded two-operation residual grammar over 10 basis functions. Real, shuffled, blind independent Ollama contexts; random, gradient-ranked + projected Adam, exhaustive 45-pair + Adam. Select on editor split, inspect second development partition; both exploratory due to Phase I reuse. Report tokens, gradient steps, wall time, loss and accuracy. No fresh confirmation or claim of local-minimum escape. Full WSP and unrestricted synthesis remain future work.
+## CF01–CF02: When conventional search wins
 
-[Implementation](https://github.com/protimroy/function_space_programming/blob/research/b-181-learned-function-replacement/experiments/b181_structure.py)
+CF01 hid a sparse four-term generating expression in a trained two-branch network. Candidate synthesis was blinded to the generating expression, but the architecture and finite dictionary were supplied. Four tasks, three information conditions and four proposals per condition yielded 48 valid LLM proposals; none recovered the exact support.
 
-## Phase II — Exploratory result
+| Method | Mean extrapolation MSE (CF01) |
+| --- | ---: |
+| Continued AdamW | 4.112838 |
+| Random search | 15.322676 |
+| LLM, input-output only | 7.213961 |
+| LLM, correct traces | 18.994479 |
+| Circuit-informed symbolic | 0.798356 |
+| Exhaustive symbolic | 1.96e-12 |
 
-Phase II v3 completed (run b181-structure-v3-20261201T065900Z). All 9 contexts validated on first attempt, 288/288 proposals structurally valid. Mean second-development-partition CE: baseline .113934, real .113522, shuffled .117934, blind .113823, random .113239, gradient-ranked .112854, exhaustive .114052. Real beats blind on 2/3 seeds and shuffled on all 3 seeds, but loses to gradient-ranked on all 3 and random on mean. Real improves baseline 2/3 seeds; candidate hit rates (any positive CE delta) real 21/96, shuffled 11/96, blind 15/96, random 30/96, gradient 44/96. Mean real generation 21.965s vs gradient search .412s (not end-to-end matched timing). No optimization advantage, no fresh confirmation; diagnostic utility suggestive, not established. Next proposed: predictive FSP on fixed finite candidate bank, compare diagnostic-informed predictions to analytical/gradient and random rankings; evaluate precision/recall and top-k regret on fresh partitions. Raw: https://github.com/protimroy/function_space_programming/blob/research/b-181-learned-function-replacement/runs/b181-structure-v3-20261201T065900Z/results.json
+The exhaustive solver recovered all four structures from 2,025 possibilities. The trace-informed symbolic solver recovered two. Raw activation traces were not an effective interface for the local editor.
 
-## CF01 — Blind circuit synthesis
+CF02 supplied numerical tools that ranked candidate structures, with identical tool outputs available to a deterministic replay controller. On four fresh tasks, tool-assisted Qwen3.5-9B achieved mean extrapolation MSE 0.721477 versus 11.224356 for continued AdamW. Yet deterministic replay and fixed tool orchestration both recovered all four mechanisms, at mean MSE 2.19e-12. The LLM recovered two and never invoked the available trace-fitting tool. In the failed cases, the conditional-analysis outputs ranked the correct component pairs first, but the IO editor omitted their combination.
 
-CF01 blind circuit synthesis completed: 4 hidden tasks, 12/12 first-attempt valid editor contexts, 48 valid proposals; none contained exact support (0/48). Mean in-domain / extrapolation MSE: original .000820195 / 4.922530; continued Adam .000220067 / 4.112838; random .121148438 / 15.322676; exhaustive 2.276e-14 / 1.956e-12 (4/4 exact support); trace symbolic .000173800 / .798356 (2/4 exact); IO-only LLM .018272438 / 7.213961; trace LLM .085338276 / 18.994479; shuffled LLM .044701462 / 13.779844. Trace LLM worse than IO-only in 4/4 cases; no LLM-specific advantage. Trace-symbolic is an 80.6% extrapolation MSE reduction vs continued Adam. This benchmark has known circuit boundaries, a planted four-term grammar, and a cheap exhaustive baseline; not evidence against all LLM editors or larger program spaces. Raw: https://github.com/protimroy/function_space_programming/blob/research/cf01-blind-circuit-synthesis/runs/cf01-blind-20261201T081420Z/results.json. Correction to B-181 v3: real diagnostics beat shuffled on 3/3, blind on 2/3, not 3/3.
+The conclusion is negative: in this enumerable setting, the tools are sufficient and the LLM is not the best controller.
 
-## CF02 — Tool-assisted circuit optimization (protocol)
+[CF01 results](https://github.com/protimroy/function_space_programming/blob/research/cf01-blind-circuit-synthesis/runs/cf01-blind-20261201T081420Z/results.json) · [CF02 results](https://github.com/protimroy/function_space_programming/blob/research/cf02-tool-assisted-circuit-optimization/runs/cf02-tools-20261201T083502Z/cf02-results.json)
 
-CF02 tool-assisted circuit optimization: test whether adaptive LLM orchestration adds value over identical deterministic tools. Fresh CF01-format planted tasks; IO/real trace/shuffled trace modes, two distinct analysis queries per context (marginal, conditional, stability, trace_fit where available), four final structures, common least-squares fit and selection. Controls: fixed tools + rank fusion, replay LLM-selected tools + deterministic fusion, direct no-tool LLM, random, exhaustive, continued Adam. Record raw requests/responses and token/time costs; no evaluator-only files read by generation. Calibration only: known boundaries, 2025 enumerable structures, tool ranking cost not equivalent to inference; not a general optimization claim. Implementation f4b58fa, runtime verification pending. https://github.com/protimroy/function_space_programming/tree/research/cf02-tool-assisted-circuit-optimization
+## CF03: Compositional synthesis
 
-## CF02 — Results
+We replaced the additive dictionary with nested expression trees (up to 25 tokens and depth five). The network has two branches, F = A(x,y,z) + B(x,z). Branch A is odd in y by construction; B is frozen during replacement. Every candidate program p becomes the antisymmetrized function:
 
-CF02 completed on four fresh tasks (run cf02-tools-20261201T083502Z). Mean extrapolation MSE: exhaustive, fixed and replay controls 2.1885e-12 (4/4 exact); tool-assisted LLM .721477 (2/4 exact), continued Adam 11.224356, original 13.287415, direct IO 18.537483, direct trace 22.581855, direct shuffled 20.693702, random 25.474329. Tool-assisted in-domain MSE .00283864 vs continued Adam .000308685. LLM selected marginal then conditional in all 12 contexts, never trace_fit; IO/trace/shuffled have identical winning structures and scores, so no actual circuit-trace contrast in agent arms. Deterministic replay recovers all mechanisms using the same tool output; inspected IO proposal banks omit true support in failed cases 00/03 even though conditional lists rank both correct pairs first. S1/S2 pass; S3 untested in agent behavior; S4/S5/S6 fail. No LLM-specific advantage. Calibration benchmark saturated; recommend stop expanding this grammar, use harder compositional out-of-grammar tasks with meaningful partial causal evidence, frontier editor and matched controls only after preregistration. Raw: https://github.com/protimroy/function_space_programming/blob/research/cf02-tool-assisted-circuit-optimization/runs/cf02-tools-20261201T083502Z/cf02-results.json
+<pre>h(x,y,z) = [p(x,y,z) − p(x,−y,z)] / 2
+A_replacement(x,y,z) = c · h(x,y,z)</pre>
 
-## CF03 — Compositional circuit synthesis (protocol)
+The scalar c is fitted by least squares to 64 labeled examples after subtracting the frozen B output. A separate 64-example development set selects a candidate. The trace condition supplies 16 learned ablation effects, the shuffled condition permutes those effects, and the IO condition omits them. None of these conditions exposes the planted program or full model weights. The hidden evaluator uses independent in-domain samples and points outside the training cube [−1,1]³ but within [−2,2]³.
 
-CF03 compositional circuit synthesis: fresh hidden nested expressions, 25-node/depth-5 prefix grammar, nonlinear teacher filters, trained two-branch target network; replace A with B frozen. Partial causal evidence: 16 learned ablation effects, no full weights or hidden activations. IO/trace/shuffled conditions; 32 attempted slots per policy/case/mode, invalid/duplicate attempts count, four batches of eight, scalar least-squares fitting, development selection, independent in-domain/extrapolation and circuit/patch MSE. Random, symbolic beam and evolutionary controls; continued A-only AdamW and oracle structure reference. Local Ollama and configurable chat-completions API provider. No API calls or runtime tests performed yet; limited beam/evolution controls are not comprehensive symbolic-regression baselines, 4 tasks exploratory, known circuit boundary and teacher grammar. Commit 8b85982. https://github.com/protimroy/function_space_programming/tree/research/cf03-compositional-circuits
+Random, beam, evolutionary, local and frontier search each receive 32 attempted candidate slots per task and information condition. Invalid and duplicate proposals consume slots. The recorded frontier editor is gpt-6.2-astra; the local editor is qwen3.5:9b. There are four tasks, not four independent replications of each task.
 
-## CF03 — Results
+| Method | Mean in-domain MSE | Mean extrapolation MSE |
+| --- | ---: | ---: |
+| Original network | 0.003263 | 10.128372 |
+| Continued AdamW (A only) | 0.000996 | 9.994427 |
+| Oracle structure | 0.000292 | 0.081215 |
+| Random search | 0.573594 | 14.279797 |
+| Beam, correct traces | 0.588003 | 11.778783 |
+| Evolution, correct traces | 0.609366 | 15.316551 |
+| Local LLM, correct traces | 1.018150 | 16.151705 |
+| Frontier LLM, IO only | 0.002146 | 469.492647 |
+| Frontier LLM, correct traces | 0.004674 | 444.131242 |
+| Frontier LLM, shuffled traces | 0.002544 | 401.655553 |
 
-CF03 run cf03-20261201T084828Z evaluated: 4 tasks, 32 attempted slots per context. Frontier gpt-6.2-astra (compatible provider) valid slots 205/384; local qwen3.5:9b 68/384. Frontier IO/trace/shuffled mean ID MSE .002146/.004674/.002544; OOD 469.492647/444.131242/401.655553. Continued Adam .000996 ID, 9.994427 OOD; original 10.128372 OOD; beam-trace 11.778783, random 14.279797, evolution-trace 15.316551, local-trace 16.151705, oracle .081215. Frontier beats Adam on cases 00–02 in all modes; catastrophic case03 OOD 1875.717/1774.668/1603.580. True antisymmetrized case03 is cos(.5+x²+z²)*sin(yz) times scale; editor substitutes polynomial interactions and fails under distribution shift. Case01 frontier recovers algebraically equivalent abs(y+z*cos(x)) in all modes (oracle-identical output MSE .017207; circuit MSE 1.243e-6). Case02 trace/shuffled near oracle; no causal evidence advantage established. ID frontier IO beats random ~267x at equal attempted slots, not equal compute; no overall OOD or cost advantage. Local-trace case02 fallback to original due to zero valid candidates. 4 synthetic cases, known boundary, restricted grammar, weak 32-slot conventional controls, no independent reproduction. CF04 recommendation: blind fresh tasks, bounded/stability-aware program selection and independent stress probes; stronger budget sweeps and validity-preserving representation; do not select by observed test outcomes. Raw https://github.com/protimroy/function_space_programming/blob/research/cf03-compositional-circuits/runs/cf03-20261201T084828Z/cf03-results-local-frontier.json
+The frontier editor produced 205 valid slots out of 384; the local model produced 68. Frontier IO search achieved about 267-fold lower mean in-domain error than random search, but its aggregate extrapolation error was substantially worse than continued AdamW. Candidate budgets are not compute budgets: frontier contexts took roughly 69–223 seconds while the initial conventional searches took less than 0.1 seconds.
 
-## CF04a/b — Retrospective verification and search-budget audit
+### Case-by-case evidence
 
-CF04a/b retrospective CF03 candidate audit and conventional search-budget sweeps. Fixed illustrative property screens: relative dev MSE <= .1, sampled amplitude <= 8 times dev residual RMS, sampled gradient norm <=20 times RMS, conservative real-arithmetic interval amplitude <=16 times RMS on [-2,2]^3; complexity penalty .001 per simplified node. Compare original dev selection, complexity, screening with dev fallback, screening with abstention retaining original circuit. Unlabeled stress points, no private files during selection; hash manifest frozen before evaluation. Sweep random, beam, evolution, tournament GP at 32/128/512/1024 slots; configurable independent search seeds. All candidate banks get same screening. No new API calls/retraining. Retrospective thresholds not calibrated for confirmation; interval arithmetic not outward-rounded certified; sampled derivatives not global bounds; no proof of target equivalence; fresh CF04c/d still needed. Runtime testing pending. Implementation 2df6d00. https://github.com/protimroy/function_space_programming/tree/research/cf04-verified-synthesis
+| Task | Continued AdamW OOD | Frontier IO OOD | Frontier traces OOD |
+| --- | ---: | ---: | ---: |
+| 00 | 2.704667 | 1.369657 | 1.747737 |
+| 01 | 0.756595 | 0.017207 | 0.017207 |
+| 02 | 8.093552 | 0.866439 | 0.092155 |
+| 03 | 28.422893 | 1875.717283 | 1774.667870 |
 
-## CF04a/b — Results
+Case 01 recovered the expression <code>abs(y + z*cos(x))</code>, algebraically equivalent to the hidden program. All three frontier conditions recovered it. Its circuit-only extrapolation MSE was 1.24e-6; full-network error equaled the oracle-structure reference (0.017207). The remaining error includes the frozen branch and coefficient fitting.
 
-CF04a/b completed, run cf04-20261202T094616Z. Retrospective same four CF03 tasks; 1 search seed, 32/128/512/1024 slots. Frontier trace/shuffled screen+abstain mean OOD 9.886075 (1/4 accepted, only Case01), vs original 10.128372 and continued Adam 9.994427; frontier IO screen+abstain 11.730505 (2/4 accepted). All frontier Case03 banks rejected, but Case00 useful candidates rejected and Case02 IO accepts wrong bounded candidate (OOD 16.843695 vs original 9.465975). Complexity selection reveals a SECOND algebraically equivalent antisymmetrized mechanism in Case02 in all frontier modes: abs(x+y)*abs(x+z), negative of teacher odd component before scalar fitting; oracle-identical full OOD .0869673, circuit MSE 7.578e-6. Screen rejects it due to normalized amplitude/interval 25.813 > thresholds 8/16. Thus false rejection and false acceptance; screening without abstention does not prevent catastrophe. Best observed unverified conventional mean ID .111289 (GP trace 1024), frontier IO .0021464 at 32 attempted slots (~51.85x lower ID), but best conventional OOD 9.613202 (evolution trace 1024), better than verified frontier 9.886075; not compute matched or confirmatory. Case03 failure is not repaired, only fallback. Recommend CF04c/d preregister mechanism-sensitive verifier using independent labeled stress probes if task oracle available, cost matched; compare label-free property screening, learned-model reference (not truth), and abstention; use fresh cases, multiple search seeds, stronger controls. No claim universal verification or causal-trace benefit. Raw https://github.com/protimroy/function_space_programming/blob/research/cf04-verified-synthesis/runs/cf04-20261202T094616Z/cf04-results.json
+Case 03 illustrates the opposite outcome. The true odd component is proportional to <code>cos(0.5 + x*x + z*z)*sin(y*z)</code>. The selected frontier candidates replaced bounded oscillations with polynomial-like interactions that fit development data but grew excessively under extrapolation. The failure is not an outlier to remove: it is evidence against selecting by fit alone.
+
+[CF03 implementation](https://github.com/protimroy/function_space_programming/tree/research/cf03-compositional-circuits) · [Full results](https://github.com/protimroy/function_space_programming/blob/research/cf03-compositional-circuits/runs/cf03-20261201T084828Z/cf03-results-local-frontier.json)
+
+## CF04: Verification is not correctness
+
+CF04 revisits the same candidate banks retrospectively. It compares development-only selection, complexity-penalized selection, property screening and screening with abstention. Screening uses normalized development error, sampled output amplitude and Jacobian norms, and a conservative interval estimate over the wider cube. It does not query hidden test labels. The numerical interval implementation is not a formally certified outward-rounded enclosure; sampled derivatives are not global guarantees.
+
+| Method | Mean extrapolation MSE | Replacements |
+| --- | ---: | ---: |
+| Original network | 10.128372 | — |
+| Continued AdamW | 9.994427 | — |
+| Frontier IO, unverified | 469.492647 | 4/4 |
+| Frontier IO, screening + abstention | 11.730505 | 2/4 |
+| Frontier traces, unverified | 444.131242 | 4/4 |
+| Frontier traces, screening + abstention | 9.886075 | 1/4 |
+| Frontier shuffled, screening + abstention | 9.886075 | 1/4 |
+
+The screen abstained on the catastrophic task in every frontier condition. But it also rejected the useful Case 00 candidates and the correct Case 02 mechanism. IO screening accepted an incorrect bounded replacement in Case 02 (OOD MSE 16.843695 versus 9.465975 for the original model). Screening without abstention retained catastrophic candidates when none passed.
+
+### A second equivalent mechanism
+
+Complexity-penalized selection exposed another function already present in the candidate banks: <code>abs(x+y)*abs(x+z)</code>. The hidden Case 02 odd component is the negative of this candidate's odd component before scalar fitting. The fitted scalar absorbs the sign. All three frontier banks yield an equivalent mechanism under complexity selection.
+
+Full-network extrapolation MSE equals the oracle reference, 0.0869673, versus 8.093552 for continued AdamW. Yet the normalized amplitude (25.813) exceeds the screening threshold (8), and the interval estimate exceeds its threshold (16). A legitimate growing function is rejected.
+
+Thus there are two equivalent mechanisms among the four tasks, including one identified retrospectively; this is not a prospective 50% recovery-rate estimate.
+
+### Larger conventional search budgets
+
+We swept 32, 128, 512 and 1,024 attempted slots with one search seed per task. At 1,024 slots:
+
+| Method | In-domain MSE | Extrapolation MSE |
+| --- | ---: | ---: |
+| Random | 0.337400 | 11.875 (rounded) |
+| Beam, traces | 0.496640 | 15.933 (rounded) |
+| Evolution, traces | 0.137087 | 9.613202 |
+| Genetic programming, traces | 0.111289 | 15.476368 |
+| Frontier IO, 32 slots | 0.002146 | 469.492647 |
+
+The best observed conventional in-domain result is about 51.8 times worse than frontier IO despite 32 times more attempted slots. Conversely, the best observed conventional extrapolation result beats screened frontier synthesis. These are post hoc comparisons across budgets, not independently selected performance claims. The controls are limited implementations, not a comprehensive survey of symbolic regression; equal slots do not establish equal compute.
+
+[CF04 protocol and implementation](https://github.com/protimroy/function_space_programming/tree/research/cf04-verified-synthesis) · [Full retrospective results](https://github.com/protimroy/function_space_programming/blob/research/cf04-verified-synthesis/runs/cf04-20261202T094616Z/cf04-results.json)
+
+## Related work and research direction
+
+[Learn Locally, Recurse Globally: Neural Circuit Synthesis Beyond Training Depth](https://openreview.net/forum?id=3Q6vM6CNIM) motivates a separation between local neural synthesis and symbolic composition/verification. Its Boolean specification regime is different from partially observed real-valued circuits; exact truth-table verification does not transfer automatically.
+
+[Don't Learn What You Can Compute: Arithmetic Residual Blocks for Exact Arithmetic in Transformers](https://github.com/EricGilerson/MathLLM) illustrates a complementary direction: embedding a specified computation within a neural architecture. FSP must distinguish the benefit of an explicit computational primitive from the benefit of an LLM discovering it. Hand-authored, symbolic and learned baselines are essential.
+
+These references motivate future experiments, not a novelty claim or a direct comparison of benchmark scores. The current literature assessment is preliminary.
+
+## Next experiment: active mechanism verification
+
+A property screen cannot tell whether a growing function is correct. We propose comparing plausible candidates at inputs where their predictions disagree. On a separately allocated probe budget, an available task oracle can distinguish candidate hypotheses. Queries to the trained network must be evaluated separately: they test fidelity to its learned computation, not correctness of the unknown task.
+
+For fresh hidden tasks, freeze candidate banks, probe policies, selection rules and evaluation metrics before opening independent test data. Compare disagreement-selected probes with matched random probes, generic property screens, and abstention. Measure coverage, errors of accepted replacements, tail risk, search and oracle cost. Do not let test labels choose thresholds.
+
+Only then should we test recursive local synthesis and capacity reallocation in small Transformers. The Noise and nanoGPT applications remain prospective.
+
+## What the evidence establishes
+
+The finite sparse experiments found no LLM-specific advantage. The nested-program experiments demonstrate that a frontier editor can propose algebraically equivalent mechanisms within a specified grammar and can achieve strong in-domain candidate efficiency on four tasks. They do not establish benefit from causal traces, reliable extrapolation, compute savings, automatic circuit localization or replacement of general-purpose pretraining.
+
+The key unresolved question is whether the synthesis process can preserve the discoveries while reliably rejecting incorrect mechanisms at a competitive total cost.
+
+[Research repository](https://github.com/protimroy/function_space_programming) · [Research thread](/pro-log/function-space-programming-thread/)
+
+*Evidence note: the report was assembled from committed workstation artifacts and their recorded evaluation outputs, not independent reruns. CF04 is retrospective; the next experiment requires fresh tasks.*
