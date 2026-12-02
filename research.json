@@ -76,7 +76,7 @@
       "type": "TechArticle"
     },
     {
-      "title": "CF04c frontier IO ungated extrapolation error",
+      "title": "CF04d held-out extrapolation MSE",
       "url": "https://www.protimroy.com/pro-log/function-space-programming-learned-replacement/",
       "markdown": "https://www.protimroy.com/pro-log/function-space-programming-learned-replacement/index.md",
       "description": "An exploratory study of LLM-guided circuit synthesis, compositional search, and the limits of mathematical verification.",

@@ -2741,7 +2741,7 @@ Rendered public text (figures and interactive behavior may be omitted):
 
 ---
 
-# CF04c frontier IO ungated extrapolation error
+# CF04d held-out extrapolation MSE
 
 Canonical URL: https://www.protimroy.com/pro-log/function-space-programming-learned-replacement/
 Author/site attribution: Protim Roy
@@ -2971,19 +2971,69 @@ CF04c, four reused synthetic tasks. Ungated arms use only the ranking half of th
 
  The primary arm is frontier IO with task-random acquisition and relative gating. The exploratory progression criterion is mean held-out extrapolation MSE no more than 90% of both original and continued AdamW, at least 50% replacement coverage, and zero catastrophic accepts (greater than ten times the incumbent error). Report per-case outcomes, median and worst-case error, query costs, and conventional controls regardless of the result. Active versus random is a secondary contrast. The 12-task sample is not justified by a formal power calculation and the grammar and circuit boundaries remain known.
 
- CF04d implementation and protocol (https://github.com/protimroy/function_space_programming/tree/research/cf04d-relative-verification). No fresh outcomes yet; runtime validation pending.
+ CF04d implementation and protocol (https://github.com/protimroy/function_space_programming/tree/research/cf04d-relative-verification). The fresh-task experiment has now completed; see the results below.
 
  CF04d closes this verification series. Recursive local synthesis (CF05) and capacity reallocation remain subsequent investigations; if verification fails, preserve that negative result rather than continuing to tune thresholds on the old cases.
+
+## CF04d: Prospective verification results
+
+ The frozen primary arm passed the progression criteria on twelve fresh hidden tasks: mean extrapolation MSE 1.628137 versus 12.065881 for the original network and 10.596513 for continued AdamW. Seven of twelve replacements were accepted, all seven improved upon the incumbent, and no harmful or catastrophic replacement was accepted. The aggregate improvement was 86.51% versus the original and 84.63% versus continued AdamW. The primary arm used 32 attempted frontier candidate slots and 64 additional task observations per case.
+
+CF04d, twelve fresh same-family tasks. The primary arm was frozen before evaluation; the active, gate-only and best conventional configurations are secondary comparisons. Bars use recorded mean held-out MSE. Equal attempted slots are not equal compute.
+
+ | Method | ID MSE | OOD MSE | Accepted | Harmful
+
+ | Original network | 0.004599 | 12.065881 | — | —
+
+ | Continued AdamW | 0.001269 | 10.596513 | — | —
+
+ | Frontier, development only | 0.039438 | 2.493608 | 12/12 | 3
+
+ | Frontier, property screen | 0.020894 | 12.231419 | 4/12 | 3
+
+ | Frontier, absolute gate (random) | 0.004564 | 11.891977 | 1/12 | 0
+
+ | Frontier, relative gate only | 0.003365 | 1.262238 | 7/12 | 0
+
+ | Frontier, relative + random (primary) | 0.003458 | 1.628137 | 7/12 | 0
+
+ | Frontier, relative + active | 0.003969 | 1.173186 | 8/12 | 0
+
+ | Best observed conventional, relative | 0.004648 | 11.439746 | 1/12 | 0
+
+ | Best observed conventional, ungated | 0.229213 | 4.363288 | 12/12 | 4
+
+ | Oracle structure | 0.000511 | 0.241752 | — | —
+
+ The primary mean in-domain MSE remains 2.72 times that of continued AdamW. Case 03 accounts for 48.08% of the aggregate primary improvement over the original; excluding that case as a sensitivity check (not as a primary endpoint) still gives a 79.38% reduction versus continued AdamW. The result therefore does not rely entirely on a single high-error task.
+
+### The value of the gate versus acquisition
+
+ Task-active acquisition with the relative gate improved mean extrapolation MSE to 1.173186 with eight accepted replacements, no harmful accepts and 64 task observations. It improved five paired cases versus the primary random arm, worsened one and tied six. But the simpler gate-only control reached 1.262238 with seven accepted replacements and 48 task observations. It improved five cases versus the primary and worsened none. Active acquisition is only 7.06% better than gate-only on mean error, at 16 additional task observations. The relative deployment decision is the strongest supported mechanism; a general advantage for active probing is not established.
+
+ The original absolute gate with random acquisition retained one replacement. The generic property screen retained four, three of which harmed the incumbent. Learned-reference acquisition remained weaker than task acquisition, even though its deployment decision used additional true task labels.
+
+ The best observed conventional relative-gate result was 11.439746 (one accepted replacement), with a 1,024-slot evolutionary bank. The best observed ungated conventional bank reached 4.363288 but had four harmful replacements and mean in-domain MSE 0.229213. These are secondary comparisons against limited search implementations, not a compute-matched claim. The frontier primary used fewer attempted candidate slots.
+
+ Two primary accepted candidates (cases 00 and 10) matched oracle-structure full and circuit MSE to numerical precision; the active arm matched four and gate-only five. Private generating expressions were not included in the pushed report, so these are numerical matches rather than independently established symbolic equivalences.
+
+### Decision and lessons
+
+ PASS for the frozen progression criteria. The result supports selective LLM-guided function replacement on this restricted synthetic family when additional task supervision is available. It does not demonstrate training-cost savings, universal verification, task-oracle-free replacement, or automatic discovery of circuit boundaries. The twelve-task sample is exploratory, with one generation and one probe seed per case; the grammar and boundaries were specified in advance. Zero observed harmful accepts is not a guarantee of zero risk. The recorded report was audited rather than independently reproduced.
+
+ CF04 is closed. CF05 will investigate recursive compositional synthesis, comparing monolithic and decomposed discovery with matched candidate, observation and token budgets, measured costs, and an explicit gate-only control. Verification thresholds should remain frozen rather than be retuned on these outcomes.
+
+ CF04d frozen protocol (https://github.com/protimroy/function_space_programming/tree/research/cf04d-relative-verification) · Raw results (https://github.com/protimroy/function_space_programming/blob/research/cf04d-relative-verification/runs/cf04d-20261202T105615Z/cf04d-results.json)
 
 ## What the evidence establishes
 
  The finite sparse experiments found no LLM-specific advantage. The nested-program experiments demonstrate that a frontier editor can propose algebraically equivalent mechanisms within a specified grammar and can achieve strong in-domain candidate efficiency on four tasks. They do not establish benefit from causal traces, reliable extrapolation, compute savings, automatic circuit localization or replacement of general-purpose pretraining.
 
- The key unresolved question is whether the synthesis process can preserve the discoveries while reliably rejecting incorrect mechanisms at a competitive total cost.
+ CF04d provides prospective evidence that an incumbent-relative gate can preserve useful replacements under additional task supervision. Competitive total cost and transfer beyond this synthetic family remain unresolved.
 
  Research repository (https://github.com/protimroy/function_space_programming) · Research thread (https://www.protimroy.com/pro-log/pro-log/function-space-programming-thread/)
 
- Evidence note: the report was assembled from committed workstation artifacts and their recorded evaluation outputs, not independent reruns. CF04a–c are retrospective; CF04d requires fresh tasks. The CF04c chart is derived from the committed result JSON.
+ Evidence note: the report was assembled from committed workstation artifacts and their recorded evaluation outputs, not independent reruns. CF04a–c are retrospective; CF04d uses twelve fresh tasks. The CF04c chart is derived from the committed result JSON.
 
 
 ---
