@@ -5,7 +5,7 @@ description: Author, illustrate, validate and publish rigorous multimedia resear
 
 # Pro-Log scientific publishing
 
-Read `docs/site-design-system.md` and `assets/site-design.css` before adding any visual components. New articles inherit the shared design through the template; do not add independent article themes. Read root AGENTS.md, build.zig.zon, the target page and adjacent thread chapters, templates/article.html, and existing components before editing. Preserve the site's minimal typography, spacing, responsive layout, and light/dark theme. Use Goku's native mechanisms first, and choose external rendering tools by explanatory purpose rather than decoration.
+Read `docs/site-design-system.md` and `assets/site-design.css` before adding any visual components. The Engineering Log index and Dagster article are the visual reference; new research articles inherit that ordinary page shell. Distill-style presentation belongs inside scientific components, not a separate page theme. Read root AGENTS.md, build.zig.zon, the target page and adjacent thread chapters, templates/article.html, and existing components before editing. Preserve the site's minimal typography, spacing, responsive layout, and light/dark theme. Use Goku's native mechanisms first, and choose external rendering tools by explanatory purpose rather than decoration.
 
 ## Verified platform contract (audit: 2026-12-02)
 
