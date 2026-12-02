@@ -8,15 +8,15 @@ options_toc: true
 template: article.html
 ---
 
-Research thread · Updated November 23, 2026
+Research thread · Updated December 2, 2026
 
-Archived research thread · November 24, 2026. The concluded investigation and its original experimental evidence remain available. [Research archive](/pro-log/archive/).
+Reopened research thread · December 2, 2026. The earlier training-replacement investigation and negative results remain preserved; the current phase investigates learned circuit synthesis and verification.
 
 **Can we construct the functions a neural network would otherwise learn, install them into its architecture, and reduce the training required to acquire a capability?**
 
 This thread records the original research question through increasingly demanding tests. It distinguishes three claims: a function can be constructed exactly; an externally proposed function can be compiled into a neural network; and doing so can improve generalization or end-to-end compute relative to training. The first two have bounded demonstrations. The third remains unresolved.
 
-The subsequent [Mechanisms of Neural Computation](/pro-log/mechanisms-of-neural-computation/) program shifts the emphasis toward learned versus constructed computation, causal equivalence, and representational organization. FSP remains a construction methodology within that program. The training-replacement and speedrun phase is concluded; see the [partial negative result](/pro-log/function-space-programming-conclusion/) for the evidence and limits.
+The subsequent [Mechanisms of Neural Computation](/pro-log/mechanisms-of-neural-computation/) program shifts the emphasis toward learned versus constructed computation, causal equivalence, and representational organization. FSP remains a construction methodology within that program. The original training-replacement and speedrun phase was concluded; see the [partial negative result](/pro-log/function-space-programming-conclusion/) for the evidence and limits.
 
 ## Read the thread
 
@@ -26,6 +26,8 @@ The subsequent [Mechanisms of Neural Computation](/pro-log/mechanisms-of-neural-
 4. **[Part IV — Frozen functions before backpropagation](/pro-log/function-space-programming-frozen-functions/)**. R19–R28: compiled MNIST features, teacher-representation PCA, 32-function synthesis and matched controls, spatial-placement search, and ten-seed AdamW initialization comparisons. The results do not yet demonstrate an LLM-specific advantage or end-to-end training-cost savings.
 
 5. **[Part V — A partial negative result](/pro-log/function-space-programming-conclusion/)**. Positive demonstrations, stronger controls, R29 and R32 evidence, unresolved cost claims, and the conclusion of the training-replacement investigation.
+
+6. **[Part VI — Beyond Weight Editing: Discovering and Verifying Neural Computation](/pro-log/function-space-programming-learned-replacement/)**. B-181 and CF01–CF04: two equivalent compositional mechanisms, catastrophic extrapolation, and the limits of property screening. No general training or compute advantage established.
 
 ## Reading guide
 
@@ -37,4 +39,4 @@ The sequence is inspired by the linked, cumulative research exposition of [Disti
 
 The [research code](https://github.com/protimroy/function_space_programming) is the primary executable record. R12 and R13 measurements were supplied from a local workstation run; this editorial update did not independently rerun them. The reported CPU timings are not electrical-energy measurements.
 
-**Conclusion:** [Part V — A partial negative result](/pro-log/function-space-programming-conclusion/).
+**Latest:** [Part VI — Discovering and Verifying Neural Computation](/pro-log/function-space-programming-learned-replacement/).
