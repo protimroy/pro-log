@@ -167,6 +167,7 @@
         .margin-figure { float: right; clear: right; width: 16rem; margin-right: -18rem; margin-left: 1.5rem; margin-top: 0.35rem; }
       }
     </style>
+    <link rel="stylesheet" href="{{asset scientific-publishing.css}}">
   </head>
   <body>
     <div class="article-shell">
@@ -187,7 +188,7 @@
           {{& toc}}
         </aside>
         <main class="article-content">
-          <div class="content">
+          <div class="content" id="content">
             {{& content}}
           </div>
           {{& page.nav}}
