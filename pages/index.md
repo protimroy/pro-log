@@ -7,25 +7,6 @@ allow_html: true
 template: page.html
 ---
 
-<style>
-  /* The main site supplies typography, colors, and table rhythm via Goku. */
-  .prolog-index { width: 100%; border-collapse: collapse; }
-  .prolog-index .postcontainer { display: table-row; background: transparent; }
-  .prolog-index .postcontainer > td { vertical-align: top; overflow-wrap: anywhere; }
-  .prolog-index .post_title,
-  .prolog-index .post_text,
-  .prolog-index .post_date { display: block; font: inherit; }
-  .prolog-index .post_title { font-weight: 600; }
-  .prolog-index .post_text,
-  .prolog-index .post_date { font-size: inherit; font-weight: normal; }
-  .prolog-index .research-series-head .post_title { font-weight: 700; }
-  .prolog-index .research-series-chapter > td { padding-left: 1.25rem; }
-  .prolog-index .research-series-label { display: none; }
-  @media (max-width: 600px) {
-    .prolog-index .research-series-chapter > td { padding-left: .75rem; }
-  }
-</style>
-
 <table class="prolog-index">
   <tbody>
     <tr class="postcontainer research-series-head">
