@@ -1,0 +1,107 @@
+---
+name: pro-log
+description: Author, illustrate, validate and publish rigorous multimedia research articles on Pro-Log using the pinned Goku static site generator. Use for new research reports, thread chapters, diagrams, plots, Manim animations, narrated videos, interactive figures, and gh-pages deployments.
+---
+
+# Pro-Log scientific publishing
+
+Read root AGENTS.md, build.zig.zon, the target page and adjacent thread chapters, templates/article.html, and existing components before editing. Preserve the site's minimal typography, spacing, responsive layout, and light/dark theme. Use Goku's native mechanisms first, and choose external rendering tools by explanatory purpose rather than decoration.
+
+## Verified platform contract (audit: 2026-12-02)
+
+Pro-Log consumes protimroy/goku v0.1.0-dev via the package hash in build.zig.zon. Audit the resolved dependency when changing capabilities, because a branch may move while the site pins a hash. Sources: Goku README.md, site/pages/docs/page.md and shortcode.md, src/markdown.zig, src/assets.zig, src/mustache.zig; Pro-Log build.zig, templates/article.html, components/research-plot.js and ALOPEX components.
+
+- Markdown + YAML frontmatter, Mustache templates, page metadata, TOC, SEO, feeds and collection navigation.
+- Markdown images and native figure/margin-figure directives; captions, inline citations, grouped citations, BibTeX/CSL JSON bibliography, footnotes, sidenotes, admonitions and expandable details.
+- Interactive directive renders a component before Markdown. Components in components/ export render() returning HTML, optional style and script strings; server-side rendering runs in QuickJS, not a browser. DOM, D3 and Observable Plot usage belongs in client script. Scope selectors and state to each instance; avoid global IDs, repeated listeners and untrusted HTML.
+- Pro-Log article template currently loads D3 7.9.0 and Observable Plot 0.6.17. Use them for data-driven and interactive charts rather than importing redundant libraries.
+- Goku detects math/code and emits KaTeX and Highlight.js assets through page_assets.head/body. **Known integration issue:** current article template lacks id="content", which Goku's KaTeX auto-render hook targets. Repair and browser-test that integration before relying on math rendering. Verify inline and display equations, not only raw TeX presence. Native HTML code is not equivalent to typeset math.
+- Goku copies and fingerprints all files beneath assets/; Markdown image/link resolution and Mustache asset helpers resolve paths. In raw HTML do not assume literal /assets/... paths are rewritten; use the asset helper with allow_html: true and verify generated URLs. Site prefix is /pro-log. Avoid hardcoded hash names when the helper works.
+- HTML5 video/audio and GIF image playback are browser capabilities using static assets, not built-in media generation. MP4/WebM, captions, poster and fallback links must be tested in the actual output; no existing narrated Manim asset was located in the audited master tree.
+- Pipe-table flags are not enabled in the deployed renderer. Use native HTML tables, never pipe Markdown, including numerical tables embedded in an article.
+
+## Choose the best representation for each claim
+
+Start by identifying the question the reader should be able to answer. Include a visual when it clarifies mechanism, evidence, temporal evolution or comparison. Do not manufacture plots or insert decorative illustrations to satisfy a quota.
+
+| Purpose | Preferred tool and output |
+|---|---|
+| Quantitative results and uncertainty | Python/matplotlib from frozen JSON/CSV; SVG or PNG; use Observable Plot when filtering/zoom/parameter exploration adds insight |
+| Architecture, data flow, circuits, dependency graphs | Graphviz or hand-authored SVG; use consistent notation, labeled arrows and meaningful grouping; D3 for interactive graph exploration |
+| Mathematical derivation, recursion, optimization trajectories, attention or circuit interventions over time | Manim Community; reproducible Python scene + rendered MP4; add captions and narration when the explanation benefits from voice |
+| Short looping step-by-step visual | Manim or Python frame generation + FFmpeg palettegen/paletteuse GIF; readable embedded labels, concise frame timing, static fallback; no audio in GIF |
+| Narrated mathematical explainer | Manim + manim-voiceover (when installed and configured), or separately recorded/synthesized licensed narration synchronized and muxed with FFmpeg; MP4 H.264/AAC and optional WebM |
+| Interactive hypothesis or threshold exploration | Goku interactive figure + Observable Plot/D3; actual controls update the chart and computed quantities |
+| Real-world imagery or conceptual illustration | Licensed/source-attributed image or image generation for explicitly illustrative material; never use generated imagery as experimental evidence |
+| Exact values, ablations, experimental conditions | Semantic HTML table, scroll wrapper, right-aligned numerical columns and theme tokens |
+| Detailed derivations, code, evidence | Native math, code fences, details, citations and links to executable artifacts |
+
+This table is skill documentation, not a Goku page. For published articles always use native HTML tables.
+
+For each major result ask whether a plot, diagram, animation or interactive explorer would improve understanding beyond text. For the current FSP program, useful examples include paired held-out errors (log scale with appropriate zero handling), circuit DAGs, observed vs extrapolation function curves, and an interactive mechanism-disagreement explorer. Distinguish illustrative curves from measured predictions. Do not retrofit experimental conclusions.
+
+## Media workflow
+
+1. Make a figure plan with claim, audience question, data source, modality, caption, alt text, and validation criterion. Use a figure number for important results.
+2. Keep editable render scripts and scene sources under scripts/ or an evidence/ subdirectory; store final assets beneath assets/<article-slug>/. Record source run path, commit/hash, seed, units, plotting parameters, environment and asset provenance. Keep heavyweight rendering dependencies separate from the normal Zig site build; use existing Python/uv environments or an isolated optional media environment, no Docker required. Do not download Torch/CUDA unnecessarily.
+3. Plot directly from the recorded data. Include axes, units, legends, actual denominators, appropriate log-scale labels, uncertainty only when justified, and source data links. Preserve missing/failed cases. For graph/animation use accurate mathematical notation and clearly label conceptual examples.
+4. For Manim: storyboard, use named scenes, choose legible text sizes and restrained colors, render a low-quality preview before final render, then inspect final frames. If narration is useful, write a transcript first; synchronize scene timing, use an authorized voice, and check pronunciation, audio levels and timing. Manim-voiceover/TTS backends are optional, not assumed available; check installed versions, licenses and credentials. Never promise rendered media when tooling is unavailable.
+5. Use FFmpeg/ffprobe to encode and inspect duration, dimensions, audio tracks and codec. Prefer optimized SVG for line diagrams, PNG/WebP for raster, short GIFs only when useful, and compressed MP4 for longer animations. Avoid large Git blobs; check GitHub Pages size limits and use permitted hosting when needed. Provide a poster and static alternative for moving content.
+6. Provide video controls, playsinline, preload="metadata", caption track (WebVTT) and transcript. Do not autoplay audio. Avoid mandatory autoplay/looping movement, respect prefers-reduced-motion for interactive animations, and provide accessible static equivalents for GIFs. Use alt text and meaningful captions. Do not embed secrets, private checkpoints, customer data or unlicensed media.
+
+## Goku authoring patterns
+
+Frontmatter:
+```yaml
+---
+slug: /example
+title: "Research title"
+description: "Accurate evidence-based summary."
+date: 2026-12-02
+canonical_url: "https://www.protimroy.com/pro-log/example/"
+allow_html: true
+options_toc: true
+template: article.html
+---
+```
+
+Static figure (asset path relative to site assets directory):
+```md
+:::figure Figure 1. Held-out error by task.
+![Paired results for each held-out task](/assets/example/error.svg)
+:::
+```
+
+Native interactive figure:
+```md
+:::interactive research-plot.js Threshold sweep
+Drag the threshold to inspect the confusion counts.
+:::
+```
+
+For raw HTML media, use the Mustache asset helper. Example pattern to validate against the pinned build (files must actually exist):
+```html
+<figure class="article-figure">
+  <video controls playsinline preload="metadata" style="width:100%;height:auto" poster="{{asset example/poster.png}}">
+    <source src="{{asset example/explainer.mp4}}" type="video/mp4">
+    <track kind="captions" src="{{asset example/explainer.vtt}}" srclang="en" label="English" default>
+    <a href="{{asset example/explainer.mp4}}">Open the video</a>
+  </video>
+  <figcaption>Figure 2. Mechanism illustration. <a href="{{asset example/transcript.txt}}">Transcript</a>.</figcaption>
+</figure>
+```
+
+Use classed native HTML data tables and semantic headers; scroll wrapper uses overflow-x:auto, table uses display:table, width:100%, border-collapse:collapse; numeric columns use text-align:right, white-space:nowrap and font-variant-numeric:tabular-nums. Reuse the established .fsp-table-scroll/.fsp-data-table style or extract a shared style after checking existing consumers. Never add raw Markdown pipes to page content.
+
+## Publication and validation
+
+- Maintain separate dated thread chapters and homepage links. Preserve negative results and prior evidence. Label exploratory, retrospective and confirmatory results precisely.
+- Build from the source branch using the pinned Zig version: ~/Documents/zig-x86_64-linux-0.15.0-dev.885+e83776595/zig build site. Use node scripts/preview-alopex.mjs for the prefix-aware preview when appropriate.
+- Inspect generated HTML for real table/figure/video elements, no literal pipe separators or unresolved Mustache, working math, correct hashed asset references and /pro-log prefix, no broken links.
+- Browser-check desktop and narrow mobile in light/dark modes. Use Playwright when available; check console errors, media loadedmetadata/captions, responsive overflow, interactive controls and reduced motion. Capture screenshots as evidence; do not claim visual validation if it was not run. For generated videos check that audio/captions match and are intelligible.
+- Commit source and asset provenance to master (or a reviewed PR); publish build/ to gh-pages using the existing workflow. Verify the generated page and every new media file on gh-pages, plus live HTTP and playback where possible. If CI quota fails, locally build and publish the complete generated output from a clean worktree; preserve unrelated pages and .nojekyll. Do not overwrite source with generated HTML. Report any build or browser blockers.
+- If a capability is absent or broken in Goku, prefer a small reproducible consumer-site fix or upstream issue over silently switching frameworks.
+
+## Scope
+
+This skill records the audited repository capabilities and recommended authoring tools. It is not a claim that every external renderer is installed or that the multimedia embed examples have already been browser-tested. Recheck tools and pinned versions before generating media.
