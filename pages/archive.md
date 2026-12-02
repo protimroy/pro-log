@@ -44,7 +44,7 @@ Inactive and concluded research programs. Original articles, links, evidence, an
         <span class="research-series-label">Research series</span>
         <span class="post_title"><a href="/pro-log/function-space-programming-thread/">Function Space Programming</a></span>
         <span class="post_text">Earlier concluded training-replacement phase; the research thread has since reopened</span>
-        <time class="post_date" datetime="2026-11-23">Updated December 2, 2026</time>
+        <time class="post_date" datetime="2026-12-02">Updated December 2, 2026</time>
       </td>
     </tr>
     <tr class="postcontainer research-series-chapter">
