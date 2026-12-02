@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="R19–R28: frozen function programs, spatial placement, and controlled AdamW initialization studies."><meta property="og:title" content="Frozen Functions Before Backpropagation"><meta property="og:type" content="article"><meta property="og:description" content="R19–R28: frozen function programs, spatial placement, and controlled AdamW initialization studies."><meta name="twitter:description" content="R19–R28: frozen function programs, spatial placement, and controlled AdamW initialization studies."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Frozen Functions Before Backpropagation">
     <link rel="stylesheet" type="text/css" href="/pro-log/bulma.css" />
-    
+    <style>.goku-table-scroll{max-width:100%;overflow-x:auto;margin:1.25rem 0}.goku-table-scroll:focus-visible{outline:2px solid currentColor;outline-offset:2px}.goku-table-scroll>.goku-data-table{display:table;width:100%;max-width:none;border-collapse:collapse;margin:0;color:inherit}.goku-data-table th,.goku-data-table td{border-bottom:1px solid var(--article-line,var(--bulma-border,currentColor));padding:.5rem .65rem;vertical-align:top}.goku-data-table th{font-weight:600}.goku-data-table [style*=right]{font-variant-numeric:tabular-nums;white-space:nowrap}.scientific-figure{margin:1.5rem 0;max-width:100%}.scientific-figure img,.scientific-figure svg,.scientific-figure video{max-width:100%;height:auto}.scientific-figure audio{max-width:100%;width:100%}.scientific-figure figcaption{font-size:.9em;line-height:1.5;margin-top:.5rem}.katex-display{max-width:100%;overflow-x:auto;overflow-y:hidden}</style>
     <link rel="stylesheet" type="text/css" href="/pro-log/component.css" />
     <style>
       :root { color-scheme: light dark; --article-fg: #24272d; --article-muted: #555e6b; --article-line: #d7dce3; --article-panel: #f6f7f9; --article-paper: #fff; --article-accent: #304d72; --article-link: #245b9a; }
@@ -180,6 +180,7 @@
     <div class="article-shell">
       <div class="article-topbar">
         <a href="https://www.protimroy.com/">Back home</a>
+        <a href="https://www.protimroy.com/search/">Search</a>
         <a href="/pro-log/">Pro-Log</a>
       </div>
       <header class="article-header">
@@ -214,13 +215,31 @@ R24 used a more expressive program of <strong>32 spatially positioned 3×3 patch
 The exploratory, LLM-authored program reached <strong>77.54%</strong> development accuracy. Five random programs with matched per-atom weight norms and biases averaged <strong>73.56%</strong>. The result supports the utility of geometric structure, not yet an independent LLM-generation advantage: the candidate was authored after exposure to previous results, and the readout was trained.</p><p>
 <a href="https://github.com/protimroy/function_space_programming/blob/research/r24-teacher-free-synthesis/runs/r24/candidate_01.json">Candidate program</a> · <a href="https://github.com/protimroy/function_space_programming/blob/research/r24-teacher-free-synthesis/runs/r24/results.json">R24 results</a>.</p><h2 id="r25-perturb-the-structure-not-just-the-weights">R25: perturb the structure, not just the weights</h2>
 <p>
-The first R25 control audit reused the <strong>same exploratory candidate</strong> and added three five-seed control families.</p><p>
-| Frozen feature program | Mean development accuracy | Best individual control |
-| --- | ---: | ---: |
-| Original 32-function program | <strong>77.54%</strong> | — |
-| Norm-matched random coefficients and positions | 74.32% | 76.04% |
-| Position permutation | 73.56% | <strong>78.09%</strong> |
-| Within-function coefficient permutation | 72.78% | 76.09% |</p><p>
+The first R25 control audit reused the <strong>same exploratory candidate</strong> and added three five-seed control families.</p><div class="goku-table-scroll" role="region" aria-label="Data table" tabindex="0"><table class="goku-data-table">
+<thead>
+<tr>
+<th scope="col" style="text-align:left">
+Frozen feature program</th><th scope="col" style="text-align:right">
+Mean development accuracy</th><th scope="col" style="text-align:right">
+Best individual control</th></tr></thead><tbody>
+<tr>
+<td style="text-align:left">
+Original 32-function program</td><td style="text-align:right">
+<strong>77.54%</strong></td><td style="text-align:right">
+—</td></tr><tr>
+<td style="text-align:left">
+Norm-matched random coefficients and positions</td><td style="text-align:right">
+74.32%</td><td style="text-align:right">
+76.04%</td></tr><tr>
+<td style="text-align:left">
+Position permutation</td><td style="text-align:right">
+73.56%</td><td style="text-align:right">
+<strong>78.09%</strong></td></tr><tr>
+<td style="text-align:left">
+Within-function coefficient permutation</td><td style="text-align:right">
+72.78%</td><td style="text-align:right">
+76.09%</td></tr></tbody></table></div>
+<p>
 The original program beat all three <em>control means</em>, but one position permutation exceeded it. These controls do not match the complete activation covariance, and the single feedback-informed candidate is not an independent test of LLM function discovery.</p><p>
 <a href="https://github.com/protimroy/function_space_programming/blob/research/r25-independent-synthesis-controls/runs/r25/exploratory_smoke.json">R25 exploratory results</a> · <a href="https://github.com/protimroy/function_space_programming/blob/research/r25-independent-synthesis-controls/experiments/R25_README.md">Evaluation protocol</a>.</p><h2 id="r25-final-independently-proposed-geometric-variants-did-not-beat-position-controls">R25 final: independently proposed geometric variants did not beat position controls</h2>
 <p>
@@ -230,15 +249,39 @@ Using the fixed R25 contrast functions, a 20-evaluation local search reached <st
 <p>
 Unlike R24–R26, these experiments trained <strong>all weights</strong> in the same 49→32→10 ReLU MLP on 7×7 average-pooled MNIST. Compiled R25 contrast functions initialized the first layer; every arm shared AdamW settings, minibatch schedules, and paired readout initialization. The comparison is about the value of an initialization prior, not zero-training performance.</p><p>
 R27's three-seed pilot reached 85% validation accuracy in <strong>200</strong> optimizer steps on average with function injection, versus <strong>267</strong> for standard random initialization. At the predefined 1,000-step audit, mean accuracy was <strong>91.98%</strong> versus <strong>91.04%</strong>. <a href="https://github.com/protimroy/function_space_programming/blob/research/r27-function-injection-adamw/runs/r27/results.json">R27 results</a>.</p><p>
-R28 replicated with ten paired seeds and stronger controls:</p><p>
-| First-layer initialization | Mean steps to 85% validation | Mean terminal-audit accuracy |
-| --- | ---: | ---: |
-| Standard random | 250 | 91.044% |
-| Norm-matched random | 227.5 | 91.311% |
-| Activation-matched random | 235 | 91.331% |
-| Function weights, zero biases | 212.5 | 91.797% |
-| Functions, shuffled spatial positions | 210 | 91.769% |
-| <strong>Original function program</strong> | <strong>215</strong> | <strong>91.913%</strong> |</p><p>
+R28 replicated with ten paired seeds and stronger controls:</p><div class="goku-table-scroll" role="region" aria-label="Data table" tabindex="0"><table class="goku-data-table">
+<thead>
+<tr>
+<th scope="col" style="text-align:left">
+First-layer initialization</th><th scope="col" style="text-align:right">
+Mean steps to 85% validation</th><th scope="col" style="text-align:right">
+Mean terminal-audit accuracy</th></tr></thead><tbody>
+<tr>
+<td style="text-align:left">
+Standard random</td><td style="text-align:right">
+250</td><td style="text-align:right">
+91.044%</td></tr><tr>
+<td style="text-align:left">
+Norm-matched random</td><td style="text-align:right">
+227.5</td><td style="text-align:right">
+91.311%</td></tr><tr>
+<td style="text-align:left">
+Activation-matched random</td><td style="text-align:right">
+235</td><td style="text-align:right">
+91.331%</td></tr><tr>
+<td style="text-align:left">
+Function weights, zero biases</td><td style="text-align:right">
+212.5</td><td style="text-align:right">
+91.797%</td></tr><tr>
+<td style="text-align:left">
+Functions, shuffled spatial positions</td><td style="text-align:right">
+210</td><td style="text-align:right">
+91.769%</td></tr><tr>
+<td style="text-align:left">
+<strong>Original function program</strong></td><td style="text-align:right">
+<strong>215</strong></td><td style="text-align:right">
+<strong>91.913%</strong></td></tr></tbody></table></div>
+<p>
 The original function initialization reduced observed steps to 85% by <strong>14%</strong> relative to standard random and improved terminal-audit accuracy by <strong>0.582 percentage points</strong> over activation-matched random. Yet shuffled-position and zero-bias function variants reached 85% slightly faster; exact placement and biases do not explain most of the gain. Activation matching preserved per-channel pre-ReLU means and standard deviations, <strong>not</strong> feature covariance. R28 reported approximately <strong>0.712 s</strong> for 1,000 function-initialized steps versus <strong>0.691 s</strong> for standard random; it does <strong>not</strong> demonstrate lower total run time or end-to-end cost. <a href="https://github.com/protimroy/function_space_programming/blob/research/r28-initialization-mechanism/runs/r28/results.json">R28 results</a> · <a href="https://github.com/protimroy/function_space_programming/blob/research/r28-initialization-mechanism/experiments/R28_README.md">Protocol</a>.</p><p>
 These experiments used feedback-informed function candidates, a small pooled-MNIST MLP, and no independently measured LLM synthesis cost, electricity, or FLOPs. The official test split remained untouched. They support a narrow initialization advantage, <strong>not</strong> a proven LLM-specific advantage or a speedrun record.</p><h2 id="open-questions-and-research-transition">Open questions and research transition</h2>
 <p>

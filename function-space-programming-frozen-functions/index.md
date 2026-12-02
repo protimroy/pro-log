@@ -43,7 +43,15 @@ Rendered public text (figures and interactive behavior may be omitted):
 
  The first R25 control audit reused the same exploratory candidate and added three five-seed control families.
 
- | Frozen feature program | Mean development accuracy | Best individual control | | --- | ---: | ---: | | Original 32-function program | 77.54% | — | | Norm-matched random coefficients and positions | 74.32% | 76.04% | | Position permutation | 73.56% | 78.09% | | Within-function coefficient permutation | 72.78% | 76.09% |
+  |  Frozen feature program |  Mean development accuracy |  Best individual control
+
+  |  Original 32-function program |  77.54% |  —
+
+  |  Norm-matched random coefficients and positions |  74.32% |  76.04%
+
+  |  Position permutation |  73.56% |  78.09%
+
+  |  Within-function coefficient permutation |  72.78% |  76.09%
 
  The original program beat all three control means, but one position permutation exceeded it. These controls do not match the complete activation covariance, and the single feedback-informed candidate is not an independent test of LLM function discovery.
 
@@ -65,7 +73,19 @@ Rendered public text (figures and interactive behavior may be omitted):
 
  R28 replicated with ten paired seeds and stronger controls:
 
- | First-layer initialization | Mean steps to 85% validation | Mean terminal-audit accuracy | | --- | ---: | ---: | | Standard random | 250 | 91.044% | | Norm-matched random | 227.5 | 91.311% | | Activation-matched random | 235 | 91.331% | | Function weights, zero biases | 212.5 | 91.797% | | Functions, shuffled spatial positions | 210 | 91.769% | | Original function program | 215 | 91.913% |
+  |  First-layer initialization |  Mean steps to 85% validation |  Mean terminal-audit accuracy
+
+  |  Standard random |  250 |  91.044%
+
+  |  Norm-matched random |  227.5 |  91.311%
+
+  |  Activation-matched random |  235 |  91.331%
+
+  |  Function weights, zero biases |  212.5 |  91.797%
+
+  |  Functions, shuffled spatial positions |  210 |  91.769%
+
+  |  Original function program |  215 |  91.913%
 
  The original function initialization reduced observed steps to 85% by 14% relative to standard random and improved terminal-audit accuracy by 0.582 percentage points over activation-matched random. Yet shuffled-position and zero-bias function variants reached 85% slightly faster; exact placement and biases do not explain most of the gain. Activation matching preserved per-channel pre-ReLU means and standard deviations, not feature covariance. R28 reported approximately 0.712 s for 1,000 function-initialized steps versus 0.691 s for standard random; it does not demonstrate lower total run time or end-to-end cost. R28 results (https://github.com/protimroy/function_space_programming/blob/research/r28-initialization-mechanism/runs/r28/results.json) · Protocol (https://github.com/protimroy/function_space_programming/blob/research/r28-initialization-mechanism/experiments/R28_README.md).
 

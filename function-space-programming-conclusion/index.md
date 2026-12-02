@@ -17,7 +17,19 @@ Research thread (https://www.protimroy.com/pro-log/pro-log/function-space-progra
 
 ## What worked
 
- | Experiment | Result | Scope | | --- | --- | --- | | XOR | All four Boolean cases correct with zero updates | Analytic construction of a known function | | R01 | 100% target edit success, zero protected-score drift | Structured search matched the LLM on three local edits | | R04 | 312/312 held-out subtraction predictions after injection into a frozen Transformer | Used learned operand representations, calibrated probes and a gated residual write | | R06–R08 | Correct unseen arithmetic compositions at zero optimizer updates | Restricted grammars and finite-domain compilation; symbolic controls matched | | R09–R11 | Statistical text predictors executed in compiled Transformer weights | Short-context character prediction, not general language competence | | R32 | 40/40 validation and 41/41 audit predictions | Blind affine modular discovery; a matched symbolic solver also achieved every answer |
+  |  Experiment |  Result |  Scope
+
+  |  XOR |  All four Boolean cases correct with zero updates |  Analytic construction of a known function
+
+  |  R01 |  100% target edit success, zero protected-score drift |  Structured search matched the LLM on three local edits
+
+  |  R04 |  312/312 held-out subtraction predictions after injection into a frozen Transformer |  Used learned operand representations, calibrated probes and a gated residual write
+
+  |  R06–R08 |  Correct unseen arithmetic compositions at zero optimizer updates |  Restricted grammars and finite-domain compilation; symbolic controls matched
+
+  |  R09–R11 |  Statistical text predictors executed in compiled Transformer weights |  Short-context character prediction, not general language competence
+
+  |  R32 |  40/40 validation and 41/41 audit predictions |  Blind affine modular discovery; a matched symbolic solver also achieved every answer
 
  The R11 compiled decoder achieved 3.009211 test bits per character, versus 3.036408 for the mean of three AdamW starts at the matched decoder parameter budget. Its maximum probability discrepancy from the direct predictor was 1.17e-7. Compilation worked; that does not establish that the underlying statistical function was novel or cheaper than the best alternatives.
 
@@ -37,7 +49,25 @@ Research thread (https://www.protimroy.com/pro-log/pro-log/function-space-progra
 
  R29 repeats the small pooled-MNIST 49→32→10 ReLU experiment with ten paired seeds and additional structure-matched controls. Values below are arithmetic means recomputed from the recorded run artifact.
 
- | First-layer initialization | Steps to 85% validation accuracy | Terminal audit accuracy | | --- | ---: | ---: | | Standard random | 250 | 91.044% | | Norm-matched random | 227.5 | 91.311% | | Activation-matched random | 237.5 | 91.331% | | Original synthesized functions | 215 | 91.913% | | Function weights, zero biases | 212.5 | 91.797% | | Shuffled spatial positions | 210 | 91.769% | | Support-shuffled | 225 | 91.628% | | Support-signed | 227.5 | 91.573% | | Support-randomized | 225 | 91.427% |
+  |  First-layer initialization |  Steps to 85% validation accuracy |  Terminal audit accuracy
+
+  |  Standard random |  250 |  91.044%
+
+  |  Norm-matched random |  227.5 |  91.311%
+
+  |  Activation-matched random |  237.5 |  91.331%
+
+  |  Original synthesized functions |  215 |  91.913%
+
+  |  Function weights, zero biases |  212.5 |  91.797%
+
+  |  Shuffled spatial positions |  210 |  91.769%
+
+  |  Support-shuffled |  225 |  91.628%
+
+  |  Support-signed |  227.5 |  91.573%
+
+  |  Support-randomized |  225 |  91.427%
 
  The original program has the highest mean terminal accuracy in this comparison. Several variants retain much of its improvement, and two reach the threshold sooner. These are descriptive paired-run means, not a demonstration of statistical significance or of the causal benefit of the precise synthesized functions. All weights were trained after initialization; the official test split was not used in this protocol.
 

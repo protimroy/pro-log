@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="What explicit neural function construction achieved, where stronger controls prevailed, and why the training-replacement investigation is concluding."><meta property="og:title" content="Function Space Programming: A Partial Negative Result"><meta property="og:type" content="article"><meta property="og:description" content="What explicit neural function construction achieved, where stronger controls prevailed, and why the training-replacement investigation is concluding."><meta name="twitter:description" content="What explicit neural function construction achieved, where stronger controls prevailed, and why the training-replacement investigation is concluding."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Function Space Programming: A Partial Negative Result">
     <link rel="stylesheet" type="text/css" href="/pro-log/bulma.css" />
-    
+    <style>.goku-table-scroll{max-width:100%;overflow-x:auto;margin:1.25rem 0}.goku-table-scroll:focus-visible{outline:2px solid currentColor;outline-offset:2px}.goku-table-scroll>.goku-data-table{display:table;width:100%;max-width:none;border-collapse:collapse;margin:0;color:inherit}.goku-data-table th,.goku-data-table td{border-bottom:1px solid var(--article-line,var(--bulma-border,currentColor));padding:.5rem .65rem;vertical-align:top}.goku-data-table th{font-weight:600}.goku-data-table [style*=right]{font-variant-numeric:tabular-nums;white-space:nowrap}.scientific-figure{margin:1.5rem 0;max-width:100%}.scientific-figure img,.scientific-figure svg,.scientific-figure video{max-width:100%;height:auto}.scientific-figure audio{max-width:100%;width:100%}.scientific-figure figcaption{font-size:.9em;line-height:1.5;margin-top:.5rem}.katex-display{max-width:100%;overflow-x:auto;overflow-y:hidden}</style>
     <link rel="stylesheet" type="text/css" href="/pro-log/component.css" />
     <style>
       :root { color-scheme: light dark; --article-fg: #24272d; --article-muted: #555e6b; --article-line: #d7dce3; --article-panel: #f6f7f9; --article-paper: #fff; --article-accent: #304d72; --article-link: #245b9a; }
@@ -180,6 +180,7 @@
     <div class="article-shell">
       <div class="article-topbar">
         <a href="https://www.protimroy.com/">Back home</a>
+        <a href="https://www.protimroy.com/search/">Search</a>
         <a href="/pro-log/">Pro-Log</a>
       </div>
       <header class="article-header">
@@ -201,15 +202,39 @@
 Research conclusion · November 23, 2026</p><h2 id="the-original-hypothesis">The original hypothesis</h2>
 <p>
 Can a language model discover useful functions from data, compile them into neural parameters, and replace or reduce the target model's training? We investigated this through behavioral edits, exact constructions, statistical language prediction, feature synthesis and initialization. The experiments established several bounded capabilities, but did not establish an LLM-specific advantage or a general reduction in end-to-end training cost. This is a partial negative result, not evidence that explicit neural computation is impossible.</p><h2 id="what-worked">What worked</h2>
+<div class="goku-table-scroll" role="region" aria-label="Data table" tabindex="0"><table class="goku-data-table">
+<thead>
+<tr>
+<th scope="col" style="text-align:left">
+Experiment</th><th scope="col" style="text-align:left">
+Result</th><th scope="col" style="text-align:left">
+Scope</th></tr></thead><tbody>
+<tr>
+<td style="text-align:left">
+XOR</td><td style="text-align:left">
+All four Boolean cases correct with zero updates</td><td style="text-align:left">
+Analytic construction of a known function</td></tr><tr>
+<td style="text-align:left">
+R01</td><td style="text-align:left">
+100% target edit success, zero protected-score drift</td><td style="text-align:left">
+Structured search matched the LLM on three local edits</td></tr><tr>
+<td style="text-align:left">
+R04</td><td style="text-align:left">
+312/312 held-out subtraction predictions after injection into a frozen Transformer</td><td style="text-align:left">
+Used learned operand representations, calibrated probes and a gated residual write</td></tr><tr>
+<td style="text-align:left">
+R06–R08</td><td style="text-align:left">
+Correct unseen arithmetic compositions at zero optimizer updates</td><td style="text-align:left">
+Restricted grammars and finite-domain compilation; symbolic controls matched</td></tr><tr>
+<td style="text-align:left">
+R09–R11</td><td style="text-align:left">
+Statistical text predictors executed in compiled Transformer weights</td><td style="text-align:left">
+Short-context character prediction, not general language competence</td></tr><tr>
+<td style="text-align:left">
+R32</td><td style="text-align:left">
+40/40 validation and 41/41 audit predictions</td><td style="text-align:left">
+Blind affine modular discovery; a matched symbolic solver also achieved every answer</td></tr></tbody></table></div>
 <p>
-| Experiment | Result | Scope |
-| --- | --- | --- |
-| XOR | All four Boolean cases correct with zero updates | Analytic construction of a known function |
-| R01 | 100% target edit success, zero protected-score drift | Structured search matched the LLM on three local edits |
-| R04 | 312/312 held-out subtraction predictions after injection into a frozen Transformer | Used learned operand representations, calibrated probes and a gated residual write |
-| R06–R08 | Correct unseen arithmetic compositions at zero optimizer updates | Restricted grammars and finite-domain compilation; symbolic controls matched |
-| R09–R11 | Statistical text predictors executed in compiled Transformer weights | Short-context character prediction, not general language competence |
-| R32 | 40/40 validation and 41/41 audit predictions | Blind affine modular discovery; a matched symbolic solver also achieved every answer |</p><p>
 The R11 compiled decoder achieved 3.009211 test bits per character, versus 3.036408 for the mean of three AdamW starts at the matched decoder parameter budget. Its maximum probability discrepancy from the direct predictor was 1.17e-7. Compilation worked; that does not establish that the underlying statistical function was novel or cheaper than the best alternatives.</p><h2 id="where-the-hypothesis-failed-to-gain-support">Where the hypothesis failed to gain support</h2>
 <h3 id="discovery">Discovery</h3>
 <p>
@@ -218,18 +243,51 @@ R02's known structural grammar allowed algebraic fitting and matched L-BFGS to o
 R12's suffix clustering degraded test loss. R13 reduced accounted storage to 33.69% of the independent-context reference, but test loss increased from 3.5342 to 3.6719 bits per character, missing the prespecified 3.55 threshold. Sharing can save capacity while losing predictive distinctions.</p><p>
 R22's ten synthesized frozen MNIST features reached 36.46% development accuracy with a fitted ridge readout, versus 41.01% averaged over three random controls. R25's final candidates all fell below their respective mean position-permutation controls. A plausible feature description is not sufficient evidence of useful neural representation.</p><h3 id="initialization-a-modest-benefit-ambiguous-mechanism">Initialization: a modest benefit, ambiguous mechanism</h3>
 <p>
-R29 repeats the small pooled-MNIST 49→32→10 ReLU experiment with ten paired seeds and additional structure-matched controls. Values below are arithmetic means recomputed from the recorded run artifact.</p><p>
-| First-layer initialization | Steps to 85% validation accuracy | Terminal audit accuracy |
-| --- | ---: | ---: |
-| Standard random | 250 | 91.044% |
-| Norm-matched random | 227.5 | 91.311% |
-| Activation-matched random | 237.5 | 91.331% |
-| Original synthesized functions | 215 | 91.913% |
-| Function weights, zero biases | 212.5 | 91.797% |
-| Shuffled spatial positions | 210 | 91.769% |
-| Support-shuffled | 225 | 91.628% |
-| Support-signed | 227.5 | 91.573% |
-| Support-randomized | 225 | 91.427% |</p><p>
+R29 repeats the small pooled-MNIST 49→32→10 ReLU experiment with ten paired seeds and additional structure-matched controls. Values below are arithmetic means recomputed from the recorded run artifact.</p><div class="goku-table-scroll" role="region" aria-label="Data table" tabindex="0"><table class="goku-data-table">
+<thead>
+<tr>
+<th scope="col" style="text-align:left">
+First-layer initialization</th><th scope="col" style="text-align:right">
+Steps to 85% validation accuracy</th><th scope="col" style="text-align:right">
+Terminal audit accuracy</th></tr></thead><tbody>
+<tr>
+<td style="text-align:left">
+Standard random</td><td style="text-align:right">
+250</td><td style="text-align:right">
+91.044%</td></tr><tr>
+<td style="text-align:left">
+Norm-matched random</td><td style="text-align:right">
+227.5</td><td style="text-align:right">
+91.311%</td></tr><tr>
+<td style="text-align:left">
+Activation-matched random</td><td style="text-align:right">
+237.5</td><td style="text-align:right">
+91.331%</td></tr><tr>
+<td style="text-align:left">
+Original synthesized functions</td><td style="text-align:right">
+215</td><td style="text-align:right">
+91.913%</td></tr><tr>
+<td style="text-align:left">
+Function weights, zero biases</td><td style="text-align:right">
+212.5</td><td style="text-align:right">
+91.797%</td></tr><tr>
+<td style="text-align:left">
+Shuffled spatial positions</td><td style="text-align:right">
+210</td><td style="text-align:right">
+91.769%</td></tr><tr>
+<td style="text-align:left">
+Support-shuffled</td><td style="text-align:right">
+225</td><td style="text-align:right">
+91.628%</td></tr><tr>
+<td style="text-align:left">
+Support-signed</td><td style="text-align:right">
+227.5</td><td style="text-align:right">
+91.573%</td></tr><tr>
+<td style="text-align:left">
+Support-randomized</td><td style="text-align:right">
+225</td><td style="text-align:right">
+91.427%</td></tr></tbody></table></div>
+<p>
 The original program has the highest mean terminal accuracy in this comparison. Several variants retain much of its improvement, and two reach the threshold sooner. These are descriptive paired-run means, not a demonstration of statistical significance or of the causal benefit of the precise synthesized functions. All weights were trained after initialization; the official test split was not used in this protocol.</p><h3 id="cost-and-language-model-scale">Cost and language-model scale</h3>
 <p>
 In R11, compilation and selection took 2.42 seconds; the three AdamW starts reached the common validation target in 2.21–5.51 seconds. The direct count-model workflow took 0.028 seconds after shared data preparation. Total LLM synthesis cost and energy were unavailable. No general end-to-end cost advantage follows from zero target-model updates.</p><p>

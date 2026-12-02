@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="R12 and R13: suffix distribution sharing, KL clustering, and sparse residuals in character prediction."><meta property="og:title" content="Shared Functions, Lost Information"><meta property="og:type" content="article"><meta property="og:description" content="R12 and R13: suffix distribution sharing, KL clustering, and sparse residuals in character prediction."><meta name="twitter:description" content="R12 and R13: suffix distribution sharing, KL clustering, and sparse residuals in character prediction."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Shared Functions, Lost Information">
     <link rel="stylesheet" type="text/css" href="/pro-log/bulma.css" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.10.0/styles/github.min.css">
+    <style>.goku-table-scroll{max-width:100%;overflow-x:auto;margin:1.25rem 0}.goku-table-scroll:focus-visible{outline:2px solid currentColor;outline-offset:2px}.goku-table-scroll>.goku-data-table{display:table;width:100%;max-width:none;border-collapse:collapse;margin:0;color:inherit}.goku-data-table th,.goku-data-table td{border-bottom:1px solid var(--article-line,var(--bulma-border,currentColor));padding:.5rem .65rem;vertical-align:top}.goku-data-table th{font-weight:600}.goku-data-table [style*=right]{font-variant-numeric:tabular-nums;white-space:nowrap}.scientific-figure{margin:1.5rem 0;max-width:100%}.scientific-figure img,.scientific-figure svg,.scientific-figure video{max-width:100%;height:auto}.scientific-figure audio{max-width:100%;width:100%}.scientific-figure figcaption{font-size:.9em;line-height:1.5;margin-top:.5rem}.katex-display{max-width:100%;overflow-x:auto;overflow-y:hidden}</style><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.10.0/styles/github.min.css">
     <link rel="stylesheet" type="text/css" href="/pro-log/component.css" />
     <style>
       :root { color-scheme: light dark; --article-fg: #24272d; --article-muted: #555e6b; --article-line: #d7dce3; --article-panel: #f6f7f9; --article-paper: #fff; --article-accent: #304d72; --article-link: #245b9a; }
@@ -180,6 +180,7 @@
     <div class="article-shell">
       <div class="article-topbar">
         <a href="https://www.protimroy.com/">Back home</a>
+        <a href="https://www.protimroy.com/search/">Search</a>
         <a href="/pro-log/">Pro-Log</a>
       </div>
       <header class="article-header">
@@ -207,14 +208,35 @@ R12 tested direct sharing of suffix-conditioned character distributions. R13 rep
 Both experiments used Karpathy's Tiny Shakespeare, verified against the SHA-256 checksum in the research loader. The corpus was split contiguously 80/10/10, and the training portion was truncated to its first 100,000 characters. The validation and test portions contained 111,539 and 111,540 characters respectively. The experiments used a four-character history and additive smoothing of 0.5.</p><p>
 These predictors are not directly comparable to the earlier R11 Kneser–Ney compiled Transformer: the smoothing, function family, and evaluation procedure differ. In particular, R11's 3.0092 test BPC is <strong>not</strong> a matched baseline for the R12/R13 numbers.</p><h6 id="r12-sharing-by-euclidean-similarity">R12: sharing by Euclidean similarity</h6>
 <p>
-R12 clustered suffix contexts using squared distance between their smoothed next-character probability vectors. Each cluster pooled its member counts. A hierarchical variant additionally combined shared, local, and shorter-context counts, but did not match the pure clustering arm's storage budget.</p><p>
-| R12 method | Validation BPC | Test BPC |
-| --- | ---: | ---: |
-| Independent contexts | 3.4445 | <strong>3.5342</strong> |
-| 16 shared functions | 3.9209 | 3.9944 |
-| 64 shared functions | 3.7297 | 3.8154 |
-| 256 shared functions | 3.7222 | 3.8077 |
-| Hierarchical, 256 functions | 3.6810 | 3.7665 |</p><p>
+R12 clustered suffix contexts using squared distance between their smoothed next-character probability vectors. Each cluster pooled its member counts. A hierarchical variant additionally combined shared, local, and shorter-context counts, but did not match the pure clustering arm's storage budget.</p><div class="goku-table-scroll" role="region" aria-label="Data table" tabindex="0"><table class="goku-data-table">
+<thead>
+<tr>
+<th scope="col" style="text-align:left">
+R12 method</th><th scope="col" style="text-align:right">
+Validation BPC</th><th scope="col" style="text-align:right">
+Test BPC</th></tr></thead><tbody>
+<tr>
+<td style="text-align:left">
+Independent contexts</td><td style="text-align:right">
+3.4445</td><td style="text-align:right">
+<strong>3.5342</strong></td></tr><tr>
+<td style="text-align:left">
+16 shared functions</td><td style="text-align:right">
+3.9209</td><td style="text-align:right">
+3.9944</td></tr><tr>
+<td style="text-align:left">
+64 shared functions</td><td style="text-align:right">
+3.7297</td><td style="text-align:right">
+3.8154</td></tr><tr>
+<td style="text-align:left">
+256 shared functions</td><td style="text-align:right">
+3.7222</td><td style="text-align:right">
+3.8077</td></tr><tr>
+<td style="text-align:left">
+Hierarchical, 256 functions</td><td style="text-align:right">
+3.6810</td><td style="text-align:right">
+3.7665</td></tr></tbody></table></div>
+<p>
 <em>Lower BPC is better. R12 used 111,536 scored test characters.</em></p><p>
 Increasing from 64 to 256 clusters improved the pure shared model by only 0.0077 BPC. Hierarchical correction improved over pure 256-cluster sharing by 0.0412 BPC, but remained 0.2323 BPC worse than independent contexts. This is a negative result for the tested sharing rule, not a proof that reusable predictive functions are impossible.</p><p>
 The reported 64-cluster build took 26.59 seconds; 256 clusters took 105.15 seconds. These are implementation-specific CPU wall times, not FLOP or energy measurements.</p><h6 id="r13-kl-oriented-sharing-and-sparse-residuals">R13: KL-oriented sharing and sparse residuals</h6>
@@ -223,19 +245,44 @@ R13 changed the objective to count-weighted assignment by cross-entropy (equival
     log(shared_distribution[cluster(context), token])
     + sparse_context_correction(context, token)
 </code></pre><p>
-Probabilities are renormalized after the correction. R13 searched 16, 64, and 256 clusters, with 0, 1, 2, 4, or 8 corrected token logits per context. Selection used validation loss among candidates satisfying an accounted storage ratio of at most 0.5. The selected candidate was then scored on test.</p><p>
-| R13 result | Measured value |
-| --- | ---: |
-| Selected clusters | 64 |
-| Corrected logits per context | 8 |
-| Validation BPC | 3.5892 |
-| Test BPC | <strong>3.6719</strong> |
-| Independent test BPC | 3.5342 |
-| Test degradation | +0.1377 BPC |
-| Accounted stored bytes | 891,964 |
-| Independent stored bytes | 2,647,476 |
-| Storage ratio | 33.69% |
-| Cluster fit wall time | 0.246 s |</p><p>
+Probabilities are renormalized after the correction. R13 searched 16, 64, and 256 clusters, with 0, 1, 2, 4, or 8 corrected token logits per context. Selection used validation loss among candidates satisfying an accounted storage ratio of at most 0.5. The selected candidate was then scored on test.</p><div class="goku-table-scroll" role="region" aria-label="Data table" tabindex="0"><table class="goku-data-table">
+<thead>
+<tr>
+<th scope="col" style="text-align:left">
+R13 result</th><th scope="col" style="text-align:right">
+Measured value</th></tr></thead><tbody>
+<tr>
+<td style="text-align:left">
+Selected clusters</td><td style="text-align:right">
+64</td></tr><tr>
+<td style="text-align:left">
+Corrected logits per context</td><td style="text-align:right">
+8</td></tr><tr>
+<td style="text-align:left">
+Validation BPC</td><td style="text-align:right">
+3.5892</td></tr><tr>
+<td style="text-align:left">
+Test BPC</td><td style="text-align:right">
+<strong>3.6719</strong></td></tr><tr>
+<td style="text-align:left">
+Independent test BPC</td><td style="text-align:right">
+3.5342</td></tr><tr>
+<td style="text-align:left">
+Test degradation</td><td style="text-align:right">
++0.1377 BPC</td></tr><tr>
+<td style="text-align:left">
+Accounted stored bytes</td><td style="text-align:right">
+891,964</td></tr><tr>
+<td style="text-align:left">
+Independent stored bytes</td><td style="text-align:right">
+2,647,476</td></tr><tr>
+<td style="text-align:left">
+Storage ratio</td><td style="text-align:right">
+33.69%</td></tr><tr>
+<td style="text-align:left">
+Cluster fit wall time</td><td style="text-align:right">
+0.246 s</td></tr></tbody></table></div>
+<p>
 The selected representation reduced the <em>accounted</em> storage by 66.31% while worsening test loss by 0.1377 BPC. It failed the prespecified test-loss target of at most 3.55 BPC.</p><p>
 The storage ledger includes cluster centers, context assignments, context keys, and sparse residual indices and values. It excludes shared backoff tables, code, and runtime buffers. The independent reference uses float32 storage in the ledger, while probabilities are evaluated in float64. Therefore the 66.31% figure is not a complete deployment-memory reduction.</p><h6 id="what-does-the-negative-result-mean">What does the negative result mean?</h6>
 <p>

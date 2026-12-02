@@ -29,7 +29,17 @@ Rendered public text (figures and interactive behavior may be omitted):
 
  R12 clustered suffix contexts using squared distance between their smoothed next-character probability vectors. Each cluster pooled its member counts. A hierarchical variant additionally combined shared, local, and shorter-context counts, but did not match the pure clustering arm's storage budget.
 
- | R12 method | Validation BPC | Test BPC | | --- | ---: | ---: | | Independent contexts | 3.4445 | 3.5342 | | 16 shared functions | 3.9209 | 3.9944 | | 64 shared functions | 3.7297 | 3.8154 | | 256 shared functions | 3.7222 | 3.8077 | | Hierarchical, 256 functions | 3.6810 | 3.7665 |
+  |  R12 method |  Validation BPC |  Test BPC
+
+  |  Independent contexts |  3.4445 |  3.5342
+
+  |  16 shared functions |  3.9209 |  3.9944
+
+  |  64 shared functions |  3.7297 |  3.8154
+
+  |  256 shared functions |  3.7222 |  3.8077
+
+  |  Hierarchical, 256 functions |  3.6810 |  3.7665
 
  Lower BPC is better. R12 used 111,536 scored test characters.
 
@@ -47,7 +57,27 @@ logits(context, token) =
 
  Probabilities are renormalized after the correction. R13 searched 16, 64, and 256 clusters, with 0, 1, 2, 4, or 8 corrected token logits per context. Selection used validation loss among candidates satisfying an accounted storage ratio of at most 0.5. The selected candidate was then scored on test.
 
- | R13 result | Measured value | | --- | ---: | | Selected clusters | 64 | | Corrected logits per context | 8 | | Validation BPC | 3.5892 | | Test BPC | 3.6719 | | Independent test BPC | 3.5342 | | Test degradation | +0.1377 BPC | | Accounted stored bytes | 891,964 | | Independent stored bytes | 2,647,476 | | Storage ratio | 33.69% | | Cluster fit wall time | 0.246 s |
+  |  R13 result |  Measured value
+
+  |  Selected clusters |  64
+
+  |  Corrected logits per context |  8
+
+  |  Validation BPC |  3.5892
+
+  |  Test BPC |  3.6719
+
+  |  Independent test BPC |  3.5342
+
+  |  Test degradation |  +0.1377 BPC
+
+  |  Accounted stored bytes |  891,964
+
+  |  Independent stored bytes |  2,647,476
+
+  |  Storage ratio |  33.69%
+
+  |  Cluster fit wall time |  0.246 s
 
  The selected representation reduced the accounted storage by 66.31% while worsening test loss by 0.1377 BPC. It failed the prespecified test-loss target of at most 3.55 BPC.
 

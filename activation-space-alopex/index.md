@@ -21,7 +21,15 @@ Rendered public text (figures and interactive behavior may be omitted):
 
  The subsequent recovered branches changed how consequences were attributed:
 
- | Branch | Intervention or measurement | What it addressed | What remained | | --- | --- | --- | --- | | Historical-Credit | Credit a previous move using a later loss change | Avoid explicit paired probes | A global, potentially stale signal | | Same-Batch Replay | Re-evaluate the same examples after the move | Improve loss pairing | Several moving layers can still share one consequence | | Block-Replay | Restrict a replayed intervention to one block | Make spatial attribution less ambiguous | Local credit is still incomplete | | Activation-Space | Perturb hidden preactivations and reconstruct local evidence | Change the measurement space | Finite probes still cover only sampled directions |
+  |  Branch |  Intervention or measurement |  What it addressed |  What remained
+
+  |  Historical-Credit |  Credit a previous move using a later loss change |  Avoid explicit paired probes |  A global, potentially stale signal
+
+  |  Same-Batch Replay |  Re-evaluate the same examples after the move |  Improve loss pairing |  Several moving layers can still share one consequence
+
+  |  Block-Replay |  Restrict a replayed intervention to one block |  Make spatial attribution less ambiguous |  Local credit is still incomplete
+
+  |  Activation-Space |  Perturb hidden preactivations and reconstruct local evidence |  Change the measurement space |  Finite probes still cover only sampled directions
 
  The archive does not support a complete account of every version between Block-Replay and the recovered Activation-Space branch. Missing versions should not be read as failed experiments.
 

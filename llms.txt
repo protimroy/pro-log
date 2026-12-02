@@ -17,8 +17,6 @@
 - [Function Space Programming](https://www.protimroy.com/pro-log/function-space-programming/index.md): An exact XOR construction, a fixed-feature MNIST baseline, and a controlled experiment for LLM-proposed behavior edits. (canonical: https://www.protimroy.com/pro-log/function-space-programming/)
 - [Mechanisms of Neural Computation](https://www.protimroy.com/pro-log/mechanisms-of-neural-computation/index.md): A research program on learned algorithms, neural representations, causal equivalence, and function construction. (canonical: https://www.protimroy.com/pro-log/mechanisms-of-neural-computation/)
 
-- [One-Shot Gradient Seeding in Binary Correlative Optimization: Dimensional and Spectral Limits](https://www.protimroy.com/pro-log/alopex-one-shot-gradient-seeding/index.md): A controlled quadratic audit of binary ALOPEX: curvature, directional reuse, and the limits of one-shot gradient seeding. (canonical: https://www.protimroy.com/pro-log/alopex-one-shot-gradient-seeding/)
-
 ## Related sites
 - [Protim Roy](https://www.protimroy.com/llms.txt)
 - [Engineering Log](https://www.protimroy.com/engineering-log/llms.txt)

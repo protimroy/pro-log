@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="What happens when correlative learning measures consequences inside a neural network?"><meta property="og:title" content="Activation-Space ALOPEX"><meta property="og:type" content="article"><meta property="og:description" content="What happens when correlative learning measures consequences inside a neural network?"><meta name="twitter:description" content="What happens when correlative learning measures consequences inside a neural network?"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Activation-Space ALOPEX">
     <link rel="stylesheet" type="text/css" href="/pro-log/bulma.css" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.10.0/styles/github.min.css">
+    <style>.goku-table-scroll{max-width:100%;overflow-x:auto;margin:1.25rem 0}.goku-table-scroll:focus-visible{outline:2px solid currentColor;outline-offset:2px}.goku-table-scroll>.goku-data-table{display:table;width:100%;max-width:none;border-collapse:collapse;margin:0;color:inherit}.goku-data-table th,.goku-data-table td{border-bottom:1px solid var(--article-line,var(--bulma-border,currentColor));padding:.5rem .65rem;vertical-align:top}.goku-data-table th{font-weight:600}.goku-data-table [style*=right]{font-variant-numeric:tabular-nums;white-space:nowrap}.scientific-figure{margin:1.5rem 0;max-width:100%}.scientific-figure img,.scientific-figure svg,.scientific-figure video{max-width:100%;height:auto}.scientific-figure audio{max-width:100%;width:100%}.scientific-figure figcaption{font-size:.9em;line-height:1.5;margin-top:.5rem}.katex-display{max-width:100%;overflow-x:auto;overflow-y:hidden}</style><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.10.0/styles/github.min.css">
     <link rel="stylesheet" type="text/css" href="/pro-log/component.css" />
     <style>
       :root { color-scheme: light dark; --article-fg: #24272d; --article-muted: #555e6b; --article-line: #d7dce3; --article-panel: #f6f7f9; --article-paper: #fff; --article-accent: #304d72; --article-link: #245b9a; }
@@ -180,6 +180,7 @@
     <div class="article-shell">
       <div class="article-topbar">
         <a href="https://www.protimroy.com/">Back home</a>
+        <a href="https://www.protimroy.com/search/">Search</a>
         <a href="/pro-log/">Pro-Log</a>
       </div>
       <header class="article-header">
@@ -207,13 +208,36 @@ Activation-Space ALOPEX changes where that question is asked. Instead of perturb
 The experiments below are a research record, not a claim that ALOPEX has replaced backpropagation. They include a single-seed MNIST reproduction, a short sensor-control pilot, and a separate learned-credit hybrid. Their architectures, budgets, and methods differ.</p><h6 id="from-global-consequence-to-local-credit">From Global Consequence To Local Credit</h6>
 <p>
 The original ALOPEX work used correlations between perturbations and responses to identify visual receptive fields. Later work adapted correlative learning to feedforward and recurrent neural networks. The recovered mini-batch ALOPEX translation is a narrower historical starting point: its default includes gradient-seeded warmup, so it is not strictly gradient-free throughout. The written thesis is available, but equivalence between the recovered translation and the exact submitted notebook is unresolved.</p><p>
-The subsequent recovered branches changed how consequences were attributed:</p><p>
-| Branch | Intervention or measurement | What it addressed | What remained |
-| --- | --- | --- | --- |
-| Historical-Credit | Credit a previous move using a later loss change | Avoid explicit paired probes | A global, potentially stale signal |
-| Same-Batch Replay | Re-evaluate the same examples after the move | Improve loss pairing | Several moving layers can still share one consequence |
-| Block-Replay | Restrict a replayed intervention to one block | Make spatial attribution less ambiguous | Local credit is still incomplete |
-| Activation-Space | Perturb hidden preactivations and reconstruct local evidence | Change the measurement space | Finite probes still cover only sampled directions |</p><p>
+The subsequent recovered branches changed how consequences were attributed:</p><div class="goku-table-scroll" role="region" aria-label="Data table" tabindex="0"><table class="goku-data-table">
+<thead>
+<tr>
+<th scope="col" style="text-align:left">
+Branch</th><th scope="col" style="text-align:left">
+Intervention or measurement</th><th scope="col" style="text-align:left">
+What it addressed</th><th scope="col" style="text-align:left">
+What remained</th></tr></thead><tbody>
+<tr>
+<td style="text-align:left">
+Historical-Credit</td><td style="text-align:left">
+Credit a previous move using a later loss change</td><td style="text-align:left">
+Avoid explicit paired probes</td><td style="text-align:left">
+A global, potentially stale signal</td></tr><tr>
+<td style="text-align:left">
+Same-Batch Replay</td><td style="text-align:left">
+Re-evaluate the same examples after the move</td><td style="text-align:left">
+Improve loss pairing</td><td style="text-align:left">
+Several moving layers can still share one consequence</td></tr><tr>
+<td style="text-align:left">
+Block-Replay</td><td style="text-align:left">
+Restrict a replayed intervention to one block</td><td style="text-align:left">
+Make spatial attribution less ambiguous</td><td style="text-align:left">
+Local credit is still incomplete</td></tr><tr>
+<td style="text-align:left">
+Activation-Space</td><td style="text-align:left">
+Perturb hidden preactivations and reconstruct local evidence</td><td style="text-align:left">
+Change the measurement space</td><td style="text-align:left">
+Finite probes still cover only sampled directions</td></tr></tbody></table></div>
+<p>
 The archive does not support a complete account of every version between Block-Replay and the recovered Activation-Space branch. Missing versions should not be read as failed experiments.</p><h6 id="measuring-in-activation-space">Measuring In Activation Space</h6>
 <p>
 Consider a hidden preactivation <code>a</code>, an example loss <code>E</code>, a direction <code>u</code>, and a probe radius <code>sigma</code>. A paired measurement compares the loss after opposite interventions:</p><pre><code class="language-text">c = [E(a - sigma u) - E(a + sigma u)] / (2 sigma)
