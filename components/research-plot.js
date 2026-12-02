@@ -6,8 +6,8 @@ const markup = [
   '      <span class="rp-val">0.50</span>',
   '    </label>',
   '  </div>',
-  '  <div class="rp-chart"></div>',
-  '  <div class="rp-metrics">',
+  '  <div class="rp-chart" role="group" aria-label="Classification outcomes by decision threshold"></div>',
+  '  <div class="rp-metrics" aria-live="polite" aria-atomic="true">',
   '    <div class="rp-metric"><span class="rp-metric-label">Precision</span><span class="rp-metric-value rp-precision">-</span></div>',
   '    <div class="rp-metric"><span class="rp-metric-label">Recall</span><span class="rp-metric-value rp-recall">-</span></div>',
   '    <div class="rp-metric"><span class="rp-metric-label">F1 Score</span><span class="rp-metric-value rp-f1">-</span></div>',
@@ -57,8 +57,8 @@ export const style = `
 
 .rp-metric {
   padding: 0.7rem 0.8rem;
-  border: 1px solid #dbdbdb;
-  background: #fafaf8;
+  border-top: 1px solid var(--article-line);
+  background: transparent;
 }
 
 .rp-metric-label {
@@ -68,7 +68,7 @@ export const style = `
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: #5c5c5c;
+  color: var(--article-muted);
 }
 
 .rp-metric-value {
@@ -148,8 +148,8 @@ export const script = `
           legend: true
         },
         marks: [
-          Plot.ruleX([t], {stroke: '#111827', strokeDasharray: '6 4', strokeWidth: 1.5}),
-          Plot.dot(classified, {x: 'score', y: 'y', fill: 'outcome', r: 5.5, stroke: '#fff', strokeWidth: 1})
+          Plot.ruleX([t], {stroke: 'currentColor', strokeDasharray: '6 4', strokeWidth: 1.5}),
+          Plot.dot(classified, {x: 'score', y: 'y', fill: 'outcome', r: 5.5, stroke: 'currentColor', strokeWidth: 1})
         ]
       });
 

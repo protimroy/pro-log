@@ -109,3 +109,7 @@ This skill records the audited repository capabilities and recommended authoring
 ## Cross-site publishing foundation
 
 Goku supplies the common primitives; Pro-Log, Engineering Log and the personal site preserve distinct editorial layouts. The feature/scientific-publishing-foundation branches introduce shared scoped scientific media styles, content-root and page-assets hooks, regression fixtures and an immutable dependency upgrade helper. Run `python3 scripts/check-publishing.py` with the pinned Zig compiler. After the upstream Goku changes are tested, run `bash scripts/upgrade-goku.sh <full-commit-sha>` to compute the real Zig hash and validate the new pin. No new pin or deployment may be claimed until checked. The smoke fixture is disposable and must never be published.
+
+## Editorial component styling
+
+Keep the Dagster reference shell and Bulma theme. Use shared figure captions (label, explanation, provenance), quiet metric rows, inline controls, responsive evidence tables, and native disclosures. Adopt Distill's explanatory methods and Anthropic's restrained technical presentation, not their color schemes or global brand styling. See `docs/site-design-system.md` for reusable classes and spacing tokens.
