@@ -15,10 +15,10 @@ Pro-Log consumes protimroy/goku v0.1.0-dev via the package hash in build.zig.zon
 - Markdown images and native figure/margin-figure directives; captions, inline citations, grouped citations, BibTeX/CSL JSON bibliography, footnotes, sidenotes, admonitions and expandable details.
 - Interactive directive renders a component before Markdown. Components in components/ export render() returning HTML, optional style and script strings; server-side rendering runs in QuickJS, not a browser. DOM, D3 and Observable Plot usage belongs in client script. Scope selectors and state to each instance; avoid global IDs, repeated listeners and untrusted HTML.
 - Pro-Log article template currently loads D3 7.9.0 and Observable Plot 0.6.17. Use them for data-driven and interactive charts rather than importing redundant libraries.
-- Goku detects math/code and emits KaTeX and Highlight.js assets through page_assets.head/body. **Known integration issue:** current article template lacks id="content", which Goku's KaTeX auto-render hook targets. Repair and browser-test that integration before relying on math rendering. Verify inline and display equations, not only raw TeX presence. Native HTML code is not equivalent to typeset math.
+- Goku detects math/code and emits KaTeX and Highlight.js assets through page_assets.head/body. The scientific-publishing feature branch adds the content root ID and page asset hooks to all affected templates; the deployed version must still be verified. Verify inline and display equations, not only raw TeX presence. Native HTML code is not equivalent to typeset math.
 - Goku copies and fingerprints all files beneath assets/; Markdown image/link resolution and Mustache asset helpers resolve paths. In raw HTML do not assume literal /assets/... paths are rewritten; use the asset helper with allow_html: true and verify generated URLs. Site prefix is /pro-log. Avoid hardcoded hash names when the helper works.
 - HTML5 video/audio and GIF image playback are browser capabilities using static assets, not built-in media generation. MP4/WebM, captions, poster and fallback links must be tested in the actual output; no existing narrated Manim asset was located in the audited master tree.
-- Pipe-table flags are not enabled in the deployed renderer. Use native HTML tables, never pipe Markdown, including numerical tables embedded in an article.
+- Pipe-table flags are not enabled in the existing pinned renderer. Continue using semantic HTML tables for all articles until the new Goku table support has passed tests and been pinned. Rich research tables may continue to use HTML thereafter.
 
 ## Choose the best representation for each claim
 
@@ -105,3 +105,7 @@ Use classed native HTML data tables and semantic headers; scroll wrapper uses ov
 ## Scope
 
 This skill records the audited repository capabilities and recommended authoring tools. It is not a claim that every external renderer is installed or that the multimedia embed examples have already been browser-tested. Recheck tools and pinned versions before generating media.
+
+## Cross-site publishing foundation
+
+Goku supplies the common primitives; Pro-Log, Engineering Log and the personal site preserve distinct editorial layouts. The feature/scientific-publishing-foundation branches introduce shared scoped scientific media styles, content-root and page-assets hooks, regression fixtures and an immutable dependency upgrade helper. Run `python3 scripts/check-publishing.py` with the pinned Zig compiler. After the upstream Goku changes are tested, run `bash scripts/upgrade-goku.sh <full-commit-sha>` to compute the real Zig hash and validate the new pin. No new pin or deployment may be claimed until checked. The smoke fixture is disposable and must never be published.
