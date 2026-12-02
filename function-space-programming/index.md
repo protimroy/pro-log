@@ -3,11 +3,15 @@
 Canonical URL: https://www.protimroy.com/pro-log/function-space-programming/
 Author/site attribution: Protim Roy
 
-An exact XOR construction, a fixed-feature MNIST baseline, and a controlled experiment for LLM-proposed behavior edits.
-
 Rendered public text (figures and interactive behavior may be omitted):
 
-← Research thread index (https://www.protimroy.com/pro-log/pro-log/function-space-programming-thread/) · Next chapter: Shared functions → (https://www.protimroy.com/pro-log/pro-log/function-space-programming-shared-functions/)
+#   Function Space Programming 
+
+An exact XOR construction, a fixed-feature MNIST baseline, and a controlled experiment for LLM-proposed behavior edits.
+
+Contents
+
+ ← Research thread index (https://www.protimroy.com/pro-log/pro-log/function-space-programming-thread/) · Next chapter: Shared functions → (https://www.protimroy.com/pro-log/pro-log/function-space-programming-shared-functions/)
 
  Protim Roy · November 21, 2026
 
@@ -186,3 +190,5 @@ f(x1, x2) = ReLU(x1 - x2) + ReLU(x2 - x1) = |x1 - x2|
 ###### Code, evidence and reproduction
 
  The public snapshot contains the XOR and MNIST scripts, dependency lock, baseline metrics, R01 proposal batch, evaluator, and per-task results. The replay command evaluates the stored proposals. The R02 release records the executed comparison, including the labeled samples, frozen proposal batch, seed and checkpoint parameters. The original protocol documents the proposed setup and the R02 run notes record deviations. Reproduction guide, literature review and protocol (https://github.com/protimroy/pro-log/tree/500c12999a40d4486df578d41d5671925c9fbbda/evidence/function-space-programming) · R01 proposals and raw results (https://github.com/protimroy/pro-log/tree/500c12999a40d4486df578d41d5671925c9fbbda/evidence/function-space-programming/runs/r01-xor-pilot)
+
+ Protim Roy (https://www.protimroy.com/) © 2026 · Built with Goku (https://github.com/sea-grass/goku)

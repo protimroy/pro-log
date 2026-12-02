@@ -3,9 +3,13 @@
 Canonical URL: https://www.protimroy.com/pro-log/activation-space-alopex/
 Author/site attribution: Protim Roy
 
+Rendered public text (figures and interactive behavior may be omitted):
+
+#   Activation-Space ALOPEX 
+
 What happens when correlative learning measures consequences inside a neural network?
 
-Rendered public text (figures and interactive behavior may be omitted):
+Contents
 
 ###### The Question
 
@@ -127,3 +131,5 @@ useful credit = credit in the measured span + credit outside it
 -  Roy, 2023 (https://hdl.handle.net/10214/27818), Mini-Batch Alopex-b For Training Neural Networks.
 
  The pilot and learned-credit values are reader-replay summaries from src/data/chapterCloseEvidence.js, included in the wider article's evidence download. These are distinct records, not independent replications performed for this page.
+
+ Protim Roy (https://www.protimroy.com/) © 2026 · Built with Goku (https://github.com/sea-grass/goku)

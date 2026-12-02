@@ -3,9 +3,13 @@
 Canonical URL: https://www.protimroy.com/pro-log/function-space-programming-learned-replacement/
 Author/site attribution: Protim Roy
 
+Rendered public text (figures and interactive behavior may be omitted):
+
+#   Beyond Weight Editing: Discovering and Verifying Neural Computation 
+
 An exploratory study of LLM-guided circuit synthesis, compositional search, and the limits of mathematical verification.
 
-Rendered public text (figures and interactive behavior may be omitted):
+Contents
 
 Function Space Programming (https://www.protimroy.com/pro-log/function-space-programming-thread/) · Part VI Research report · December 2, 2026 · Exploratory resultsPrevious: A partial negative result (https://www.protimroy.com/pro-log/function-space-programming-conclusion/)
 
@@ -291,3 +295,5 @@ CF04d, twelve fresh same-family tasks. The primary arm was frozen before evaluat
  Research repository (https://github.com/protimroy/function_space_programming) · Research thread (https://www.protimroy.com/pro-log/pro-log/function-space-programming-thread/)
 
  Evidence note: the report was assembled from committed workstation artifacts and their recorded evaluation outputs, not independent reruns. CF04a–c are retrospective; CF04d uses twelve fresh tasks. The CF04c chart is derived from the committed result JSON.
+
+ Protim Roy (https://www.protimroy.com/) © 2026 · Built with Goku (https://github.com/sea-grass/goku)

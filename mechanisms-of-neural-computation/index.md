@@ -3,11 +3,15 @@
 Canonical URL: https://www.protimroy.com/pro-log/mechanisms-of-neural-computation/
 Author/site attribution: Protim Roy
 
-A research program on learned algorithms, neural representations, causal equivalence, and function construction.
-
 Rendered public text (figures and interactive behavior may be omitted):
 
-Research program · November 23, 2026
+#   Mechanisms of Neural Computation 
+
+A research program on learned algorithms, neural representations, causal equivalence, and function construction.
+
+Contents
+
+ Research program · November 23, 2026
 
  Archived research direction · November 24, 2026. This program is inactive; the original research questions and evidence are preserved. Research archive (https://www.protimroy.com/pro-log/pro-log/archive/).
 
@@ -73,3 +77,5 @@ Research program · November 23, 2026
  ALOPEX (https://www.protimroy.com/pro-log/pro-log/alopex-thread/) — earlier research into correlative learning and activation-space credit assignment.
 
  Pro-Log index (https://www.protimroy.com/pro-log/pro-log/)
+
+ Protim Roy (https://www.protimroy.com/) © 2026 · Built with Goku (https://github.com/sea-grass/goku)

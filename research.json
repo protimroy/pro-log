@@ -16,7 +16,7 @@
       "title": "Pro-Log",
       "url": "https://www.protimroy.com/pro-log/",
       "markdown": "https://www.protimroy.com/pro-log/index.md",
-      "description": "Research notes on neural computation, mechanistic interpretability, and machine learning.",
+      "description": "Research notes and experimental reports on neural computation and machine learning.",
       "published": null,
       "updated": null,
       "type": "CollectionPage"
@@ -25,7 +25,7 @@
       "title": "Activation-Space ALOPEX",
       "url": "https://www.protimroy.com/pro-log/activation-space-alopex/",
       "markdown": "https://www.protimroy.com/pro-log/activation-space-alopex/index.md",
-      "description": "What happens when correlative learning measures consequences inside a neural network?",
+      "description": "",
       "published": null,
       "updated": null,
       "type": "TechArticle"
@@ -34,7 +34,7 @@
       "title": "ALOPEX: A Partial Negative Result",
       "url": "https://www.protimroy.com/pro-log/alopex-partial-negative-result/",
       "markdown": "https://www.protimroy.com/pro-log/alopex-partial-negative-result/index.md",
-      "description": "From correlative neural learning to an unresolved small-language-model scale test.",
+      "description": "",
       "published": null,
       "updated": null,
       "type": "TechArticle"
@@ -43,7 +43,7 @@
       "title": "ALOPEX — Research Thread",
       "url": "https://www.protimroy.com/pro-log/alopex-thread/",
       "markdown": "https://www.protimroy.com/pro-log/alopex-thread/index.md",
-      "description": "A linked research sequence on correlative optimization, activation-space credit, and measured limitations.",
+      "description": "",
       "published": null,
       "updated": null,
       "type": "CollectionPage"
@@ -52,7 +52,7 @@
       "title": "Research Archive",
       "url": "https://www.protimroy.com/pro-log/archive/",
       "markdown": "https://www.protimroy.com/pro-log/archive/index.md",
-      "description": "Inactive and concluded Pro-Log research programs, preserved with their original evidence.",
+      "description": "",
       "published": null,
       "updated": null,
       "type": "CollectionPage"
@@ -61,7 +61,7 @@
       "title": "Function Space Programming: A Partial Negative Result",
       "url": "https://www.protimroy.com/pro-log/function-space-programming-conclusion/",
       "markdown": "https://www.protimroy.com/pro-log/function-space-programming-conclusion/index.md",
-      "description": "What explicit neural function construction achieved, where stronger controls prevailed, and why the training-replacement investigation is concluding.",
+      "description": "",
       "published": null,
       "updated": null,
       "type": "TechArticle"
@@ -70,7 +70,7 @@
       "title": "Frozen Functions Before Backpropagation",
       "url": "https://www.protimroy.com/pro-log/function-space-programming-frozen-functions/",
       "markdown": "https://www.protimroy.com/pro-log/function-space-programming-frozen-functions/index.md",
-      "description": "R19–R28: frozen function programs, spatial placement, and controlled AdamW initialization studies.",
+      "description": "",
       "published": null,
       "updated": null,
       "type": "TechArticle"
@@ -79,7 +79,7 @@
       "title": "CF04d held-out extrapolation MSE",
       "url": "https://www.protimroy.com/pro-log/function-space-programming-learned-replacement/",
       "markdown": "https://www.protimroy.com/pro-log/function-space-programming-learned-replacement/index.md",
-      "description": "An exploratory study of LLM-guided circuit synthesis, compositional search, and the limits of mathematical verification.",
+      "description": "",
       "published": null,
       "updated": null,
       "type": "TechArticle"
@@ -88,7 +88,7 @@
       "title": "Function Synthesis Between Sharing and Compilation",
       "url": "https://www.protimroy.com/pro-log/function-space-programming-r14-r18/",
       "markdown": "https://www.protimroy.com/pro-log/function-space-programming-r14-r18/index.md",
-      "description": "R14–R18: Transformer injection, MNIST function proposals, reconstruction, teacher-free synthesis, and control design.",
+      "description": "",
       "published": null,
       "updated": null,
       "type": "TechArticle"
@@ -97,7 +97,7 @@
       "title": "Shared Functions, Lost Information",
       "url": "https://www.protimroy.com/pro-log/function-space-programming-shared-functions/",
       "markdown": "https://www.protimroy.com/pro-log/function-space-programming-shared-functions/index.md",
-      "description": "R12 and R13: suffix distribution sharing, KL clustering, and sparse residuals in character prediction.",
+      "description": "",
       "published": null,
       "updated": null,
       "type": "TechArticle"
@@ -106,7 +106,7 @@
       "title": "Function Space Programming — Research Thread",
       "url": "https://www.protimroy.com/pro-log/function-space-programming-thread/",
       "markdown": "https://www.protimroy.com/pro-log/function-space-programming-thread/index.md",
-      "description": "A linked research sequence from exact neural constructions to language-model function compilation.",
+      "description": "",
       "published": null,
       "updated": null,
       "type": "CollectionPage"
@@ -115,7 +115,7 @@
       "title": "Function Space Programming",
       "url": "https://www.protimroy.com/pro-log/function-space-programming/",
       "markdown": "https://www.protimroy.com/pro-log/function-space-programming/index.md",
-      "description": "An exact XOR construction, a fixed-feature MNIST baseline, and a controlled experiment for LLM-proposed behavior edits.",
+      "description": "",
       "published": null,
       "updated": null,
       "type": "TechArticle"
@@ -124,7 +124,7 @@
       "title": "Mechanisms of Neural Computation",
       "url": "https://www.protimroy.com/pro-log/mechanisms-of-neural-computation/",
       "markdown": "https://www.protimroy.com/pro-log/mechanisms-of-neural-computation/index.md",
-      "description": "A research program on learned algorithms, neural representations, causal equivalence, and function construction.",
+      "description": "",
       "published": null,
       "updated": null,
       "type": "TechArticle"

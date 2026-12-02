@@ -3,11 +3,13 @@
 Canonical URL: https://www.protimroy.com/pro-log/archive/
 Author/site attribution: Protim Roy
 
-Inactive and concluded Pro-Log research programs, preserved with their original evidence.
-
 Rendered public text (figures and interactive behavior may be omitted):
 
-Pro-Log (https://www.protimroy.com/pro-log/pro-log/)
+#   Research Archive 
+
+Inactive and concluded Pro-Log research programs, preserved with their original evidence.
+
+ Pro-Log (https://www.protimroy.com/pro-log/pro-log/)
 
  Inactive and concluded research programs. Original articles, links, evidence, and limitations remain available.
 

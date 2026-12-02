@@ -3,11 +3,15 @@
 Canonical URL: https://www.protimroy.com/pro-log/function-space-programming-shared-functions/
 Author/site attribution: Protim Roy
 
-R12 and R13: suffix distribution sharing, KL clustering, and sparse residuals in character prediction.
-
 Rendered public text (figures and interactive behavior may be omitted):
 
-← Thread index (https://www.protimroy.com/pro-log/pro-log/function-space-programming-thread/) · Part I: Constructing functions (https://www.protimroy.com/pro-log/pro-log/function-space-programming/)
+#   Shared Functions, Lost Information 
+
+R12 and R13: suffix distribution sharing, KL clustering, and sparse residuals in character prediction.
+
+Contents
+
+ ← Thread index (https://www.protimroy.com/pro-log/pro-log/function-space-programming-thread/) · Part I: Constructing functions (https://www.protimroy.com/pro-log/pro-log/function-space-programming/)
 
 ## Shared Functions, Lost Information
 
@@ -100,3 +104,5 @@ logits(context, token) =
  Sources: R12 implementation (https://github.com/protimroy/function_space_programming/blob/research/r12-shared-suffix-2026-11-21/experiments/r12_shared_suffix.py) · R13 implementation (https://github.com/protimroy/function_space_programming/blob/research/r13-kl-sparse-2026-11-22/experiments/r13_kl_sparse.py) · Tiny Shakespeare source (https://github.com/karpathy/char-rnn/tree/master/data/tinyshakespeare)
 
  ← Part I (https://www.protimroy.com/pro-log/pro-log/function-space-programming/) · Thread index (https://www.protimroy.com/pro-log/pro-log/function-space-programming-thread/)
+
+ Protim Roy (https://www.protimroy.com/) © 2026 · Built with Goku (https://github.com/sea-grass/goku)

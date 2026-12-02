@@ -3,11 +3,15 @@
 Canonical URL: https://www.protimroy.com/pro-log/function-space-programming-conclusion/
 Author/site attribution: Protim Roy
 
-What explicit neural function construction achieved, where stronger controls prevailed, and why the training-replacement investigation is concluding.
-
 Rendered public text (figures and interactive behavior may be omitted):
 
-Research thread (https://www.protimroy.com/pro-log/pro-log/function-space-programming-thread/) · Previous chapter (https://www.protimroy.com/pro-log/pro-log/function-space-programming-frozen-functions/)
+#   Function Space Programming: A Partial Negative Result 
+
+What explicit neural function construction achieved, where stronger controls prevailed, and why the training-replacement investigation is concluding.
+
+Contents
+
+ Research thread (https://www.protimroy.com/pro-log/pro-log/function-space-programming-thread/) · Previous chapter (https://www.protimroy.com/pro-log/pro-log/function-space-programming-frozen-functions/)
 
  Research conclusion · November 23, 2026
 
@@ -97,3 +101,5 @@ Research thread (https://www.protimroy.com/pro-log/pro-log/function-space-progra
 -  R32 recorded results (https://github.com/protimroy/function_space_programming/blob/research/r32-blind-function-discovery/runs/r32/results.json)
 
  Research thread (https://www.protimroy.com/pro-log/pro-log/function-space-programming-thread/) · Next research program (https://www.protimroy.com/pro-log/pro-log/mechanisms-of-neural-computation/)
+
+ Protim Roy (https://www.protimroy.com/) © 2026 · Built with Goku (https://github.com/sea-grass/goku)

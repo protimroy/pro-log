@@ -3,11 +3,15 @@
 Canonical URL: https://www.protimroy.com/pro-log/function-space-programming-frozen-functions/
 Author/site attribution: Protim Roy
 
-R19–R28: frozen function programs, spatial placement, and controlled AdamW initialization studies.
-
 Rendered public text (figures and interactive behavior may be omitted):
 
-← Function Space Programming research thread (https://www.protimroy.com/pro-log/pro-log/function-space-programming-thread/)
+#   Frozen Functions Before Backpropagation 
+
+R19–R28: frozen function programs, spatial placement, and controlled AdamW initialization studies.
+
+Contents
+
+ ← Function Space Programming research thread (https://www.protimroy.com/pro-log/pro-log/function-space-programming-thread/)
 
  Research update · November 23, 2026
 
@@ -98,3 +102,5 @@ Rendered public text (figures and interactive behavior may be omitted):
  No speedrun record or end-to-end cost reduction was demonstrated. The current Mechanisms of Neural Computation (https://www.protimroy.com/pro-log/pro-log/mechanisms-of-neural-computation/) program instead investigates why constructed and learned computations differ and whether their mechanisms can be compared causally. The initialization experiments remain part of the historical evidence, not proof of mechanistic equivalence.
 
  Next: Part V — A partial negative result (https://www.protimroy.com/pro-log/pro-log/function-space-programming-conclusion/) · Research repository (https://github.com/protimroy/function_space_programming) · Research thread index (https://www.protimroy.com/pro-log/pro-log/function-space-programming-thread/)
+
+ Protim Roy (https://www.protimroy.com/) © 2026 · Built with Goku (https://github.com/sea-grass/goku)

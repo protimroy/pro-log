@@ -3,11 +3,15 @@
 Canonical URL: https://www.protimroy.com/pro-log/function-space-programming-r14-r18/
 Author/site attribution: Protim Roy
 
-R14–R18: Transformer injection, MNIST function proposals, reconstruction, teacher-free synthesis, and control design.
-
 Rendered public text (figures and interactive behavior may be omitted):
 
-← Research thread (https://www.protimroy.com/pro-log/pro-log/function-space-programming-thread/) · Next: Frozen Functions → (https://www.protimroy.com/pro-log/pro-log/function-space-programming-frozen-functions/)
+#   Function Synthesis Between Sharing and Compilation 
+
+R14–R18: Transformer injection, MNIST function proposals, reconstruction, teacher-free synthesis, and control design.
+
+Contents
+
+ ← Research thread (https://www.protimroy.com/pro-log/pro-log/function-space-programming-thread/) · Next: Frozen Functions → (https://www.protimroy.com/pro-log/pro-log/function-space-programming-frozen-functions/)
 
  Research note · November 23, 2026
 
@@ -40,3 +44,5 @@ Rendered public text (figures and interactive behavior may be omitted):
  These branches document a progression in experimental design: function injection, handcrafted or assistant-authored feature proposals, teacher-conditioned reconstruction, teacher-free rule systems, and controlled comparisons. They do not, by themselves, demonstrate an independent LLM-specific advantage, a compiled training-free MNIST classifier, or lower end-to-end training cost.
 
  Next chapter: R19–R28 compiled functions and initialization controls → (https://www.protimroy.com/pro-log/pro-log/function-space-programming-frozen-functions/)
+
+ Protim Roy (https://www.protimroy.com/) © 2026 · Built with Goku (https://github.com/sea-grass/goku)

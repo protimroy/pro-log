@@ -3,11 +3,15 @@
 Canonical URL: https://www.protimroy.com/pro-log/
 Author/site attribution: Protim Roy
 
-Research notes on neural computation, mechanistic interpretability, and machine learning.
+Research notes and experimental reports on neural computation and machine learning.
 
 Rendered public text (figures and interactive behavior may be omitted):
 
-|  Function Space Programming (https://www.protimroy.com/pro-log/function-space-programming-thread/) Function synthesis, learned neural computation, and mechanism verification Updated December 2, 2026  
+#   Pro-Log 
+
+Research notes on neural computation, mechanistic interpretability, and machine learning.
+
+  |  Function Space Programming (https://www.protimroy.com/pro-log/function-space-programming-thread/) Function synthesis, learned neural computation, and mechanism verification Updated December 2, 2026  
 
   |  Beyond Weight Editing: Discovering and Verifying Neural Computation (https://www.protimroy.com/pro-log/function-space-programming-learned-replacement/) CF01–CF04: compositional circuit recovery, extrapolation failures, and verification December 2, 2026  
 
@@ -39,9 +43,13 @@ Protim Roy (https://www.protimroy.com/) © 2026 · Built with Goku (https://gith
 Canonical URL: https://www.protimroy.com/pro-log/activation-space-alopex/
 Author/site attribution: Protim Roy
 
+Rendered public text (figures and interactive behavior may be omitted):
+
+#   Activation-Space ALOPEX 
+
 What happens when correlative learning measures consequences inside a neural network?
 
-Rendered public text (figures and interactive behavior may be omitted):
+Contents
 
 ###### The Question
 
@@ -164,6 +172,8 @@ useful credit = credit in the measured span + credit outside it
 
  The pilot and learned-credit values are reader-replay summaries from src/data/chapterCloseEvidence.js, included in the wider article's evidence download. These are distinct records, not independent replications performed for this page.
 
+ Protim Roy (https://www.protimroy.com/) © 2026 · Built with Goku (https://github.com/sea-grass/goku)
+
 
 ---
 
@@ -172,9 +182,13 @@ useful credit = credit in the measured span + credit outside it
 Canonical URL: https://www.protimroy.com/pro-log/alopex-partial-negative-result/
 Author/site attribution: Protim Roy
 
+Rendered public text (figures and interactive behavior may be omitted):
+
+#   ALOPEX: A Partial Negative Result 
+
 From correlative neural learning to an unresolved small-language-model scale test.
 
-Rendered public text (figures and interactive behavior may be omitted):
+Contents
 
 ###### Constrain the claim before scaling again
 
@@ -2462,6 +2476,8 @@ ClawGym II decouples opaque harness execution from policy optimization and studi
 
 Primary record ↗ (https://arxiv.org/abs/2608.16798)primary-source-checkedcited in article
 
+ Protim Roy (https://www.protimroy.com/) © 2026 · Built with Goku (https://github.com/sea-grass/goku)
+
 
 ---
 
@@ -2470,9 +2486,13 @@ Primary record ↗ (https://arxiv.org/abs/2608.16798)primary-source-checkedcited
 Canonical URL: https://www.protimroy.com/pro-log/alopex-thread/
 Author/site attribution: Protim Roy
 
+Rendered public text (figures and interactive behavior may be omitted):
+
+#   ALOPEX — Research Thread 
+
 A linked research sequence on correlative optimization, activation-space credit, and measured limitations.
 
-Rendered public text (figures and interactive behavior may be omitted):
+Contents
 
 ## ALOPEX Research Thread
 
@@ -2493,6 +2513,8 @@ Rendered public text (figures and interactive behavior may be omitted):
 
  The source repository is alopex_2026 (https://github.com/protimroy/alopex_2026). Read each article for its specific experimental protocol and evidence boundaries.
 
+ Protim Roy (https://www.protimroy.com/) © 2026 · Built with Goku (https://github.com/sea-grass/goku)
+
 
 ---
 
@@ -2501,11 +2523,13 @@ Rendered public text (figures and interactive behavior may be omitted):
 Canonical URL: https://www.protimroy.com/pro-log/archive/
 Author/site attribution: Protim Roy
 
-Inactive and concluded Pro-Log research programs, preserved with their original evidence.
-
 Rendered public text (figures and interactive behavior may be omitted):
 
-Pro-Log (https://www.protimroy.com/pro-log/pro-log/)
+#   Research Archive 
+
+Inactive and concluded Pro-Log research programs, preserved with their original evidence.
+
+ Pro-Log (https://www.protimroy.com/pro-log/pro-log/)
 
  Inactive and concluded research programs. Original articles, links, evidence, and limitations remain available.
 
@@ -2533,11 +2557,15 @@ Pro-Log (https://www.protimroy.com/pro-log/pro-log/)
 Canonical URL: https://www.protimroy.com/pro-log/function-space-programming-conclusion/
 Author/site attribution: Protim Roy
 
-What explicit neural function construction achieved, where stronger controls prevailed, and why the training-replacement investigation is concluding.
-
 Rendered public text (figures and interactive behavior may be omitted):
 
-Research thread (https://www.protimroy.com/pro-log/pro-log/function-space-programming-thread/) · Previous chapter (https://www.protimroy.com/pro-log/pro-log/function-space-programming-frozen-functions/)
+#   Function Space Programming: A Partial Negative Result 
+
+What explicit neural function construction achieved, where stronger controls prevailed, and why the training-replacement investigation is concluding.
+
+Contents
+
+ Research thread (https://www.protimroy.com/pro-log/pro-log/function-space-programming-thread/) · Previous chapter (https://www.protimroy.com/pro-log/pro-log/function-space-programming-frozen-functions/)
 
  Research conclusion · November 23, 2026
 
@@ -2628,6 +2656,8 @@ Research thread (https://www.protimroy.com/pro-log/pro-log/function-space-progra
 
  Research thread (https://www.protimroy.com/pro-log/pro-log/function-space-programming-thread/) · Next research program (https://www.protimroy.com/pro-log/pro-log/mechanisms-of-neural-computation/)
 
+ Protim Roy (https://www.protimroy.com/) © 2026 · Built with Goku (https://github.com/sea-grass/goku)
+
 
 ---
 
@@ -2636,11 +2666,15 @@ Research thread (https://www.protimroy.com/pro-log/pro-log/function-space-progra
 Canonical URL: https://www.protimroy.com/pro-log/function-space-programming-frozen-functions/
 Author/site attribution: Protim Roy
 
-R19–R28: frozen function programs, spatial placement, and controlled AdamW initialization studies.
-
 Rendered public text (figures and interactive behavior may be omitted):
 
-← Function Space Programming research thread (https://www.protimroy.com/pro-log/pro-log/function-space-programming-thread/)
+#   Frozen Functions Before Backpropagation 
+
+R19–R28: frozen function programs, spatial placement, and controlled AdamW initialization studies.
+
+Contents
+
+ ← Function Space Programming research thread (https://www.protimroy.com/pro-log/pro-log/function-space-programming-thread/)
 
  Research update · November 23, 2026
 
@@ -2732,6 +2766,8 @@ Rendered public text (figures and interactive behavior may be omitted):
 
  Next: Part V — A partial negative result (https://www.protimroy.com/pro-log/pro-log/function-space-programming-conclusion/) · Research repository (https://github.com/protimroy/function_space_programming) · Research thread index (https://www.protimroy.com/pro-log/pro-log/function-space-programming-thread/)
 
+ Protim Roy (https://www.protimroy.com/) © 2026 · Built with Goku (https://github.com/sea-grass/goku)
+
 
 ---
 
@@ -2740,9 +2776,13 @@ Rendered public text (figures and interactive behavior may be omitted):
 Canonical URL: https://www.protimroy.com/pro-log/function-space-programming-learned-replacement/
 Author/site attribution: Protim Roy
 
+Rendered public text (figures and interactive behavior may be omitted):
+
+#   Beyond Weight Editing: Discovering and Verifying Neural Computation 
+
 An exploratory study of LLM-guided circuit synthesis, compositional search, and the limits of mathematical verification.
 
-Rendered public text (figures and interactive behavior may be omitted):
+Contents
 
 Function Space Programming (https://www.protimroy.com/pro-log/function-space-programming-thread/) · Part VI Research report · December 2, 2026 · Exploratory resultsPrevious: A partial negative result (https://www.protimroy.com/pro-log/function-space-programming-conclusion/)
 
@@ -3029,6 +3069,8 @@ CF04d, twelve fresh same-family tasks. The primary arm was frozen before evaluat
 
  Evidence note: the report was assembled from committed workstation artifacts and their recorded evaluation outputs, not independent reruns. CF04a–c are retrospective; CF04d uses twelve fresh tasks. The CF04c chart is derived from the committed result JSON.
 
+ Protim Roy (https://www.protimroy.com/) © 2026 · Built with Goku (https://github.com/sea-grass/goku)
+
 
 ---
 
@@ -3037,11 +3079,15 @@ CF04d, twelve fresh same-family tasks. The primary arm was frozen before evaluat
 Canonical URL: https://www.protimroy.com/pro-log/function-space-programming-r14-r18/
 Author/site attribution: Protim Roy
 
-R14–R18: Transformer injection, MNIST function proposals, reconstruction, teacher-free synthesis, and control design.
-
 Rendered public text (figures and interactive behavior may be omitted):
 
-← Research thread (https://www.protimroy.com/pro-log/pro-log/function-space-programming-thread/) · Next: Frozen Functions → (https://www.protimroy.com/pro-log/pro-log/function-space-programming-frozen-functions/)
+#   Function Synthesis Between Sharing and Compilation 
+
+R14–R18: Transformer injection, MNIST function proposals, reconstruction, teacher-free synthesis, and control design.
+
+Contents
+
+ ← Research thread (https://www.protimroy.com/pro-log/pro-log/function-space-programming-thread/) · Next: Frozen Functions → (https://www.protimroy.com/pro-log/pro-log/function-space-programming-frozen-functions/)
 
  Research note · November 23, 2026
 
@@ -3075,6 +3121,8 @@ Rendered public text (figures and interactive behavior may be omitted):
 
  Next chapter: R19–R28 compiled functions and initialization controls → (https://www.protimroy.com/pro-log/pro-log/function-space-programming-frozen-functions/)
 
+ Protim Roy (https://www.protimroy.com/) © 2026 · Built with Goku (https://github.com/sea-grass/goku)
+
 
 ---
 
@@ -3083,11 +3131,15 @@ Rendered public text (figures and interactive behavior may be omitted):
 Canonical URL: https://www.protimroy.com/pro-log/function-space-programming-shared-functions/
 Author/site attribution: Protim Roy
 
-R12 and R13: suffix distribution sharing, KL clustering, and sparse residuals in character prediction.
-
 Rendered public text (figures and interactive behavior may be omitted):
 
-← Thread index (https://www.protimroy.com/pro-log/pro-log/function-space-programming-thread/) · Part I: Constructing functions (https://www.protimroy.com/pro-log/pro-log/function-space-programming/)
+#   Shared Functions, Lost Information 
+
+R12 and R13: suffix distribution sharing, KL clustering, and sparse residuals in character prediction.
+
+Contents
+
+ ← Thread index (https://www.protimroy.com/pro-log/pro-log/function-space-programming-thread/) · Part I: Constructing functions (https://www.protimroy.com/pro-log/pro-log/function-space-programming/)
 
 ## Shared Functions, Lost Information
 
@@ -3181,6 +3233,8 @@ logits(context, token) =
 
  ← Part I (https://www.protimroy.com/pro-log/pro-log/function-space-programming/) · Thread index (https://www.protimroy.com/pro-log/pro-log/function-space-programming-thread/)
 
+ Protim Roy (https://www.protimroy.com/) © 2026 · Built with Goku (https://github.com/sea-grass/goku)
+
 
 ---
 
@@ -3189,11 +3243,15 @@ logits(context, token) =
 Canonical URL: https://www.protimroy.com/pro-log/function-space-programming-thread/
 Author/site attribution: Protim Roy
 
-A linked research sequence from exact neural constructions to language-model function compilation.
-
 Rendered public text (figures and interactive behavior may be omitted):
 
-Research thread · Updated December 2, 2026
+#   Function Space Programming — Research Thread 
+
+A linked research sequence from exact neural constructions to language-model function compilation.
+
+Contents
+
+ Research thread · Updated December 2, 2026
 
  Reopened research thread · December 2, 2026. The earlier training-replacement investigation and negative results remain preserved; the current phase investigates learned circuit synthesis and verification.
 
@@ -3241,6 +3299,8 @@ Research thread · Updated December 2, 2026
 
  Latest: Part VI — Discovering and Verifying Neural Computation (https://www.protimroy.com/pro-log/pro-log/function-space-programming-learned-replacement/).
 
+ Protim Roy (https://www.protimroy.com/) © 2026 · Built with Goku (https://github.com/sea-grass/goku)
+
 
 ---
 
@@ -3249,11 +3309,15 @@ Research thread · Updated December 2, 2026
 Canonical URL: https://www.protimroy.com/pro-log/function-space-programming/
 Author/site attribution: Protim Roy
 
-An exact XOR construction, a fixed-feature MNIST baseline, and a controlled experiment for LLM-proposed behavior edits.
-
 Rendered public text (figures and interactive behavior may be omitted):
 
-← Research thread index (https://www.protimroy.com/pro-log/pro-log/function-space-programming-thread/) · Next chapter: Shared functions → (https://www.protimroy.com/pro-log/pro-log/function-space-programming-shared-functions/)
+#   Function Space Programming 
+
+An exact XOR construction, a fixed-feature MNIST baseline, and a controlled experiment for LLM-proposed behavior edits.
+
+Contents
+
+ ← Research thread index (https://www.protimroy.com/pro-log/pro-log/function-space-programming-thread/) · Next chapter: Shared functions → (https://www.protimroy.com/pro-log/pro-log/function-space-programming-shared-functions/)
 
  Protim Roy · November 21, 2026
 
@@ -3433,6 +3497,8 @@ f(x1, x2) = ReLU(x1 - x2) + ReLU(x2 - x1) = |x1 - x2|
 
  The public snapshot contains the XOR and MNIST scripts, dependency lock, baseline metrics, R01 proposal batch, evaluator, and per-task results. The replay command evaluates the stored proposals. The R02 release records the executed comparison, including the labeled samples, frozen proposal batch, seed and checkpoint parameters. The original protocol documents the proposed setup and the R02 run notes record deviations. Reproduction guide, literature review and protocol (https://github.com/protimroy/pro-log/tree/500c12999a40d4486df578d41d5671925c9fbbda/evidence/function-space-programming) · R01 proposals and raw results (https://github.com/protimroy/pro-log/tree/500c12999a40d4486df578d41d5671925c9fbbda/evidence/function-space-programming/runs/r01-xor-pilot)
 
+ Protim Roy (https://www.protimroy.com/) © 2026 · Built with Goku (https://github.com/sea-grass/goku)
+
 
 ---
 
@@ -3441,11 +3507,15 @@ f(x1, x2) = ReLU(x1 - x2) + ReLU(x2 - x1) = |x1 - x2|
 Canonical URL: https://www.protimroy.com/pro-log/mechanisms-of-neural-computation/
 Author/site attribution: Protim Roy
 
-A research program on learned algorithms, neural representations, causal equivalence, and function construction.
-
 Rendered public text (figures and interactive behavior may be omitted):
 
-Research program · November 23, 2026
+#   Mechanisms of Neural Computation 
+
+A research program on learned algorithms, neural representations, causal equivalence, and function construction.
+
+Contents
+
+ Research program · November 23, 2026
 
  Archived research direction · November 24, 2026. This program is inactive; the original research questions and evidence are preserved. Research archive (https://www.protimroy.com/pro-log/pro-log/archive/).
 
@@ -3511,3 +3581,5 @@ Research program · November 23, 2026
  ALOPEX (https://www.protimroy.com/pro-log/pro-log/alopex-thread/) — earlier research into correlative learning and activation-space credit assignment.
 
  Pro-Log index (https://www.protimroy.com/pro-log/pro-log/)
+
+ Protim Roy (https://www.protimroy.com/) © 2026 · Built with Goku (https://github.com/sea-grass/goku)

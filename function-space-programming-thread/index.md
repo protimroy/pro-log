@@ -3,11 +3,15 @@
 Canonical URL: https://www.protimroy.com/pro-log/function-space-programming-thread/
 Author/site attribution: Protim Roy
 
-A linked research sequence from exact neural constructions to language-model function compilation.
-
 Rendered public text (figures and interactive behavior may be omitted):
 
-Research thread · Updated December 2, 2026
+#   Function Space Programming — Research Thread 
+
+A linked research sequence from exact neural constructions to language-model function compilation.
+
+Contents
+
+ Research thread · Updated December 2, 2026
 
  Reopened research thread · December 2, 2026. The earlier training-replacement investigation and negative results remain preserved; the current phase investigates learned circuit synthesis and verification.
 
@@ -54,3 +58,5 @@ Research thread · Updated December 2, 2026
  The research code (https://github.com/protimroy/function_space_programming) is the primary executable record. R12 and R13 measurements were supplied from a local workstation run; this editorial update did not independently rerun them. The reported CPU timings are not electrical-energy measurements.
 
  Latest: Part VI — Discovering and Verifying Neural Computation (https://www.protimroy.com/pro-log/pro-log/function-space-programming-learned-replacement/).
+
+ Protim Roy (https://www.protimroy.com/) © 2026 · Built with Goku (https://github.com/sea-grass/goku)

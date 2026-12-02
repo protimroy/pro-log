@@ -3,9 +3,13 @@
 Canonical URL: https://www.protimroy.com/pro-log/alopex-partial-negative-result/
 Author/site attribution: Protim Roy
 
+Rendered public text (figures and interactive behavior may be omitted):
+
+#   ALOPEX: A Partial Negative Result 
+
 From correlative neural learning to an unresolved small-language-model scale test.
 
-Rendered public text (figures and interactive behavior may be omitted):
+Contents
 
 ###### Constrain the claim before scaling again
 
@@ -2292,3 +2296,5 @@ Huatong Song et al. · arXiv:2608.16798
 ClawGym II decouples opaque harness execution from policy optimization and studies black-box reinforcement learning through complex agent harnesses.
 
 Primary record ↗ (https://arxiv.org/abs/2608.16798)primary-source-checkedcited in article
+
+ Protim Roy (https://www.protimroy.com/) © 2026 · Built with Goku (https://github.com/sea-grass/goku)
