@@ -8,6 +8,52 @@ options_toc: true
 template: article.html
 ---
 
+<style>
+  .article-content .content .fsp-table-scroll {
+    max-width: 100%;
+    overflow-x: auto;
+    margin: 1.25rem 0 1.5rem;
+  }
+  .article-content .content .fsp-table-scroll:focus-visible {
+    outline: 2px solid var(--article-link);
+    outline-offset: 2px;
+  }
+  .article-content .content table.fsp-data-table {
+    display: table;
+    width: 100%;
+    max-width: none;
+    border-collapse: collapse;
+    margin: 0;
+    color: var(--article-fg);
+    background: transparent;
+    font-size: .94rem;
+    line-height: 1.45;
+  }
+  .article-content .content .fsp-data-table th,
+  .article-content .content .fsp-data-table td {
+    border: 0;
+    border-bottom: 1px solid var(--article-line);
+    padding: .55rem .65rem;
+    vertical-align: top;
+    color: var(--article-fg);
+    text-align: left;
+  }
+  .article-content .content .fsp-data-table th {
+    font-weight: 600;
+    background: var(--article-panel);
+    border-bottom: 2px solid var(--article-line);
+  }
+  .article-content .content .fsp-data-table .fsp-number {
+    text-align: right;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  @media (max-width: 600px) {
+    .article-content .content .fsp-data-table th,
+    .article-content .content .fsp-data-table td { padding: .45rem .5rem; }
+  }
+</style>
+
 <div class="research-thread-nav"><a href="/pro-log/function-space-programming-thread/">Function Space Programming</a> · Part VI <span class="research-thread-meta">Research report · December 2, 2026 · Exploratory results</span><a href="/pro-log/function-space-programming-conclusion/">Previous: A partial negative result</a></div>
 
 Can an LLM identify a computational mechanism that a neural network would otherwise acquire through backpropagation, express it as an executable function, and replace the learned computation?
@@ -22,15 +68,20 @@ In B-181, a frozen MNIST MLP was modified one neuron at a time. The three-seed P
 
 Phase II constrained proposals to a two-operation residual grammar, comparing correct, shuffled and absent neuron diagnostics. All 288 proposals were structurally valid. On a second development partition (not a fresh confirmatory test), the mean cross-entropy was:
 
-| Method | Mean cross-entropy |
-| --- | ---: |
-| Baseline | 0.113934 |
-| Correct diagnostics | 0.113522 |
-| Shuffled diagnostics | 0.117934 |
-| Blind editor | 0.113823 |
-| Random functions | 0.113239 |
-| Gradient-ranked | 0.112854 |
-| Exhaustive pair search | 0.114052 |
+<div class="fsp-table-scroll" role="region" aria-label="Method, Mean cross-entropy" tabindex="0">
+<table class="fsp-data-table">
+<thead><tr><th scope="col">Method</th><th scope="col" class="fsp-number">Mean cross-entropy</th></tr></thead>
+<tbody>
+<tr><td>Baseline</td><td class="fsp-number">0.113934</td></tr>
+<tr><td>Correct diagnostics</td><td class="fsp-number">0.113522</td></tr>
+<tr><td>Shuffled diagnostics</td><td class="fsp-number">0.117934</td></tr>
+<tr><td>Blind editor</td><td class="fsp-number">0.113823</td></tr>
+<tr><td>Random functions</td><td class="fsp-number">0.113239</td></tr>
+<tr><td>Gradient-ranked</td><td class="fsp-number">0.112854</td></tr>
+<tr><td>Exhaustive pair search</td><td class="fsp-number">0.114052</td></tr>
+</tbody>
+</table>
+</div>
 
 Correct diagnostics beat shuffled diagnostics on three of three seeds, blind proposals on two of three, and gradient ranking on none. The data suggest that diagnostics may matter, but do not establish a specific advantage for LLM editing.
 
@@ -40,14 +91,19 @@ Correct diagnostics beat shuffled diagnostics on three of three seeds, blind pro
 
 CF01 hid a sparse four-term generating expression in a trained two-branch network. Candidate synthesis was blinded to the generating expression, but the architecture and finite dictionary were supplied. Four tasks, three information conditions and four proposals per condition yielded 48 valid LLM proposals; none recovered the exact support.
 
-| Method | Mean extrapolation MSE (CF01) |
-| --- | ---: |
-| Continued AdamW | 4.112838 |
-| Random search | 15.322676 |
-| LLM, input-output only | 7.213961 |
-| LLM, correct traces | 18.994479 |
-| Circuit-informed symbolic | 0.798356 |
-| Exhaustive symbolic | 1.96e-12 |
+<div class="fsp-table-scroll" role="region" aria-label="Method, Mean extrapolation MSE (CF01)" tabindex="0">
+<table class="fsp-data-table">
+<thead><tr><th scope="col">Method</th><th scope="col" class="fsp-number">Mean extrapolation MSE (CF01)</th></tr></thead>
+<tbody>
+<tr><td>Continued AdamW</td><td class="fsp-number">4.112838</td></tr>
+<tr><td>Random search</td><td class="fsp-number">15.322676</td></tr>
+<tr><td>LLM, input-output only</td><td class="fsp-number">7.213961</td></tr>
+<tr><td>LLM, correct traces</td><td class="fsp-number">18.994479</td></tr>
+<tr><td>Circuit-informed symbolic</td><td class="fsp-number">0.798356</td></tr>
+<tr><td>Exhaustive symbolic</td><td class="fsp-number">1.96e-12</td></tr>
+</tbody>
+</table>
+</div>
 
 The exhaustive solver recovered all four structures from 2,025 possibilities. The trace-informed symbolic solver recovered two. Raw activation traces were not an effective interface for the local editor.
 
@@ -68,29 +124,39 @@ The scalar c is fitted by least squares to 64 labeled examples after subtracting
 
 Random, beam, evolutionary, local and frontier search each receive 32 attempted candidate slots per task and information condition. Invalid and duplicate proposals consume slots. The recorded frontier editor is gpt-6.2-astra; the local editor is qwen3.5:9b. There are four tasks, not four independent replications of each task.
 
-| Method | Mean in-domain MSE | Mean extrapolation MSE |
-| --- | ---: | ---: |
-| Original network | 0.003263 | 10.128372 |
-| Continued AdamW (A only) | 0.000996 | 9.994427 |
-| Oracle structure | 0.000292 | 0.081215 |
-| Random search | 0.573594 | 14.279797 |
-| Beam, correct traces | 0.588003 | 11.778783 |
-| Evolution, correct traces | 0.609366 | 15.316551 |
-| Local LLM, correct traces | 1.018150 | 16.151705 |
-| Frontier LLM, IO only | 0.002146 | 469.492647 |
-| Frontier LLM, correct traces | 0.004674 | 444.131242 |
-| Frontier LLM, shuffled traces | 0.002544 | 401.655553 |
+<div class="fsp-table-scroll" role="region" aria-label="Method, Mean in-domain MSE, Mean extrapolation MSE" tabindex="0">
+<table class="fsp-data-table">
+<thead><tr><th scope="col">Method</th><th scope="col" class="fsp-number">Mean in-domain MSE</th><th scope="col" class="fsp-number">Mean extrapolation MSE</th></tr></thead>
+<tbody>
+<tr><td>Original network</td><td class="fsp-number">0.003263</td><td class="fsp-number">10.128372</td></tr>
+<tr><td>Continued AdamW (A only)</td><td class="fsp-number">0.000996</td><td class="fsp-number">9.994427</td></tr>
+<tr><td>Oracle structure</td><td class="fsp-number">0.000292</td><td class="fsp-number">0.081215</td></tr>
+<tr><td>Random search</td><td class="fsp-number">0.573594</td><td class="fsp-number">14.279797</td></tr>
+<tr><td>Beam, correct traces</td><td class="fsp-number">0.588003</td><td class="fsp-number">11.778783</td></tr>
+<tr><td>Evolution, correct traces</td><td class="fsp-number">0.609366</td><td class="fsp-number">15.316551</td></tr>
+<tr><td>Local LLM, correct traces</td><td class="fsp-number">1.018150</td><td class="fsp-number">16.151705</td></tr>
+<tr><td>Frontier LLM, IO only</td><td class="fsp-number">0.002146</td><td class="fsp-number">469.492647</td></tr>
+<tr><td>Frontier LLM, correct traces</td><td class="fsp-number">0.004674</td><td class="fsp-number">444.131242</td></tr>
+<tr><td>Frontier LLM, shuffled traces</td><td class="fsp-number">0.002544</td><td class="fsp-number">401.655553</td></tr>
+</tbody>
+</table>
+</div>
 
 The frontier editor produced 205 valid slots out of 384; the local model produced 68. Frontier IO search achieved about 267-fold lower mean in-domain error than random search, but its aggregate extrapolation error was substantially worse than continued AdamW. Candidate budgets are not compute budgets: frontier contexts took roughly 69–223 seconds while the initial conventional searches took less than 0.1 seconds.
 
 ### Case-by-case evidence
 
-| Task | Continued AdamW OOD | Frontier IO OOD | Frontier traces OOD |
-| --- | ---: | ---: | ---: |
-| 00 | 2.704667 | 1.369657 | 1.747737 |
-| 01 | 0.756595 | 0.017207 | 0.017207 |
-| 02 | 8.093552 | 0.866439 | 0.092155 |
-| 03 | 28.422893 | 1875.717283 | 1774.667870 |
+<div class="fsp-table-scroll" role="region" aria-label="Task, Continued AdamW OOD, Frontier IO OOD, Frontier traces OOD" tabindex="0">
+<table class="fsp-data-table">
+<thead><tr><th scope="col">Task</th><th scope="col" class="fsp-number">Continued AdamW OOD</th><th scope="col" class="fsp-number">Frontier IO OOD</th><th scope="col" class="fsp-number">Frontier traces OOD</th></tr></thead>
+<tbody>
+<tr><td>00</td><td class="fsp-number">2.704667</td><td class="fsp-number">1.369657</td><td class="fsp-number">1.747737</td></tr>
+<tr><td>01</td><td class="fsp-number">0.756595</td><td class="fsp-number">0.017207</td><td class="fsp-number">0.017207</td></tr>
+<tr><td>02</td><td class="fsp-number">8.093552</td><td class="fsp-number">0.866439</td><td class="fsp-number">0.092155</td></tr>
+<tr><td>03</td><td class="fsp-number">28.422893</td><td class="fsp-number">1875.717283</td><td class="fsp-number">1774.667870</td></tr>
+</tbody>
+</table>
+</div>
 
 Case 01 recovered the expression <code>abs(y + z*cos(x))</code>, algebraically equivalent to the hidden program. All three frontier conditions recovered it. Its circuit-only extrapolation MSE was 1.24e-6; full-network error equaled the oracle-structure reference (0.017207). The remaining error includes the frozen branch and coefficient fitting.
 
@@ -102,15 +168,20 @@ Case 03 illustrates the opposite outcome. The true odd component is proportional
 
 CF04 revisits the same candidate banks retrospectively. It compares development-only selection, complexity-penalized selection, property screening and screening with abstention. Screening uses normalized development error, sampled output amplitude and Jacobian norms, and a conservative interval estimate over the wider cube. It does not query hidden test labels. The numerical interval implementation is not a formally certified outward-rounded enclosure; sampled derivatives are not global guarantees.
 
-| Method | Mean extrapolation MSE | Replacements |
-| --- | ---: | ---: |
-| Original network | 10.128372 | — |
-| Continued AdamW | 9.994427 | — |
-| Frontier IO, unverified | 469.492647 | 4/4 |
-| Frontier IO, screening + abstention | 11.730505 | 2/4 |
-| Frontier traces, unverified | 444.131242 | 4/4 |
-| Frontier traces, screening + abstention | 9.886075 | 1/4 |
-| Frontier shuffled, screening + abstention | 9.886075 | 1/4 |
+<div class="fsp-table-scroll" role="region" aria-label="Method, Mean extrapolation MSE, Replacements" tabindex="0">
+<table class="fsp-data-table">
+<thead><tr><th scope="col">Method</th><th scope="col" class="fsp-number">Mean extrapolation MSE</th><th scope="col" class="fsp-number">Replacements</th></tr></thead>
+<tbody>
+<tr><td>Original network</td><td class="fsp-number">10.128372</td><td class="fsp-number">—</td></tr>
+<tr><td>Continued AdamW</td><td class="fsp-number">9.994427</td><td class="fsp-number">—</td></tr>
+<tr><td>Frontier IO, unverified</td><td class="fsp-number">469.492647</td><td class="fsp-number">4/4</td></tr>
+<tr><td>Frontier IO, screening + abstention</td><td class="fsp-number">11.730505</td><td class="fsp-number">2/4</td></tr>
+<tr><td>Frontier traces, unverified</td><td class="fsp-number">444.131242</td><td class="fsp-number">4/4</td></tr>
+<tr><td>Frontier traces, screening + abstention</td><td class="fsp-number">9.886075</td><td class="fsp-number">1/4</td></tr>
+<tr><td>Frontier shuffled, screening + abstention</td><td class="fsp-number">9.886075</td><td class="fsp-number">1/4</td></tr>
+</tbody>
+</table>
+</div>
 
 The screen abstained on the catastrophic task in every frontier condition. But it also rejected the useful Case 00 candidates and the correct Case 02 mechanism. IO screening accepted an incorrect bounded replacement in Case 02 (OOD MSE 16.843695 versus 9.465975 for the original model). Screening without abstention retained catastrophic candidates when none passed.
 
@@ -126,13 +197,18 @@ Thus there are two equivalent mechanisms among the four tasks, including one ide
 
 We swept 32, 128, 512 and 1,024 attempted slots with one search seed per task. At 1,024 slots:
 
-| Method | In-domain MSE | Extrapolation MSE |
-| --- | ---: | ---: |
-| Random | 0.337400 | 11.875 (rounded) |
-| Beam, traces | 0.496640 | 15.933 (rounded) |
-| Evolution, traces | 0.137087 | 9.613202 |
-| Genetic programming, traces | 0.111289 | 15.476368 |
-| Frontier IO, 32 slots | 0.002146 | 469.492647 |
+<div class="fsp-table-scroll" role="region" aria-label="Method, In-domain MSE, Extrapolation MSE" tabindex="0">
+<table class="fsp-data-table">
+<thead><tr><th scope="col">Method</th><th scope="col" class="fsp-number">In-domain MSE</th><th scope="col" class="fsp-number">Extrapolation MSE</th></tr></thead>
+<tbody>
+<tr><td>Random</td><td class="fsp-number">0.337400</td><td class="fsp-number">11.875 (rounded)</td></tr>
+<tr><td>Beam, traces</td><td class="fsp-number">0.496640</td><td class="fsp-number">15.933 (rounded)</td></tr>
+<tr><td>Evolution, traces</td><td class="fsp-number">0.137087</td><td class="fsp-number">9.613202</td></tr>
+<tr><td>Genetic programming, traces</td><td class="fsp-number">0.111289</td><td class="fsp-number">15.476368</td></tr>
+<tr><td>Frontier IO, 32 slots</td><td class="fsp-number">0.002146</td><td class="fsp-number">469.492647</td></tr>
+</tbody>
+</table>
+</div>
 
 The best observed conventional in-domain result is about 51.8 times worse than frontier IO despite 32 times more attempted slots. Conversely, the best observed conventional extrapolation result beats screened frontier synthesis. These are post hoc comparisons across budgets, not independently selected performance claims. The controls are limited implementations, not a comprehensive survey of symbolic regression; equal slots do not establish equal compute.
 
