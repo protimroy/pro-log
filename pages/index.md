@@ -30,6 +30,20 @@ template: page.html
   <tbody>
     <tr class="postcontainer research-series-head">
       <td>
+        <span class="post_title"><a href="/pro-log/function-space-programming-thread/">Function Space Programming</a></span>
+        <span class="post_text">Function synthesis, learned neural computation, and mechanism verification</span>
+        <time class="post_date" datetime="2026-12-02">Updated December 2, 2026</time>
+      </td>
+    </tr>
+    <tr class="postcontainer research-series-chapter">
+      <td>
+        <span class="post_title"><a href="/pro-log/function-space-programming-learned-replacement/">Beyond Weight Editing: Discovering and Verifying Neural Computation</a></span>
+        <span class="post_text">CF01–CF04: compositional circuit recovery, extrapolation failures, and verification</span>
+        <time class="post_date" datetime="2026-12-02">December 2, 2026</time>
+      </td>
+    </tr>
+    <tr class="postcontainer research-series-head">
+      <td>
         <span class="research-series-label">Research series</span>
         <span class="post_title"><a href="/pro-log/alopex-thread/">ALOPEX</a></span>
         <span class="post_text">Correlative learning, activation-space credit, and scaling limitations</span>
