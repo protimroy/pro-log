@@ -3,15 +3,11 @@
 Canonical URL: https://www.protimroy.com/pro-log/
 Author/site attribution: Protim Roy
 
-Research notes and experimental reports on neural computation and machine learning.
+Research notes on neural computation, mechanistic interpretability, and machine learning.
 
 Rendered public text (figures and interactive behavior may be omitted):
 
-#   Pro-Log 
-
-Research notes on neural computation, mechanistic interpretability, and machine learning.
-
-  |  Function Space Programming (https://www.protimroy.com/pro-log/function-space-programming-thread/) Function synthesis, learned neural computation, and mechanism verification Updated December 2, 2026  
+|  Function Space Programming (https://www.protimroy.com/pro-log/function-space-programming-thread/) Function synthesis, learned neural computation, and mechanism verification Updated December 2, 2026  
 
   |  Beyond Weight Editing: Discovering and Verifying Neural Computation (https://www.protimroy.com/pro-log/function-space-programming-learned-replacement/) CF01–CF04: compositional circuit recovery, extrapolation failures, and verification December 2, 2026  
 

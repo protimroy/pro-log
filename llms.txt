@@ -3,11 +3,11 @@
 > Research notes and experimental reports on neural computation and machine learning.
 
 ## Public pages
-- [Pro-Log](https://www.protimroy.com/pro-log/index.md): Research notes and experimental reports on neural computation and machine learning. (canonical: https://www.protimroy.com/pro-log/)
+- [Pro-Log](https://www.protimroy.com/pro-log/index.md): Research notes on neural computation, mechanistic interpretability, and machine learning. (canonical: https://www.protimroy.com/pro-log/)
 - [Activation-Space ALOPEX](https://www.protimroy.com/pro-log/activation-space-alopex/index.md): What happens when correlative learning measures consequences inside a neural network? (canonical: https://www.protimroy.com/pro-log/activation-space-alopex/)
 - [ALOPEX: A Partial Negative Result](https://www.protimroy.com/pro-log/alopex-partial-negative-result/index.md): From correlative neural learning to an unresolved small-language-model scale test. (canonical: https://www.protimroy.com/pro-log/alopex-partial-negative-result/)
 - [ALOPEX — Research Thread](https://www.protimroy.com/pro-log/alopex-thread/index.md): A linked research sequence on correlative optimization, activation-space credit, and measured limitations. (canonical: https://www.protimroy.com/pro-log/alopex-thread/)
-- [Research Archive](https://www.protimroy.com/pro-log/archive/index.md): Public page (canonical: https://www.protimroy.com/pro-log/archive/)
+- [Research Archive](https://www.protimroy.com/pro-log/archive/index.md): Inactive and concluded Pro-Log research programs, preserved with their original evidence. (canonical: https://www.protimroy.com/pro-log/archive/)
 - [Function Space Programming: A Partial Negative Result](https://www.protimroy.com/pro-log/function-space-programming-conclusion/index.md): What explicit neural function construction achieved, where stronger controls prevailed, and why the training-replacement investigation is concluding. (canonical: https://www.protimroy.com/pro-log/function-space-programming-conclusion/)
 - [Frozen Functions Before Backpropagation](https://www.protimroy.com/pro-log/function-space-programming-frozen-functions/index.md): R19–R28: frozen function programs, spatial placement, and controlled AdamW initialization studies. (canonical: https://www.protimroy.com/pro-log/function-space-programming-frozen-functions/)
 - [CF04d held-out extrapolation MSE](https://www.protimroy.com/pro-log/function-space-programming-learned-replacement/index.md): An exploratory study of LLM-guided circuit synthesis, compositional search, and the limits of mathematical verification. (canonical: https://www.protimroy.com/pro-log/function-space-programming-learned-replacement/)

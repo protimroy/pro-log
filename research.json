@@ -16,7 +16,7 @@
       "title": "Pro-Log",
       "url": "https://www.protimroy.com/pro-log/",
       "markdown": "https://www.protimroy.com/pro-log/index.md",
-      "description": "Research notes and experimental reports on neural computation and machine learning.",
+      "description": "Research notes on neural computation, mechanistic interpretability, and machine learning.",
       "published": null,
       "updated": null,
       "type": "CollectionPage"
@@ -52,7 +52,7 @@
       "title": "Research Archive",
       "url": "https://www.protimroy.com/pro-log/archive/",
       "markdown": "https://www.protimroy.com/pro-log/archive/index.md",
-      "description": "",
+      "description": "Inactive and concluded Pro-Log research programs, preserved with their original evidence.",
       "published": null,
       "updated": null,
       "type": "CollectionPage"

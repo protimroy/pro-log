@@ -3,7 +3,7 @@
 
 document.querySelectorAll('.family-evidence').forEach(function(root) {
   var contents = document.querySelector('.article-toc .table-of-contents');
-  if (contents) {
+  if (contents && !contents.closest('details.article-toc')) {
     var list = contents.querySelector('ul');
     var label = contents.querySelector('.menu-label');
     if (list && label) {
