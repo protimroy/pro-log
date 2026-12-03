@@ -15,9 +15,7 @@ Research notes on neural computation, mechanistic interpretability, and machine 
 
 [Research series](https://www.protimroy.com/pro-log/nano-looped-transformer/) — Architecture, controlled experiments and mechanistic research on recurrent computation.
 
-- [I · Building a Looped Transformer from Scratch](https://www.protimroy.com/pro-log/nano-looped-transformer/) — Architecture, interactive laboratories, PyTorch implementation and numerical verification.
-- [II · Does Recurrent Depth Improve Language Models?](https://www.protimroy.com/pro-log/nano-looped-transformer/experiments/) — R00–R03-B1: measured language-model comparisons, depth scaling, lookup and composition.
-- [III · Inside the Loop: Credit Assignment and Computational Dynamics](https://www.protimroy.com/pro-log/nano-looped-transformer/mechanisms/) — R02-D and R03-C–C3: shared gradients, intermediate supervision, causal state transfer and negative results.
+- [Experiments and Findings](https://www.protimroy.com/pro-log/nano-looped-transformer/experiments/) — Complete R00–R03-C3 experimental record, interactive tutorials, measured results and mechanistic analysis.
 
   |  Function Space Programming (https://www.protimroy.com/pro-log/function-space-programming-thread/) Function synthesis, learned neural computation, and mechanism verification Updated December 2, 2026  
 

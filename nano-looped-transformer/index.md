@@ -4,9 +4,9 @@ Canonical URL: https://www.protimroy.com/pro-log/nano-looped-transformer/
 
 Part I · Updated December 3, 2026
 
-[Building a Looped Transformer from Scratch](https://www.protimroy.com/pro-log/nano-looped-transformer/) · [Does Recurrent Depth Improve Language Models?](https://www.protimroy.com/pro-log/nano-looped-transformer/experiments/) · [Inside the Loop: Credit Assignment and Computational Dynamics](https://www.protimroy.com/pro-log/nano-looped-transformer/mechanisms/)
+[Experiments and Findings](https://www.protimroy.com/pro-log/nano-looped-transformer/experiments/) — one continuous research thread covering every experiment.
 
-Executable companion: [nano.py](https://www.protimroy.com/pro-log/nano-looped-transformer/nano.py). The interactive labs and diagrams are available in the HTML page. The canonical experimental results and immutable source references are reported below and in Parts II–III.
+Executable companion: [nano.py](https://www.protimroy.com/pro-log/nano-looped-transformer/nano.py). The interactive labs and diagrams are available in the HTML page. The canonical experimental results and immutable source references are reported below and in the experimental research thread.
 
 A visual, code-first guide to recurrent depth on a consumer GPU.
 
@@ -720,26 +720,9 @@ Formal lesson: D(H)=D(H′) does not imply D(Fp²(H))=D(Fp²(H′)). A correct r
 
 **Run provenance.** Immutable artifacts (repository access may be required): [R02-D](https://github.com/protimroy/nano-looped-transformers/tree/e0d5df30a182b114ef99851d924ff59f27ff1c3a/results/R02-dynamics-01) · [R03-A](https://github.com/protimroy/nano-looped-transformers/tree/a20df8e1eafcc831532176db14cad54f016be2d7/results/R03-lookup-01) · [R03-A1](https://github.com/protimroy/nano-looped-transformers/tree/b0169b41e8b6e36452cd80e6e76b40e09deb886a/results/R03-lookup-diagnostic-01) · [R03-A2](https://github.com/protimroy/nano-looped-transformers/tree/cee8e9e6c24570c6e0de725edb305df5efa324cb/results/R03-structured-replication-01) · [R03-B](https://github.com/protimroy/nano-looped-transformers/tree/32ad28d08d17e8c28fdc27400f51bde49f0606ab/results/R03-composition-01) · [R03-B1](https://github.com/protimroy/nano-looped-transformers/tree/fa2ebe1e3fc3a7cd0163a7a1f8d6f5ee84ec41ab/results/R03-external-composition-01) · [R03-C](https://github.com/protimroy/nano-looped-transformers/tree/2669502eebc4c93f7684b22735722fce86e14d73/results/R03-midpoint-01) · [R03-C1](https://github.com/protimroy/nano-looped-transformers/tree/88b22f9eef8efc50a2d49c5e9669f407ae3fd99b/results/R03-midpoint-interchange-01) · [R03-C2](https://github.com/protimroy/nano-looped-transformers/tree/af0f6303c30779c703ee2f72cc38cb951606a4b2/results/R03-cross-graph-01) · [R03-C3](https://github.com/protimroy/nano-looped-transformers/tree/c47c5035031a24d84045eaa33e243b3c0a5f784d/results/R03-donor-terminal-01). RTX 3080, BF16 training, FP32 evaluation. No independent held-out test result is reported.
 
-## 10. The three-part learning path
+## 10. Experimental research thread
 
-
-
-### Part I · Build
-
-Understand the equations, run the self-test, train the byte model and produce real loss/VRAM/throughput curves.
-
-
-
-### Part II · Experiment
-
-Compare tied and untied models, investigate extrapolation and algorithmic tasks, then evaluate gating against fixed scaling and training controls.
-
-
-
-### Part III · Explain
-
-Visualize layer-wise state dynamics, perform causal interventions, distinguish stable solutions from premature convergence, investigate error recovery.
-
+[Experiments and Findings](https://www.protimroy.com/pro-log/nano-looped-transformer/experiments/) — the complete R00–R03-C3 experimental record with measured charts, interactive sandboxes, causal analyses and reproducibility tutorials.
 
 Study exercises: derive the parameter formula; explain why all prefix states remain causal; prove the sum-of-gradients identity; use the dynamics lab to find a stable scalar gate; compare matched compute and matched parameters; explain why a readable intermediate node may not be usable by the next step.
 
