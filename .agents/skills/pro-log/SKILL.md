@@ -128,3 +128,20 @@ Design scientific figures as information graphics, not generic generated illustr
 - Inspect desktop and mobile in both color schemes, checking clipped labels, overlap, baseline, contrast, chart-to-caption relationships, keyboard interaction, reduced-motion fallbacks and provenance. Do not claim screenshot validation unless performed. Do not add gratuitous animations; motion must convey a process or changing state.
 - The FSP article's scoped `fsp-editorial` figures are a concrete responsive example: a labeled line chart, grouped magnitude comparison and a cost comparison. Reuse the design pattern, not the experiment data. Source all empirical values from the committed run and keep the publication in sync with gh-pages.
 
+
+
+## Reference library: explanatory research publishing
+
+Use these as complementary editorial references, not as templates to copy. Preserve Pro-Log's own Goku/Bulma shell, typography, palette and navigation.
+
+- **Exstill** — https://exstill.ai/co-processor — evidence-led technical arguments, replayable side-by-side execution, labeled measurement versus simulation/projection, and linked technical chapters. Use synchronized experiment replays only from actual recorded traces; label replay speed and projected quantities. Never present projected hardware performance or provider-reported tokens as measured training energy.
+- **David Ha / hardmaru** — https://blog.otoro.net/ ; https://worldmodels.github.io/ ; https://blog.otoro.net/2017/01/01/recurrent-neural-network-artist/ — executable models, small interactive experiments, approachable code and emergent behavior. Prefer a small browser-executable numerical model with real controls over a passive animation when experimentation improves understanding. Use vanilla JS/SVG/Canvas, D3, Observable Plot, or p5.js when justified; use a Web Worker for expensive computations when available and preserve static fallbacks.
+- **Christopher Olah** — https://colah.github.io/posts/2015-08-Understanding-LSTMs/ ; https://colah.github.io/posts/2015-08-Backprop/ — progressive visual explanations: introduce variables and operation glyphs, assemble a graph, evaluate it, then highlight relevant paths and interventions. Keep the same node/edge semantics across successive illustrations. Use a small, carefully chosen example before the general derivation.
+- **Research Debt** — https://distill.pub/2017/research-debt/ — invest in explanatory abstractions and synthesis of accumulated results, not merely more reports. Connect every experimental chapter to the research question, and distinguish established mechanisms, negative results, and unresolved questions.
+
+### Figure and demonstration commissioning
+
+For each substantial research chapter, select a useful combination of (1) a mechanism illustration, (2) an evidence figure, and (3) an interactive experiment or replay if warranted. Do not impose a quota. Storyboard the sequence before implementation, choose the simplest tool that conveys the computation, and make the reader's action change actual computed quantities. Use progressive disclosure for derivations and run details. Label conceptual examples, simulations, recorded replays and new live executions separately. Include provenance and the experimental denominator. Do not fabricate timing, energy, loss trajectories, intermediate activations or performance data to make a demo compelling. Review the actual rendered page on desktop/mobile and both color schemes before claiming visual completion.
+
+FSP candidate examples: an executable odd-projection/AST evaluator; paired observed versus extrapolated functions; an incumbent-relative gate explorer using stored paired losses; a replay of candidate-bank search using recorded timestamps; a circuit replacement animation showing frozen versus replaced computation. Where artifacts are unavailable, label a small deterministic illustrative example or omit the empirical visualization.
+
