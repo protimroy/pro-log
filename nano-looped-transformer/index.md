@@ -4,7 +4,9 @@ Canonical URL: https://www.protimroy.com/pro-log/nano-looped-transformer/
 
 Part I · Updated December 3, 2026
 
-Executable companion: [nano.py](https://www.protimroy.com/pro-log/nano-looped-transformer/nano.py). The interactive labs and diagrams are available in the HTML page. The starter is unexecuted here.
+[Building a Looped Transformer from Scratch](https://www.protimroy.com/pro-log/nano-looped-transformer/) · [Does Recurrent Depth Improve Language Models?](https://www.protimroy.com/pro-log/nano-looped-transformer/experiments/) · [Inside the Loop: Credit Assignment and Computational Dynamics](https://www.protimroy.com/pro-log/nano-looped-transformer/mechanisms/)
+
+Executable companion: [nano.py](https://www.protimroy.com/pro-log/nano-looped-transformer/nano.py). The interactive labs and diagrams are available in the HTML page. The canonical experimental results and immutable source references are reported below and in Parts II–III.
 
 A visual, code-first guide to recurrent depth on a consumer GPU.
 
