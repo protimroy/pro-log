@@ -2771,7 +2771,7 @@ Contents
 
 ---
 
-# CF04d held-out extrapolation MSE
+# Random versus disagreement-driven acquisition
 
 Canonical URL: https://www.protimroy.com/pro-log/function-space-programming-learned-replacement/
 Author/site attribution: Protim Roy
@@ -2961,7 +2961,17 @@ A_replacement(x,y,z) = c · h(x,y,z)
 
  Two evidence sources were kept separate: the true task target minus the frozen B branch, and the original learned A branch. The first supplies privileged task supervision; the second tests fidelity to learned computation.
 
-CF04c, four reused synthetic tasks. Ungated arms use only the ranking half of the indicated budget; the other half is reserved for the matched acceptance gate. Active acquisition reaches the IO random 32-observation result at eight total allocated observations, but the deployed gated outcomes are identical. See the linked raw data.
+CF04c · Evidence acquisition
+
+More informative probes, same deployment outcome
+
+Mean extrapolation MSE · four reused tasks · lower is better
+
+RandomDisagreement-drivenBoth, gated
+
+The active IO arm reached the random 32-observation ranking result at eight allocated observations. After gating, neither policy gained coverage.
+
+Only half the indicated budget is used for ranking; the other half is reserved for the acceptance gate. Both gated policies accept one of four tasks.Source: committed experiment results (https://github.com/protimroy/function_space_programming/blob/research/cf04c-active-verification/runs/cf04c-20261202T103105Z/cf04c-results.json)
 
  | Method | Mean OOD MSE | Coverage
 
@@ -3013,7 +3023,37 @@ CF04c, four reused synthetic tasks. Ungated arms use only the ranking half of th
 
  The frozen primary arm passed the progression criteria on twelve fresh hidden tasks: mean extrapolation MSE 1.628137 versus 12.065881 for the original network and 10.596513 for continued AdamW. Seven of twelve replacements were accepted, all seven improved upon the incumbent, and no harmful or catastrophic replacement was accepted. The aggregate improvement was 86.51% versus the original and 84.63% versus continued AdamW. The primary arm used 32 attempted frontier candidate slots and 64 additional task observations per case.
 
-CF04d, twelve fresh same-family tasks. The primary arm was frozen before evaluation; the active, gate-only and best conventional configurations are secondary comparisons. Bars use recorded mean held-out MSE. Equal attempted slots are not equal compute.
+CF04d · Prospective validation
+
+Selective function replacement cuts extrapolation error
+
+Mean held-out MSE · 12 fresh synthetic tasks · linear scale, zero baseline
+
+Learned and conventional baselines
+
+Original network12.066
+
+Continued AdamW10.597
+
+Conventional · best gated11.440
+
+Conventional · best ungated4.363
+
+Frontier synthesis · relative gate
+
+Random · primary1.628
+
+Gate only1.262
+
+Active probing1.173
+
+Reference
+
+Oracle structure0.242
+
+84.63% lower mean OOD error than continued AdamW in the preregistered primary arm. Seven of twelve replacements accepted.
+
+The primary comparison was frozen before evaluation. Other frontier and best conventional results are secondary. Candidate slots do not measure equal compute.Source: committed experiment results (https://github.com/protimroy/function_space_programming/blob/research/cf04d-relative-verification/runs/cf04d-20261202T105615Z/cf04d-results.json)
 
  | Method | ID MSE | OOD MSE | Accepted | Harmful
 
@@ -3058,6 +3098,68 @@ CF04d, twelve fresh same-family tasks. The primary arm was frozen before evaluat
  CF04 is closed. CF05 will investigate recursive compositional synthesis, comparing monolithic and decomposed discovery with matched candidate, observation and token budgets, measured costs, and an explicit gate-only control. Verification thresholds should remain frozen rather than be retuned on these outcomes.
 
  CF04d frozen protocol (https://github.com/protimroy/function_space_programming/tree/research/cf04d-relative-verification) · Raw results (https://github.com/protimroy/function_space_programming/blob/research/cf04d-relative-verification/runs/cf04d-20261202T105615Z/cf04d-results.json)
+
+## CF05a: Hierarchical refinement versus monolithic synthesis
+
+ Twelve fresh same-family tasks were evaluated using the CF04d incumbent-relative gate without changing its thresholds. All three arms shared eight initial frontier-generated candidates. Monolithic synthesis then proposed 24 unrestricted expressions; hierarchical synthesis proposed 24 replacements to addressed subtrees; the seeded random control applied the same structural scheduler with random subtree proposals. All received the same 48 independent task observations for the deployment gate.
+
+ Primary hypothesis: failed. The hierarchical arm did not achieve the frozen 10% OOD improvement over monolithic synthesis. Coverage, catastrophic acceptance and in-domain noninferiority criteria passed. All three arms had mean verified OOD MSE 2.390142, ID MSE 0.001364, five accepted replacements and no harmful accepts. Continued AdamW achieved OOD MSE 5.334621; the original network achieved 5.785765. The best observed conventional verified bank (GP, 1024 attempted slots, seed 0) achieved 3.041555 with three accepted replacements. This repeats the selective replacement result on fresh tasks, but not the hierarchical advantage.
+
+ | Arm | Ungated OOD | Gated OOD | Accepted | Valid slots | Logical calls | Reported tokens | API seconds
+
+ | Monolithic | 2.159840 | 2.390142 | 5/12 | 231/384 | 48 | 162747 | 1910.85
+
+ | Hierarchical | 3.132657 | 2.390142 | 5/12 | 288/384 | 48 | 155836 | 1613.10
+
+ | LLM-seeded random subtree | 3.195549 | 2.390142 | 5/12 | 297/384 | 12 | 36324 | 483.95
+
+CF05a · Generation expenditure
+
+Same verified result, much less inference
+
+Provider-reported input and output tokens · 12 cases · linear scale, zero baseline
+
+Monolithic162,747
+
+Hierarchical155,836
+
+LLM-seeded random subtree36,324
+
+77.68% fewer tokens for the seeded random arm. All three arms achieve the same verified OOD MSE (2.390142) and coverage (5/12).
+
+The common initial call is charged to each logical arm. Provider-reported tokens are not measurements of total training compute, cost or energy.Source: committed experiment results (https://github.com/protimroy/function_space_programming/blob/research/cf05-hierarchical-synthesis/runs/cf05a-20261202T120247Z/cf05-results.json)
+
+CF05a / EXECUTABLE MECHANISMS
+
+One function, many possible explanations.
+
+Inspect the actual hidden target and the monolithic editor's selected expression. Sweep one input while holding the other two fixed.
+
+Hidden targetSynthesized candidate
+
+Slice MSE · |swept input| ≤ 10.0003769
+
+Slice MSE · |swept input| > 10.01159
+
+Raw target: (((cos(x) × z))² × (y × x))
+
+Raw candidate: ((y × (z)²) × (sin((x + x)) × cos((sin(x) × 1))))
+
+Scaled odd projection: 9.165081 / 4.676912 (target / candidate); h(x,y,z) = [p(x,y,z) − p(x,−y,z)] / 2.
+
+Case 04 · Gate rejected
+
+The candidate substitutes a different polynomial–trigonometric interaction for the true x–z dependence. It improves the recorded mean OOD error but fails the independent relative gate. A gate rejection is not proof of an incorrect function.
+
+Recorded full-network held-out OOD MSE: incumbent 10.911369; candidate 6.976758; oracle structure 0.372025.
+
+Live numerical evaluation of recorded expressions, not a replay of the original test set. The chart compares scaled odd components of branch A only. Slice MSE averages 201 points in the central interval and 200 outside it; the two fixed inputs stay in the training cube. Full-network MSE includes frozen branch B and is read from the committed report. No model inference is performed.Source: CF05a results (https://github.com/protimroy/function_space_programming/blob/research/cf05-hierarchical-synthesis/runs/cf05a-20261202T120247Z/cf05-results.json) · Candidate banks (https://github.com/protimroy/function_space_programming/tree/research/cf05-hierarchical-synthesis/runs/cf05a-20261202T120247Z)
+
+ The hierarchical arm generated more valid proposals than the monolithic arm, yet its ungated OOD error was 45.04% higher. The LLM-seeded random subtree control matched verified performance with 75% fewer logical calls and approximately 77.68% fewer reported tokens. All five accepted computations were represented in the shared initial eight-proposal bank; the hierarchical variants in cases 00 and 02 are algebraically equivalent after accounting for the odd projection and scalar fit. Cases 00, 02 and 08 matched oracle-structure error to numerical precision. The other seven tasks fell back to the incumbent. A seed-only gate replay was not run, so the initial bank alone cannot yet be claimed to achieve identical selective deployment.
+
+ The lesson is that constrained global-score subtree refinement is not independently verified recursive synthesis. The next diagnostic should distinguish candidate-bank quality, ranking and acceptance using existing artifacts before purchasing more inference. A future CF05b should test identifiable local computational evidence with equal evidence access for flat and decomposed editors, plus deterministic composition controls, on fresh tasks. No further threshold tuning is justified by this result.
+
+ CF05a frozen protocol and raw results (https://github.com/protimroy/function_space_programming/tree/research/cf05-hierarchical-synthesis/runs/cf05a-20261202T120247Z)
 
 ## What the evidence establishes
 

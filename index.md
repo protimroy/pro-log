@@ -23,8 +23,6 @@ Research notes on neural computation, mechanistic interpretability, and machine 
 
   | 
 
-Nano-Looped Transformers (https://www.protimroy.com/pro-log/nano-looped-transformer/) — visual guide, interactive labs and literature review
-
 June 2025
 
   |  Basis (https://github.com/protimroy/basis) Laboratory version for building neural networks from scratch in low-level PyTorch  
