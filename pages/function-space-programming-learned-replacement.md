@@ -395,6 +395,8 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 })();
 </script>
 
+### Interactive computational graph: two squares, one product
+
 <style id="fsp-graph-css">
 .site-reference #content .content .fsp-graph{margin:2.5rem 0;padding:1rem 0;border-block:1px solid var(--article-line);text-align:left;font-style:normal;color:var(--article-fg)}
 .fsp-graph .gx-kicker{font-size:.72rem;font-weight:650;letter-spacing:.075em;color:var(--article-muted);margin-bottom:.3rem}
