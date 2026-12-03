@@ -395,6 +395,95 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 })();
 </script>
 
+<style id="fsp-graph-css">
+.site-reference #content .content .fsp-graph{margin:2.5rem 0;padding:1rem 0;border-block:1px solid var(--article-line);text-align:left;font-style:normal;color:var(--article-fg)}
+.fsp-graph .gx-kicker{font-size:.72rem;font-weight:650;letter-spacing:.075em;color:var(--article-muted);margin-bottom:.3rem}
+.fsp-graph .gx-title{font-size:clamp(1.1rem,2.3vw,1.5rem);font-weight:650;line-height:1.25;letter-spacing:-.025em;margin-bottom:.5rem}
+.fsp-graph .gx-dek,.fsp-graph .gx-small{color:var(--article-muted);font-size:.83rem;line-height:1.5}
+.fsp-graph .gx-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:1rem 0}
+.fsp-graph .gx-steps[hidden],.fsp-graph .gx-inputs[hidden]{display:none}
+.fsp-graph .gx-step{border:0;border-bottom:2px solid var(--article-line);background:transparent;color:var(--article-muted);font:inherit;font-size:.82rem;text-align:left;padding:.55rem .35rem;min-height:44px;cursor:pointer}
+.fsp-graph .gx-step[aria-pressed=true]{border-color:var(--site-data-positive);color:var(--article-fg);font-weight:650}
+.fsp-graph .gx-step b{display:block;font-size:.75rem;font-variant-numeric:tabular-nums}
+.fsp-graph .gx-stage{font-weight:650;font-size:.95rem;margin:.75rem 0 .3rem}
+.fsp-graph .gx-formula{font-size:clamp(.88rem,2vw,1.12rem);line-height:1.5;overflow-wrap:anywhere;font-family:inherit;color:var(--article-fg)}
+.fsp-graph .gx-graph svg{width:100%;max-width:40rem;height:auto;display:block;margin:.8rem auto;font-family:inherit}
+.fsp-graph .gx-edge{fill:none;stroke:var(--article-muted);stroke-width:.8;opacity:.7}
+.fsp-graph .gx-arrow{fill:none;stroke:var(--article-muted);stroke-width:.8}
+.fsp-graph .gx-node rect{fill:var(--article-panel);stroke:var(--article-line);stroke-width:.8}
+.fsp-graph .gx-node.active rect{stroke:var(--site-data-positive);stroke-width:1.4}
+.fsp-graph .gx-node.muted rect{stroke-dasharray:3 2}
+.fsp-graph .gx-node .gx-op{fill:var(--article-fg);font-size:11px;font-weight:600}
+.fsp-graph .gx-node.active .gx-op{fill:var(--site-data-positive)}
+.fsp-graph .gx-node .gx-num{fill:var(--article-muted);font-size:10px;font-variant-numeric:tabular-nums}
+.fsp-graph .gx-inputs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:1rem 0}
+.fsp-graph .gx-inputs label{display:block;font-size:.85rem;font-weight:550}
+.fsp-graph .gx-inputs output{float:right;font-variant-numeric:tabular-nums;color:var(--article-muted)}
+.fsp-graph .gx-inputs input{display:block;width:100%;accent-color:var(--site-data-positive);margin:.35rem 0}
+.fsp-graph .gx-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;border-top:1px solid var(--article-line);padding-top:.8rem;margin:1rem 0}
+.fsp-graph .gx-metrics span{display:block;font-size:.75rem;color:var(--article-muted);line-height:1.4}
+.fsp-graph .gx-metrics strong{display:block;font-size:1.05rem;font-variant-numeric:tabular-nums}
+.fsp-graph .gx-explain{font-size:.88rem;line-height:1.55;border-left:2px solid var(--site-data-positive);padding-left:.75rem}
+.fsp-graph figcaption{text-align:left;font-style:normal}
+@media(max-width:600px){.fsp-graph .gx-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.fsp-graph .gx-inputs{grid-template-columns:1fr;gap:.4rem}.fsp-graph .gx-metrics{grid-template-columns:1fr 1fr}.fsp-graph .gx-node .gx-op{font-size:12px}.fsp-graph .gx-node .gx-num{font-size:11px}}
+</style>
+<figure class="scientific-figure fsp-graph" id="cf05a-computational-graph" aria-label="CF05a Case 08 computational graph derivation">
+<div class="gx-kicker">CF05a / COMPUTATIONAL ANATOMY</div>
+<div class="gx-title">Two squares, one product.</div>
+<p class="gx-dek">Follow the algebra of a recovered mechanism, from the hidden teacher's expression to the compact program proposed by the frontier editor.</p>
+<div class="gx-steps" hidden><button type="button" class="gx-step" data-step="0" aria-pressed="true"><b>01</b>Original</button><button type="button" class="gx-step" data-step="1" aria-pressed="false"><b>02</b>Expand</button><button type="button" class="gx-step" data-step="2" aria-pressed="false"><b>03</b>Project</button><button type="button" class="gx-step" data-step="3" aria-pressed="false"><b>04</b>Replace</button></div>
+<div class="gx-stage">Original expression</div><div class="gx-formula">p = (1½ − yz)² − (x − yz)²</div>
+<div class="gx-graph"><svg viewBox="0 0 480 320" role="img" aria-label="Original expression graph"><path class="gx-edge" d="M325 48 V59.5 H375 V71"/><path class="gx-arrow" d="M372 66 L375 71 L378 66"/><path class="gx-edge" d="M425 48 V59.5 H375 V71"/><path class="gx-arrow" d="M372 66 L375 71 L378 66"/><path class="gx-edge" d="M55 48 V92 H130 V136"/><path class="gx-arrow" d="M127 131 L130 136 L133 131"/><path class="gx-edge" d="M195 48 V92 H340 V136"/><path class="gx-arrow" d="M337 131 L340 136 L343 131"/><path class="gx-edge" d="M375 111 V123.5 H130 V136"/><path class="gx-arrow" d="M127 131 L130 136 L133 131"/><path class="gx-edge" d="M375 111 V123.5 H340 V136"/><path class="gx-arrow" d="M337 131 L340 136 L343 131"/><path class="gx-edge" d="M130 176 V188 H130 V200"/><path class="gx-arrow" d="M127 195 L130 200 L133 195"/><path class="gx-edge" d="M340 176 V188 H340 V200"/><path class="gx-arrow" d="M337 195 L340 200 L343 195"/><path class="gx-edge" d="M130 240 V253 H235 V266"/><path class="gx-arrow" d="M232 261 L235 266 L238 261"/><path class="gx-edge" d="M340 240 V253 H235 V266"/><path class="gx-arrow" d="M232 261 L235 266 L238 261"/><g class="gx-node normal"><rect x="12" y="8" width="86" height="40" rx="3"/><text class="gx-op" x="55" y="25" text-anchor="middle">1½</text><text class="gx-num" x="55" y="40" text-anchor="middle">1.5</text></g><g class="gx-node normal"><rect x="152" y="8" width="86" height="40" rx="3"/><text class="gx-op" x="195" y="25" text-anchor="middle">x</text><text class="gx-num" x="195" y="40" text-anchor="middle">0.5</text></g><g class="gx-node normal"><rect x="282" y="8" width="86" height="40" rx="3"/><text class="gx-op" x="325" y="25" text-anchor="middle">y</text><text class="gx-num" x="325" y="40" text-anchor="middle">0.75</text></g><g class="gx-node normal"><rect x="382" y="8" width="86" height="40" rx="3"/><text class="gx-op" x="425" y="25" text-anchor="middle">z</text><text class="gx-num" x="425" y="40" text-anchor="middle">1</text></g><g class="gx-node active"><rect x="332" y="71" width="86" height="40" rx="3"/><text class="gx-op" x="375" y="88" text-anchor="middle">y × z</text><text class="gx-num" x="375" y="103" text-anchor="middle">0.75</text></g><g class="gx-node normal"><rect x="87" y="136" width="86" height="40" rx="3"/><text class="gx-op" x="130" y="153" text-anchor="middle">1½ − u</text><text class="gx-num" x="130" y="168" text-anchor="middle">0.75</text></g><g class="gx-node normal"><rect x="297" y="136" width="86" height="40" rx="3"/><text class="gx-op" x="340" y="153" text-anchor="middle">x − u</text><text class="gx-num" x="340" y="168" text-anchor="middle">-0.25</text></g><g class="gx-node normal"><rect x="87" y="200" width="86" height="40" rx="3"/><text class="gx-op" x="130" y="217" text-anchor="middle">square</text><text class="gx-num" x="130" y="232" text-anchor="middle">0.563</text></g><g class="gx-node normal"><rect x="297" y="200" width="86" height="40" rx="3"/><text class="gx-op" x="340" y="217" text-anchor="middle">square</text><text class="gx-num" x="340" y="232" text-anchor="middle">0.063</text></g><g class="gx-node active"><rect x="178" y="266" width="114" height="40" rx="3"/><text class="gx-op" x="235" y="283" text-anchor="middle">subtract</text><text class="gx-num" x="235" y="298" text-anchor="middle">0.5</text></g></svg></div>
+<div class="gx-inputs" hidden><label>x <output>0.50</output><input type="range" min="-2" max="2" step=".05" value="0.5"></label><label>y <output>0.75</output><input type="range" min="-2" max="2" step=".05" value="0.75"></label><label>z <output>1.00</output><input type="range" min="-2" max="2" step=".05" value="1"></label></div>
+<p class="gx-explain">The hidden teacher contains two squares. Follow the shared product u = yz into both branches. This is the recorded generating expression, not the trained MLP graph.</p>
+<div class="gx-metrics"><div><span>Scaled target A</span><strong class="gx-target">-1.127038</strong></div><div><span>Scaled candidate A</span><strong class="gx-candidate">-1.127124</strong></div><div><span>Absolute difference</span><strong class="gx-gap">8.62e-5</strong></div></div>
+<details><summary>Complete algebra and recorded coefficients</summary><p>Let u = yz and a = 1½. The raw teacher is p = (a − u)² − (x − u)² = a² − x² + 2u(x − a). Odd projection yields h = 2u(x − a). The candidate q = u(a − x) = −h/2. The teacher scale is 0.7513584149713024; the exact matching candidate coefficient is -1.5027168299426048, while the recorded fitted coefficient is -1.5028317888095781. The small difference in scaled output is therefore expected.</p><p>Recorded full-network OOD MSE: incumbent 3.064531454; candidate and oracle structure 0.007770925 (equal to numerical precision). The oracle structure reference also fits its coefficient; it is not the exact scaled teacher.</p></details>
+<figcaption><span class="figure-explanation">An analytical derivation of the recorded Case 08 expressions, not a replay of the LLM's private reasoning or an extracted neural activation graph. Node values are computed in the browser. The graph groups the shared product and shows intermediate algebraic forms; no new neural inference is performed.</span><span class="figure-source"><a href="https://github.com/protimroy/function_space_programming/blob/research/cf05-hierarchical-synthesis/runs/cf05a-20261202T120247Z/cf05-results.json">Source: CF05a report</a> · <a href="https://github.com/protimroy/function_space_programming/blob/research/cf05-hierarchical-synthesis/runs/cf05a-20261202T120247Z/case-08/cf05-monolithic.json">Recorded candidate and coefficient</a></span></figcaption></figure>
+<script id="fsp-graph-js">
+(function(){"use strict";
+function calc(x,y,z){const a=1.5,u=y*z,p=(a-u)**2-(x-u)**2,m=(a+u)**2-(x+u)**2,h=(p-m)/2,c=u*(a-x);return {a,u,p,m,h,c,e:a*a-x*x,k:2*u*(x-a),target:0.7513584149713024*h,candidate:-1.5028317888095781*c}}
+function graph(step,x,y,z){
+ const v=calc(x,y,z), fmt=n=>Math.abs(n)<.0005?"0":Number(n.toFixed(3)).toString();
+ const nodes=[],edges=[];
+ const node=(id,cx,cy,label,value,kind="normal",w=86)=>{nodes.push({id,cx,cy,label,value,kind,w});return id};
+ const edge=(a,b)=>edges.push([a,b]);
+ const n=(id,cx,cy,label,value,kind,w)=>node(id,cx,cy,label,value,kind,w);
+ if(step===0){
+ n("a",55,28,"1½",v.a);n("x",195,28,"x",x);n("y",325,28,"y",y);n("z",425,28,"z",z);
+ n("u",375,91,"y × z",v.u,"active");edge("y","u");edge("z","u");
+ n("l",130,156,"1½ − u",v.a-v.u);n("r",340,156,"x − u",x-v.u);edge("a","l");edge("x","r");edge("u","l");edge("u","r");
+ n("l2",130,220,"square",(v.a-v.u)**2);n("r2",340,220,"square",(x-v.u)**2);edge("l","l2");edge("r","r2");
+ n("p",235,286,"subtract",v.p,"active",114);edge("l2","p");edge("r2","p");
+ }else if(step===1){
+ n("a",100,28,"1½",v.a);n("x",235,28,"x",x);n("u",370,28,"u = yz",v.u);
+ n("e",110,114,"(1½)² − x²",v.e,"muted",126);edge("a","e");edge("x","e");
+ n("k",350,114,"2u(x − 1½)",v.k,"active",138);edge("a","k");edge("x","k");edge("u","k");
+ n("p",235,205,"even + odd",v.p,"normal",134);edge("e","p");edge("k","p");
+ n("same",235,286,"p(x,y,z)",v.p,"active",134);edge("p","same");
+ }else if(step===2){
+ n("e",100,28,"even term",v.e,"muted",104);n("k",235,28,"odd term",v.k,"active",104);n("neg",370,28,"−odd term",-v.k,"active",104);
+ n("p",125,120,"p(y) = E + K",v.p,"normal",142);n("m",345,120,"p(−y) = E − K",v.m,"normal",154);
+ edge("e","p");edge("e","m");edge("k","p");edge("neg","m");
+ n("diff",235,205,"subtract",v.p-v.m,"active",112);edge("p","diff");edge("m","diff");
+ n("h",235,286,"divide by 2",v.h,"active",128);edge("diff","h");
+ }else{
+ n("y",75,28,"y",y);n("z",180,28,"z",z);n("a",300,28,"1½",v.a);n("x",405,28,"x",x);
+ n("u",128,106,"y × z",v.u,"active");edge("y","u");edge("z","u");
+ n("d",352,106,"1½ − x",v.a-x,"active",112);edge("a","d");edge("x","d");
+ n("c",235,195,"multiply",v.c,"active",110);edge("u","c");edge("d","c");
+ n("f",235,286,"× fitted scalar",v.candidate,"active",142);edge("c","f");
+ }
+ const by=Object.fromEntries(nodes.map(n=>[n.id,n]));
+ return '<svg viewBox="0 0 480 320" role="img" aria-label="'+["Original expression graph","Expanded even and odd terms","Odd projection graph","Compact candidate graph"][step]+'">'+edges.map(([a,b])=>{const A=by[a],B=by[b],sy=A.cy+20,ey=B.cy-20,mid=(sy+ey)/2;return '<path class="gx-edge" d="M'+A.cx+' '+sy+' V'+mid+' H'+B.cx+' V'+ey+'"/><path class="gx-arrow" d="M'+(B.cx-3)+' '+(ey-5)+' L'+B.cx+' '+ey+' L'+(B.cx+3)+' '+(ey-5)+'"/>'}).join("")+nodes.map(N=>'<g class="gx-node '+N.kind+'"><rect x="'+(N.cx-N.w/2)+'" y="'+(N.cy-20)+'" width="'+N.w+'" height="40" rx="3"/><text class="gx-op" x="'+N.cx+'" y="'+(N.cy-3)+'" text-anchor="middle">'+N.label+'</text><text class="gx-num" x="'+N.cx+'" y="'+(N.cy+12)+'" text-anchor="middle">'+fmt(N.value)+'</text></g>').join("")+'</svg>';
+}
+const stages=[["Original expression","p = (1½ − yz)² − (x − yz)²","The hidden teacher contains two squares. Follow the shared product u = yz into both branches. This is the recorded generating expression, not the trained MLP graph."],["Expand and collect","p = [(1½)² − x²] + 2yz(x − 1½)","Both squares contain (yz)². Subtraction cancels that term. The remaining expression separates into an even term E and an odd term K in y."],["Project onto the odd component","h = [p(y) − p(−y)] / 2 = 2yz(x − 1½)","The even term is identical when y changes sign; subtraction eliminates it. The odd term reverses sign and is doubled before division by two."],["Replace with the compact program","q = yz(1½ − x) = −h/2","The recorded candidate has the same functional shape up to a factor of −½. The independently fitted coefficient absorbs the sign and scale; it differs slightly from the exact teacher-matching coefficient."]];
+function init(root){if(root.dataset.gxBound)return;const q=s=>root.querySelector(s),buttons=Array.from(root.querySelectorAll(".gx-step")),inputs=Array.from(root.querySelectorAll(".gx-inputs input"));let step=0;
+function render(){const values=inputs.map(el=>Number(el.value)),v=calc(...values);inputs.forEach((el,i)=>el.parentElement.querySelector("output").textContent=values[i].toFixed(2));buttons.forEach((b,i)=>b.setAttribute("aria-pressed",String(i===step)));q(".gx-stage").textContent=stages[step][0];q(".gx-formula").textContent=stages[step][1];q(".gx-explain").textContent=stages[step][2];q(".gx-graph").innerHTML=graph(step,...values);q(".gx-target").textContent=v.target.toFixed(6);q(".gx-candidate").textContent=v.candidate.toFixed(6);q(".gx-gap").textContent=Math.abs(v.target-v.candidate).toExponential(2);}
+buttons.forEach(b=>b.addEventListener("click",()=>{step=Number(b.dataset.step);render()}));inputs.forEach(el=>el.addEventListener("input",render));render();q(".gx-steps").hidden=false;q(".gx-inputs").hidden=false;root.dataset.gxBound="true";}
+function boot(){document.querySelectorAll(".fsp-graph").forEach(init)}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot,{once:true});else boot();
+})();
+</script>
+
 The hierarchical arm generated more valid proposals than the monolithic arm, yet its ungated OOD error was 45.04% higher. The LLM-seeded random subtree control matched verified performance with 75% fewer logical calls and approximately 77.68% fewer reported tokens. All five accepted computations were represented in the shared initial eight-proposal bank; the hierarchical variants in cases 00 and 02 are algebraically equivalent after accounting for the odd projection and scalar fit. Cases 00, 02 and 08 matched oracle-structure error to numerical precision. The other seven tasks fell back to the incumbent. A seed-only gate replay was not run, so the initial bank alone cannot yet be claimed to achieve identical selective deployment.
 
 The lesson is that constrained global-score subtree refinement is not independently verified recursive synthesis. The next diagnostic should distinguish candidate-bank quality, ranking and acceptance using existing artifacts before purchasing more inference. A future CF05b should test identifiable local computational evidence with equal evidence access for flat and decomposed editors, plus deterministic composition controls, on fresh tasks. No further threshold tuning is justified by this result.
