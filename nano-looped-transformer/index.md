@@ -124,15 +124,134 @@ Paper | What it establishes | What to reproduce in Nano |
 Redrawn published data: Sesodia et al. v2, Table 1, 16-node permutation traversal, 4×8 tied versus 32-layer untied. These are five-seed success counts, not our results; initialization and depth conditioning differ across the paper's models.
 
 
-## 7. Build Nano: the minimal reference implementation
 
 
-The companion script is deliberately small: byte embeddings, learned positions, bias-free QKV, causal SDPA, pre-norm residuals, a GELU MLP, a shared core, tied output weights and ordinary AdamW. It is a teaching baseline rather than a faithful reproduction of Huginn or Universal Transformers. It supports both tied and untied configurations using the same code.
+## 7. Build Nano-Looped Transformers by hand
 
+Inspired by the small-code workflow of [nanoGPT](https://github.com/karpathy/nanoGPT) and the educational [Neural Networks: Zero to Hero](https://github.com/karpathy/nn-zero-to-hero) series. We are implementing our own byte-level causal decoder, not copying nanoGPT or reproducing a production recurrent-depth model. Read the code in order, type the small examples, predict tensor shapes, then compare with the downloadable reference. The implementation uses PyTorch tensor operations and autograd, not a model or training framework. Byte tokenization makes the full pipeline inspectable.
 
-[Download nano.py](nano.py) · Research repository: [nano-looped-transformers](https://github.com/protimroy/nano-looped-transformers) (private; access may be required).
+[nano.py · model and self-tests](nano.py) · [train.py · experiment runner](train.py) · [report.py · SVG charts](report.py). The earlier minimal trainer in nano.py remains for study; use train.py for recorded research runs.
 
+### 7.1 Set up the workstation
 
+Use an existing working Python/PyTorch environment (Python 3.10+ with a recent PyTorch 2.x build supporting SDPA and weights_only checkpoint loading). On a multi-GPU workstation, inspect nvidia-smi and choose the index of the RTX 3080 or another available card; the examples assume device index 0. Use your active environment's python, or prepend uv run --active --no-sync when working inside your existing uv project. Do not reinstall CUDA or torch just to follow this tutorial.
+
+```
+mkdir -p ~/Documents/nano-looped-tutorial
+cd ~/Documents/nano-looped-tutorial
+BASE=https://www.protimroy.com/pro-log/nano-looped-transformer
+for f in nano.py train.py report.py; do
+  curl --fail --location "$BASE/$f" -o "$f"
+done
+# Use your already working PyTorch environment.
+python -c "import torch; print(torch.__version__, torch.version.cuda); print(torch.cuda.is_available()); print(torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'CPU')"
+nvidia-smi
+```
+
+Expect CUDA availability to be True for GPU runs. If not, fix the environment before proceeding. The CPU smoke below still works independently. No Docker, Transformers, Lightning, W&B or additional plotting dependencies are required.
+
+### 7.2 Prepare bytes, splits and next-token targets
+
+For a common teaching corpus, use Tiny Shakespeare from Karpathy's char-rnn repository, or a text corpus you are authorized to use. The Shakespeare text is public domain; verify any different dataset's terms. This is a small educational dataset, not a proxy for frontier pretraining.
+
+```
+curl --fail --location \
+  https://raw.githubusercontent.com/karpathy/char-rnn/master/data/tinyshakespeare/input.txt \
+  -o data.txt
+wc -c data.txt
+sha256sum data.txt
+```
+
+Encode every byte as an integer in [0,255]. No vocabulary file, special tokens, BPE merges or unknown-token handling are needed. Byte-level and character-level metrics are not interchangeable for general UTF-8. A byte sequence may end within a multi-byte character; the model learns bytes, and display uses replacement characters for invalid decoded sequences. The experiment runner uses an 80/10/10 contiguous split, distinct from the original nano.py quick trainer's 90/10 split. Do not compare their validation losses directly. For larger multi-document corpora prefer document-disjoint splits and deduplication. A small corpus may contain repeated passages across splits.
+
+```
+raw = b"hello world"
+ids = torch.tensor(list(raw), dtype=torch.long)
+x = ids[:5]  # h e l l o
+y = ids[1:6] # e l l o space
+print(x, y)
+assert bytes(x.tolist()) == b"hello"
+assert bytes(y.tolist()) == b"ello "
+```
+
+Figure 08 · DataTraining labels are shifted by one byteOriginal data-flow illustration. Training predicts every next byte in parallel; generation predicts one next byte at a time.
+In train.py, each sampled window has T+1 bytes. The inputs are the first T and the labels are the last T. No window crosses split boundaries. Fixed validation sampling gives all configurations the same windows when batch, context and eval-batches agree; windows are sampled with replacement, so these estimates are not exhaustive corpus scores.
+
+```
+def batch(data, batch_size, context, rng, device):
+    starts = torch.randint(len(data) - context, (batch_size,), generator=rng)
+    window = data[starts[:, None] + torch.arange(context + 1)].long().to(device)
+    return window[:, :-1], window[:, 1:]
+```
+
+### 7.3 Implement causal attention without a library abstraction
+
+Start from H of shape (B,T,d). A bias-free projection creates Q,K,V each (B,T,d). Split into h heads of width d/h, transpose to (B,h,T,d/h), and compute QKᵀ/√(d/h). Softmax along key positions converts scores to weights; mask future positions before softmax. Multiply by V and concatenate heads. This exercise implements the attention arithmetic directly before switching to the efficient SDPA kernel.
+
+```
+import math
+import torch
+import torch.nn.functional as F
+
+torch.manual_seed(7)
+B, heads, T, dh = 2, 4, 8, 32
+q, k, v = [torch.randn(B, heads, T, dh) for _ in range(3)]
+scores = q @ k.transpose(-2, -1) / math.sqrt(dh)
+allowed = torch.ones(T, T, dtype=torch.bool).tril()
+weights = scores.masked_fill(~allowed, float("-inf")).softmax(-1)
+manual = weights @ v
+fused = F.scaled_dot_product_attention(q, k, v, is_causal=True)
+torch.testing.assert_close(manual, fused, rtol=1e-5, atol=1e-6)
+print(weights[0, 0])
+print("PASS: manual causal attention agrees with SDPA")
+```
+
+| Tensor | Symbolic shape | Nano example |
+| --- | --- | --- |
+| Byte IDs | B × T | 8 × 128 |
+| Residual | B × T × d | 8 × 128 × 128 |
+| Q, K, V | B × h × T × d/h | 8 × 4 × 128 × 32 |
+| Attention scores per batch | B × h × T × T | 8 × 4 × 128 × 128 |
+| MLP expansion | B × T × 4d | 8 × 128 × 512 |
+| Output logits | B × T × V | 8 × 128 × 256 |
+
+The efficient version in nano.py calls [scaled_dot_product_attention](https://docs.pytorch.org/docs/stable/generated/torch.nn.functional.scaled_dot_product_attention.html) with is_causal=True; PyTorch selects a compatible implementation. The manual attention tensor is useful for study but may allocate O(T²) memory. SDPA may avoid materializing the full attention matrix. Do not request attention weights during training merely to visualize every head.
+
+### 7.4 Construct a Transformer block
+
+Pre-normalization makes the two residual updates explicit: U = H + Attention(LN₁(H)), then H′ = U + MLP(LN₂(U)). LayerNorm normalizes feature channels within each token, not across the sequence. The MLP is a pointwise two-layer network, expanding d to 4d with GELU and projecting back. All linear projections have no bias. Each unique block has 12d²+4d parameters.
+
+```
+class Block(nn.Module):
+    def __init__(self, d, heads):
+        super().__init__()
+        assert d % heads == 0
+        self.heads = heads
+        self.n1 = nn.LayerNorm(d)
+        self.n2 = nn.LayerNorm(d)
+        self.qkv = nn.Linear(d, 3*d, bias=False)
+        self.proj = nn.Linear(d, d, bias=False)
+        self.up = nn.Linear(d, 4*d, bias=False)
+        self.down = nn.Linear(4*d, d, bias=False)
+
+    def forward(self, x):
+        b, t, d = x.shape
+        q, k, v = self.qkv(self.n1(x)).chunk(3, dim=-1)
+        q, k, v = [a.reshape(b,t,self.heads,d//self.heads).transpose(1,2)
+                   for a in (q,k,v)]
+        a = F.scaled_dot_product_attention(q,k,v,is_causal=True,dropout_p=0.0)
+        a = a.transpose(1,2).contiguous().reshape(b,t,d)
+        x = x + self.proj(a)
+        return x + self.down(F.gelu(self.up(self.n2(x))))
+```
+
+Exercise: print q.shape and x.shape inside Block.forward for one small input. Predict the shape before executing. Then replace the SDPA line with the manual implementation from §7.3 and compare the outputs in FP32 without dropout.
+
+### 7.5 Turn depth into recurrence
+
+Construct modules once and reuse them in the forward pass. A standard four-block Transformer is the special configuration with four unique blocks and one loop. The fully tied version has one unique block and four loops. Both start from token and learned positional embeddings. The head is a final LayerNorm followed by a matrix multiplication with the same embedding table, so input and output weights are tied independently of depth sharing.
+
+```
 class Nano(nn.Module):
     def __init__(self, d=128, heads=4, context=128, core_layers=1, loops=4):
         super().__init__()
@@ -164,42 +283,187 @@ class Nano(nn.Module):
                 states.append(h)
         z = self.logits(h)
         return (z,states) if trace else z
+```
 
+A state H(k) depends on the same parameters at every iteration. To understand gradient accumulation, consider a scalar shared weight w. After three iterations h₃=w³h₀, so ∂h₃/∂w=3w²h₀. Autograd must sum all three occurrences, not just update the last layer.
 
+```
+import torch
+w = torch.tensor(2.0, requires_grad=True)
+h = torch.tensor(1.0)
+for _ in range(3):
+    h = w * h
+h.backward()
+print(h.item(), w.grad.item())  # expected 8, 12
+```
 
-Read the core loop first. ModuleList constructs each unique block once; calling the same module K times accumulates gradients from all K applications. A newly created block inside the loop would not implement the intended sharing. In the head, F.linear uses the embedding weight directly; no second parameter matrix is allocated. In training, next-token labels are the input shifted one byte; cross-entropy is computed at every token position on the final iteration.
+For the full model, the shared gradient is the sum of contributions from each virtual application, with upstream gradients propagated through later applications. A simple diagnostic is to deep-copy the core into an explicitly untied unroll initialized with the same weights, compare forward outputs, and sum the gradients of the copied parameters. This establishes numerical equivalence at initialization, not the equivalence of future optimization trajectories.
 
+Figure 09 · BackpropagationOne parameter, multiple gradient contributionsEach g includes the chain-rule contribution through subsequent applications. The drawing is conceptual, not a claim of equal gradient magnitudes.
 
+### 7.6 Implement the objective and optimizer
 
+The vocabulary contains 256 possibilities. Given logits z at a position and correct byte y, negative log-likelihood is −z_y + log∑ exp(z_j). Cross-entropy averages this over B×T targets. A uniform prediction gives ln(256)≈5.545 nats, or exactly 8 bits per byte; initialization need not equal that baseline. Bits per byte is CE/ln 2. Optimize with AdamW, clipping the global gradient norm to 1.0. The reference keeps weights in FP32 and uses BF16 autocast on supported CUDA cards. Gradient accumulation divides each microbatch loss by the number of microbatches before backward.
 
-### Consumer GPU recipe
+```
+def ce(model, x, y, loops, device, bf16):
+    with torch.autocast(device_type=device.type, dtype=torch.bfloat16, enabled=bf16):
+        logits = model(x, loops=loops)
+        return F.cross_entropy(logits.flatten(0, 1), y.flatten())
+```
 
+```
+for step in range(1, cfg["steps"]+1):
+                model.train()
+                opt.zero_grad(set_to_none=True)
+                total = torch.zeros((), device=device)
+                for _ in range(cfg["accum"]):
+                    x, y = batch(splits["train"], cfg["batch"], cfg["context"], rng, device)
+                    loss = ce(model, x, y, cfg["loops"], device, bf16)
+                    (loss / cfg["accum"]).backward()
+                    total += loss.detach() / cfg["accum"]
+                nnorm = torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+                # Finite checks are deliberately explicit; this reference favors clarity over peak speed.
+                if not torch.isfinite(nnorm):
+                    raise RuntimeError(f"Nonfinite gradient at step {step}")
+                opt.step()
+                if step == 1 or step % cfg["eval_every"] == 0 or step == cfg["steps"]:
+                    sync(device)
+                    train_seconds += time.perf_counter() - start
+                    record(step, total.item())
+                    sync(device)
+                    start = time.perf_counter()
+```
 
-Setting | Smoke / teaching baseline | After profiling | 
-Vocabulary | 256 raw bytes | 256 raw bytes (or separately train a tokenizer) | 
-Width / heads | 128 / 4 | 256 / 4 or 8 | 
-Context | 128 | 256 | 
-Core × loops | 1 × 4 | 2 × 4 | 
-Microbatch | 8 sequences | Increase only after measuring peak memory | 
-Unique params | 246,528 | 1,706,496 (2 blocks, d=256, T=256) | 
+The optimizer step modifies the shared parameters once, regardless of the loop count. The total number of training targets per optimizer step is batch × context × accumulation. For the initial model, 8×128×1=1,024 bytes per step. The loss reported during training is the most recent accumulated optimizer step; validation is the mean of fixed sampled windows, not a moving training average.
 
-Use an existing PyTorch environment. No CUDA or PyTorch reinstallation is required if your environment already works. Save a UTF-8 text corpus you are authorized to use as data.txt; the script uses a contiguous 90/10 split and samples fixed validation batches. For a serious corpus split, use separate documents to avoid repeated-content leakage. Do not interpret byte-level CE as word-token perplexity; bits per byte = CE / ln 2.
+### 7.7 Validate before training
 
+Do not start long runs until the model's CPU self-test passes. It checks output equivalence, shared parameter gradients, prefix invariance at each captured loop and exact parameter counting. Then use a tiny end-to-end CPU run to test the data pipeline and artifacts, followed by a CUDA smoke. Choose the correct CUDA_VISIBLE_DEVICES index if GPU 0 is not the intended card. Output directories must not already exist.
 
-uv run --no-sync python nano.py --self-test
-uv run --no-sync python nano.py --data data.txt --steps 10 --device cuda
-uv run --no-sync python nano.py --data data.txt --steps 1000 --device cuda --checkpoint tied.pt
-uv run --no-sync python nano.py --data data.txt --steps 1000 --device cuda --core-layers 4 --loops 1 --checkpoint untied.pt
-uv run --no-sync python nano.py --data data.txt --steps 1000 --device cuda --core-layers 1 --loops 1 --checkpoint shallow.pt
-The source includes a CPU self-test for forward and shared-gradient parity, prefix invariance at every captured loop and exact parameter count. It prints validation CE, bits/byte, a loop-count evaluation sweep and peak allocated CUDA memory. It has not been executed in this publication pass; these commands are proposed acceptance tests, not reported runs.
+```
+python nano.py --self-test
+python train.py --data data.txt --out runs/cpu-smoke \
+  --device cpu --precision fp32 --d 32 --context 32 \
+  --batch 2 --loops 2 --steps 2 --eval-every 1 \
+  --eval-batches 2 --eval-loops 1 2 --sample-bytes 0
+CUDA_VISIBLE_DEVICES=0 python train.py --data data.txt \
+  --out runs/gpu-smoke --device cuda --steps 10 \
+  --eval-every 5 --eval-batches 2 --eval-loops 1 2 4 \
+  --sample-bytes 0
+```
 
+GO criteria: the self-test passes; each run produces finite losses and gradients, a manifest, metrics.csv, best.pt, last.pt and depth.csv; the GPU smoke reports peak allocated memory. A ten-step smoke is a functional check, not evidence of learning. If CUDA memory is exhausted, first reduce batch and increase accumulation to preserve bytes per step; if context changes, the experiment changes. The reference scripts have not yet been executed in the publication environment.
 
+### 7.8 Train three controls on a consumer GPU
 
+| Arm | Unique × loops | Parameters | Interpretation |
+| --- | --- | --- | --- |
+| Shallow | 1 × 1 | 246,528 | Same parameter budget as tied |
+| Tied | 1 × 4 | 246,528 | Recurrent-depth treatment |
+| Untied | 4 × 1 | 837,888 | Same effective depth and approximate forward arithmetic as tied |
 
-### Memory intuition
+Train all three with the same dataset hash, seed, width 128, context 128, four heads, learning rate 3e-4, microbatch eight and 1,000 optimizer steps. The 1.024 million byte-target budget is a starting point, not a prediction of model quality. The GPU smoke establishes actual memory requirements. Avoid torch.compile initially; eager mode makes the implementation and traces easier to debug. Peak allocated VRAM excludes some CUDA context and allocator reservation; nvidia-smi measures a different quantity. Record both if relevant.
 
-Unique parameters save weights, gradients and optimizer state. For FP32 AdamW a rough lower-order model-state estimate is 16 bytes per parameter (weights + gradients + two FP32 moments), excluding temporary buffers and activations. Backpropagation through depth still needs intermediate activations or recomputation; memory can scale with K even though parameter count does not. BF16 autocast is used on supported CUDA devices while weights remain FP32. If memory is exceeded, reduce microbatch first, then context; use gradient accumulation or checkpointing in a later version. Do not infer training speed or actual VRAM from parameter count alone.
+```
+for spec in "shallow 1 1" "tied 1 4" "untied 4 1"; do
+  read -r name layers loops <<< "$spec"
+  CUDA_VISIBLE_DEVICES=0 python train.py --data data.txt \
+    --out "runs/pilot-$name-s7" --device cuda \
+    --d 128 --heads 4 --context 128 --batch 8 --accum 1 \
+    --core-layers "$layers" --loops "$loops" \
+    --steps 1000 --lr 0.0003 --seed 7 --eval-every 100
+done
+python report.py runs/pilot-{shallow,tied,untied}-s7 --out reports/pilot
+```
 
+These runs answer two different questions: how much does extra computation help at fixed parameters, and how does tying affect results at comparable depth? Neither comparison matches all resources. The training-time estimate excludes validation, checkpoint saves and final sampling/depth sweeps, but includes input batching, explicit finite-gradient checks and synchronization. It is not kernel-only throughput.
+
+### 7.9 Sample text and change inference depth
+
+Generation is autoregressive: feed the current context, apply K recurrent loops, take logits at the last position, divide by temperature, restrict to top-k logits, sample a byte, append it and repeat. Our reference recomputes the sliding prefix at each generated byte; it does not implement a KV cache. Learned absolute positions restart within the sliding context. Changing K is different from producing additional tokens.
+
+```
+@torch.inference_mode()
+def sample(model, prompt, count, loops, device, seed, temperature=.8, top_k=40):
+    if not prompt:
+        raise ValueError("Prompt must be nonempty")
+    model.eval()
+    ids = torch.tensor(list(prompt.encode("utf-8")), device=device)[None, :]
+    rng = torch.Generator().manual_seed(seed)
+    for _ in range(count):
+        logits = model(ids[:, -model.context:], loops=loops)[:, -1].float().cpu()
+        logits /= temperature
+        threshold = torch.topk(logits, min(top_k, logits.size(-1))).values[:, -1:]
+        probs = (logits.masked_fill(logits < threshold, float("-inf"))).softmax(-1)
+        token = torch.multinomial(probs, 1, generator=rng).to(device)
+        ids = torch.cat((ids, token), dim=1)
+    raw = bytes(ids[0].tolist())
+    return raw.decode("utf-8", errors="replace")
+```
+
+For the tied arm, evaluate K=1,2,4,8,16 at the best checkpoint chosen using validation loss at its original training depth. The untied and shallow controls use K=1 by default; looping the entire untied core would be a different experimental intervention. The validation plot uses effective depth on its horizontal axis, enabling the tied depth-four point to align with the untied depth-four point. Do not assume the deepest point is best.
+
+### 7.10 Reproduce results and export figures
+
+After the pilot, freeze the protocol. Independently tuned learning rates are needed for a strong causal architecture comparison; the example below retains one learning rate and therefore tests a fixed training recipe, not independently optimized architecture quality. If tuning, use the same search budget per arm and validation only. The pilot seed is exploratory; for a stronger confirmatory study use fresh seeds such as 13, 23 and 37 instead of reusing seed 7. Preserve failed runs and report all prespecified seeds.
+
+```
+# After the pilot, freeze architecture and evaluation settings.
+# Here the original learning rate is retained as an illustrative protocol.
+for seed in 13 23 37; do
+  for spec in "shallow 1 1" "tied 1 4" "untied 4 1"; do
+    read -r name layers loops <<< "$spec"
+    CUDA_VISIBLE_DEVICES=0 python train.py --data data.txt \
+      --out "runs/confirm-$name-s$seed" --device cuda \
+      --d 128 --heads 4 --context 128 --batch 8 --accum 1 \
+      --core-layers "$layers" --loops "$loops" \
+      --steps 1000 --lr 0.0003 --seed "$seed" --eval-every 100
+  done
+done
+```
+
+After selecting inference depth on validation, run held-out test evaluation once per final checkpoint. Do not optimize based on test results. The example below illustrates depth 4 and seed 13; substitute the frozen validation-selected depth and repeat for the appropriate arms and seeds.
+
+```
+# Example only: use the loop count actually chosen on validation.
+python train.py --data data.txt --out runs/test-tied-s13 \
+  --device cuda --load runs/confirm-tied-s13/best.pt --test-loops 4
+python train.py --data data.txt --out runs/sample-tied-s13 \
+  --device cuda --load runs/confirm-tied-s13/best.pt \
+  --prompt "ROMEO:" --sample-bytes 500 --eval-loops 1 2 4 8 16
+```
+
+best.pt stores model weights, architecture and validation-selected step; last.pt stores final weights. --load is evaluation/sampling only, not a resume operation. Optimizer and RNG state are not saved, so exact continuation is not yet supported. PyTorch version, CUDA version, GPU, precision, source hashes, corpus hash, split sizes and seed are written in manifest.json. CUDA operations need not be bitwise deterministic; replication means report the distribution over runs, not assume identical outputs.
+
+| Artifact | Evidence |
+| --- | --- |
+| manifest.json | Configuration, provenance, data/source hashes and device |
+| metrics.csv | Training bytes, CE/BPB, cumulative training time, throughput, VRAM |
+| depth.csv | Validation CE/BPB across inference depths |
+| summary.json | Best checkpoint and total training resource use |
+| best.pt / last.pt | Checkpoint weights (keep locally unless intentionally shared) |
+| sample.txt | Qualitative generation using the fixed prompt and sampling settings |
+| test.json | Held-out evaluation at prespecified depth, separate run directory |
+| loss.svg / depth.svg / comparison.csv | Report utility output; actual recorded results only |
+
+Run report.py on complete run directories. It compares corpus hashes and renders curves from CSV using only the standard library. It does not impute missing losses or claim independent tuning, statistical significance, or equal compute. For publication, include the manifest, metrics, depth, summary and test artifacts; report each seed, mean and spread, not just the best seed. Share source/data provenance, not private text or unnecessary model checkpoints. Use the same corpus and measurement settings across compared arms. The next article will use these actual outputs.
+
+### 7.11 Scale cautiously and investigate architecture
+
+Once the 246k model works, try width 256, context 256, two core layers, four loops (1,706,496 parameters, effective depth 8). Start with microbatch four and measure memory before increasing batch. BF16 reduces many activation costs, but the shared core is still evaluated repeatedly; parameter reduction alone does not imply proportional savings in activation memory or training time.
+
+```
+CUDA_VISIBLE_DEVICES=0 python train.py --data data.txt \
+  --out runs/small-smoke --device cuda --d 256 --heads 4 \
+  --context 256 --core-layers 2 --loops 4 --batch 4 \
+  --steps 10 --eval-every 5 --eval-batches 2 --eval-loops 4 \
+  --sample-bytes 0
+```
+
+Next research milestones: add a controlled input-reinjection path; independently vary training and inference loop counts; implement synthetic pointer traversal with known intermediate states; inspect loop-by-loop activations and causal interventions. Defer learned gating and adaptive halting until the base model and matched controls have established a failure mode. The minimal model does not implement iteration embeddings, random initial latent state, prelude/coda, truncated backpropagation, RoPE or adaptive halting; these are explicit research extensions, not omissions to hide.
+
+Exercises: implement the three core shapes without using Nano; prove the parameter formula; compare the explicit unroll; modify the reference to record intermediate logits without supervising them; predict what happens when a trained model is evaluated at twice the training depth; compare fixed-depth and parameter-matched controls. Record predictions before running. A negative result is an experimental result.
 
 
 
