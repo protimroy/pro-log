@@ -624,6 +624,100 @@ K8/K16 worse than K4 in all seeds, +11.13%/+42.58% mean paired degradation. Over
 
 Nine matched windows nested within three models; every K8 audit lower coherence and higher truncation error. Every virtual gradient had positive dot product with total. First norms exceed last in all 18. R00 geometry differs; no direct training-effect claim. Next R02-D read-only dynamics audit. [Full review](https://github.com/protimroy/nano-looped-transformers/blob/f92d8982a41473b913eb7da8bcf1728e3ee3b416/docs/r02-review.md) · [Immutable evidence](https://github.com/protimroy/nano-looped-transformers/tree/09e4033305cbb49641d6a8e6099f7dae913dd057/results/R02-replication-01).
 
+
+### 9.3 Beyond the training horizon: apparent stability is not correctness
+
+R02-D reused the three R02 tied checkpoints without training. Native validation BPB at K=4, 8, 16 was 3.4020, 3.7807, 4.8506. Adjacent-state cosine increased from 0.9705 at K=4 to 0.9990 at K=16 while hidden RMS grew from 0.5783 to 1.9156. A nearly parallel update is not a converged or valid computation. Final LayerNorm is approximately invariant to positive radial scaling, so RMS alone is not an identified cause.
+
+| K | Native BPB | Freeze after K4 | Damping α=.25 |
+| --- | --- | --- | --- |
+| 4 | 3.4020 | 3.4020 | 3.4020 |
+| 8 | 3.7807 | 3.4020 | 3.4278 |
+| 16 | 4.8506 | 3.4020 | 3.6528 |
+
+Damping removes approximately 82.7% of the excess K16 loss relative to freezing, but is worse than stopping at K4 at K8 and K16 in all three seeds. The freeze diagnostic still evaluates the proposed update, so it is not a measured compute-saving implementation. Matched reconstructed initialization versus trained models also shows lower gradient coherence and larger last-two-loop truncation error after training; the early-versus-late credit asymmetry exists even at initialization. No destructive gradient conflict was established. Reconstructed initializations were not verified against saved step-zero weights. Decision: no-go scalar damping as a better alternative to stopping under this recipe.
+
+
+### 9.4 Learnability depends on the computational interface
+
+R03 switches to exact algorithmic tasks: a random directed 16-node single cycle, serialized as source–destination pairs, start node, unary hop count and final query. The target is the requested successor after h transitions. A fixed 44-token context, vocabulary 256, width 128, four attention heads and full backpropagation through the unroll are used. All reported scores are validation diagnostics, not held-out test results. R03-A trained one-hop retrieval for 2,000 steps ×64 examples: shallow 33/512, tied and untied 36/512. Loss near ln(16) indicates an output-vocabulary solution, not successful retrieval.
+
+| R03-A1 layout | Constant query | Repeated start query |
+| --- | --- | --- |
+| Shuffled pairs | 7.03% | 5.47% |
+| Sorted pairs | 7.03% | 98.05% |
+
+A fixed 64-example batch is memorized perfectly but generalizes at 31/512. Sorting source IDs makes lookup a positional address table, and repeating the start at the last position provides query identity immediately. Neither alone suffices in the single-seed factorial; the accuracy interaction is +92.58 percentage points. Failed arms allocate over 99.85% probability to nodes, near-uniform target probability. This is a representation diagnostic, not a proof of a particular circuit.
+
+R03-A2 freezes the selected sorted/start representation and uses fresh seeds 103, 107, 109 and new validation graphs. Shallow and untied models reach 100% in all runs and both query-change/graph-change controls; tied reaches 100%, 100%, 92.58% native, with minimum counterfactual accuracy 92.19%. All 27 comparisons exceed the 90% gate. These are paired, correlated counterfactuals. The original shuffled lookup remains unsolved; no benefit from recurrence is established on one-hop retrieval.
+
+
+### 9.5 A learned function is not automatically a learned composition
+
+R03-B trains three architectures from scratch on alternating one- and two-hop batches (4,000 steps, 128,000 examples per trained hop; seed113). Every model learns one hop, none acquires two hops. The tied model's native one-hop accuracy collapses from 100% at K4 to 6.05% at K5. Higher depth is not automatically useful.
+
+| R03-B native hop | Shallow | Tied | Untied | External rollout: all |
+| --- | --- | --- | --- | --- |
+| 1 | 100% | 100% | 100% | 100% |
+| 2 | 6.84% | 5.86% | 7.23% | 100% |
+| 3 | 5.86% | 6.25% | 5.08% | 100% |
+| 4 | 8.59% | 8.40% | 7.42% | 100% |
+
+R03-B1 freezes the three R03-B checkpoints and three post-hoc R03-A2 seed103 checkpoints. Repeated one-hop calls rewrite both start occurrences with the predicted node and retain the one-hop cue. All six checkpoints give 100% endpoint, all-prefix and teacher-forced accuracy through four hops, zero invalid outputs. The external controller supplies the recurrence and re-embeds a discrete state; no gold state is fed into the free rollout. These 12,288 transition instances are correlated. R03-B native parity passes; A2 training/B validation disjointness was not explicitly verified. Native tied K4 uses four block applications; external tied uses 4h and shallow uses h. Counts are not measured latency. Unseen hop cues confound native H3/H4 extrapolation.
+
+
+### 9.6 Supervision changes acquisition and causal localization
+
+R03-C compares two paired seeds (113,127) on the same tied 1×4 model, fresh validation graphs and 4,000 steps. On H2 inputs the intervention adds 0.5 × cross-entropy of the K2 query readout against the first successor to the K4 terminal cross-entropy; H1 is unchanged. No intermediate gold state enters the forward pass. Both midpoint models learn native H1/H2 and midpoint predictions perfectly; terminal-only seed127 reaches 88.48% H2 without a correct midpoint readout. Explicit midpoint supervision is not demonstrably necessary.
+
+| Objective / seed | H2 native | H2 midpoint |
+| --- | --- | --- |
+| Terminal 113 | 31/512 | 0/512 |
+| Terminal 127 | 453/512 | 0/512 |
+| Midpoint 113 | 512/512 | 512/512 |
+| Midpoint 127 | 512/512 | 512/512 |
+
+Mean paired H2 gain: 52.73 percentage points. Extra target information/readout arithmetic and changed gradient scale make this an objective intervention, not information- or compute-matched superiority. H3 at K6 is only 12.50% and 14.06%, H4 at K8 only 2.93% and 6.64%. Fixed-horizon success does not establish extrapolation.
+
+| R03-C1 K2 swap | Midpoint 113 | Midpoint 127 | Terminal 127 |
+| --- | --- | --- | --- |
+| Query only | 512/512 | 512/512 | 108/402 |
+| Earlier start | 0/512 | 0/512 | 175/402 |
+| Prefix only | 0/512 | 0/512 | 173/402 |
+| Start + query | 512/512 | 512/512 | 399/402 |
+| Full state | 512/512 | 512/512 | 402/402 |
+
+Same-graph donor and recipient differ in start, first successor and terminal. Denominators are jointly native-correct pairs; terminal113 has only one and is not interpretable. Identity/full continuation and causal-prefix checks pass. Query-only interchange is sufficient to redirect both midpoint models. Terminal127 shows stronger joint dependence. Neither result establishes necessity or a unique semantic mediator: the whole residual can carry multiple features.
+
+
+### 9.7 Correctly decoded states can be computationally incompatible
+
+R03-C2 separates four competing outputs by constructing donor graph q and recipient graph p. With donor start c and donor first successor b=q(c), the desired hybrid continuation is p(b), distinct from donor terminal q(b), recomputation p(p(c)), and recipient original answer in the different-value mode. In same-value mode the semantic target equals the recipient answer. Swap only the K2 query residual, then apply the original block twice more.
+
+| Cross-graph query interchange | Midpoint 113 | Midpoint 127 |
+| --- | --- | --- |
+| Same decoded value | 448/512 (87.50%) | 512/512 |
+| Different decoded value | 461/512 (90.04%) | 512/512 |
+| Different-value random norm control | 22/512 (4.30%) | 31/512 (6.05%) |
+| Patched midpoint readout | 512/512 | 512/512 |
+
+Both original and donor predictions are correct in all supervised pairs. Seed113 fails the preregistered 90% same-value gate; seed127 passes. Different-value seed113 outputs semantic461, donor46, recompute1, recipient0, other4. All 64 same-value failures follow the donor terminal. No gate revision. Norm-matched random perturbations do not reproduce semantic transfer. The terminal controls have zero semantic eligibility and cannot be compared conditionally on that criterion.
+
+R03-C3 holds donor start and first successor fixed, changes its second successor by cycle conjugation, and compares a path-preserving graph perturbation matched for the number of changed successor entries. Recipient context and target stay fixed. Both checkpoints retain correct native and midpoint readouts in all 512 pairs per mode.
+
+| Seed113 originally donor-copy subgroup | Same value (n=64) | Different value (n=46) |
+| --- | --- | --- |
+| Follow new terminal | 51 (79.69%) | 35 (76.09%) |
+| Recover correct recipient continuation | 13 | 10 |
+| Retain old donor terminal | 0 | 1 |
+| Path-preserving control retains old terminal | 62 | 41 |
+
+Across all examples, terminal change vs path-preserving control changes outputs 77/512 vs 5/512 (same value) and 61/512 vs 11/512 (different value). Seed127 is perfect across all conditions. The modes share recipients, so 86/110 is a descriptive aggregate, not independent trials. Matched edge counts do not match all graph properties. These outcomes demonstrate dependence on donor next-transition information in seed113 hybrids, not explicit terminal storage or unique mediation.
+
+Formal lesson: D(H)=D(H′) does not imply D(Fp²(H))=D(Fp²(H′)). A correct readout is weaker than functional equivalence under continuation. Two checkpoints with identical architecture, objective, budget and native accuracy can differ in state compatibility. The result is bounded to these constrained interventions and two seeds, with donor training disjointness unverified. We close R03 with semantic gate HOLD. Robust reusable states, autonomous error recovery, beyond-horizon reasoning and architectural superiority remain unestablished.
+
+**Run provenance.** Immutable artifacts (repository access may be required): [R02-D](https://github.com/protimroy/nano-looped-transformers/tree/e0d5df30a182b114ef99851d924ff59f27ff1c3a/results/R02-dynamics-01) · [R03-A](https://github.com/protimroy/nano-looped-transformers/tree/a20df8e1eafcc831532176db14cad54f016be2d7/results/R03-lookup-01) · [R03-A1](https://github.com/protimroy/nano-looped-transformers/tree/b0169b41e8b6e36452cd80e6e76b40e09deb886a/results/R03-lookup-diagnostic-01) · [R03-A2](https://github.com/protimroy/nano-looped-transformers/tree/cee8e9e6c24570c6e0de725edb305df5efa324cb/results/R03-structured-replication-01) · [R03-B](https://github.com/protimroy/nano-looped-transformers/tree/32ad28d08d17e8c28fdc27400f51bde49f0606ab/results/R03-composition-01) · [R03-B1](https://github.com/protimroy/nano-looped-transformers/tree/fa2ebe1e3fc3a7cd0163a7a1f8d6f5ee84ec41ab/results/R03-external-composition-01) · [R03-C](https://github.com/protimroy/nano-looped-transformers/tree/2669502eebc4c93f7684b22735722fce86e14d73/results/R03-midpoint-01) · [R03-C1](https://github.com/protimroy/nano-looped-transformers/tree/88b22f9eef8efc50a2d49c5e9669f407ae3fd99b/results/R03-midpoint-interchange-01) · [R03-C2](https://github.com/protimroy/nano-looped-transformers/tree/af0f6303c30779c703ee2f72cc38cb951606a4b2/results/R03-cross-graph-01) · [R03-C3](https://github.com/protimroy/nano-looped-transformers/tree/c47c5035031a24d84045eaa33e243b3c0a5f784d/results/R03-donor-terminal-01). RTX 3080, BF16 training, FP32 evaluation. No independent held-out test result is reported.
+
 ## 10. The three-part learning path
 
 
@@ -852,7 +946,7 @@ The chain rule gives P(all K transitions correct)=∏ P(step k correct | all pre
 | --- | --- | --- |
 | H1: local transition degradation | Compare conditional next-step correctness after correct prefixes across depth and task phases | Failure explained by insufficient loops, shortcut or stopping alone |
 | H2: readiness beyond semantic value | Same-value fresh/aged donor and receiver factorial; norm and geometry controls | Effect vanishes after phase/position/confidence matching |
-| H3: native repair is limited | Known-state perturbations; first error and sustained recovery curves; collision-free tasks | Recovery equals chance or is already robust enough that repair offers no improvement |
+| H3: native repair is limited | Known-state perturbations; first error and sustained recovery curves; collision-free tasks | Sustained native recovery is reliably high under controlled errors, contradicting the hypothesized recovery deficit |
 | H4: learned functional preservation helps | Compare with recall, progressive training, terminal stability, fixed damping, clipping and budget-matched gate | No held-out improvement over strongest tuned simple baseline |
 
 R00 stays architecture verification. R01 is controlled reproduction. R02 must establish the chosen algorithm abstraction with interventions. R03 measures conditional degradation and recovery on both permutation traversal and a second family (e.g. finite-state composition or prefix sums). R04 tests causal restoration without gold-answer leakage. R05 is authorized only if the preceding effect is reproducible. At this stage the review supports a falsifiable direction, not the novelty of a proposed method. Further full-text audits of alternative transition design and actual implementation replication are outstanding. The three-part research thread remains intact.
