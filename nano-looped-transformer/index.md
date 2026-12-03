@@ -591,6 +591,39 @@ Next, instrument the loop with trace=True and compare intermediate readouts, nor
 
 
 
+### 9.1 First measured experiments — R00 to R02
+
+December 3, 2026 · RTX 3080. Canonical implementation: [nano-looped-transformers](https://github.com/protimroy/nano-looped-transformers). R00 passed; R01 single-seed pilot; R02 nine training runs and eighteen credit audits, fresh seeds 13/23/37, fixed recipe, 1,000 steps and 1,024,000 targets each, Tiny Shakespeare, BF16, 16 sampled validation batches. No held-out test access.
+
+| Seed | Shallow | Tied | Untied |
+|---|---:|---:|---:|
+| 13 | 3.4349 | 3.4039 | 3.2800 |
+| 23 | 3.3854 | 3.4096 | 3.2373 |
+| 37 | 3.4150 | 3.3923 | 3.2289 |
+| Mean ± SD | 3.4118 ± 0.0249 | 3.4019 ± 0.0088 | 3.2487 ± 0.0274 |
+
+Tied saves 70.58% parameters versus untied, but mean BPB +4.72%. Tied versus shallow paired mean −0.00983 BPB (SD .02976), mixed signs. Training-only times 7.37/14.38/15.16 seconds; peak allocated MiB 27.32/40.92/48.81. No independent tuning or general superiority claim.
+
+| Inference K | Mean BPB |
+|---:|---:|
+| 1 | 6.88439 |
+| 2 | 3.93820 |
+| 4 | 3.40193 |
+| 8 | 3.78058 |
+| 16 | 4.85043 |
+
+K8/K16 worse than K4 in all seeds, +11.13%/+42.58% mean paired degradation. Overthinking-like loss degradation, not explicit reasoning or causal proof.
+
+### 9.2 Measured credit assignment
+
+| Diagnostic | K4 | K8 |
+|---|---:|---:|
+| Coherence | .65247 | .59748 |
+| Last-two-loop relative error | .85105 | .94846 |
+| Last-two-loop cosine | .55942 | .42460 |
+
+Nine matched windows nested within three models; every K8 audit lower coherence and higher truncation error. Every virtual gradient had positive dot product with total. First norms exceed last in all 18. R00 geometry differs; no direct training-effect claim. Next R02-D read-only dynamics audit. [Full review](https://github.com/protimroy/nano-looped-transformers/blob/f92d8982a41473b913eb7da8bcf1728e3ee3b416/docs/r02-review.md) · [Immutable evidence](https://github.com/protimroy/nano-looped-transformers/tree/09e4033305cbb49641d6a8e6099f7dae913dd057/results/R02-replication-01).
+
 ## 10. The three-part learning path
 
 
