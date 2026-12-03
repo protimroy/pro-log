@@ -27,7 +27,7 @@ def plot(path, runs, x_label, y_label):
     ymin, ymax = ymin-padding, ymax+padding
     X = lambda x: left+(x-xmin)/(xmax-xmin)*(right-left)
     Y = lambda y: bottom-(y-ymin)/(ymax-ymin)*(bottom-top)
-    colors = ["#16695b", "#475569", "#ad5036", "#7253a2", "#52769c", "#926d22"]
+    colors = ["hsl(233, 100%, 58%)", "#475569", "#ad5036", "#7253a2", "#52769c", "#926d22"]
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" role="img" aria-label="{html.escape(y_label+" versus "+x_label)}">',
            '<rect width="100%" height="100%" fill="#fff"/>',
            '<g font-family="system-ui,sans-serif" font-size="12" fill="#334155">']
