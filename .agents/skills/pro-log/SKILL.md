@@ -113,3 +113,5 @@ Goku supplies the common primitives; Pro-Log, Engineering Log and the personal s
 ## Editorial component styling
 
 Keep the Dagster reference shell and Bulma theme. Use shared figure captions (label, explanation, provenance), quiet metric rows, inline controls, responsive evidence tables, and native disclosures. Adopt Distill's explanatory methods and Anthropic's restrained technical presentation, not their color schemes or global brand styling. See `docs/site-design-system.md` for reusable classes and spacing tokens.
+
+The accepted typography is the original Dagster reference; do not enlarge or replace the global font scale. Long articles inherit the sticky right-hand Contents rail (inline on small screens). Preserve figure-led explanations, captions, interactive evidence, and existing diagram assets. Do not fabricate visuals or create a separate article theme.
