@@ -467,7 +467,120 @@ Exercises: implement the three core shapes without using Nano; prove the paramet
 
 
 
-## 8. Turn the tutorial into an experiment
+
+
+## 8. Credit assignment: from 101 to recurrent-depth research
+
+How does a final prediction teach the individual computations that produced it? This chapter separates optimization credit (derivatives of a specified objective), representational information (what is decodable) and causal contribution (what an intervention changes). They are related but not interchangeable. Work through the exercises before running the trained-model diagnostics. All numeric examples here are exact toy calculations; original experimental results are not yet available.
+
+### 8.1 Credit assignment 101 — a mistake and a derivative
+
+Suppose a model predicts ŷ=wx, and the desired output is y. Use L=½(ŷ−y)². The chain rule gives ∂L/∂w=(wx−y)x. For x=2, w=1, y=6, the prediction is 2, the loss is 8 and the derivative is −8. A gradient-descent step with learning rate 0.1 gives w′=1.8. The new loss is 2.88. A negative derivative means increasing the weight locally decreases the loss, not that the weight is intrinsically good or bad. A gradient is a sensitivity at a particular parameter point, input and objective; AdamW then transforms gradients using moments and weight decay.
+
+```python
+import torch
+w = torch.tensor(1., requires_grad=True)
+loss = 0.5 * (w * 2 - 6)**2
+loss.backward()
+print(loss.item(), w.grad.item())  # 8.0, -8.0
+```
+
+Rumelhart, Hinton and Williams' [Learning representations by back-propagating errors](https://doi.org/10.1038/323533a0) (1986) is a foundational reference. The underlying operation is reverse-mode differentiation. A loss provides a scalar objective but its derivative with respect to each parameter is a high-dimensional vector. The question is how informative those derivatives are, not whether the loss itself is scalar.
+
+### 8.2 Chain rule, depth and the residual highway
+
+For Hₗ₊₁=Fₗ(Hₗ;θₗ), define δₗ=∂L/∂Hₗ as a column vector (flatten the residual stream). With Jₗ=∂Fₗ/∂Hₗ and Bₗ=∂Fₗ/∂θₗ, reverse-mode differentiation gives δₗ=Jₗᵀδₗ₊₁ and gₗ=Bₗᵀδₗ₊₁. Different layers in an untied Transformer own different θₗ. In a residual layer F(H)=H+f(H), J=I+J_f. The identity path permits direct gradient flow but does not guarantee stable products; singular values, alignment and LayerNorm derivatives still matter.
+
+Try two scalar transformations h₁=w₁x, h₂=w₂h₁ with L=½(h₂−y)². Derive ∂L/∂w₁=(h₂−y)w₂x and ∂L/∂w₂=(h₂−y)h₁. Then use autograd to verify. The early gradient depends on what happens downstream. This is the fundamental delayed-credit problem, even when the computations are fully differentiable.
+
+### 8.3 Token-level credit: why an earlier token can learn from a later loss
+
+For a causal language model L=(1/BT)∑ᵢ CE(zᵢ,yᵢ), every position produces a next-byte target. The logit derivative at one position is p−onehot(y), divided by BT for the mean loss. With a causal mask, output at position i cannot depend on a later input j>i. Conversely a loss at i can differentiate through any permitted earlier position j≤i via attention, residual paths and MLPs. Backward information flows opposite forward dependencies: this does not leak future tokens into inference. Distinguish gradients on input residuals from gradients on the shared embedding table: repeated token IDs and the tied output head contribute to that table through multiple paths. Even if an input token's activation has zero gradient, its embedding row may receive output-head credit.
+
+Concept · Causal graph Forward information and backward credit Allowed dependencies in a simplified three-token causal model. A loss at position 3 can assign gradient credit to earlier activations; future inputs still cannot affect a prefix output.
+
+### 8.4 Attention: routing is not credit assignment
+
+One head at a fixed query position computes o=∑ⱼaⱼvⱼ with a=softmax(s), sⱼ=qᵀkⱼ/√d_h. Let g=∂L/∂o. Holding values fixed, ∂L/∂sⱼ=aⱼgᵀ(vⱼ−o). Derivation: ∂aᵢ/∂sⱼ=aᵢ(1[i=j]−aⱼ), so ∂o/∂sⱼ=aⱼ(vⱼ−o). Holding scores fixed, ∂L/∂vⱼ=aⱼg. The query gradient is ∑ⱼ(∂L/∂sⱼ)kⱼ/√d_h and each key gradient is (∂L/∂sⱼ)q/√d_h. Total parameter gradients also include the dependence of Q,K,V on the residual, output projection, other heads and downstream layers. These local derivatives are exact for unmasked scores in the isolated head. A masked score has no routing gradient under a hard mask.
+
+Credit lab 02 · Attention Attention probability is not optimization credit Logit gap s₁−s₂ 2.00 Desired output y −1.00 Attention to source 1 — Head output — ∂L/∂s₁ — Exact two-source scalar head, values +1 and −1, squared loss ½(o−y)². Move the target while holding attention fixed. At a fixed attention distribution the gradients can reverse or vanish. Gradient bars use a signed zero baseline and a fixed scale of at least 0.5.
+
+Optimization wants a routing change only if the value differs in a direction useful to the downstream objective. Large attention can coexist with tiny or adverse score credit. The [Transformer Circuits framework](https://transformer-circuits.pub/2021/framework/) distinguishes QK routing from OV writing; [Jain and Wallace (2019)](https://aclanthology.org/N19-1357/) provide empirical warnings against treating attention as a faithful explanation (their experiments are not a universal proof about all Transformers). A trained-head attention plot, local score gradient and activation patching answer distinct questions.
+
+```python
+import torch
+s = torch.tensor([2., 0.], requires_grad=True)
+v = torch.tensor([1., -1.])
+a = s.softmax(0)
+o = (a * v).sum()
+target = -1.
+loss = 0.5 * (o - target)**2
+loss.backward()
+expected = a.detach() * (o.detach() - target) * (v - o.detach())
+torch.testing.assert_close(s.grad, expected)
+```
+
+### 8.5 Shared-depth credit: one parameter vector, many roles
+
+Now Hₖ₊₁=Fθ(Hₖ,X), with terminal loss L(H_K). For fixed X and initial state independent of θ, let Jₖ=∂Fθ/∂Hₖ and Bₖ=∂Fθ/∂θ. Then δ_K=∂L/∂H_K, δₖ=Jₖᵀδₖ₊₁ and ∇θL=∑ₖ Bₖᵀδₖ₊₁. Denote each summand gₖ. If θ also parameterizes embeddings, readout or input injection, add their direct and indirect contributions; our diagnostic restricts θ to the shared core. Weight tying sums these contributions into a single gradient. The virtual applications need not agree: they see different states and different downstream Jacobians. This is backpropagation through recurrent depth, algebraically analogous to backpropagation through time but without receiving a new token at each depth step.
+
+Credit lab 01 · From derivatives to recurrent credit Which virtual application contributes to the shared gradient? Shared weight w −0.80 Forward loops K 6 Backward horizon m 2 Full derivative — Truncated derivative — Signed-gradient coherence — Terminal state — Analytic toy: h₀=1, hₖ₊₁=whₖ+1, J=h_K. Each bar is hₖw^(K−1−k). Positive and negative contributions can cancel. Pale bars are excluded by the last-m-loop gradient. The vertical scale adapts; numbers under bars are signed values. No trained-model data.
+
+A practical measurement is C=||∑gₖ||₂/∑||gₖ||₂, lying in [0,1] whenever the denominator is nonzero. Low C indicates vector cancellation; high C indicates alignment. Also measure the cosine matrix cos(gᵢ,gⱼ) and each projection gₖᵀg_full. The dot products sum to ||g_full||². A negative dot product is local disagreement with the summed direction, not proof that a loop is harmful. Different gradients can correctly serve different roles; noise, batch composition, normalization and parameterization affect these diagnostics. Never infer that separating weights or removing negative contributions will improve held-out loss without a controlled experiment.
+
+### 8.6 Long-horizon credit: Jacobian products, truncation and memory
+
+For terminal supervision, δₖ=JₖᵀJₖ₊₁ᵀ…J_K₋₁ᵀδ_K. In the scalar case this is a product of slopes. Pascanu et al.'s [On the difficulty of training recurrent neural networks](https://proceedings.mlr.press/v28/pascanu13.html) (2013) develops the vanishing/exploding-gradient perspective. A residual connection does not prevent either phenomenon; a stable state trajectory need not imply a well-conditioned backward map. Gradient clipping limits update magnitude but cannot restore a vanished signal or ensure a correct direction. Use per-loop state gradient norms, parameter-gradient norms and gradient alignment, preferably across multiple batches and checkpoints.
+
+Truncation stops differentiation at H_K₋ₘ, while preserving the complete forward computation. For the fixed trajectory and terminal loss in our simple shared core, the truncated core gradient is ∑ from k=K−m to K−1 of gₖ. It is generally biased relative to full backpropagation; shortening the backward horizon is not the same as using fewer forward loops. [Geiping et al. (2025), §3.3](https://arxiv.org/html/2502.05171) use truncated backpropagation in large recurrent-depth model training. They show its practical feasibility in their architecture, not that truncation is always benign. Compare relative error ||g_m−g_full||/||g_full|| and cosine alignment on the same batch and weights before considering training modifications.
+
+Activation checkpointing is different: it discards selected activations and recomputes them in backward, preserving the gradient mathematically given equivalent computation and randomness. See [Chen et al. (2016)](https://arxiv.org/abs/1604.06174). On a consumer GPU, checkpointing can trade FLOPs for activation memory without changing the objective. Truncation changes the gradient. Smaller microbatches with gradient accumulation can reduce memory while preserving the nominal effective batch, subject to stochastic/numerical differences.
+
+### 8.7 Advanced credit mechanisms: objectives, sensitivity and equilibrium
+
+Intermediate supervision. Adding L_total=∑ₖλₖℓ(Hₖ) changes the objective. The adjoint recursion becomes δₖ=λₖ∇ℓ(Hₖ)+Jₖᵀδₖ₊₁, with δ_K=λ_K∇ℓ(H_K). The additional losses shorten credit paths but can incentivize early answers instead of intermediate computation. Read [Deeply-Supervised Nets (2015)](https://proceedings.mlr.press/v38/lee15a.html). In our model, a shared head at intermediate states is a valid experiment, not a guaranteed improvement. Compare terminal-only, weighted auxiliary losses, and explicit intermediate-state supervision separately; reference algorithm labels are privileged training information.
+
+Forward-mode recurrent sensitivity. If Sₖ=∂Hₖ/∂θ, then Sₖ₊₁=JₖSₖ+Bₖ with S₀=0 for a parameter-independent initial state. This is the forward-mode viewpoint underlying real-time recurrent learning (Williams and Zipser, 1989). It computes exact sensitivities but the full state-by-parameter matrix is expensive; for Nano, reverse mode is the practical baseline. This is distinct from causal activation analysis.
+
+Implicit credit at equilibrium. If H*=Fθ(H*,X), the implicit function theorem gives (I−J*) dH*/dθ=B*. Solve (I−J*ᵀ)λ=∇_H L and compute ∇θL=B*ᵀλ plus any direct θ-dependence of L. The Jacobian must make I−J* invertible; a convergent Neumann expansion additionally needs appropriate spectral conditions. [Deep Equilibrium Models](https://arxiv.org/abs/1909.01377) (Bai et al., 2019) use implicit differentiation at a fixed point. This is not an interchangeable gradient for a finite-depth terminal loss, particularly on tasks requiring continued progress. A fixed point may be an incorrect or premature solution.
+
+Beyond gradients. Local sensitivity, optimizer updates, loss attribution and causal interventions answer different questions. Use controlled perturbations or activation interchange on held-out examples to test whether a candidate state or circuit is necessary or sufficient for a specific behavior. A gradient can be small due to saturation even when a finite intervention matters. A high gradient does not by itself identify a human-interpretable algorithm. This chapter stays within supervised differentiable credit; RL temporal credit and zeroth-order optimization are related but separate research directions.
+
+### 8.8 Measure credit on your own Nano checkpoint
+
+The companion [credit.py](credit.py) runs a read-only gradient audit. It uses explicit independent copies of each virtual core at identical weights to recover per-application gradients without changing the forward function. Their sum must reproduce the gradient of the actual tied core. It also records gradient norms at each loop boundary and each token position, pairwise cosines and the exact last-m-loop gradient approximation for the chosen fixed terminal objective. It does not update a model. This diagnostic intentionally copies weights and saves activations; use tiny batches and short contexts, preferably CPU FP64 for the first check. The explicit unroll is not a production training strategy.
+
+```python
+curl -fL https://www.protimroy.com/pro-log/nano-looped-transformer/credit.py -o credit.py
+python credit.py --out runs/credit-init --loops 6 --tokens 16
+python credit.py --out runs/credit-final-token --loops 6 --tokens 16 --final-only
+# After the pilot tied model is trained:
+python credit.py --load runs/pilot-tied-s7/best.pt --data data.txt \
+  --out runs/credit-trained --loops 4 --tokens 32
+python credit.py --load runs/pilot-tied-s7/best.pt --data data.txt \
+  --out runs/credit-trained-k8 --loops 8 --tokens 32
+```
+
+Expected first acceptance gate: scalar derivative and full-vs-summed shared-core gradient tests pass. The script writes credit.json, per_loop.csv and truncation.csv. The JSON includes the cosine matrix, token-by-loop state-gradient norms, checkpoint/data provenance and seed; it stores no source text. Repeat on multiple prespecified seed-selected validation windows; single-window values are teaching diagnostics, not statistical evidence. For initialization experiments without corpus input, the random tokens are a synthetic gradient smoke test. Use the same corpus window, loss and dtype for paired comparisons. Zero gradient vectors have undefined cosine (the matrix uses a denominator floor and flags zero-norm loops); exclude those entries from interpretation. No GPU runtime or training results are asserted.
+
+### 8.9 Research protocol: credit assignment under controlled compute
+
+| Experiment | Question | Evidence / gate |
+| --- | --- | --- |
+| CA00 · correctness | Do derivatives agree with hand calculations and explicit unroll? | Analytic scalar, softmax and core-gradient parity. |
+| CA01 · gradient anatomy | Where does terminal credit reach in tied and untied models? | Matched checkpoints, token/loop norms; compare effective depth, not merely loop index. For untied models inspect each distinct block separately. |
+| CA02 · shared-gradient conflict | Does cancellation systematically increase with depth or task phase? | Cosines and coherence across prespecified windows, seeds and checkpoints; compare early/late training. |
+| CA03 · truncation | Can shorter backward horizons preserve useful gradients? | Fixed forward, same terminal objective, relative error/cosine; then controlled training versus full BPTT and checkpointing. Report validation BPB, wall time, VRAM and executed FLOPs. |
+| CA04 · auxiliary objectives | Can intermediate losses improve trainability without encouraging premature completion? | Compare terminal-only against normalized auxiliary weights at matched compute and supervision; test extrapolation and intermediate-state validity. |
+| CA05 · functional credit | Does gradient anatomy predict causal importance and recovery? | Held-out pointer/algorithm tasks with matched state interventions, placebo controls and multi-step continuation. No claim that correlation is causal. |
+
+Prerequisite: finish the basic pilot before CA01 training comparisons. Use CA00 now, but do not tune a new optimizer or architecture on one gradient plot. Freeze configurations and sampling before confirmatory studies; report uncertainty across seeds and batches. If shortened backward horizons or intermediate losses do not improve quality at matched budgets, retain full BPTT. The intended research outcome is a map from computational depth and token position to useful training signal, not an assumption that shared gradients are defective.
+
+Learning milestones: derive a scalar gradient without autograd; derive the score gradient of softmax attention; explain why causal masking does not block backward credit to earlier inputs; verify shared-gradient summation; distinguish state-gradient norms from parameter credit; predict the effect of truncation; derive the implicit adjoint and explain when it is inappropriate. Then examine your actual checkpoint.
+
+
+
+## 9. Turn the tutorial into an experiment
 
 
 Start with three models: 1×4 tied, 4×1 untied, 1×1 shallow. Keep data, context, width, seed list and optimizer settings aligned; tune learning rates separately and match tuning effort. The first comparison approximately matches executed depth, the second matches unique parameters. Record wall time, executed tokens, actual memory and estimated compute. Add a validation-controlled inference-depth sweep K=1,2,4,8,16 using the same checkpoint and batches. Do not select the best loop count on the held-out test set. Use at least three seeds for exploratory claims, and report all failed runs.
@@ -478,7 +591,7 @@ Next, instrument the loop with trace=True and compare intermediate readouts, nor
 
 
 
-## 9. The three-part learning path
+## 10. The three-part learning path
 
 
 
