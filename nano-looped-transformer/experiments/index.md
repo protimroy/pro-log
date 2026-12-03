@@ -8,6 +8,8 @@ Can Transformers learn to reuse computation? A hands-on investigation of recurre
 
 Interactive laboratories are available in HTML. Measured results and illustrative models are distinguished.
 
+**Research status:** R03 is closed with the semantic-transfer gate HOLD. [Problem-first literature and novelty audit](https://www.protimroy.com/pro-log/nano-looped-transformer/#novelty-review). This is an educational diagnostic study, not a novelty claim. New training is gated on identifying a structural limitation of existing methods.
+
 ## 1. Establish what is being compared
 
 The question is not whether weight sharing is possible: it is whether spending computation on repeated applications of the same learned transformation produces better generalization than using fewer operations or independent weights. A tied core is simultaneously a smaller parameter store and a deeper computational program. Those are different axes, and an experiment must preserve the distinction.

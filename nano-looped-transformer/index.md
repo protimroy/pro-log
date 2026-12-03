@@ -934,4 +934,139 @@ The chain rule gives P(all K transitions correct)=∏ P(step k correct | all pre
 | H3: native repair is limited | Known-state perturbations; first error and sustained recovery curves; collision-free tasks | Sustained native recovery is reliably high under controlled errors, contradicting the hypothesized recovery deficit |
 | H4: learned functional preservation helps | Compare with recall, progressive training, terminal stability, fixed damping, clipping and budget-matched gate | No held-out improvement over strongest tuned simple baseline |
 
-R00 stays architecture verification. R01 is controlled reproduction. R02 must establish the chosen algorithm abstraction with interventions. R03 measures conditional degradation and recovery on both permutation traversal and a second family (e.g. finite-state composition or prefix sums). R04 tests causal restoration without gold-answer leakage. R05 is authorized only if the preceding effect is reproducible. At this stage the review supports a falsifiable direction, not the novelty of a proposed method. Further full-text audits of alternative transition design and actual implementation replication are outstanding. The three-part research thread remains intact.
+R00 stays architecture verification. R01 is controlled reproduction. R02 must establish the chosen algorithm abstraction with interventions. R03 measures conditional degradation and recovery on both permutation traversal and a second family (e.g. finite-state composition or prefix sums). R04 tests causal restoration without gold-answer leakage. R05 is authorized only if the preceding effect is reproducible. At this stage the review supports a falsifiable direction, not the novelty of a proposed method. Further full-text audits of alternative transition design and actual implementation replication are outstanding. This earlier staged plan is superseded by the dated problem-first novelty gate below; the foundational tutorial and Thinking in Loops remain separate linked articles.
+
+
+## 13. A problem-first literature and novelty audit
+
+December 3, 2026 · targeted synthesis and research gate
+
+### 13.1 Scope, evidence levels and research posture
+
+Cutoff: December 3, 2026. This is a targeted novelty audit of reliable recurrent computation, not a systematic review or a claim of an unoccupied research area. It supplements the earlier foundational and mechanistic literature reviews. The closest primary-source abstracts were rechecked for this update; previous targeted method/appendix readings inform the analysis, but full protocol replication, citation chaining and a systematic search register remain outstanding. Papers marked screened must not be treated as fully reviewed.
+
+Our completed R00–R03-C3 campaign is an independent educational and diagnostic study. It reproduces established phenomena and finds donor-context dependence in one of two supervised checkpoints. This is not a novel architecture, theory or proven new mechanism. The central distinction between represented information and functional computational status is already explicit in recent literature.
+
+| Research axis | Question |
+| --- | --- |
+| Expressivity | Which abstract transitions can the architecture implement? |
+| Learnability | Does optimization acquire them at matched resources? |
+| State semantics | Does a decoded value support correct future transitions? |
+| Dynamics | What drives valid progress, drift or premature convergence? |
+| Recovery | Which errors can be corrected using available evidence? |
+| Allocation | When is repair more efficient than replay, stopping or search? |
+
+### 13.2 Closest prior art and novelty overlap
+
+The most direct overlap is Liang et al.: their fixed-register and moving-frontier mechanisms expose the distinction between content and computational status. Their restoration experiments are already evidence that an appropriate direction can change usability without requiring a new model architecture. The two recurrence configurations are not an isolated one-factor intervention. Our same-value swaps and donor-terminal perturbations are narrower, not a superior or fundamentally new diagnostic.
+
+Sesodia et al. use the same directed-permutation family at substantially greater effective depth. Their tying result depends on the training configuration; intermediate supervision or a changed learning rate can rescue untied models. R03 sorted/start lookup is an easier interface, and our 1×4 model cannot be treated as a direct replication of their 4×8 configuration. Jung et al. further constrain claims about representation and capacity. Liu et al. already propose learned latent-dynamics correction, so adding a gate or clip is not an adequate contribution.
+
+BoD provides a different interpretation of repeated computation: a trajectory can generate diverse candidates rather than a monotonically improving serial computation. A faithful algorithmic transition is a useful contract for a diagnostic task, not a universal definition of intelligence. Hint-ReLIC and causal interchange training also directly anticipate context-invariant or semantically aligned state objectives.
+
+The paper register below explicitly separates verified primary-source screening from complete method/code audits. Reported results are authors' claims, not our reproductions. Full-text and appendix checks, exact baselines and implementation feasibility must be recorded individually in LR00/LR01.
+
+| Paper | Evidence status | Mechanism / relevance | Novelty implication |
+| --- | --- | --- | --- |
+| [Liang, Jin & Pan (2026), Beyond the Training Horizon](https://arxiv.org/abs/2609.33144) | Primary abstract rechecked; prior targeted appendix review | Matched and decoupled recurrence configurations learn distinct state-update mechanisms. Freshness and computational status affect causal transfer even when content is decodable. | Direct novelty threat to state-usability diagnosis and residual restoration. Reproduce donor/receiver phase factorial and restoration direction; test transfer beyond the conditions used to estimate it. Do not attribute differences solely to recurrence schedules. |
+| [Sesodia et al. (2026), Inside the Loop (v2)](https://arxiv.org/abs/2610.24135v2) | Primary abstract rechecked; prior methods review | Permutation traversal, effective depth, tied vs untied training, intermediate supervision and activation intervention. Four unique layers × eight iterations succeed in all reported seeds under one recipe. | R03 is a smaller, differently serialized diagnostic, not a strict reproduction. Compare learning rates, initialization, phase conditioning and effective depth before attributing acquisition to tying. |
+| [Jung et al. (2026), What Makes Recurrence Generalize Across Lengths?](https://arxiv.org/abs/2611.29171) | Primary abstract rechecked | Atomic operation encoding, positional representation and operator capacity affect reusable state tracking. Reports 35.1% exact match on lengths 20–40 after training at 2–10; larger fixed-depth comparisons at 0% in that setting. | Representation and recurrence-capacity effects are prior art; audit training budget, position scheme and evaluation lengths. |
+| [Liu et al. (2026), Rectifying Latent Dynamics](https://arxiv.org/abs/2611.37814) | Primary abstract rechecked | Recurrence-conditioned update modulation, residual-direction rectification and clipping address overthinking. Authors report improvements across 18 language/vision-language benchmarks. | Direct competitor to magnitude/direction control. Reproduce strongest correction baseline and count all extra parameters, training and inference compute. Quality retention is not necessarily semantic recovery. |
+| [Takashiro et al. (2026), Best-of-Depth (v2)](https://arxiv.org/abs/2611.04663) | Primary abstract rechecked | Minimizing prediction loss across depths treats recurrent trajectories as candidate sets. Solution coverage can improve without monotonic stepwise reasoning. | Distinguish search/coverage from faithful serial execution and charge candidate selection/verifier costs. |
+| [Bevilacqua et al. (2023), Neural Algorithmic Reasoning with Causal Regularisation](https://proceedings.mlr.press/v202/bevilacqua23a.html) | Primary abstract rechecked | Hint-ReLIC creates algorithm-equivalent next-step contexts and regularizes invariant predictions; authors report OOD improvements on CLRS. | Direct competitor to semantic-invariance objectives. A context-consistency loss is not inherently novel. Compare at matched hint supervision and augmentation budget. |
+| [Fan et al. (2025), Looped Transformers for Length Generalization](https://arxiv.org/abs/2409.15647) | Screened; full comparison pending | Algorithmic length generalization through recurrent depth. | Expressivity and learnability are different. Match task representation and compute. |
+| [Bansal et al. (2022), End-to-end Algorithm Synthesis with Recurrent Networks](https://arxiv.org/abs/2202.05826) | Screened; full comparison pending | Input recall and progressive training for recurrent extrapolation. | Strong simple competitor to architectural repair; compare recovery versus input-enabled replay. |
+| [Liu et al. (2022), Transformers Learn Shortcuts to Automata](https://arxiv.org/abs/2210.10749) | Screened; full comparison pending | Parallel shortcuts can implement task behavior without faithful serial traces. | Correct terminal answer does not prove prescribed transitions; test counterfactual states and multiple task families. |
+| [Geiger et al. (2021), Causal Abstractions of Neural Networks](https://arxiv.org/abs/2106.02997) | Screened; full comparison pending | Interchange interventions assess alignment to abstract causal models. | Whole activation interchange is not proof of unique mediation. |
+| [Geiger et al. (2022), Inducing Causal Structure for Interpretable Neural Networks](https://proceedings.mlr.press/v162/geiger22a.html) | Screened; full comparison pending | Train using interchange interventions. | Direct competitor to learning interchangeable latent state. |
+| [Geiger et al. (2024), Finding Alignments Between Interpretable Causal Variables and Distributed Neural Representations](https://proceedings.mlr.press/v236/geiger24a.html) | Screened; full comparison pending | Distributed alignment search. | Compare targeted subspace intervention against whole-state swaps; avoid oracle leakage. |
+| [Lamb et al. (2016), Professor Forcing](https://arxiv.org/abs/1610.09038) | Screened; full comparison pending | Aligns teacher-forced and free-running recurrent dynamics. | Trajectory regularization and exposure-bias treatments are established. |
+| [Mordvintsev et al. (2020), Growing Neural Cellular Automata](https://distill.pub/2020/growing-ca/) | Screened; full comparison pending | Recurrent learned local dynamics with damage recovery. | Corruption training and learned regeneration are not new in themselves. |
+| [Dijkstra (1974), Self-Stabilizing Systems](https://www.cs.utexas.edu/~EWD/transcriptions/EWD04xx/EWD426.html) | Screened; formal audit pending | Convergence to legitimate states under distributed transition rules. | Distinguish safety, closure, recovery, and cost; do not claim self-stabilization is a new idea. |
+| [Kumar et al. (2025), Training Language Models to Self-Correct via Reinforcement Learning](https://arxiv.org/abs/2409.12917) | Screened; full comparison pending | Learned self-correction across output attempts. | Text-level repair differs from latent repair, but correction training is established. |
+| [Veličković et al. (2022), CLRS Algorithmic Reasoning Benchmark](https://proceedings.mlr.press/v162/velickovic22a.html) | Screened; full comparison pending | Standard algorithmic tasks with intermediate hints. | Second task family, explicit trajectories, OOD sizes, hint budget. |
+| [Mirjanić et al. (2024), Latent Space Representations of Neural Algorithmic Reasoners](https://proceedings.mlr.press/v231/mirjanic24a.html) | Screened; full comparison pending | Latent representations for neural algorithm execution. | Representation design is an existing research program. |
+| [Engelmayer et al. (2024), Parallel Algorithms Align With Neural Execution](https://proceedings.mlr.press/v231/engelmayer24a.html) | Screened; full comparison pending | Algorithm choice can better match neural parallelism. | Serial transition assumptions are an experimental contract, not universally desirable. |
+| [Fixed-Point Reasoners (2026)](https://arxiv.org/abs/2606.18206) | Screened; full comparison pending | Convergence-based reasoning/halting. | Fixed-point criteria must not confuse stability with correctness. |
+| [Spherical Fixed-Point Reasoners (2026)](https://arxiv.org/abs/2610.25646) | Screened; full comparison pending | Bounded recurrent geometry. | Geometry constraints are prior art. |
+| [Solve the Loop: Attractor Models for Language and Reasoning (2026)](https://arxiv.org/abs/2605.12466) | Screened; full comparison pending | Attractor-based latent refinement. | Compare equilibrium objectives before proposing a new stabilizer. |
+| [Rewarding Latent Thought Trajectories (2026)](https://arxiv.org/abs/2602.10520) | Screened; full comparison pending | Trajectory-level reasoning credit. | A new reward over intermediate states is not inherently novel. |
+
+### 13.3 What the experiments establish—and what they do not
+
+| Local finding | Closest established concept | Decision |
+| --- | --- | --- |
+| R01/R02: parameter savings, no tied superiority, overrun degradation | Weight sharing; recurrent extrapolation/overthinking | Educational measurement |
+| R02-D: damping worse than stopping; early/late credit unequal | Recurrent Jacobian products; latent-dynamics regulation | Negative baseline, not novel control mechanism |
+| R03-A/A2: representation-sensitive retrieval | Algorithmic alignment and representation dependence | Diagnostic; no general architecture claim |
+| R03-B/B1: external rollout succeeds | Discrete state interface and explicit algorithm execution | Not compute matched or latent composition |
+| R03-C/C1: supervision and causal localization | Intermediate hints; permutation traversal; interchange | Known mechanisms in small model |
+| R03-C2/C3: donor-specific next-transition dependence | Computational status, causal abstraction, context invariance | Specific preliminary observation; no novelty claim |
+
+The C2 gate remains HOLD. Seed113 same-value transfer is 448/512; seed127 is 512/512. In C3, 51/64 and 35/46 originally copying cases follow the modified donor terminal across two conditions. The modes share recipients; only two seeds were trained; matched edge count does not match all graph properties. These results support sensitivity to donor context, not explicit storage of the terminal answer, a unique causal subspace, or autonomous recovery.
+
+The next contribution must not be justified by repackaging a known gate, representation regularizer, corruption objective or residual correction. Demonstrate a limitation of the strongest relevant competitor within a specified task and resource contract before proposing a mechanism. A negative result can be valuable if it precisely identifies the limitation, explains why it occurs, and survives strong controls.
+
+### 13.4 Recoverability: information loss is not computational failure
+
+Distinguish three operational regimes, not mutually exclusive architectural categories: (I) correct semantic information survives but the neural state fails to support valid continuation; (II) the decoded value is wrong but accessible history or input is sufficient to reconstruct it; (III) the accessible observation does not uniquely determine the correct state. Regime I calls for functional repair; II may require replay or redundant evidence; III admits an information-theoretic limit. Test access to evidence separately from a particular model's ability to extract it.
+
+`zₖ₊₁ = A_X(zₖ),    Hₖ₊₁ = Fθ(Hₖ,X).`
+
+For permutation p, pᵐ is injective, so if z̃ₖ ≠ zₖ then pᵐ(z̃ₖ) ≠ pᵐ(zₖ) for every m ≥ 0. An exactly implemented ordinary transition cannot repair a wrong valid node by simply advancing. This elementary observation is not a novel theorem, but rules out a misleading explanation of recovery. An incorrect readout need not mean the true value has been erased; phase shifts and shortcut algorithms can also give apparent recovery.
+
+`A* = E_O[max_z P(Z=z | O)].`
+
+For exact-state recovery from observation O, the conditional mode gives the Bayes-optimal accuracy. With no additional information, randomness cannot improve on that bound. If O contains the full input, original query and correct computational phase, Z may be deterministic: A*=1, yet reconstructing Z can still be expensive. For a controlled finite distribution compute the oracle posterior by enumeration; do not confuse probe accuracy with this upper bound. A weaker next-answer criterion can be achievable even when exact intermediate state is ambiguous; assess both.
+
+Define the available observation contract explicitly: current residual, accessible prefix tokens/attention context, phase, checkpoints or replay history, external feedback. No-gold recovery may still legitimately access the original problem. If two distinct correct states induce identical O, exact-state recovery cannot distinguish them. If all input remains accessible, this ambiguity construction may be impossible; then the question is resource-bounded reconstruction rather than information destruction.
+
+Candidate research question: Under what information, memory and computation constraints can a learned recurrent system recover a valid computational trajectory more efficiently than recomputing it? This is a hypothesis-generating problem statement. Fault-tolerant computing, checkpointing/restart, redundant-state schemes, learned iterative algorithms and neural repair may already answer important parts of it. No novelty is asserted until those competitors are audited.
+
+### 13.5 Diagnose repair without confusing it with progress
+
+`Cₖ = 1[D(Hₖ)=zₖ]; aₖ = P(Cₖ₊₁=1 | Cₖ=1); bₖ = P(Cₖ₊₁=1 | Cₖ=0).`
+
+Measure phase-aligned conditional preservation and recovery on trajectories with known abstract states. Report denominators, first-error time, time to recovery, sustained correctness for m additional valid transitions, terminal correctness and compute. If an event is rare, do not interpret tiny conditional groups. Readout correctness is an operational proxy, so use continuation/interchange tests where possible. A model that re-solves the problem may recover correctly but has not necessarily learned a cheaper repair operator.
+
+`uₖ₊₁ = a uₖ + b(1−uₖ);  u* = b/(1−a+b) when |a−b| < 1.`
+
+This two-state analytical model assumes constant conditional rates. With u₀=1, a=0.98, b=0, endpoint correctness at step64 is about 27.45%; b=0.10 yields about 83.34%. Endpoint correctness is not the probability of a completely correct trajectory. With time-varying rates use the measured aₖ,bₖ; conditioning on survival, phase or intervention may change them. The toy is not empirical evidence about Transformers.
+
+**Interactive analytical sandbox:** vary a and b to compare endpoint correctness after 64 transitions with and without recovery. Available in HTML; no model training or measured neural data.
+
+Use controlled, paired perturbations: same-value functional incompatibility, wrong-valid-node substitution, and evidence removal. Match intervention phase, magnitude, position, distributional plausibility and source/receiver context; include unperturbed controls, oracle state restoration, random-norm changes, full reset/replay and matched checkpoint rollback. Random noise is not a sufficient surrogate for semantically structured errors. Report all perturbed cases and eligible subsets; freeze corruption distributions before selection.
+
+### 13.6 Structural insufficiency: the problem-first gate
+
+Research rule: find a problem for which existing methods are structurally insufficient, rather than introduce another architectural variation and search retrospectively for a justification. A limitation must be stated relative to a precise information and computational contract. A baseline that fails with an untuned learning rate is not structurally insufficient.
+
+| Competitor | What it can do | Limitation to investigate, not assume |
+| --- | --- | --- |
+| Ordinary correct transition | Advance a valid state | Injective map cannot merge different valid nodes at equal phase |
+| Stopping/damping/clipping | Prevent or slow further drift | Cannot in general turn an already wrong state into a correct one by freezing; positive correction may still help |
+| Input recall/progressive training | Reconstruct from accessible inputs; improve horizon robustness | May be competitive; cost of re-solving versus repair must be measured |
+| Hint-ReLIC / interchange training | Encourage invariance or causal alignment | Test whether robustness transfers to held-out errors and resource limits |
+| Residual rectification / learned correction | Modify dynamics and improve depth robustness | Compare semantic recovery and preservation at matched budgets; no assumed failure |
+| Checkpoint/replay, redundancy | Recover using preserved state or restart | Strong systems baselines; charge memory, checkpoint creation and replay |
+| Best-of-Depth / search + selection | Generate and select alternate candidates | Charge search, selection, verification and total compute; distinguish discovery from repair |
+
+Proposed primary diagnostic: a repair-versus-recomputation frontier under controlled evidence access. Define task distribution, phase, allowed observations, maximum extra compute and persistent memory. Compare exact sustained recovery at equal compute, or minimum expected cost at a prespecified reliability target. Cost must include detection, state storage, extra forward passes, verifier calls, and amortized training where relevant. Report Pareto curves, not a single cherry-picked operating point.
+
+A structural gap is established only when a relevant family is limited by a stated property (e.g., injectivity with no reset or lost information), or a strong tuned implementation fails reproducibly on a precisely specified contract with uncertainty and counterexamples documented. Empirical failure alone does not prove a whole family impossible. If the strongest existing method matches the frontier, stop or reframe rather than add complexity.
+
+### 13.7 Literature register and research authorization
+
+| Stage | Deliverable | Decision rule |
+| --- | --- | --- |
+| LR00 | Systematic literature and novelty audit | HOLD new training; record search queries, dates, inclusion/exclusion, duplicates, versions and evidence level |
+| LR01 | Reproduce strongest relevant baselines | Match task, hints, information, memory, compute and tuning; investigate negative reproduction before claiming a gap |
+| R04-A | Measure preservation/recovery on fixed checkpoints | Require phase-aligned sustained metrics, independent seeds, appropriate controls |
+| R04-B | Control accessible evidence | Enumerate ambiguity/oracle upper bounds where tractable; compare input recall, state loss and phase |
+| R04-C | Repair vs replay frontier | Oracle restoration as upper-bound diagnostic only; cost-match deployable baselines |
+| R05 | Candidate differentiated mechanism | Authorized only by reproducible unmet need and literature comparison |
+
+Paper register requirements: exact title/authors/date/venue/version/DOI and code; research question; equations and assumptions; training procedure, targets and resource cost; task/evaluation, baselines and seeds; causal vs observational evidence; limitations; overlap with each candidate claim; reproducibility on available hardware; concrete falsifiers. Search backward references and forward citations for the closest papers; include fault-tolerant computation, self-stabilization, reliable computation with noisy gates, coding redundancy, checkpointing/recomputation, neural error recovery, adaptive computation, neural algorithmic reasoning and causal abstraction. Keep full-text, appendix, code and replication statuses separate. Record negative searches rather than treating absence of a keyword hit as absence of prior art.
+
+Preregister before any new run: candidate structural failure, strongest competitor, task and resource contract, hypotheses and rejection criteria, fresh independent seeds, held-out task instances and a second family. Choose budgets and smallest meaningful effects before observing data. No architecture changes, gating experiments or new training are authorized by this review. R03 remains closed with semantic-transfer gate HOLD. LR00 is the proposed next milestone, not a completed systematic audit.
+
