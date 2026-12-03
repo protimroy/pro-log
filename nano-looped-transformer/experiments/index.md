@@ -1,8 +1,8 @@
-# Nano-Looped Transformers: Experiments and Findings
+# Thinking in Loops
 
 Canonical URL: https://www.protimroy.com/pro-log/nano-looped-transformer/experiments/
 
-The complete experimental record: verification, language-model comparisons, algorithm acquisition, recurrent dynamics, intermediate supervision and causal analysis.
+Can Transformers learn to reuse computation? A hands-on investigation of recurrent depth, reasoning, and the hidden states that make computation possible.
 
 [Parent: Nano-Looped Transformers — Foundations](https://www.protimroy.com/pro-log/nano-looped-transformer/)
 

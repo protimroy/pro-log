@@ -4,7 +4,7 @@ Canonical URL: https://www.protimroy.com/pro-log/nano-looped-transformer/
 
 Part I · Updated December 3, 2026
 
-[Experiments and Findings](https://www.protimroy.com/pro-log/nano-looped-transformer/experiments/) — one continuous research thread covering every experiment.
+[Thinking in Loops](https://www.protimroy.com/pro-log/nano-looped-transformer/experiments/) — one continuous research thread covering every experiment.
 
 Executable companion: [nano.py](https://www.protimroy.com/pro-log/nano-looped-transformer/nano.py). The interactive labs and diagrams are available in the HTML page. The canonical experimental results and immutable source references are reported below and in the experimental research thread.
 
@@ -722,7 +722,7 @@ Formal lesson: D(H)=D(H′) does not imply D(Fp²(H))=D(Fp²(H′)). A correct r
 
 ## 10. Experimental research thread
 
-[Experiments and Findings](https://www.protimroy.com/pro-log/nano-looped-transformer/experiments/) — the complete R00–R03-C3 experimental record with measured charts, interactive sandboxes, causal analyses and reproducibility tutorials.
+[Thinking in Loops](https://www.protimroy.com/pro-log/nano-looped-transformer/experiments/) — the complete R00–R03-C3 experimental record with measured charts, interactive sandboxes, causal analyses and reproducibility tutorials.
 
 Study exercises: derive the parameter formula; explain why all prefix states remain causal; prove the sum-of-gradients identity; use the dynamics lab to find a stable scalar gate; compare matched compute and matched parameters; explain why a readable intermediate node may not be usable by the next step.
 
