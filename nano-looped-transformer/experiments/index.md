@@ -8,7 +8,7 @@ Can Transformers learn to reuse computation? A hands-on investigation of recurre
 
 Interactive laboratories are available in HTML. Measured results and illustrative models are distinguished.
 
-**Research status:** R03 is closed with the semantic-transfer gate HOLD. [Problem-first literature and novelty audit](https://www.protimroy.com/pro-log/nano-looped-transformer/#novelty-review). This is an educational diagnostic study, not a novelty claim. New training is gated on identifying a structural limitation of existing methods.
+**Research status:** R03 is closed with the semantic-transfer gate HOLD. RD00-A1/B are closed; C0-U1 and C0-P engineering verification passed; C0-F preparation is authorized, scientific evaluation remains HOLD. [Problem-first literature and novelty audit](https://www.protimroy.com/pro-log/nano-looped-transformer/#novelty-review). This is an educational diagnostic study, not a novelty claim. New training is gated on identifying a structural limitation of existing methods.
 
 ## 1. Establish what is being compared
 
@@ -409,4 +409,57 @@ CUDA_VISIBLE_DEVICES=0 uv run --active --no-sync bash scripts/run_r03c3.sh R03-d
 ```
 
 The C2/C3 scripts expect the named earlier result directories and local last.pt files. Check prerequisites and review the output before progressing; the listed commands are reference instructions, not an executed new replication. Use stage_results.py to stage only small named artifacts. Browser labs are read-only views of measured snapshots and analytical toys, not a substitute for the PyTorch experiments. The held-out test split remains untouched.
+
+
+## 18. RD00 — Scale, transport, and the limits of bulk sensitivity
+
+In the frozen language-model checkpoints, a fourfold increase in activation magnitude reduced residual derivative gain by approximately 75% (RD00-A1). For an ideal pre-LayerNorm sublayer F(cx)/c = x + B(LN(x))/c for positive c when normalization epsilon is ignored; the whole sequential block obeys this only approximately. Norm matching largely removed the early/late sensitivity difference, but not the difference in predictive quality: K4 matched to K12 norms continued to 3.30156 BPB, compared with 4.68739 BPB at native K12. Stable or slowly changing representations are not necessarily useful computational states.
+
+RD00-B separated token-local and cross-token transport. Below are seed-level geometric means of paired late/early off-local relative RMS sensitivity ratios. A ratio near one is not evidence of Jacobian equality or equivalent semantic computation.
+
+| Trained seed | Native | Matched small | Matched large |
+| --- | --- | --- | --- |
+| 13 | 0.406792 | 0.928177 | 0.901692 |
+| 23 | 0.403627 | 0.882894 | 0.874667 |
+| 37 | 0.455391 | 1.033266 | 1.033868 |
+
+The frozen primary criterion (all three trained seeds outside [0.9, 1.1] in the same direction at both matched starting scales) was not met. This is a null primary result, not an equivalence test. Across sampled trained cells, the restricted/remainder tangent cross term was negative in 107/108 cells versus 29/108 at reconstructed initialization. These are descriptive, correlated cells, not independent models. The identity ‖a+b‖² = ‖a‖² + ‖b‖² + 2⟨a,b⟩ explains the interference measurement, but its sign alone cannot establish harmful cancellation, source reconstruction, or a causal mechanism of overthinking. The restriction acts at loop boundaries, not individual attention edges. Close generic bulk transport work.
+
+**Evidence:** [RD00-A1 review](https://github.com/protimroy/nano-looped-transformers/blob/894d45e9a7acf5a8d665079504a79c13b0c7bcde/docs/rd00-a1-review.md) · [RD00-B review](https://github.com/protimroy/nano-looped-transformers/blob/c6b389c60f5fb549e6ae1a79a2bfe24c024a0a8d/docs/rd00-b-review.md)
+
+
+## 19. RD00-C — From readable state to reusable computation
+
+The next question is whether a recurrent representation can be reused in another graph while still implementing the recipient's transition rule. The earlier R03-C2/C3 results motivate this without establishing factorization: seed 113 sometimes follows the donor terminal despite a correct midpoint readout, whereas seed 127 is compatible in the tested contexts. All graphs in this task family are directed cycles on 16 nodes; hold out labeled assignments, not unlabeled topology, which is identical by construction.
+
+Let U be an orthonormal candidate midpoint subspace fitted only on calibration graphs, P = UUᵀ, and Δ = hD − hR. Compare the native query hR, semantic interchange hR + PΔ, complement interchange hR + (I−P)Δ, and full query interchange hD. The activation partition is exact; the downstream function need not be additive. With a fixed semantic-minus-donor logit contrast m, the factorial interaction is m(hD) − m(hR+PΔ) − m(hR+(I−P)Δ) + m(hR). Hard-max and log-odds margins can themselves introduce interaction even with affine logits. Centered class means over 16 node identities give rank at most 15 in the width-128 residual stream.
+
+For a fixed-midpoint donor-terminal change dc, compare Pdc against a raw direction of the same displacement norm from the same projected anchor. Include rank-matched random subspaces (expected fraction of contextual energy captured k/d), matched nuisance controls, and a ceiling-aware paired error-recovery criterion. These are proposed scientific tests, not results. Predictive utility must use K3 measurements to predict the later K4 endpoint, not contemporaneous outcomes.
+
+| Outcome | Target |
+| --- | --- |
+| Recipient-consistent transition | TR(v) |
+| Donor terminal copy | TD(v) |
+| Native recipient | TR(u) |
+| Recompute from donor start | TR²(sD) |
+
+Require all four targets distinct for the primary different-midpoint condition. Other output mass is unexplained, not automatically invalid. Calibration and evaluation graph assignments must be disjoint; training disjointness requires separate provenance. The science remains on HOLD pending calibration, a frozen statistical protocol and immutable hashes.
+
+
+## 20. RD00-C0 — Verify intervention mechanics before evaluation
+
+C0-U1 mathematical unit tests passed 22/22 on the workstation (reported 5.31 seconds, one warning). C0-P then replayed only the archived R03-C/C2 graphs and original frozen midpoint checkpoints on CPU FP32. No new scientific evaluation examples, calibration fitting, training or architectural changes were used.
+
+| Archived query swap | Seed 113 | Seed 127 |
+| --- | --- | --- |
+| Same midpoint | 448/512 | 512/512 |
+| Different midpoint | 461/512 | 512/512 |
+
+Exact archived aggregate count parity was recovered across 2,048 pairs. Checkpoint, validation, donor and target hashes matched. All eight recorded numerical checks had zero maximum error; 192 auxiliary finite query edits were nonzero. Supervisor exit 0, 15.5944 s wall time, 789.3398 MiB peak process RSS, under the 300 s and 2 GiB limits. NumPy was unavailable, producing a nonfatal warning in this Torch-only run.
+
+A LayerNorm input hook can observe the post-attention residual but changing its input alone does not replace the residual skip. The mid-loop intervention adapter explicitly executes the existing block operations and checks identity state/logit parity, independent continuation, causal prefix preservation and sublayer telescoping. Aggregate archived counts are available, not per-example historical logits; zero current-backend discrepancies do not imply cross-device bitwise replay.
+
+Decision: RD00-A1 closed, RD00-B closed with null primary result, C0-U1 and C0-P engineering PASS. C0-F preparation GO: freeze graph splits, rank, amplitudes, eligibility, matched controls, statistical estimands and artifact hashes before new evaluation activation access. RD00-C scientific execution, architecture changes and additional training HOLD. R03-C2 robustness gate unchanged. No semantic factorization or novelty claim.
+
+**Evidence:** [C0-P protocol](https://github.com/protimroy/nano-looped-transformers/blob/52ccd7f625da014d57fc1ac42c8566325e238431/docs/rd00-c0-p-protocol.md) · [Immutable C0-P evidence](https://github.com/protimroy/nano-looped-transformers/tree/17837b15597a684e0432b6cdb021e49f316f1fd8/results/RD00-C0P-feasibility-01)
 
