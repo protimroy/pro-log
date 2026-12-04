@@ -16,6 +16,7 @@
 - [Function Space Programming — Research Thread](https://www.protimroy.com/pro-log/function-space-programming-thread/index.md): Public page (canonical: https://www.protimroy.com/pro-log/function-space-programming-thread/)
 - [Function Space Programming](https://www.protimroy.com/pro-log/function-space-programming/index.md): Public page (canonical: https://www.protimroy.com/pro-log/function-space-programming/)
 - [Mechanisms of Neural Computation](https://www.protimroy.com/pro-log/mechanisms-of-neural-computation/index.md): Public page (canonical: https://www.protimroy.com/pro-log/mechanisms-of-neural-computation/)
+- [Spectral Geometry in Forward-Only Learning](https://www.protimroy.com/pro-log/noise-spectral-geometry/index.md): Public page (canonical: https://www.protimroy.com/pro-log/noise-spectral-geometry/)
 
 ## Related sites
 - [Protim Roy](https://www.protimroy.com/llms.txt)
