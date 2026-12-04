@@ -13,10 +13,6 @@ Research notes on neural computation, mechanistic interpretability, and machine 
 
   |  Spectral Geometry in Forward-Only Learning (https://www.protimroy.com/pro-log/noise-spectral-geometry/) Noise: norm-controlled ANVIL II intervention, stage dependence and reproducibility December 4, 2026  
 
-  |  Research series Nano-Looped Transformers (https://www.protimroy.com/pro-log/nano-looped-transformer/) Architecture, controlled experiments and mechanistic research on recurrent computation Updated December 3, 2026  
-
- | Thinking in Loops (https://www.protimroy.com/pro-log/nano-looped-transformer/experiments/)Can Transformers learn to reuse computation? Interactive experiments in recurrent depth and computational stateDecember 3, 2026
-
   |  Function Space Programming (https://www.protimroy.com/pro-log/function-space-programming-thread/) Function synthesis, learned neural computation, and mechanism verification Updated December 2, 2026  
 
   |  Beyond Weight Editing: Discovering and Verifying Neural Computation (https://www.protimroy.com/pro-log/function-space-programming-learned-replacement/) CF01–CF04: compositional circuit recovery, extrapolation failures, and verification December 2, 2026  

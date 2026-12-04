@@ -382,17 +382,293 @@ Recorded full-network held-out OOD MSE: incumbent 10.911369; candidate 6.976758;
 
 Live numerical evaluation of recorded expressions, not a replay of the original test set. The chart compares scaled odd components of branch A only. Slice MSE averages 201 points in the central interval and 200 outside it; the two fixed inputs stay in the training cube. Full-network MSE includes frozen branch B and is read from the committed report. No model inference is performed.Source: CF05a results (https://github.com/protimroy/function_space_programming/blob/research/cf05-hierarchical-synthesis/runs/cf05a-20261202T120247Z/cf05-results.json) · Candidate banks (https://github.com/protimroy/function_space_programming/tree/research/cf05-hierarchical-synthesis/runs/cf05a-20261202T120247Z)
 
- The hierarchical arm generated more valid proposals than the monolithic arm, yet its ungated OOD error was 45.04% higher. The LLM-seeded random subtree control matched verified performance with 75% fewer logical calls and approximately 77.68% fewer reported tokens. All five accepted computations were represented in the shared initial eight-proposal bank; the hierarchical variants in cases 00 and 02 are algebraically equivalent after accounting for the odd projection and scalar fit. Cases 00, 02 and 08 matched oracle-structure error to numerical precision. The other seven tasks fell back to the incumbent. A seed-only gate replay was not run, so the initial bank alone cannot yet be claimed to achieve identical selective deployment.
+### Interactive computational graph: two squares, one product
 
- The lesson is that constrained global-score subtree refinement is not independently verified recursive synthesis. The next diagnostic should distinguish candidate-bank quality, ranking and acceptance using existing artifacts before purchasing more inference. A future CF05b should test identifiable local computational evidence with equal evidence access for flat and decomposed editors, plus deterministic composition controls, on fresh tasks. No further threshold tuning is justified by this result.
+CF05a / COMPUTATIONAL ANATOMY
+
+Two squares, one product.
+
+Follow the algebra of a recovered mechanism, from the hidden teacher's expression to the compact program proposed by the frontier editor.
+
+Original expression
+
+p = (1½ − yz)² − (x − yz)²
+
+The hidden teacher contains two squares. Follow the shared product u = yz into both branches. This is the recorded generating expression, not the trained MLP graph.
+
+Scaled target A-1.127038
+
+Scaled candidate A-1.127124
+
+Absolute difference8.62e-5
+
+Complete algebra and recorded coefficients
+
+Let u = yz and a = 1½. The raw teacher is p = (a − u)² − (x − u)² = a² − x² + 2u(x − a). Odd projection yields h = 2u(x − a). The candidate q = u(a − x) = −h/2. The teacher scale is 0.7513584149713024; the exact matching candidate coefficient is -1.5027168299426048, while the recorded fitted coefficient is -1.5028317888095781. The small difference in scaled output is therefore expected.
+
+Recorded full-network OOD MSE: incumbent 3.064531454; candidate and oracle structure 0.007770925 (equal to numerical precision). The oracle structure reference also fits its coefficient; it is not the exact scaled teacher.
+
+An analytical derivation of the recorded Case 08 expressions, not a replay of the LLM's private reasoning or an extracted neural activation graph. Node values are computed in the browser. The graph groups the shared product and shows intermediate algebraic forms; no new neural inference is performed.Source: CF05a report (https://github.com/protimroy/function_space_programming/blob/research/cf05-hierarchical-synthesis/runs/cf05a-20261202T120247Z/cf05-results.json) · Recorded candidate and coefficient (https://github.com/protimroy/function_space_programming/blob/research/cf05-hierarchical-synthesis/runs/cf05a-20261202T120247Z/case-08/cf05-monolithic.json)
+
+ The hierarchical arm generated more valid proposals than the monolithic arm, yet its ungated OOD error was 45.04% higher. The LLM-seeded random subtree control matched verified performance with 75% fewer logical calls and approximately 77.68% fewer reported tokens. All five accepted computations were represented in the shared initial eight-proposal bank; the hierarchical variants in cases 00 and 02 are algebraically equivalent after accounting for the odd projection and scalar fit. Cases 00, 02 and 08 matched oracle-structure error to numerical precision. The other seven tasks fell back to the incumbent. The initial-bank replay was not part of CF05a; the subsequent CF05a-R audit below establishes identical selective deployment.
+
+ The lesson is that constrained global-score subtree refinement is not independently verified recursive synthesis. The next diagnostic should distinguish candidate-bank quality, ranking and acceptance using existing artifacts before purchasing more inference. The subsequent audit determines whether a fresh evidence-allocation experiment is justified. No further threshold tuning is justified by this result.
 
  CF05a frozen protocol and raw results (https://github.com/protimroy/function_space_programming/tree/research/cf05-hierarchical-synthesis/runs/cf05a-20261202T120247Z)
+
+## CF05a-R: The missing computation was not always missing
+
+ CF05a-R replays the original twelve tasks with the candidate banks, scalar coefficients, gate inputs and held-out evaluations frozen. The first eight proposals alone reproduce the deployed mean OOD MSE of 2.390142 and ID MSE of 0.001364, with five accepted replacements and no harmful accepts. Every later prefix of the monolithic, hierarchical and seeded random banks produces the same deployed result. The eight-proposal strategy uses 36,324 reported tokens instead of 162,747 for monolithic refinement, a 77.68% reduction in generation tokens, not total training cost.
+
+CF05a-R · ATTRIBUTION
+
+Better functions were already in the bank.
+
+Mean OOD MSE across 12 reused tasks. Each horizontal segment represents an additive loss gap, not a new measured deployment.
+
+■ Oracle floor■ Gate exclusion■ Selection regret
+
+Initial eight proposals2.390 deployed
+
+Oracle 1.213 · Gate-constrained oracle 1.508
+
+Monolithic · 322.390 deployed
+
+Oracle 1.067 · Gate-constrained oracle 1.503
+
+Hierarchical · 322.390 deployed
+
+Oracle 1.021 · Gate-constrained oracle 1.066
+
+74.94% of the seed-bank regret is attributable to selection. Case 04 accounts for 94.63% of that selection regret.
+
+The oracle floor includes abstention. Gate exclusion and selection regrets sum to the difference between actual deployment and the test-informed floor. Neither oracle can be used as a prospective selection policy. OOD alone is not a matched-quality comparison.Source: frozen-bank audit (https://github.com/protimroy/function_space_programming/blob/research/cf05a-selection-audit/runs/cf05a-r-20261203T231929Z/cf05a-r-results.json)
+
+ | Bank | Deployed | Gate oracle | Bank oracle | Selection regret | Gate exclusion
+
+ | Initial eight proposals | 2.390142 | 1.508376 | 1.213486 | 0.881766 | 0.294891
+
+ | Monolithic · 32 | 2.390142 | 1.502525 | 1.067402 | 0.887618 | 0.435123
+
+ | Hierarchical · 32 | 2.390142 | 1.066275 | 1.021096 | 1.323867 | 0.045180
+
+ Ten of twelve initial banks contain at least one test-improving function; seven contain a beneficial candidate that passes the existing gate, but only five actually deploy. In Case 04, the selected candidate has held-out MSE 7.061637 and fails the gate, while another initial proposal has MSE 0.897988 and passes. The incumbent scores 10.911369. Hierarchical refinement also produces a useful missed candidate in Case 11. The bottleneck is not exclusively generation: the ranking policy can discard good available computations.
+
+ These are retrospective test-informed bounds. The audit did not evaluate the larger conventional banks, and gate exclusion is not necessarily an error because OOD-only oracle choices ignore other quality constraints. The results are concentrated in a small number of reused cases; they do not establish a general selection advantage.
+
+ Audit results (https://github.com/protimroy/function_space_programming/blob/research/cf05a-selection-audit/runs/cf05a-r-20261203T231929Z/cf05a-r-results.json)
+
+### CF05b: Spend evidence on selection or acceptance?
+
+ CF05b is the final same-family synthetic selection experiment: twelve fresh tasks, one batch of eight attempted proposals, fixed coefficients, and at most 48 additional task observations per arm. Gate-only uses 32 OOD and 16 ID observations for acceptance. Random and disagreement-based selection use 16 disjoint OOD ranking observations, followed by 16 OOD and 16 ID acceptance observations. The existing gate thresholds remain fixed; smaller acceptance samples intentionally test allocation of a fixed supervision budget rather than pure ranking in isolation. Random-probe is the frozen primary comparison: require at least 10% lower mean OOD MSE, no more than 10% higher ID MSE, coverage at least equal to the baseline and 50%, and zero catastrophic accepts. Active selection is secondary. After this experiment, prioritize training efficiency on a small Transformer with computable and associative tasks, with learned, hand-authored, conventional and LLM-synthesized controls at matched quality.
+
+ CF05b implementation (https://github.com/protimroy/function_space_programming/tree/research/cf05b-evidence-selection)
+
+### CF05b results: End of the synthetic selection series
+
+ The final prospective selector experiment failed its frozen primary criteria. Random-probe selection was 2.71% worse than gate-only on mean OOD error, 5.08% worse on ID error, and accepted five of twelve replacements rather than the required six. No harmful or catastrophic accepted replacement was observed. The secondary disagreement-probe arm improved mean OOD error by 3.19% relative to gate-only, improving two paired cases and tying ten, but also missed the coverage requirement. There is no post hoc promotion of this arm.
+
+CF05b · FIXED SUPERVISION BUDGET
+
+Better ranking does not guarantee better deployment.
+
+Mean held-out extrapolation MSE · 12 fresh tasks · lower is better
+
+Original network10.838
+
+Continued AdamW10.232
+
+Gate only7.363
+
+Random probes · primary7.563
+
+Disagreement probes7.129
+
+The primary random-probe arm is 2.71% worse than gate-only after acceptance. All three policies improve extrapolation relative to continued AdamW, but in-domain error remains higher.
+
+Each selector uses 48 additional task observations; the probe arms trade 16 OOD gate labels for ranking labels. All share the same one-shot candidate bank. Disagreement probing is secondary.Source: committed CF05b results (https://github.com/protimroy/function_space_programming/blob/research/cf05b-evidence-selection/runs/cf05b-20261204T001730Z/cf05b-results.json)
+
+ | Method | ID MSE | Deployed OOD | Ungated OOD | Accepted
+
+ | Original network | 0.005595 | 10.837712 | — | —
+
+ | Continued AdamW | 0.001753 | 10.232128 | — | —
+
+ | Gate only | 0.005677 | 7.363187 | 30.394152 | 4/12
+
+ | Random probes · primary | 0.005965 | 7.562817 | 18.980343 | 5/12
+
+ | Disagreement probes | 0.005539 | 7.128668 | 33.040779 | 5/12
+
+ All three FSP configurations improve extrapolation relative to continued AdamW by 26.09–30.33%, but their mean in-domain MSE is 3.16–3.40 times higher. This is not matched predictive quality. The generation stage used 12 successful calls, 75 valid candidates out of 96 attempts, 37,018 reported tokens and 454.81 cumulative API seconds.
+
+ Random probing reduced ungated mean OOD error from 30.394152 to 18.980343, yet did not improve deployed performance. The disagreement arm's ungated mean was 33.040779, including a rejected Case 10 proposal with MSE 308.042819 against incumbent 14.423152. The existing gate is useful in all three arms; additional ranking evidence has not established a consistent deployed advantage under a fixed budget.
+
+ CF05b closes the synthetic selection investigation. Gate-only is the simplest default, not a proven universally superior selector. The study uses twelve same-family tasks, known circuit boundaries, privileged task labels and one generation/probe seed per task. The smaller gate sample is intentional but prevents isolating ranking effects from acceptance effects. No independent reproduction or power calculation was performed. The next research phase, CF06, must evaluate training efficiency on a Transformer with computable and associative subtasks, beginning with a hand-authored oracle control to establish attainable benefit, followed by conventional and LLM-synthesized functions. Compare at matched quality, including synthesis and verification expenditure. No training-cost savings have yet been demonstrated.
+
+ CF05b raw results (https://github.com/protimroy/function_space_programming/blob/research/cf05b-evidence-selection/runs/cf05b-20261204T001730Z/cf05b-results.json)
+
+## CF06a: Computing instead of learning computation
+
+ The next phase asks whether explicit computation can reduce a Transformer's learning burden. Each input contains a mode, context, two operands and a query. Lookup predicts a random context-specific permutation of the first operand; arithmetic predicts that same permutation of the modular sum. The injected function supplies only an index, never the answer or association table. All four arms use the same two-layer causal Transformer with 69,760 trainable parameters, paired initialization and training data. Raw-index and subtraction controls isolate the role of the correct computation from an extra feature channel.
+
+CF06a · ORACLE COMPUTATION
+
+The arithmetic bottleneck disappears.
+
+Training steps at first joint development target crossing, or the censored training limit.
+
+Standard>3,000 (censored)
+
+Raw index>3,000 (censored)
+
+Wrong function>3,000 (censored)
+
+Correct function200
+
+The correct-function arm crosses at step 200 in all five seeds; none of the fifteen control runs crosses by step 3,000. This is a censored step-budget separation, not a measured finite speedup at matched quality.Source: CF06a full run (https://github.com/protimroy/function_space_programming/blob/research/cf06a-training-efficiency/runs/cf06a-20261204T041526Z/cf06a-results.json)
+
+ | Arm | ID lookup | ID arithmetic | OOD lookup | OOD arithmetic | Target crossings
+
+ | Standard | 99.48% | 2.71% | 99.67% | 0.81% | 0/5
+
+ | Raw index | 99.17% | 6.35% | 98.90% | 1.25% | 0/5
+
+ | Wrong function | 98.85% | 7.29% | 99.34% | 1.54% | 0/5
+
+ | Correct function | 100.00% | 100.00% | 100.00% | 100.00% | 5/5
+
+ All five correct-function runs reach the joint development criterion at 200 steps and achieve 100% accuracy on all four held-out strata (7,360 correct predictions across the five tasks). None of the fifteen controls reaches the target by 3,000 steps, including the ID-only joint target. Controls learn the lookup associations but fail to generalize arithmetic composition.
+
+ Per run, the exact arm consumes 25,600 training examples, 128,000 input tokens and an estimated 53.35 GFLOPs including development evaluation. Standard consumes 384,000 examples, 1.92 million tokens and 791.51 GFLOPs without reaching the target. Median setup/train/development wall time is 1.517 versus 19.990 seconds on an RTX 3080 using PyTorch 2.14.1+cu130. Median sampled board energy is approximately 93 versus 1,450 joules, but the exact runs have only two power samples each. These are observed expenditures at different achieved quality, not matched-quality savings. The dense proxy excludes several non-matrix operations and human design cost; board energy is not whole-system energy.
+
+ The formal efficiency gate fails because no paired control reaches target, so no finite matched-quality speedup is measured. The result demonstrates an attainable benefit of manually supplied computation on this task, not LLM discovery, natural-language pretraining, or a general inability of Transformers to learn modular arithmetic. The audit uses committed workstation artifacts, not independent replication.
+
+ CF06a results (https://github.com/protimroy/function_space_programming/blob/research/cf06a-training-efficiency/runs/cf06a-20261204T041526Z/cf06a-results.json)
+
+### CF06b: Blinded discovery versus deterministic synthesis
+
+ CF06b tests discovery rather than hand specification. Eight fresh hidden functions come from a finite 10,416-program modular grammar. A common set of 17 lookup anchors fixes the latent index convention, and 24 task-label observations support ranking. The selected candidate must pass all 32 independent verification observations before injection; otherwise fall back to the standard model. Random and LLM methods receive eight attempted proposals; deterministic enumeration searches the entire grammar. Compare verified held-out successes and measured discovery, verification and training time. This deliberately strong conventional control can falsify an LLM-specific advantage. The protocol requires at least seven successful verified LLM deployments, no fewer than enumeration, oracle-noninferior held-out quality and at least 20% lower median paired total observed wall time. No outcomes yet.
+
+ CF06b frozen protocol (https://github.com/protimroy/function_space_programming/blob/research/cf06b-latent-synthesis/experiments/CF06B_PROTOCOL.md)
+
+### CF06b results: Exact recovery without an economic advantage
+
+ CF06b recovers the hidden computational mechanism from anchored task labels rather than receiving the generating expression. The oracle, enumeration and LLM arms recover all eight functions with exact agreement on all 289 operand pairs per case. Their selected canonical programs and downstream predictive metrics agree in every case, with joint development crossing at 200 steps in every successful run. The random arm rejects all eight banks and falls back to the standard Transformer, which never reaches the joint target by 3,000 steps.
+
+CF06b · SYNTHESIS COST
+
+Identical functions. Unequal discovery costs.
+
+Median observed discovery + verification + training/development wall time, in seconds. Only successful arms are compared here.
+
+Oracle1.906 s
+
+Enumeration1.883 s
+
+LLM17.564 s
+
+8.51× median paired LLM/enumeration wall-time ratio. Both recover all eight functions exactly.
+
+The oracle excludes human design cost. The median paired ratio differs from the ratio of marginal medians. Provider-side computation and energy are unknown.Source: CF06b full run (https://github.com/protimroy/function_space_programming/blob/research/cf06b-latent-synthesis/runs/cf06b-20261204T045238Z/cf06b-results.json)
+
+ | Arm | Successful tasks | ID arithmetic | OOD arithmetic | Median total s
+
+ | Standard | 0/8 | 39.32% | 24.36% | 23.693 *
+
+ | Random | 0/8 | 39.32% | 24.36% | 24.290 *
+
+ | Oracle | 8/8 | 100.00% | 99.84% | 1.906
+
+ | Enumeration | 8/8 | 100.00% | 99.84% | 1.883
+
+ | LLM | 8/8 | 100.00% | 99.84% | 17.564
+
+ The primary decision is FAIL on economic advantage. The three quality and coverage requirements pass, but the median paired LLM/enumeration elapsed-time ratio is 8.511, not at most 0.8. The LLM's first proposal fits all 24 observations in every case; its selected program is correct throughout the full domain. Across eight successful API calls, 34 of 64 attempted slots are valid distinct canonical programs, with 7,230 reported tokens and 115.824 cumulative API seconds. Median discovery time is 15.639 seconds for the LLM versus 0.01896 seconds for enumeration; the median paired discovery ratio is 789.675. API retry failures are not included in recorded successful-call costs.
+
+ The structural explanation is that lookup anchors invert the latent permutation and expose equations linear in the eight coefficients over the finite field GF(17). Even exhaustive enumeration is cheap. Modular elimination with constrained nullspace or support search is a stronger potential conventional solver; min(a,b)+max(a,b)=a+b creates a known basis dependency. This solver was not tested in CF06b. There is no reason to optimize frontier inference further for this grammar.
+
+ The result supports automatically synthesized functional injection, not an LLM-specific advantage. The known grammar and intermediate interface, structured lookup anchors, eight cases and single generation per case restrict the claim. Standard and random rows marked * are censored at the training cap, not matched-quality timing comparisons. Provider FLOPs and energy are unavailable, and the results have not been independently reproduced. Next: CF06c should establish an attainable learned baseline under equal intermediate supervision, then measure matched-quality resource costs. Future LLM discovery must address unknown functional structure rather than known-basis coefficient recovery.
+
+ CF06b results (https://github.com/protimroy/function_space_programming/blob/research/cf06b-latent-synthesis/runs/cf06b-20261204T045238Z/cf06b-results.json)
+
+## CF06c: When should neural computation be compiled?
+
+ CF06a and CF06b establish a controlled capability benefit from explicit computation, not a general-purpose pretraining shortcut. In CF06a, the standard baseline is right-censored; in CF06b, exact LLM discovery costs 8.51 times as much as enumeration in median paired elapsed time at equal achieved quality. The revised objective is a semantic compiler for neural computation: identify a computational contract, recover executable semantics, verify it, and substitute only where reliability or measured resource economics justify doing so. General pretraining savings are deferred indefinitely.
+
+ CF06c explicitly tests known-interface factored injection, not automated interface discovery. The latter remains the untested CF07a hypothesis. Related work includes learned arithmetic units (NAU/NMU), symbolic distillation, RASP/Tracr and neural decompilation; recovering programs from neural computation is not by itself a novelty claim. Strong conventional synthesis, supervised learned modules and structured arithmetic controls are necessary.
+
+ The preregistered design uses two hidden modular families: a polynomial core and a conditional affine rule, five paired cases per family, fixed five-digit base-4 operands and 512 unique intermediate labels for each supervised/synthesis method. Training magnitudes are 0–31; near OOD uses one operand 32–255 and the other 0–31; far OOD uses both operands 256–1,023. These are bounded magnitude extrapolation tests, not a claim of unbounded algorithmic generalization. Separate oracle encoder/decoder interventions diagnose interface failures. Unique evidence is matched; repeated optimization and candidate evaluation expenditure is counted. The oracle is a ceiling, not an eligible cost comparator.
+
+ | Gate | Requirement | Research consequence
+
+ | A · Training | Median fully charged matched-ID wall ratio ≤ 0.80 at K=1, ≥4/5 eligible pairs; held-out noninferiority. | Localized training economics only.
+
+ | B · Reliability | In ≥4/5 cases, ≥95% FSP computational exact accuracy in both OOD strata, strongest primary learned control <70%, exact primitive and lookup/ID quality. | Consider reliability-driven prototype.
+
+ | C · Inference | ≥1.20× quality-matched throughput; no >10% single-request p95 latency regression. Preselected hardware pilot per family. | Consider compilation-driven prototype.
+
+ | Interface | Correct primitive but end-to-end failure; ≥10 percentage points recovery under an oracle-interface intervention in ≥2 cases, as specified in the protocol. | Diagnose before advancement.
+
+ Decision rules apply per family. Interface flags take precedence, followed by C, B and A; a positive A alone does not unlock the pixel-world demo. No eligible matched comparator or missing required measurements means inconclusive, not automatic failure. Reuse models account for amortizing learned module development as well as executable discovery. Hardware timings are interleaved with eager/compiled separation, graph-break diagnostics and supported energy counters. See the protocol for exact conditions and exceptions.
+
+ The immediate task is CF06c-U: implement and validate the data, interfaces, synthesis, training accounting and gate logic; run smoke and hardware preflight, then commit a source-hashed executable manifest before any confirmatory run. The local budget is 120 GPU-active minutes with no frontier inference. The protocol is preregistered at the design level only; no executable freeze, confirmatory outcomes or application gate passes are claimed.
+
+ CF06c protocol (https://github.com/protimroy/function_space_programming/blob/research/cf06c-falsification/experiments/CF06C_PROTOCOL.md)
+
+### Applications beyond the sandbox
+
+RESEARCH ROADMAP · PREREGISTERED
+
+Evidence unlocks applications, not the other way around.
+
+Decision precedence by computational family. No outcomes yet.
+
+CF06c-U
+Implementation, tests, smoke and executable freeze
+
+CF06c A / B / C
+Training · reliability · hardware economics
+
+Interface diagnostic first
+Clear → apply C, B, A precedence; flagged or unknown → investigate
+
+B or C pass
+Eligible for separate CF06d preregistration
+
+A only
+Localized training research
+
+All fail
+Stop tested regime
+
+Incomplete evidence stays inconclusive. CF07a is an independent gate for unfactored circuit recovery.
+
+Conditional eligibility is not demonstrated application performance. No demo construction before the CF06c decision.Frozen scientific design (https://github.com/protimroy/function_space_programming/blob/research/cf06c-falsification/experiments/CF06C_PROTOCOL.md)
+
+ | Application | Eligibility gate | Position
+
+ | 1 · Pixel world model | Relevant discrete-family B or C PASS; clear interface diagnostics. | Preferred CF06d candidate: synchronous multi-state cellular automaton before falling sand.
+
+ | 2 · Piecewise ballistics | Relevant reliability or kernel evidence; separate physics and symbolic baselines. | Alternative CF06d candidate.
+
+ | 3 · Vision-to-control | Full-loop latency and robustness evidence; separate MPC and stability protocol. | Deferred applied direction.
+
+ | 4 · Surgical game-model patch | CF07a independently demonstrates recoverable contracts in ordinarily trained unfactored activations. | Flagship CF07b–c aspiration.
+
+ The proposed visual demonstration is a noisy-pixel world model with a learned perception interface and an independently synthesized, verified local discrete transition function. Train on small one-step patches; test larger grids and long autonomous latent rollouts. Start with deterministic synchronous cellular automata, because falling sand introduces movement conflicts, conservation constraints and update-order semantics. Compare against a learned dynamics module with equal trace access, exact-rule oracle, deterministic synthesis, finite transition tables and a native vectorized simulator with the same perception interface.
+
+ The three-way application test is comparative evidence under fair information and execution conditions: hidden computation under noisy perception, high-frequency or parallel in-activation execution, and discrete or long-horizon reliability against strong learned controls. It is not a claim that weight programming or external tools are impossible. Frame rates, memory savings and hundreds of stable rollout steps remain proposed targets. An exact transition does not repair an incorrect initial latent state. All four applications remain gated; no demo has been built.
+
+ Application backlog and eligibility criteria (https://github.com/protimroy/function_space_programming/blob/research/cf06c-falsification/docs/FSP_APPLICATIONS.md)
 
 ## What the evidence establishes
 
  The finite sparse experiments found no LLM-specific advantage. The nested-program experiments demonstrate that a frontier editor can propose algebraically equivalent mechanisms within a specified grammar and can achieve strong in-domain candidate efficiency on four tasks. They do not establish benefit from causal traces, reliable extrapolation, compute savings, automatic circuit localization or replacement of general-purpose pretraining.
 
  CF04d provides prospective evidence that an incumbent-relative gate can preserve useful replacements under additional task supervision. Competitive total cost and transfer beyond this synthetic family remain unresolved.
+
+ CF06a and CF06b add evidence for known-interface explicit computation and exact synthesis in a restricted grammar. They do not establish a finite speedup at matched quality against the censored standard Transformer, an LLM-specific economic advantage over enumeration, or discovery of unfactored activation contracts. CF06c is a design-level preregistration; application development is conditional on audited gate crossings.
 
  Research repository (https://github.com/protimroy/function_space_programming) · Research thread (https://www.protimroy.com/pro-log/pro-log/function-space-programming-thread/)
 
