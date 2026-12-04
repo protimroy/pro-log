@@ -11,6 +11,13 @@ template: page.html
   <tbody>
     <tr class="postcontainer research-series-head">
       <td>
+        <span class="post_title"><a href="/pro-log/noise-spectral-geometry/">Spectral Geometry in Forward-Only Learning</a></span>
+        <span class="post_text">Noise: norm-controlled ANVIL II intervention, stage dependence and reproducibility</span>
+        <time class="post_date" datetime="2026-12-04">December 4, 2026</time>
+      </td>
+    </tr>
+    <tr class="postcontainer research-series-head">
+      <td>
         <span class="post_title"><a href="/pro-log/function-space-programming-thread/">Function Space Programming</a></span>
         <span class="post_text">Function synthesis, learned neural computation, and mechanism verification</span>
         <time class="post_date" datetime="2026-12-02">Updated December 2, 2026</time>
