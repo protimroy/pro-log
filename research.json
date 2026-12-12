@@ -137,6 +137,15 @@
       "published": "2026-12-04",
       "updated": null,
       "type": "TechArticle"
+    },
+    {
+      "title": "Neural Manifold ALOPEX v1: Learning with Approximate Credit",
+      "url": "https://www.protimroy.com/pro-log/neural-manifold-alopex-v1/",
+      "markdown": "https://www.protimroy.com/pro-log/neural-manifold-alopex-v1/index.md",
+      "description": "A frozen correlative learner, its MLP benchmarks, and the credit-transport failure exposed by a tiny Transformer.",
+      "published": "2026-12-12",
+      "updated": "2026-12-12",
+      "type": "TechArticle"
     }
   ]
 }

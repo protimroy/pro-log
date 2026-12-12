@@ -3,6 +3,7 @@
 > Research notes and experimental reports on neural computation and machine learning.
 
 ## Public pages
+- [Neural Manifold ALOPEX v1: Learning with Approximate Credit](https://www.protimroy.com/pro-log/neural-manifold-alopex-v1/index.md): A frozen correlative learner, its MLP benchmarks, and the credit-transport failure exposed by a tiny Transformer. (canonical: https://www.protimroy.com/pro-log/neural-manifold-alopex-v1/)
 - [Pro-Log](https://www.protimroy.com/pro-log/index.md): Research notes and experimental reports on neural computation and machine learning. (canonical: https://www.protimroy.com/pro-log/)
 - [Activation-Space ALOPEX](https://www.protimroy.com/pro-log/activation-space-alopex/index.md): Public page (canonical: https://www.protimroy.com/pro-log/activation-space-alopex/)
 - [ALOPEX: A Partial Negative Result](https://www.protimroy.com/pro-log/alopex-partial-negative-result/index.md): Public page (canonical: https://www.protimroy.com/pro-log/alopex-partial-negative-result/)

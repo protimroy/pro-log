@@ -13,7 +13,7 @@ Contents
 
 ## ALOPEX Research Thread
 
- Research series · Updated November 22, 2026
+ Research series · Updated December 12, 2026
 
  Can perturbation-based correlation provide useful neural-network credit assignment without the full machinery of backpropagation, and at what cost?
 
@@ -21,8 +21,9 @@ Contents
 
 ## Read the articles
 
--  Activation-Space ALOPEX (https://www.protimroy.com/pro-log/pro-log/activation-space-alopex/) — How hidden-activation interventions, paired consequence measurements, and local evidence were tested. Includes bounded experiments and important comparisons with gradient-based controls.
--  ALOPEX: A Partial Negative Result (https://www.protimroy.com/pro-log/pro-log/alopex-partial-negative-result/) — A wider synthesis of the historical line, experimental branches, scaling questions, and the limits of the measured results.
+-  Activation-Space ALOPEX (https://www.protimroy.com/pro-log/activation-space-alopex/) — How hidden-activation interventions, paired consequence measurements, and local evidence were tested. Includes bounded experiments and important comparisons with gradient-based controls.
+-  ALOPEX: A Partial Negative Result (https://www.protimroy.com/pro-log/alopex-partial-negative-result/) — A wider synthesis of the historical line, experimental branches, scaling questions, and the limits of the measured results.
+-  Neural Manifold ALOPEX v1: Learning with Approximate Credit (https://www.protimroy.com/pro-log/neural-manifold-alopex-v1/) — Frozen MLP reference, benchmarking, compression trade-offs, and a separate Transformer credit-transport audit.
 
 ## Evidence and limitations
 

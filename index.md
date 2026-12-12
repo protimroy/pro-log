@@ -17,7 +17,9 @@ Research notes on neural computation, mechanistic interpretability, and machine 
 
   |  Beyond Weight Editing: Discovering and Verifying Neural Computation (https://www.protimroy.com/pro-log/function-space-programming-learned-replacement/) CF01–CF04: compositional circuit recovery, extrapolation failures, and verification December 2, 2026  
 
-  |  Research series ALOPEX (https://www.protimroy.com/pro-log/alopex-thread/) Correlative learning, activation-space credit, and scaling limitations Updated November 22, 2026  
+  |  Research series ALOPEX (https://www.protimroy.com/pro-log/alopex-thread/) Correlative learning, activation-space credit, and scaling limitations Updated December 12, 2026  
+
+  |  Neural Manifold ALOPEX v1: Learning with Approximate Credit (https://www.protimroy.com/pro-log/neural-manifold-alopex-v1/) Frozen RC1, MLP benchmarks, rank compression and the Transformer credit-transport audit December 12, 2026  
 
   |  Activation-Space ALOPEX (https://www.protimroy.com/pro-log/activation-space-alopex/) Hidden-activation interventions and measured local-credit experiments Updated November 22, 2026  
 
@@ -29,7 +31,7 @@ June 2025
 
   |  Basis (https://github.com/protimroy/basis) Laboratory version for building neural networks from scratch in low-level PyTorch  
 
- Research archive (https://www.protimroy.com/pro-log/pro-log/archive/)
+ Research archive (https://www.protimroy.com/pro-log/archive/)
 
 #### About
 
