@@ -26,12 +26,17 @@ P(y\mid\mathcal H)=p^{d-h}(1-p)^h.
 $$
 Here $\mathcal H$ denotes the full history. The conditional moments follow from independent sign draws:
 $$
-\mathbb E[v\mid\mathcal H]=\delta m x,\quad
-\operatorname{Cov}(v\mid\mathcal H)=\delta^2(1-m^2)I.
+\begin{aligned}
+\mathbb E[v\mid\mathcal H]&=\delta m x,\\
+\operatorname{Cov}(v\mid\mathcal H)&=\delta^2(1-m^2)I.
+\end{aligned}
 $$
 $$
-\|\mathbb E[v\mid\mathcal H]\|^2+
-\operatorname{tr}\operatorname{Cov}(v\mid\mathcal H)=d\delta^2.
+\begin{aligned}
+&\|\mathbb E[v\mid\mathcal H]\|^2\\
+&+\operatorname{tr}\operatorname{Cov}(v\mid\mathcal H)
+=d\delta^2.
+\end{aligned}
 $$
 The last identity partitions squared step magnitude, not physical energy. Improvement encourages persistence; deterioration reversal; neutral feedback maximizes innovation. A common scalar creates a rank-one term in the uncentered second moment, not separately identified coordinate credit. Conditional independence need not imply independence across time.
 
@@ -52,9 +57,12 @@ The kernel is exactly a history-conditioned binary mutation process. Matching it
 
 For a quadratic loss with gradient $g$ and Hessian $H$ at the current state,
 $$
-\mathbb E[\Delta L\mid\mathcal H]=
-\delta m g^\top x+
-\frac{\delta^2}{2}\{\operatorname{tr}H+m^2(x^\top Hx-\operatorname{tr}H)\}.
+\begin{aligned}
+A&=\operatorname{tr}H,\\
+B&=x^\top Hx-A,\\
+\mathbb E[\Delta L\mid\mathcal H]&=\delta m g^\top x\\
+&+\frac{\delta^2}{2}(A+m^2 B).
+\end{aligned}
 $$
 The prior scalar change does not generally specify the optimal persistence. Endpoint trapezoidal work is exact for quadratics, not for arbitrary smooth objectives. As a counterexample, the one-dimensional path $L_a(t)=a(3t^2-2t^3)$ on $[0,1]$ has zero derivative at both endpoints but net change $a$. Similar one-step probabilities do not guarantee identical trajectories: with common uniforms and two fixed probabilities $p,q$, the expected number of differing sign decisions is $d|p-q|$.
 

@@ -11,6 +11,7 @@ on:
       - 'scripts/check-alopex-monograph.py'
       - 'scripts/check-mobile.py'
       - 'assets/scientific-publishing.css'
+      - 'assets/site-design.css'
       - '.github/workflows/build-and-publish.yml'
   push:
     branches: [master]
@@ -21,6 +22,7 @@ on:
       - 'scripts/check-alopex-monograph.py'
       - 'scripts/check-mobile.py'
       - 'assets/scientific-publishing.css'
+      - 'assets/site-design.css'
       - '.github/workflows/build-and-publish.yml'
 
 jobs:

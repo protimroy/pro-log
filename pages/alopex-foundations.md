@@ -38,7 +38,7 @@ Sources: [Unnikrishnan & Venugopal, 1994](https://dblp.uni-trier.de/rec/journals
 
 Use loss minimization, a fixed coordinate displacement magnitude $\delta>0$, a preceding direction $x_i\in\{-1,1\}$, and a measured same-objective difference $e=L(w_t)-L(w_{t-1})$. One conventional logistic form uses $C_i=\delta x_i e$ and $P(y_i=-1)=\sigma(C_i/T)$, where $T>0$ is a scale. The recovered rule studied in Chapters V–VIII instead expresses the transition as independent keep-or-flip decisions:
 $$
-p=\sigma(-e/D),\qquad m=2p-1=-\tanh(e/(2D)).
+\begin{aligned}p&=\sigma(-e/D),\\m&=2p-1\\&=-\tanh(e/(2D)).\end{aligned}
 $$
 Here $D>0$ is a lagged adaptive normalization state. The next direction $y_i$ equals $x_i$ with probability $p$. Conditional on the same history, the two logistic kernels coincide when $T=\delta D$ and their coordinate draws are independent. Equality of one-step kernels is not proof of historical identity; the scale recurrence and initial state matter.
 

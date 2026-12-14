@@ -58,7 +58,8 @@ with tempfile.TemporaryDirectory() as tmp:
                             }
                             return true;
                           }).slice(0,12).map(e=>({tag:e.tagName,cls:String(e.className).slice(0,100),right:Math.round(e.getBoundingClientRect().right),text:(e.textContent||'').trim().slice(0,80)}));
-                          return {viewport:w,scrollWidth:root.scrollWidth,bodyWidth:document.body.scrollWidth,offenders,meta:!!document.querySelector('meta[name=viewport]')};
+                          const wide=[...document.querySelectorAll('body *')].filter(e=>e.clientWidth>0&&e.scrollWidth>e.clientWidth+2).map(e=>({tag:e.tagName,cls:String(e.className).slice(0,80),client:e.clientWidth,scroll:e.scrollWidth,right:Math.round(e.getBoundingClientRect().right),overflow:getComputedStyle(e).overflowX,text:(e.textContent||'').trim().slice(0,70)})).sort((a,b)=>(b.scroll-b.client)-(a.scroll-a.client)).slice(0,12);
+                          return {viewport:w,scrollWidth:root.scrollWidth,bodyWidth:document.body.scrollWidth,offenders,wide,meta:!!document.querySelector('meta[name=viewport]')};
                         }""")
                         design=page.evaluate("""() => {
                           const shell=document.querySelector('body > .section'), nav=document.querySelector('.navbar'), title=document.querySelector('#content > .title'), subtitle=document.querySelector('#content > .subtitle'), container=document.querySelector('#content'), content=document.querySelector('#content > .content,#content > .article-content > .content');

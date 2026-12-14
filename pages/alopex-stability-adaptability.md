@@ -22,8 +22,11 @@ Continued parameter movement, preservation of computation, and capacity for new 
 
 For a differentiable observable with Jacobian $J$, the linearized conditional squared output change is
 $$
-\mathbb E[\|Jv\|^2\mid\mathcal H]=
-\delta^2[(1-m^2)\|J\|_F^2+m^2\|Jx\|^2].
+\begin{aligned}
+\mathbb E[\|Jv\|^2\mid\mathcal H]
+&=\delta^2(1-m^2)\|J\|_F^2\\
+&+\delta^2m^2\|Jx\|^2.
+\end{aligned}
 $$
 For a fixed state and magnitude of $m$, reversing its sign changes first-order objective work but not this squared sensitivity. The equation is exact for the linearized observable, not arbitrary finite nonlinear steps.
 
@@ -45,10 +48,14 @@ Neither intrinsic reduced sensitivity nor systematic selection of insensitive di
 
 A change of objective from A to B can make a historical consequence irrelevant or harmful:
 $$
-L_B(w_t)-L_A(w_{t-1})=
-[L_B(w_t)-L_B(w_{t-1})]+[L_B(w_{t-1})-L_A(w_{t-1})].
+\begin{aligned}
+e&=L_B(w_t)-L_A(w_{t-1}),\\
+\Delta_B&=L_B(w_t)-L_B(w_{t-1}),\\
+b&=L_B(w_{t-1})-L_A(w_{t-1}),\\
+e&=\Delta_B+b.
+\end{aligned}
 $$
-The second term is objective drift, not movement consequence. Even an additive offset can contaminate cross-objective differences. This is a restriction of the observation, not a universal impossibility for adaptive learning.
+The term $b$ is objective drift, not movement consequence. Even an additive offset can contaminate cross-objective differences. This is a restriction of the observation, not a universal impossibility for adaptive learning.
 
 VRA-16A evaluated 384 state/swap conditions nested within 64 late network states, four arms and 128 shared draws per condition (196,608 candidates). Inherited expected first-order movement was uphill in 58.59% of conditions, fresh-sign movement in 1.30%. Re-evaluation of the previous movement on the new objective requires additional access; holding the old persistence magnitude is a diagnostic, not a fair deployable algorithm.
 
