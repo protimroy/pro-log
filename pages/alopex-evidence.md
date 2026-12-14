@@ -42,23 +42,23 @@ Each chapter distinguishes exact mathematical identities, intervention-supported
 <caption>Consequence-driven variation campaign</caption>
 <thead><tr><th scope="col">Identifier</th><th scope="col">Question</th><th scope="col">Chapter</th></tr></thead>
 <tbody>
-<tr><th scope="row">VRA-01</th><td>Simplified global orientation</td><td>V</td></tr>
-<tr><th scope="row">VRA-02A</th><td>Sensitivity estimation; separate perturbation diagnostic</td><td>V</td></tr>
-<tr><th scope="row">VRA-03A</th><td>Hybrid loss/replay</td><td>V</td></tr>
-<tr><th scope="row">VRA-04</th><td>Conditional binary kernel and gradient-work ambiguity</td><td>I, V</td></tr>
-<tr><th scope="row">VRA-05</th><td>Representation drift screen</td><td>V</td></tr>
-<tr><th scope="row">VRA-06A</th><td>Drift/innovation decomposition and same-state screen</td><td>V</td></tr>
-<tr><th scope="row">VRA-07A</th><td>Underdetermined implicit-bias screen</td><td>V</td></tr>
-<tr><th scope="row">VRA-08A</th><td>Pure XOR feature formation</td><td>VI</td></tr>
-<tr><th scope="row">VRA-09A</th><td>Post-mastery movement and normalization</td><td>V</td></tr>
-<tr><th scope="row">VRA-10A</th><td>Feature/readout co-evolution</td><td>VI</td></tr>
-<tr><th scope="row">VRA-11A</th><td>Feedback specificity</td><td>VI</td></tr>
-<tr><th scope="row">VRA-12A</th><td>Multiple associative mappings</td><td>VI, VII</td></tr>
-<tr><th scope="row">VRA-13A</th><td>Association conflict</td><td>VII</td></tr>
-<tr><th scope="row">VRA-14A</th><td>Intrinsic functional sensitivity</td><td>VIII</td></tr>
-<tr><th scope="row">VRA-15A</th><td>Movement-conditioned sensitivity</td><td>VIII</td></tr>
-<tr><th scope="row">VRA-16A</th><td>Objective-switch diagnostic</td><td>VIII</td></tr>
-<tr><th scope="row">VRA-17A</th><td>Common-optimizer remapping</td><td>VIII</td></tr>
+<tr><th scope="row"><a href="https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA01_report.md">VRA-01</a></th><td>Simplified global orientation</td><td>V</td></tr>
+<tr><th scope="row"><a href="https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA02A_report.md">VRA-02A</a></th><td>Sensitivity estimation; separate perturbation diagnostic</td><td>V</td></tr>
+<tr><th scope="row"><a href="https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA03A_report.md">VRA-03A</a></th><td>Hybrid loss/replay</td><td>V</td></tr>
+<tr><th scope="row"><a href="https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA04_report.md">VRA-04</a></th><td>Conditional binary kernel and gradient-work ambiguity</td><td>I, V</td></tr>
+<tr><th scope="row"><a href="https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA05_report.md">VRA-05</a></th><td>Representation drift screen</td><td>V</td></tr>
+<tr><th scope="row"><a href="https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA06A_report.md">VRA-06A</a></th><td>Drift/innovation decomposition and same-state screen</td><td>V</td></tr>
+<tr><th scope="row"><a href="https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA07A_report.md">VRA-07A</a></th><td>Underdetermined implicit-bias screen</td><td>V</td></tr>
+<tr><th scope="row"><a href="https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA08A_report.md">VRA-08A</a></th><td>Pure XOR feature formation</td><td>VI</td></tr>
+<tr><th scope="row"><a href="https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA09A_report.md">VRA-09A</a></th><td>Post-mastery movement and normalization</td><td>V</td></tr>
+<tr><th scope="row"><a href="https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA10A_report.md">VRA-10A</a></th><td>Feature/readout co-evolution</td><td>VI</td></tr>
+<tr><th scope="row"><a href="https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA11A_report.md">VRA-11A</a></th><td>Feedback specificity</td><td>VI</td></tr>
+<tr><th scope="row"><a href="https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA12A_report.md">VRA-12A</a></th><td>Multiple associative mappings</td><td>VI, VII</td></tr>
+<tr><th scope="row"><a href="https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA13A_report.md">VRA-13A</a></th><td>Association conflict</td><td>VII</td></tr>
+<tr><th scope="row"><a href="https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA14A_report.md">VRA-14A</a></th><td>Intrinsic functional sensitivity</td><td>VIII</td></tr>
+<tr><th scope="row"><a href="https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA15A_report.md">VRA-15A</a></th><td>Movement-conditioned sensitivity</td><td>VIII</td></tr>
+<tr><th scope="row"><a href="https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA16A_report.md">VRA-16A</a></th><td>Objective-switch diagnostic</td><td>VIII</td></tr>
+<tr><th scope="row"><a href="https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA17A_report.md">VRA-17A</a></th><td>Common-optimizer remapping</td><td>VIII</td></tr>
 </tbody></table>
 </div>
 
@@ -67,7 +67,7 @@ Earlier ALOPEX and activation-space evidence is preserved at [Chapter II](/pro-l
 ## Source records and reproducibility
 
 - [VRA_PHASE_I_SYNTHESIS](https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA_PHASE_I_SYNTHESIS.md) · [VRA_PHASE_II_SYNTHESIS](https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA_PHASE_II_SYNTHESIS.md) · [VRA_PHASE_III_SYNTHESIS](https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA_PHASE_III_SYNTHESIS.md).
-- [Full consequence-driven variation report directory](https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/).
+- [Full consequence-driven variation report directory](https://github.com/protimroy/alopex_2026/tree/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/).
 - [Research repository](https://github.com/protimroy/alopex_2026) and [historical reader source](https://github.com/protimroy/alopex_article).
 - [MSc thesis](https://hdl.handle.net/10214/27818), [Bia 2001 abstract](https://pubmed.ncbi.nlm.nih.gov/11852435/), [Haykin et al. 2004](https://doi.org/10.1109/TSP.2004.831067), [OUA](https://pmc.ncbi.nlm.nih.gov/articles/PMC11675197/).
 
