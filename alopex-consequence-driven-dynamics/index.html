@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>V — Consequence-Driven Dynamics</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" type="text/css" href="/pro-log/bulma.css" />
+    <style>.goku-table-scroll{max-width:100%;overflow-x:auto;margin:1.25rem 0}.goku-table-scroll:focus-visible{outline:2px solid currentColor;outline-offset:2px}.goku-table-scroll>.goku-data-table{display:table;width:100%;max-width:none;border-collapse:collapse;margin:0;color:inherit}.goku-data-table th,.goku-data-table td{border-bottom:1px solid var(--article-line,var(--bulma-border,currentColor));padding:.5rem .65rem;vertical-align:top}.goku-data-table th{font-weight:600}.goku-data-table [style*=right]{font-variant-numeric:tabular-nums;white-space:nowrap}.scientific-figure{margin:1.5rem 0;max-width:100%}.scientific-figure img,.scientific-figure svg,.scientific-figure video{max-width:100%;height:auto}.scientific-figure audio{max-width:100%;width:100%}.scientific-figure figcaption{font-size:.9em;line-height:1.5;margin-top:.5rem}.katex-display{max-width:100%;overflow-x:auto;overflow-y:hidden}</style><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.css" integrity="sha384-hIoBPJpTUs74eN9mteA94ppIqhzyapMI2vlA38nSxrdbidK4USsfx8bVsgcuyo6S" crossorigin="anonymous">
+    <link rel="stylesheet" type="text/css" href="/pro-log/component.css" />
+    <style>.navbar-menu { box-shadow: none; }</style>
+    <link rel="stylesheet" href="/pro-log/assets/scientific-publishing-306375737089.css">
+    <link rel="stylesheet" href="/pro-log/assets/site-design-966723ed3373.css">
+  
+<!-- goku-discovery:start -->
+<link rel="canonical" href="https://www.protimroy.com/pro-log/alopex-consequence-driven-dynamics/">
+<meta property="og:url" content="https://www.protimroy.com/pro-log/alopex-consequence-driven-dynamics/">
+<link rel="alternate" type="text/markdown" href="https://www.protimroy.com/pro-log/alopex-consequence-driven-dynamics/index.md" title="Agent-readable article text">
+<meta property="og:title" content="Conditional squared-step allocation">
+<meta property="og:type" content="article">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://www.protimroy.com/#person", "name": "Protim Roy", "url": "https://www.protimroy.com/", "sameAs": ["https://github.com/protimroy"]}, {"@type": "WebSite", "@id": "https://www.protimroy.com/pro-log/#website", "name": "Pro-Log", "url": "https://www.protimroy.com/pro-log/", "publisher": {"@id": "https://www.protimroy.com/#person"}}, {"@type": "TechArticle", "@id": "https://www.protimroy.com/pro-log/alopex-consequence-driven-dynamics/#page", "url": "https://www.protimroy.com/pro-log/alopex-consequence-driven-dynamics/", "name": "Conditional squared-step allocation", "isPartOf": {"@id": "https://www.protimroy.com/pro-log/#website"}, "headline": "Conditional squared-step allocation", "author": {"@id": "https://www.protimroy.com/#person"}, "datePublished": "2026-12-14"}]}</script>
+<!-- goku-discovery:end -->
+</head>
+  <body class="site-reference">
+    <section class="section">
+      <div class="container">
+        <nav class="navbar mb-4" role="navigation">
+          <div class="navbar-menu is-active">
+            <div class="navbar-start">
+              <a href="https://www.protimroy.com/" class="navbar-item">Back home</a>
+              <a href="https://www.protimroy.com/search/" class="navbar-item">Search</a>
+            </div>
+            <div class="navbar-end">
+
+            </div>
+          </div>
+        </nav>
+      </div>
+      <div class="container" id="content">
+        <h1 class="title">
+          <span class="icon-text"><svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 20.94c1.5 0 2.75 1.06 4 1.06 3 0 6-8 6-12.22A4.91 4.91 0 0 0 17 5c-2.22 0-4 1.44-5 2-1-.56-2.78-2-5-2a4.9 4.9 0 0 0-5 4.78C2 14 5 22 8 22c1.25 0 2.5-1.06 4-1.06Z" />
+  <path d="M10 2c1 .5 2 2 2 5" />
+</svg>
+
+            <span>V — Consequence-Driven Dynamics</span></span>
+        </h1>
+        <!-- Page metadata is exposed through discovery and SEO, not a visible debug table. -->
+        
+        <p class="subtitle" style="font-size:95%;" >Conditional stochastic dynamics, normalization, fixed-step diffusion and the limits of finite consequence feedback.</p>
+        <div class="article-content">
+          <details class="article-toc" open>
+            <summary>Contents</summary>
+            <div class="toc-inner"><nav class="table-of-contents"><p class="menu-label">Contents</p><ul class="menu-list"><li class="toc-level-2"><a href="#the-change-in-research-objective">The change in research objective</a></li><li class="toc-level-2"><a href="#conditional-law">Conditional law</a></li><li class="toc-level-2"><a href="#finite-work-and-curvature">Finite work and curvature</a></li><li class="toc-level-2"><a href="#early-screens-and-post-mastery-dynamics">Early screens and post-mastery dynamics</a></li><li class="toc-level-2"><a href="#conclusion">Conclusion</a></li><li class="toc-level-2"><a href="#continue-reading">Continue reading</a></li></ul></nav></div>
+          </details>
+          <section class="content" style="font-size:75%;" >
+            <nav class="research-thread-nav" aria-label="ALOPEX research series">
+<a href="/pro-log/alopex-thread/">ALOPEX research thread</a> · <a href="/pro-log/alopex-evidence/">Evidence and technical appendix</a>
+<span class="research-thread-meta">Chapter V of IX · December 14, 2026</span>
+</nav>
+<h2 id="the-change-in-research-objective">The change in research objective</h2>
+<p>
+The scaling and credit investigations do not justify using ALOPEX as a general replacement for backpropagation. This chapter instead treats the recovered rule as an experimental stochastic dynamical system. Which aspects of parameter variation does the consequence signal control?</p><h2 id="conditional-law">Conditional law</h2>
+<p>
+Let \(v=\delta y\) with preceding sign vector \(x\), and define \(p\) and \(m\) as in Chapter I. If \(h\) is the Hamming distance between \(x\) and \(y\), the probability of a particular next vector is
+\[ P(y\mid\mathcal H)=p^{d-h}(1-p)^h. \]
+Here \(\mathcal H\) denotes the full history. The conditional moments follow from independent sign draws:
+\[ \begin{aligned} \mathbb E[v\mid\mathcal H]&=\delta m x,\\ \operatorname{Cov}(v\mid\mathcal H)&=\delta^2(1-m^2)I. \end{aligned} \]
+\[ \begin{aligned} &\|\mathbb E[v\mid\mathcal H]\|^2\\ &+\operatorname{tr}\operatorname{Cov}(v\mid\mathcal H) =d\delta^2. \end{aligned} \]
+The last identity partitions squared step magnitude, not physical energy. Improvement encourages persistence; deterioration reversal; neutral feedback maximizes innovation. A common scalar creates a rank-one term in the uncentered second moment, not separately identified coordinate credit. Conditional independence need not imply independence across time.</p><figure class="scientific-figure">
+<svg viewBox="0 0 340 215" role="img" aria-labelledby="mom-title mom-desc" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;color:inherit">
+<title id="mom-title">Conditional squared-step allocation</title><desc id="mom-desc">As the magnitude of m rises from zero to one, directed fraction m squared rises quadratically and innovation fraction one minus m squared falls. Curves are exact theoretical quantities, not measured data.</desc>
+<path d="M40 15V175H320" stroke="currentColor" fill="none"/>
+<path d="M40 175Q180 175 320 15" stroke="currentColor" stroke-width="2.5" fill="none"/>
+<path d="M40 15Q180 15 320 175" stroke="currentColor" stroke-width="2.5" stroke-dasharray="6 4" fill="none"/>
+<g font-family="inherit" font-size="12" fill="currentColor"><text x="35" y="19" text-anchor="end">1</text><text x="35" y="178" text-anchor="end">0</text><text x="40" y="191" text-anchor="middle">0</text><text x="320" y="191" text-anchor="middle">1</text><text x="180" y="207" text-anchor="middle">Persistence magnitude |m|</text><text x="62" y="32">Innovation (dashed)</text><text x="188" y="145">Directed (solid)</text></g>
+</svg>
+<figcaption><span class="figure-label">Figure 1. Theoretical squared-step partition.</span><span class="figure-explanation">Directed fraction is m² and innovation fraction is 1 − m². The sign of m reverses the mean without changing these fractions.</span></figcaption>
+</figure>
+<p>
+The kernel is exactly a history-conditioned binary mutation process. Matching its mean and covariance with Gaussian noise does not reproduce its full law. A constant nonzero step norm precludes convergence of the parameter iterates to a finite point; bounded trajectories, distributional convergence and stable functions are separate possibilities. An exactly flat objective yields independent signs and expected squared displacement \(td\delta^2\) after \(t\) steps. Relative normalization preserves the probability law under positive objective rescaling only when its state and floor are scaled consistently.</p><h2 id="finite-work-and-curvature">Finite work and curvature</h2>
+<p>
+For a quadratic loss with gradient \(g\) and Hessian \(H\) at the current state,
+\[ \begin{aligned} A&=\operatorname{tr}H,\\ B&=x^\top Hx-A,\\ \mathbb E[\Delta L\mid\mathcal H]&=\delta m g^\top x\\ &+\frac{\delta^2}{2}(A+m^2 B). \end{aligned} \]
+The prior scalar change does not generally specify the optimal persistence. Endpoint trapezoidal work is exact for quadratics, not for arbitrary smooth objectives. As a counterexample, the one-dimensional path \(L_a(t)=a(3t^2-2t^3)\) on \([0,1]\) has zero derivative at both endpoints but net change \(a\). Similar one-step probabilities do not guarantee identical trajectories: with common uniforms and two fixed probabilities \(p,q\), the expected number of differing sign decisions is \(d|p-q|\).</p><h2 id="early-screens-and-post-mastery-dynamics">Early screens and post-mastery dynamics</h2>
+<div class="scientific-table-scroll" role="region" aria-label="Bounded VRA screens" tabindex="0" style="overflow-x:auto">
+<table class="scientific-data-table" style="font-variant-numeric:tabular-nums">
+<caption>Bounded VRA screens</caption>
+<thead><tr><th scope="col">Record</th><th scope="col">Observation</th><th scope="col">Interpretation</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA01_report.md">VRA-01</a></th><td>0/576 orientation disagreements with trapezoidal work at each radius; 3 seeds</td><td>Simplified global reversal, not coordinatewise keep/flip</td></tr>
+<tr><th scope="row"><a href="https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA02A_report.md">VRA-02A</a></th><td>Historical finite drift 0.000315 vs current JVP 0.000317; 0/5 joint adaptation utility passes</td><td>Old associations incompletely fitted; primary incremental-information gate failed</td></tr>
+<tr><th scope="row"><a href="https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA03A_report.md">VRA-03A</a></th><td>Mean endpoint CE 0.206138 intact hybrid, 0.206975 BP, 0.208573 replay</td><td>1.17% gain vs replay missed 2% gate; pure arm near chance</td></tr>
+<tr><th scope="row"><a href="https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA04_report.md">VRA-04</a></th><td>Exact binary kernel and quadratic moment identity; endpoint-gradient counterexample</td><td>Theoretical equivalence, not a historical reproduction</td></tr>
+<tr><th scope="row"><a href="https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA05_report.md">VRA-05</a></th><td>Mean final layer-2 1−CKA to BP: 0.000854 intact, 0.000883 yoke</td><td>Ten paired seeds; coarse organization gate failed, not equivalence</td></tr>
+<tr><th scope="row"><a href="https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA06A_report.md">VRA-06A</a></th><td>Same-state first-order contrast negative in 5/10 seeds; primary required ≥8/10</td><td>Descriptive across-state drift accounted for 75.4% of mean signed-work difference; not causal mediation; post-hoc extension cannot rescue primary gate</td></tr>
+<tr><th scope="row"><a href="https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA07A_report.md">VRA-07A</a></th><td>Corrected sparse-diagonal analytic test MSE 0.562723 intact vs 0.548971 BP</td><td>No useful truth recovery; null diffusion lower than IID in direct sparse setting</td></tr>
+<tr><th scope="row"><a href="https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA09A_report.md">VRA-09A</a></th><td>24/24 intact margin growth greater than fixed-denominator control</td><td>Adaptive normalization sustains relative feedback; not evidence of plasticity</td></tr>
+</tbody></table>
+</div>
+<p>
+VRA-09A cloned 24 mastered XOR states into six continuation arms, 1,500 additional steps, with the same coordinate amplitude 0.02 where applicable. Median margin reached 23.54 (intact), 11.63 (fixed denominator), 4.02 (IID), 69.73 (gradient signs), 22.94 (head-only intact) and 9.08 (frozen). Median absolute persistence was 0.444 intact and 0.124 fixed-denominator. The head-only arm shows substantial margin growth without hidden changes; gradient signs show historical consequence feedback is not necessary for margin growth. Different active coordinates and paths limit causal attribution. Binary cross-entropy continues to reward margins beyond perfect classification, and tanh saturation can suppress feature changes.</p><h2 id="conclusion">Conclusion</h2>
+<p>
+The recovered mechanism regulates directional coherence and stochastic innovation, not a separate memory-consolidation objective. Continuing to move does not establish useful exploration. <a href="https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA_PHASE_I_SYNTHESIS.md">VRA Phase I</a> · <a href="https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA09A_report.md">VRA09A</a>.</p><h2 id="continue-reading">Continue reading</h2>
+<p>
+Previous: <a href="/pro-log/neural-manifold-alopex-v1/">IV — Neural Manifold ALOPEX</a>.</p><p>
+Next: <a href="/pro-log/alopex-formation-of-computation/">VI — Formation of Neural Computation</a>.</p><p>
+<a href="/pro-log/alopex-thread/">Complete research thread</a> · <a href="/pro-log/alopex-evidence/">Evidence and technical appendix</a>.</p>
+          </section>
+          
+        </div>
+        <footer class="site-footer"><a href="https://www.protimroy.com/">Protim Roy</a> © 2026 · Built with <a href="https://github.com/sea-grass/goku">Goku</a></footer>
+      </div>
+    </section>
+    <script>
+      (() => {
+        const toc = document.querySelector('.article-toc');
+        if (!toc) return;
+        const links = [...toc.querySelectorAll('.table-of-contents a[href^="#"]')];
+        const headings = links.map(link => {
+          try { return document.getElementById(decodeURIComponent(link.hash.slice(1))); }
+          catch (_) { return null; }
+        });
+        const desktop = matchMedia('(min-width: 1024px)');
+        const sync = () => { toc.open = desktop.matches; };
+        sync();
+        desktop.addEventListener('change', sync);
+        let queued = false;
+        let previous = -1;
+        function update() {
+          queued = false;
+          let active = headings.findIndex(Boolean);
+          for (let i = 0; i < headings.length; i++) {
+            if (headings[i] && headings[i].getBoundingClientRect().top <= 96) active = i;
+          }
+          if (active === previous) return;
+          previous = active;
+          links.forEach((link, i) => {
+            if (i === active) link.setAttribute('aria-current', 'location');
+            else link.removeAttribute('aria-current');
+          });
+        }
+        function schedule() {
+          if (!queued) { queued = true; requestAnimationFrame(update); }
+        }
+        window.addEventListener('scroll', schedule, {passive:true});
+        window.addEventListener('resize', schedule);
+        window.addEventListener('hashchange', schedule);
+        update();
+      })();
+    </script>
+    <script src="/pro-log/htmx.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.js" crossorigin="anonymous"></script><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script><script>document.addEventListener('DOMContentLoaded', function () { var root = document.getElementById('content') || document.querySelector('main .content') || document.querySelector('main'); if (window.renderMathInElement && root) { window.renderMathInElement(root, { delimiters: [{left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}] }); } });</script>
+    <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@observablehq/plot@0.6.17/dist/plot.umd.min.js"></script>
+    <script src="/pro-log/component.js"></script>
+  <!-- goku-analytics:start -->
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token":"0113ffd92a434fc4a0b409ad6364b8b9"}'></script><!-- End Cloudflare Web Analytics -->
+<!-- goku-analytics:end -->
+</body>
+</html>

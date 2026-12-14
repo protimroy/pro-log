@@ -31,6 +31,60 @@
       "type": "TechArticle"
     },
     {
+      "title": "VII — Associative Interference",
+      "url": "https://www.protimroy.com/pro-log/alopex-associative-interference/",
+      "markdown": "https://www.protimroy.com/pro-log/alopex-associative-interference/index.md",
+      "description": "",
+      "published": "2026-12-14",
+      "updated": null,
+      "type": "TechArticle"
+    },
+    {
+      "title": "IX — Beyond ALOPEX",
+      "url": "https://www.protimroy.com/pro-log/alopex-beyond/",
+      "markdown": "https://www.protimroy.com/pro-log/alopex-beyond/index.md",
+      "description": "",
+      "published": "2026-12-14",
+      "updated": null,
+      "type": "TechArticle"
+    },
+    {
+      "title": "Conditional squared-step allocation",
+      "url": "https://www.protimroy.com/pro-log/alopex-consequence-driven-dynamics/",
+      "markdown": "https://www.protimroy.com/pro-log/alopex-consequence-driven-dynamics/index.md",
+      "description": "",
+      "published": "2026-12-14",
+      "updated": null,
+      "type": "TechArticle"
+    },
+    {
+      "title": "ALOPEX — Evidence and Technical Appendix",
+      "url": "https://www.protimroy.com/pro-log/alopex-evidence/",
+      "markdown": "https://www.protimroy.com/pro-log/alopex-evidence/index.md",
+      "description": "",
+      "published": "2026-12-14",
+      "updated": null,
+      "type": "TechArticle"
+    },
+    {
+      "title": "VI — Formation of Neural Computation",
+      "url": "https://www.protimroy.com/pro-log/alopex-formation-of-computation/",
+      "markdown": "https://www.protimroy.com/pro-log/alopex-formation-of-computation/index.md",
+      "description": "",
+      "published": "2026-12-14",
+      "updated": null,
+      "type": "TechArticle"
+    },
+    {
+      "title": "I — Foundations of Correlative Learning",
+      "url": "https://www.protimroy.com/pro-log/alopex-foundations/",
+      "markdown": "https://www.protimroy.com/pro-log/alopex-foundations/index.md",
+      "description": "",
+      "published": "2026-12-14",
+      "updated": null,
+      "type": "TechArticle"
+    },
+    {
       "title": "ALOPEX: A Partial Negative Result",
       "url": "https://www.protimroy.com/pro-log/alopex-partial-negative-result/",
       "markdown": "https://www.protimroy.com/pro-log/alopex-partial-negative-result/index.md",
@@ -40,7 +94,16 @@
       "type": "TechArticle"
     },
     {
-      "title": "ALOPEX — Research Thread",
+      "title": "VIII — Stability and Adaptability",
+      "url": "https://www.protimroy.com/pro-log/alopex-stability-adaptability/",
+      "markdown": "https://www.protimroy.com/pro-log/alopex-stability-adaptability/index.md",
+      "description": "",
+      "published": "2026-12-14",
+      "updated": null,
+      "type": "TechArticle"
+    },
+    {
+      "title": "ALOPEX: From Correlative Learning to Neural Dynamics",
       "url": "https://www.protimroy.com/pro-log/alopex-thread/",
       "markdown": "https://www.protimroy.com/pro-log/alopex-thread/index.md",
       "description": "",
@@ -130,21 +193,21 @@
       "type": "TechArticle"
     },
     {
+      "title": "NMA reference learning pipeline",
+      "url": "https://www.protimroy.com/pro-log/neural-manifold-alopex-v1/",
+      "markdown": "https://www.protimroy.com/pro-log/neural-manifold-alopex-v1/index.md",
+      "description": "",
+      "published": "2026-12-12",
+      "updated": null,
+      "type": "TechArticle"
+    },
+    {
       "title": "Spectral Geometry in Forward-Only Learning",
       "url": "https://www.protimroy.com/pro-log/noise-spectral-geometry/",
       "markdown": "https://www.protimroy.com/pro-log/noise-spectral-geometry/index.md",
       "description": "",
       "published": "2026-12-04",
       "updated": null,
-      "type": "TechArticle"
-    },
-    {
-      "title": "Neural Manifold ALOPEX v1: Learning with Approximate Credit",
-      "url": "https://www.protimroy.com/pro-log/neural-manifold-alopex-v1/",
-      "markdown": "https://www.protimroy.com/pro-log/neural-manifold-alopex-v1/index.md",
-      "description": "A frozen correlative learner, its MLP benchmarks, and the credit-transport failure exposed by a tiny Transformer.",
-      "published": "2026-12-12",
-      "updated": "2026-12-12",
       "type": "TechArticle"
     }
   ]

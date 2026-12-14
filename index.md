@@ -11,7 +11,7 @@ Rendered public text (figures and interactive behavior may be omitted):
 
 Research notes on neural computation, mechanistic interpretability, and machine learning.
 
-  |  Research series ALOPEX (https://www.protimroy.com/pro-log/alopex-thread/) Correlative learning, activation-space credit, and scaling limitations Updated December 12, 2026  
+  |  Research series ALOPEX (https://www.protimroy.com/pro-log/alopex-thread/) From correlative learning to neural dynamics — nine research chapters Updated December 14, 2026  
 
  Research archive (https://www.protimroy.com/pro-log/archive/)
 

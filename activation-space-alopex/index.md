@@ -25,15 +25,17 @@ Contents
 
  The subsequent recovered branches changed how consequences were attributed:
 
-  |  Branch |  Intervention or measurement |  What it addressed |  What remained
+ Recovered credit branches 
 
-  |  Historical-Credit |  Credit a previous move using a later loss change |  Avoid explicit paired probes |  A global, potentially stale signal
+ | Branch | Intervention or measurement | What it addressed | What remained
 
-  |  Same-Batch Replay |  Re-evaluate the same examples after the move |  Improve loss pairing |  Several moving layers can still share one consequence
+ | Historical-Credit | Credit a previous move using a later loss change | Avoid explicit paired probes | A global, potentially stale signal
 
-  |  Block-Replay |  Restrict a replayed intervention to one block |  Make spatial attribution less ambiguous |  Local credit is still incomplete
+ | Same-Batch Replay | Re-evaluate the same examples after the move | Improve loss pairing | Several moving layers can still share one consequence
 
-  |  Activation-Space |  Perturb hidden preactivations and reconstruct local evidence |  Change the measurement space |  Finite probes still cover only sampled directions
+ | Block-Replay | Restrict a replayed intervention to one block | Make spatial attribution less ambiguous | Local credit is still incomplete
+
+ | Activation-Space | Perturb hidden preactivations and reconstruct local evidence | Change the measurement space | Finite probes still cover only sampled directions
 
  The archive does not support a complete account of every version between Block-Replay and the recovered Activation-Space branch. Missing versions should not be read as failed experiments.
 
@@ -123,13 +125,19 @@ useful credit = credit in the measured span + credit outside it
 
 ###### Sources And Further Reading
 
--  ALOPEX: A Partial Negative Result (https://www.protimroy.com/pro-log/pro-log/alopex-partial-negative-result/) contains the wider research narrative, derivations, evidence boundaries, references, and reader-data download.
--  Frozen MNIST and parameter-JVP statistics (https://www.protimroy.com/pro-log/pro-log/assets/alopex/family-frozen-statistics-d86e9abd96be.json) are the source reader's frozen single-seed record, including the unexecuted large-model arm.
+-  ALOPEX: A Partial Negative Result (https://www.protimroy.com/pro-log/alopex-partial-negative-result/) contains the wider research narrative, derivations, evidence boundaries, references, and reader-data download.
+-  Frozen MNIST and parameter-JVP statistics (https://www.protimroy.com/pro-log/assets/alopex/family-frozen-statistics-d86e9abd96be.json) are the source reader's frozen single-seed record, including the unexecuted large-model arm.
 -  Harth and Tzanakou, 1974 (https://doi.org/10.1016/0042-6989(74)90024-8), the original receptive-field ALOPEX record.
 -  Unnikrishnan and Venugopal, 1994 (https://doi.org/10.1162/neco.1994.6.3.469), ALOPEX for feedforward and recurrent networks.
 -  Bia, 2001 (https://doi.org/10.1142/S0129065701000928), ALOPEX-B.
 -  Roy, 2023 (https://hdl.handle.net/10214/27818), Mini-Batch Alopex-b For Training Neural Networks.
 
  The pilot and learned-credit values are reader-replay summaries from src/data/chapterCloseEvidence.js, included in the wider article's evidence download. These are distinct records, not independent replications performed for this page.
+
+###### Later perspective (December 14, 2026)
+
+ Activation-space measurements reduce the dimension of a local probe relative to probing all synaptic coordinates, but they do not remove the information requirement. Structured Hadamard directions can improve coverage; exact directional derivatives do not determine a full gradient without a sufficient span or justified structure. Per-output feedback is more differentiated than a single aggregate signal, but hidden credit remains input- and depth-dependent. For differentiable end-to-end systems, exact backpropagation remains the reference; a useful complementary mechanism is not established by credit estimation alone. Subsequent NMA experiments are consolidated in Chapter IV (https://www.protimroy.com/pro-log/neural-manifold-alopex-v1/). See Chapter V (https://www.protimroy.com/pro-log/alopex-consequence-driven-dynamics/) for the separate mechanistic question.
+
+ The historical Hadamard implementation and its variants are documented in the structured-direction implementation (https://github.com/protimroy/alopex_2026/blob/c76e64026d22565538d7930144b77e394d675ee6/current_experimentation/hfd_final_core.py) and research master log (https://github.com/protimroy/alopex_2026/blob/c76e64026d22565538d7930144b77e394d675ee6/docs/alopex_master_log.md). The latter records 98.41% MNIST accuracy for the v42 Adam-slot actuator and 97.28% for the v43 C/S actuator, with widespread clipping in the latter. These are recorded historical variant results, not a new matched-compute replication or an isolated causal estimate of the actuator effect. The relevant conclusion is to separate the measurement geometry from the actuator and its compute cost. The later ALOPEX-U null gate (https://www.protimroy.com/pro-log/alopex-evidence/#supplemental-scaling-audit) demonstrates why successful rejection of a zero residual still does not guarantee an economical training procedure.
 
  Protim Roy (https://www.protimroy.com/) © 2026 · Built with Goku (https://github.com/sea-grass/goku)
