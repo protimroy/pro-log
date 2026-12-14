@@ -124,6 +124,24 @@ with tempfile.TemporaryDirectory() as tmp:
                         # Search depends on other separately deployed subsite indexes; do not treat
                         # absent sibling builds as a rendering failure in isolated CI.
                         good=metrics["meta"] and metrics["scrollWidth"]<=metrics["viewport"]+2 and metrics["viewport"]<=width+2 and toc_ok and design_ok
+                        # Validate actual chapter table layout and typeset equations, not just markup.
+                        monograph_math={"alopex-foundations","alopex-consequence-driven-dynamics","alopex-formation-of-computation","alopex-associative-interference","alopex-stability-adaptability","neural-manifold-alopex-v1"}
+                        monograph_routes=monograph_math|{"alopex-thread","activation-space-alopex","alopex-beyond","alopex-evidence"}
+                        chapter=route.strip("/").split("/")[-1]
+                        if chapter in monograph_routes:
+                            if chapter in monograph_math:
+                                page.wait_for_selector(".article-content .katex",timeout=15000)
+                            table_ok=page.evaluate("""() => {
+                                const tables=[...document.querySelectorAll('.article-content .scientific-data-table')];
+                                return tables.length>0 && tables.every(t=>{
+                                    const wrap=t.closest('.scientific-table-scroll');
+                                    const r=t.getBoundingClientRect();
+                                    return !!wrap && getComputedStyle(t).display==='table' && r.width>0 && wrap.clientWidth>0 &&
+                                      (t.scrollWidth<=wrap.clientWidth+2 || ['auto','scroll'].includes(getComputedStyle(wrap).overflowX)) &&
+                                      t.querySelector('thead th[scope="col"]');
+                                });
+                            }""")
+                            good=good and table_ok and not errors
                         record={"route":route,"width":width,"scheme":scheme,"pass":bool(good),"toc_ok":bool(toc_ok),"design_ok":bool(design_ok),"design":design,"page_errors":errors,**metrics}
                         rows.append(record)
                         if not good or width in (390,1440) or route in (routes[0],routes[-1]):

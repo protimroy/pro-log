@@ -22,7 +22,8 @@ for slug in ROUTES:
     if slug!="alopex-thread":
         assert "/pro-log/alopex-thread/" in links,slug
     else:
-        assert all("/pro-log/"+r+"/" in links for r in ROUTES[1:]),slug
+        missing=[r for r in ROUTES[1:] if "/pro-log/"+r+"/" not in links]
+        assert not missing, (slug, missing, links)
     for href in links:
         path=urlsplit(href).path
         if path.startswith("/pro-log/") and path.strip("/").split("/")[-1] in ROUTES:

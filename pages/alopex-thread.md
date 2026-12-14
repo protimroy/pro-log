@@ -16,15 +16,17 @@ The original investigation asked whether perturbation-based correlation could su
 
 ## Chapters
 
-1. **[I — Foundations of Correlative Learning](/pro-log/alopex-foundations/)** — Classical ALOPEX, Bia and the mathematical conventions.
-2. **[II — ALOPEX: A Partial Negative Result](/pro-log/alopex-partial-negative-result/)** — Scaling, historical experiments, and measured negative results.
-3. **[III — Activation-Space ALOPEX](/pro-log/activation-space-alopex/)** — Activation perturbations, local evidence and credit.
-4. **[IV — Neural Manifold ALOPEX](/pro-log/neural-manifold-alopex-v1/)** — Frozen v1 and subsequent credit transport and compression limits.
-5. **[V — Consequence-Driven Dynamics](/pro-log/alopex-consequence-driven-dynamics/)** — Conditional moments, normalization, persistence and diffusion.
-6. **[VI — Formation of Neural Computation](/pro-log/alopex-formation-of-computation/)** — Nonlinear feature acquisition and co-evolution.
-7. **[VII — Associative Interference](/pro-log/alopex-associative-interference/)** — Global improvement and local conflict.
-8. **[VIII — Stability and Adaptability](/pro-log/alopex-stability-adaptability/)** — Functional sensitivity, stale feedback and remapping.
-9. **[IX — Beyond ALOPEX](/pro-log/alopex-beyond/)** — Synthesis and independent future research questions.
+<ol>
+<li><strong><a href="/pro-log/alopex-foundations/">I — Foundations of Correlative Learning</a></strong> — Classical ALOPEX, Bia and the mathematical conventions.</li>
+<li><strong><a href="/pro-log/alopex-partial-negative-result/">II — ALOPEX: A Partial Negative Result</a></strong> — Scaling, historical experiments, and measured negative results.</li>
+<li><strong><a href="/pro-log/activation-space-alopex/">III — Activation-Space ALOPEX</a></strong> — Activation perturbations, local evidence and credit.</li>
+<li><strong><a href="/pro-log/neural-manifold-alopex-v1/">IV — Neural Manifold ALOPEX</a></strong> — Frozen v1 and subsequent credit transport and compression limits.</li>
+<li><strong><a href="/pro-log/alopex-consequence-driven-dynamics/">V — Consequence-Driven Dynamics</a></strong> — Conditional moments, normalization, persistence and diffusion.</li>
+<li><strong><a href="/pro-log/alopex-formation-of-computation/">VI — Formation of Neural Computation</a></strong> — Nonlinear feature acquisition and co-evolution.</li>
+<li><strong><a href="/pro-log/alopex-associative-interference/">VII — Associative Interference</a></strong> — Global improvement and local conflict.</li>
+<li><strong><a href="/pro-log/alopex-stability-adaptability/">VIII — Stability and Adaptability</a></strong> — Functional sensitivity, stale feedback and remapping.</li>
+<li><strong><a href="/pro-log/alopex-beyond/">IX — Beyond ALOPEX</a></strong> — Synthesis and independent future research questions.</li>
+</ol>
 
 ## How the question evolved
 
@@ -42,6 +44,6 @@ The original investigation asked whether perturbation-based correlation could su
 
 ## Evidence and limitations
 
-[Evidence and technical appendix](/pro-log/alopex-evidence/) contains shared notation, the investigation registry, source links and reproducibility boundaries. The historical imported reader remains the source for its full mathematics and archived figures. Our later Bia-inspired mechanism is not a verified reproduction of the original Bia equations. Results do not establish ALOPEX as a competitive general-purpose substitute for backpropagation.
+<a href="/pro-log/alopex-evidence/">Evidence and technical appendix</a> contains shared notation, the investigation registry, source links and reproducibility boundaries. The historical imported reader remains the source for its full mathematics and archived figures. Our later Bia-inspired mechanism is not a verified reproduction of the original Bia equations. Results do not establish ALOPEX as a competitive general-purpose substitute for backpropagation.
 
 [Source research repository](https://github.com/protimroy/alopex_2026).
