@@ -12,7 +12,7 @@ template: article.html
 
 <nav class="research-thread-nav" aria-label="ALOPEX research series">
   <a href="/pro-log/alopex-thread/">ALOPEX research thread</a> · <a href="/pro-log/alopex-partial-negative-result/">Broader findings</a>
-  <span class="research-thread-meta">Research series · Updated November 22, 2026</span>
+  <span class="research-thread-meta">Chapter III of IX · Original article updated November 22, 2026</span>
 </nav>
 
 ###### The Question
@@ -29,12 +29,17 @@ The original ALOPEX work used correlations between perturbations and responses t
 
 The subsequent recovered branches changed how consequences were attributed:
 
-| Branch | Intervention or measurement | What it addressed | What remained |
-| --- | --- | --- | --- |
-| Historical-Credit | Credit a previous move using a later loss change | Avoid explicit paired probes | A global, potentially stale signal |
-| Same-Batch Replay | Re-evaluate the same examples after the move | Improve loss pairing | Several moving layers can still share one consequence |
-| Block-Replay | Restrict a replayed intervention to one block | Make spatial attribution less ambiguous | Local credit is still incomplete |
-| Activation-Space | Perturb hidden preactivations and reconstruct local evidence | Change the measurement space | Finite probes still cover only sampled directions |
+<div class="scientific-table-scroll" role="region" aria-label="Recovered credit branches" tabindex="0" style="overflow-x:auto">
+<table class="scientific-data-table" style="font-variant-numeric:tabular-nums">
+<caption>Recovered credit branches</caption>
+<thead><tr><th scope="col">Branch</th><th scope="col">Intervention or measurement</th><th scope="col">What it addressed</th><th scope="col">What remained</th></tr></thead>
+<tbody>
+<tr><th scope="row">Historical-Credit</th><td>Credit a previous move using a later loss change</td><td>Avoid explicit paired probes</td><td>A global, potentially stale signal</td></tr>
+<tr><th scope="row">Same-Batch Replay</th><td>Re-evaluate the same examples after the move</td><td>Improve loss pairing</td><td>Several moving layers can still share one consequence</td></tr>
+<tr><th scope="row">Block-Replay</th><td>Restrict a replayed intervention to one block</td><td>Make spatial attribution less ambiguous</td><td>Local credit is still incomplete</td></tr>
+<tr><th scope="row">Activation-Space</th><td>Perturb hidden preactivations and reconstruct local evidence</td><td>Change the measurement space</td><td>Finite probes still cover only sampled directions</td></tr>
+</tbody></table>
+</div>
 
 The archive does not support a complete account of every version between Block-Replay and the recovered Activation-Space branch. Missing versions should not be read as failed experiments.
 
@@ -102,3 +107,7 @@ The source's separate schema-v2 campaign remains staging. It cannot support new 
 - [Roy, 2023](https://hdl.handle.net/10214/27818), *Mini-Batch Alopex-b For Training Neural Networks*.
 
 The pilot and learned-credit values are reader-replay summaries from `src/data/chapterCloseEvidence.js`, included in the wider article's evidence download. These are distinct records, not independent replications performed for this page.
+
+###### Later perspective (December 14, 2026)
+
+Activation-space measurements reduce the dimension of a local probe relative to probing all synaptic coordinates, but they do not remove the information requirement. Structured Hadamard directions can improve coverage; exact directional derivatives do not determine a full gradient without a sufficient span or justified structure. Per-output feedback is more differentiated than a single aggregate signal, but hidden credit remains input- and depth-dependent. For differentiable end-to-end systems, exact backpropagation remains the reference; a useful complementary mechanism is not established by credit estimation alone. Subsequent NMA experiments are consolidated in [Chapter IV](/pro-log/neural-manifold-alopex-v1/). See [Chapter V](/pro-log/alopex-consequence-driven-dynamics/) for the separate mechanistic question.

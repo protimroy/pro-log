@@ -1,6 +1,6 @@
 ---
 slug: /neural-manifold-alopex-v1
-title: "Neural Manifold ALOPEX v1: Learning with Approximate Credit"
+title: "Neural Manifold ALOPEX"
 description: "A frozen correlative learner, its MLP benchmarks, and the credit-transport failure exposed by a tiny Transformer."
 date: 2026-12-12
 canonical_url: "https://www.protimroy.com/pro-log/neural-manifold-alopex-v1/"
@@ -11,7 +11,7 @@ template: article.html
 
 <nav class="research-thread-nav" aria-label="ALOPEX research series">
   <a href="/pro-log/alopex-thread/">ALOPEX research thread</a> · <a href="/pro-log/activation-space-alopex/">Activation-space credit</a> · <a href="/pro-log/alopex-partial-negative-result/">Historical negative results</a>
-  <span class="research-thread-meta">December 12, 2026 · Frozen v1.0 RC1</span>
+  <span class="research-thread-meta">Chapter IV of IX · Frozen v1.0 RC1, December 12, 2026</span>
 </nav>
 
 ## The question
@@ -138,3 +138,26 @@ For v2, the immediate scope is economical and structurally complete credit trans
 - Kang et al., [Neural Manifold Noise Correlation](https://proceedings.mlr.press/v306/kang26n.html), ICML 2026: related activation-manifold credit identification via controlled noise. The passive regression approach here should not be confused with that perturbation-based mechanism.
 
 All numerical claims above are retrospective summaries of the recorded cohorts. No new training or source-mechanism modification was performed for this article.
+
+
+## Subsequent investigations — December 14, 2026
+
+The preceding specification and cohorts are the frozen v1 record. The following diagnostics are separate from RC1 and do not change its algorithm. They test credit transport and compression rather than treating every intervention as a new NMA version.
+
+<div class="scientific-table-scroll" role="region" aria-label="Subsequent NMA diagnostics" tabindex="0" style="overflow-x:auto">
+<table class="scientific-data-table" style="font-variant-numeric:tabular-nums">
+<caption>Subsequent NMA diagnostics</caption>
+<thead><tr><th scope="col">Investigation</th><th scope="col">Measured result</th><th scope="col">Decision / limitation</th></tr></thead>
+<tbody>
+<tr><th scope="row">SCALE-P1 (partial)</th><td>One paired CIFAR-10 width-128 run: CE 1.621324 → 1.627265; CPU 38.27 → 20.40 s</td><td>1.876× fixed-update speedup, 0.98 pp accuracy loss; aggregate gate not satisfied</td></tr>
+<tr><th scope="row">V2-02</th><td>Rank-16 activity basis median credit energy 0.8151 vs oracle 0.9731; compact speedup 0.418 vs dense</td><td>Algebra verified, activity geometry and CPU gates failed</td></tr>
+<tr><th scope="row">V2-03</th><td>0/30 measured fresh-projection cells reached 1.2× exact factored reference</td><td>Local compute mechanism closed; possible communication saving not measured end to end</td></tr>
+<tr><th scope="row">V1/V2 bridge</th><td>3/3 compressed analytical-context runs reached 100% on reused seeds</td><td>Exact query / terminal credit; not a passive correlative learner or speed test</td></tr>
+<tr><th scope="row">V2-04</th><td>Learned FFN feedback did not earn promotion</td><td>Identity plus exact attention remains mandatory reference</td></tr>
+<tr><th scope="row">V2-05A</th><td>All 18 exact/identity runs reached 100% across depths 2, 4, 8</td><td>Depth-only screen did not establish necessity of FFN estimator; not equivalence</td></tr>
+</tbody></table>
+</div>
+
+The cost of estimating, refreshing, transporting and lifting a compact credit representation must be counted against the strongest exact factored comparator. The tested compact operators do not establish a general training benefit. The later evidence concerns separate shared-state audits and small retrieval tasks, not language-model scaling. Reports and local archives retain the detailed protocols; full public archive consolidation remains open.
+
+**Decision:** keep RC1 frozen, do not automatically resume scaling or approximate credit development. The research question changes in [Chapter V](/pro-log/alopex-consequence-driven-dynamics/) from credit engineering to consequence-driven dynamics. See the [evidence appendix](/pro-log/alopex-evidence/).
