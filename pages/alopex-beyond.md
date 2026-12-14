@@ -45,9 +45,9 @@ The VRA characterization campaign is closed, not the research subject. Further A
 
 ## Reproducibility and limitations
 
-The research source repository contains reports and some recorded results. Some executable archives and raw data remain local and are not independently replicated public releases. No experiment was rerun for this publication. The [technical appendix](/pro-log/alopex-evidence/) identifies the evidence by investigation and makes these limits explicit. [VRA_PHASE_I_SYNTHESIS](https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA_PHASE_I_SYNTHESIS.md) · [VRA_PHASE_II_SYNTHESIS](https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA_PHASE_II_SYNTHESIS.md) · [VRA_PHASE_III_SYNTHESIS](https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA_PHASE_III_SYNTHESIS.md).
+The research source repository contains reports and some recorded results. Some executable archives and raw data remain local and are not independently replicated public releases. No experiment was rerun for this publication. The <a href="/pro-log/alopex-evidence/">technical appendix</a> identifies the evidence by investigation and makes these limits explicit. [VRA_PHASE_I_SYNTHESIS](https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA_PHASE_I_SYNTHESIS.md) · [VRA_PHASE_II_SYNTHESIS](https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA_PHASE_II_SYNTHESIS.md) · [VRA_PHASE_III_SYNTHESIS](https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA_PHASE_III_SYNTHESIS.md).
 ## Continue reading
 
-Previous: [VIII — Stability and Adaptability](/pro-log/alopex-stability-adaptability/).
+Previous: <a href="/pro-log/alopex-stability-adaptability/">VIII — Stability and Adaptability</a>.
 
-[Complete research thread](/pro-log/alopex-thread/) · [Evidence and technical appendix](/pro-log/alopex-evidence/).
+<a href="/pro-log/alopex-thread/">Complete research thread</a> · <a href="/pro-log/alopex-evidence/">Evidence and technical appendix</a>.

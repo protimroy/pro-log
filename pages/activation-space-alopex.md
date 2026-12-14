@@ -99,7 +99,7 @@ The source's separate schema-v2 campaign remains staging. It cannot support new 
 
 ###### Sources And Further Reading
 
-- [ALOPEX: A Partial Negative Result](/pro-log/alopex-partial-negative-result/) contains the wider research narrative, derivations, evidence boundaries, references, and reader-data download.
+- <a href="/pro-log/alopex-partial-negative-result/">ALOPEX: A Partial Negative Result</a> contains the wider research narrative, derivations, evidence boundaries, references, and reader-data download.
 - [Frozen MNIST and parameter-JVP statistics](/pro-log/assets/alopex/family-frozen-statistics-d86e9abd96be.json) are the source reader's frozen single-seed record, including the unexecuted large-model arm.
 - [Harth and Tzanakou, 1974](https://doi.org/10.1016/0042-6989(74)90024-8), the original receptive-field ALOPEX record.
 - [Unnikrishnan and Venugopal, 1994](https://doi.org/10.1162/neco.1994.6.3.469), ALOPEX for feedforward and recurrent networks.
@@ -110,4 +110,4 @@ The pilot and learned-credit values are reader-replay summaries from `src/data/c
 
 ###### Later perspective (December 14, 2026)
 
-Activation-space measurements reduce the dimension of a local probe relative to probing all synaptic coordinates, but they do not remove the information requirement. Structured Hadamard directions can improve coverage; exact directional derivatives do not determine a full gradient without a sufficient span or justified structure. Per-output feedback is more differentiated than a single aggregate signal, but hidden credit remains input- and depth-dependent. For differentiable end-to-end systems, exact backpropagation remains the reference; a useful complementary mechanism is not established by credit estimation alone. Subsequent NMA experiments are consolidated in [Chapter IV](/pro-log/neural-manifold-alopex-v1/). See [Chapter V](/pro-log/alopex-consequence-driven-dynamics/) for the separate mechanistic question.
+Activation-space measurements reduce the dimension of a local probe relative to probing all synaptic coordinates, but they do not remove the information requirement. Structured Hadamard directions can improve coverage; exact directional derivatives do not determine a full gradient without a sufficient span or justified structure. Per-output feedback is more differentiated than a single aggregate signal, but hidden credit remains input- and depth-dependent. For differentiable end-to-end systems, exact backpropagation remains the reference; a useful complementary mechanism is not established by credit estimation alone. Subsequent NMA experiments are consolidated in <a href="/pro-log/neural-manifold-alopex-v1/">Chapter IV</a>. See <a href="/pro-log/alopex-consequence-driven-dynamics/">Chapter V</a> for the separate mechanistic question.

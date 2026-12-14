@@ -56,8 +56,8 @@ At fixed state, if $G$ stacks association gradients, and $a$ is a fixed aggregat
 The bounded empirical finding is that intact global feedback can compound local harm while improving the mean. It is not forgetting, capacity, or evidence of a beneficial interference mechanism. [VRA12A](https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA12A_report.md) · [VRA13A](https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA13A_report.md).
 ## Continue reading
 
-Previous: [VI — Formation of Neural Computation](/pro-log/alopex-formation-of-computation/).
+Previous: <a href="/pro-log/alopex-formation-of-computation/">VI — Formation of Neural Computation</a>.
 
-Next: [VIII — Stability and Adaptability](/pro-log/alopex-stability-adaptability/).
+Next: <a href="/pro-log/alopex-stability-adaptability/">VIII — Stability and Adaptability</a>.
 
-[Complete research thread](/pro-log/alopex-thread/) · [Evidence and technical appendix](/pro-log/alopex-evidence/).
+<a href="/pro-log/alopex-thread/">Complete research thread</a> · <a href="/pro-log/alopex-evidence/">Evidence and technical appendix</a>.

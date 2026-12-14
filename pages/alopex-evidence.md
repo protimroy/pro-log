@@ -9,7 +9,7 @@ options_toc: true
 template: article.html
 ---
 
-[ALOPEX research thread](/pro-log/alopex-thread/)
+<a href="/pro-log/alopex-thread/">ALOPEX research thread</a>
 
 ## How to read the evidence
 
@@ -62,7 +62,7 @@ Each chapter distinguishes exact mathematical identities, intervention-supported
 </tbody></table>
 </div>
 
-Earlier ALOPEX and activation-space evidence is preserved at [Chapter II](/pro-log/alopex-partial-negative-result/) and [Chapter III](/pro-log/activation-space-alopex/); the frozen NMA v1 specification and separate Transformer diagnostic remain in [Chapter IV](/pro-log/neural-manifold-alopex-v1/). The imported historical article includes its own extended mathematical appendix and evidence snapshot. Different cohorts must not be combined into one performance leaderboard.
+Earlier ALOPEX and activation-space evidence is preserved at <a href="/pro-log/alopex-partial-negative-result/">Chapter II</a> and <a href="/pro-log/activation-space-alopex/">Chapter III</a>; the frozen NMA v1 specification and separate Transformer diagnostic remain in <a href="/pro-log/neural-manifold-alopex-v1/">Chapter IV</a>. The imported historical article includes its own extended mathematical appendix and evidence snapshot. Different cohorts must not be combined into one performance leaderboard.
 
 ## Source records and reproducibility
 

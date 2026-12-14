@@ -87,8 +87,8 @@ The retained-readout contrast with stochastic-gradient signs favored intact (pai
 Close the bounded stability and remapping investigations. Nonvanishing synaptic movement is established by the fixed-amplitude rule; functional plasticity is not. These findings neither demonstrate equivalence nor rule out every other correlative mechanism. [VRA14A](https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA14A_report.md) · [VRA15A](https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA15A_report.md) · [VRA16A](https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA16A_report.md) · [VRA17A](https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA17A_report.md) · [VRA_PHASE_III_SYNTHESIS](https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA_PHASE_III_SYNTHESIS.md).
 ## Continue reading
 
-Previous: [VII — Associative Interference](/pro-log/alopex-associative-interference/).
+Previous: <a href="/pro-log/alopex-associative-interference/">VII — Associative Interference</a>.
 
-Next: [IX — Beyond ALOPEX](/pro-log/alopex-beyond/).
+Next: <a href="/pro-log/alopex-beyond/">IX — Beyond ALOPEX</a>.
 
-[Complete research thread](/pro-log/alopex-thread/) · [Evidence and technical appendix](/pro-log/alopex-evidence/).
+<a href="/pro-log/alopex-thread/">Complete research thread</a> · <a href="/pro-log/alopex-evidence/">Evidence and technical appendix</a>.

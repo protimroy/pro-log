@@ -63,8 +63,8 @@ Intact feedback traversed a more nonmonotonic formation path than SGD, but turno
 The nonlinear mappings form under intact consequence feedback, and disrupted controls fail in these settings. This establishes mechanism-specific feedback alignment relative to those controls, not a universal property of stochastic dynamics. No observed feature motif establishes better storage, generalization, or future adaptability. [VRA08A](https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA08A_report.md) · [VRA10A](https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA10A_report.md) · [VRA11A](https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA11A_report.md) · [VRA12A](https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA12A_report.md) · [VRA_PHASE_II_SYNTHESIS](https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA_PHASE_II_SYNTHESIS.md).
 ## Continue reading
 
-Previous: [V — Consequence-Driven Dynamics](/pro-log/alopex-consequence-driven-dynamics/).
+Previous: <a href="/pro-log/alopex-consequence-driven-dynamics/">V — Consequence-Driven Dynamics</a>.
 
-Next: [VII — Associative Interference](/pro-log/alopex-associative-interference/).
+Next: <a href="/pro-log/alopex-associative-interference/">VII — Associative Interference</a>.
 
-[Complete research thread](/pro-log/alopex-thread/) · [Evidence and technical appendix](/pro-log/alopex-evidence/).
+<a href="/pro-log/alopex-thread/">Complete research thread</a> · <a href="/pro-log/alopex-evidence/">Evidence and technical appendix</a>.

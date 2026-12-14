@@ -83,8 +83,8 @@ VRA-09A cloned 24 mastered XOR states into six continuation arms, 1,500 addition
 The recovered mechanism regulates directional coherence and stochastic innovation, not a separate memory-consolidation objective. Continuing to move does not establish useful exploration. [VRA Phase I](https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA_PHASE_I_SYNTHESIS.md) · [VRA09A](https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA09A_report.md).
 ## Continue reading
 
-Previous: [IV — Neural Manifold ALOPEX](/pro-log/neural-manifold-alopex-v1/).
+Previous: <a href="/pro-log/neural-manifold-alopex-v1/">IV — Neural Manifold ALOPEX</a>.
 
-Next: [VI — Formation of Neural Computation](/pro-log/alopex-formation-of-computation/).
+Next: <a href="/pro-log/alopex-formation-of-computation/">VI — Formation of Neural Computation</a>.
 
-[Complete research thread](/pro-log/alopex-thread/) · [Evidence and technical appendix](/pro-log/alopex-evidence/).
+<a href="/pro-log/alopex-thread/">Complete research thread</a> · <a href="/pro-log/alopex-evidence/">Evidence and technical appendix</a>.

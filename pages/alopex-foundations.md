@@ -32,7 +32,7 @@ Can a neural system learn by correlating its own changes with experienced conseq
 </tbody></table>
 </div>
 
-Sources: [Unnikrishnan & Venugopal, 1994](https://dblp.uni-trier.de/rec/journals/neco/UnnikrishnanV94.html), [Bia, 2001](https://pubmed.ncbi.nlm.nih.gov/11852435/), [Haykin et al., 2004](https://doi.org/10.1109/TSP.2004.831067), [thesis](https://hdl.handle.net/10214/27818). See the full historical account and mathematical appendix in [Chapter II](/pro-log/alopex-partial-negative-result/).
+Sources: [Unnikrishnan & Venugopal, 1994](https://dblp.uni-trier.de/rec/journals/neco/UnnikrishnanV94.html), [Bia, 2001](https://pubmed.ncbi.nlm.nih.gov/11852435/), [Haykin et al., 2004](https://doi.org/10.1109/TSP.2004.831067), [thesis](https://hdl.handle.net/10214/27818). See the full historical account and mathematical appendix in <a href="/pro-log/alopex-partial-negative-result/">Chapter II</a>.
 
 ## What is being correlated?
 
@@ -57,6 +57,6 @@ A scalar work observation need not identify a high-dimensional gradient or assig
 The research includes historical reconstructions, synthetic experiments, offline controls, and same-state counterfactuals. None is interchangeable with a modern language-model training result. The two main lines — approximate credit (Chapters III–IV) and stochastic dynamics (V–VIII) — deliberately ask different questions. [Phase I record](https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA_PHASE_I_SYNTHESIS.md).
 ## Continue reading
 
-Next: [II — ALOPEX: A Partial Negative Result](/pro-log/alopex-partial-negative-result/).
+Next: <a href="/pro-log/alopex-partial-negative-result/">II — ALOPEX: A Partial Negative Result</a>.
 
-[Complete research thread](/pro-log/alopex-thread/) · [Evidence and technical appendix](/pro-log/alopex-evidence/).
+<a href="/pro-log/alopex-thread/">Complete research thread</a> · <a href="/pro-log/alopex-evidence/">Evidence and technical appendix</a>.
