@@ -84,3 +84,14 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
 @media(prefers-reduced-motion:reduce) {
   .content *, .article-topbar * { scroll-behavior:auto !important; animation-duration:.01ms !important; transition-duration:.01ms !important; }
 }
+
+/* Equations and research-record links must not widen a narrow article.
+   Preserve horizontal access to genuinely long inline math; never clip the page. */
+@media(max-width:600px) {
+  .site-reference #content .article-content .content a { white-space:normal; overflow-wrap:anywhere; word-break:break-word; }
+  .site-reference #content .article-content .content .katex:not(.katex-display .katex) {
+    display:inline-block; max-width:100%; overflow-x:auto; overflow-y:hidden;
+    vertical-align:middle; padding:.12em 0; overscroll-behavior-inline:contain;
+  }
+  .site-reference #content .article-content .content .katex-display { width:100%; max-width:100%; }
+}

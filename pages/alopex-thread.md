@@ -1,30 +1,49 @@
 ---
 slug: /alopex-thread
-title: "ALOPEX — Research Thread"
-description: "A linked research sequence on correlative optimization, activation-space credit, and measured limitations."
+title: "ALOPEX: From Correlative Learning to Neural Dynamics"
+description: "Nine chapters on foundations, credit assignment, stochastic dynamics, neural computation and the limits of consequence-driven adaptation."
 canonical_url: "https://www.protimroy.com/pro-log/alopex-thread/"
 allow_html: true
 options_toc: true
 template: article.html
 ---
 
-## ALOPEX Research Thread
+*Research series · December 14, 2026*
 
-*Research series · Updated December 12, 2026*
+**What can consequence-driven correlative learning reveal about credit assignment, stochastic neural dynamics, the formation of computation and the evolution of learned representations?**
 
-**Can perturbation-based correlation provide useful neural-network credit assignment without the full machinery of backpropagation, and at what cost?**
+The original investigation asked whether perturbation-based correlation could supply useful credit without exact reverse derivatives. The later investigation asks what the learning mechanism actually regulates. This monograph preserves the three original articles at their established URLs and integrates six new chapters. The chapters are distinct pieces of evidence, not independent confirmations of a training breakthrough.
 
-This thread separates a focused investigation of activation-space measurements from a broader reconstruction of the ALOPEX optimization program. The articles are distinct pieces of evidence, not independent confirmations of a general training breakthrough.
+## Chapters
 
-## Read the articles
+<ol>
+<li><strong><a href="/pro-log/alopex-foundations/">I — Foundations of Correlative Learning</a></strong> — Classical ALOPEX, Bia and the mathematical conventions.</li>
+<li><strong><a href="/pro-log/alopex-partial-negative-result/">II — ALOPEX: A Partial Negative Result</a></strong> — Scaling, historical experiments, and measured negative results. <a href="/pro-log/alopex-evidence/#supplemental-scaling-audit">Later scaling and ALOPEX-U evidence</a>.</li>
+<li><strong><a href="/pro-log/activation-space-alopex/">III — Activation-Space ALOPEX</a></strong> — Activation perturbations, local evidence and credit.</li>
+<li><strong><a href="/pro-log/neural-manifold-alopex-v1/">IV — Neural Manifold ALOPEX</a></strong> — Frozen v1 and subsequent credit transport and compression limits.</li>
+<li><strong><a href="/pro-log/alopex-consequence-driven-dynamics/">V — Consequence-Driven Dynamics</a></strong> — Conditional moments, normalization, persistence and diffusion.</li>
+<li><strong><a href="/pro-log/alopex-formation-of-computation/">VI — Formation of Neural Computation</a></strong> — Nonlinear feature acquisition and co-evolution.</li>
+<li><strong><a href="/pro-log/alopex-associative-interference/">VII — Associative Interference</a></strong> — Global improvement and local conflict.</li>
+<li><strong><a href="/pro-log/alopex-stability-adaptability/">VIII — Stability and Adaptability</a></strong> — Functional sensitivity, stale feedback and remapping.</li>
+<li><strong><a href="/pro-log/alopex-beyond/">IX — Beyond ALOPEX</a></strong> — Synthesis and independent future research questions.</li>
+</ol>
 
-1. **[Activation-Space ALOPEX](/pro-log/activation-space-alopex/)** — How hidden-activation interventions, paired consequence measurements, and local evidence were tested. Includes bounded experiments and important comparisons with gradient-based controls.
-2. **[ALOPEX: A Partial Negative Result](/pro-log/alopex-partial-negative-result/)** — A wider synthesis of the historical line, experimental branches, scaling questions, and the limits of the measured results.
+## How the question evolved
 
-3. **[Neural Manifold ALOPEX v1: Learning with Approximate Credit](/pro-log/neural-manifold-alopex-v1/)** — Frozen MLP reference, benchmarking, compression trade-offs, and a separate Transformer credit-transport audit.
+<div class="scientific-table-scroll" role="region" aria-label="Research stages" tabindex="0" style="overflow-x:auto">
+<table class="scientific-data-table" style="font-variant-numeric:tabular-nums">
+<caption>Research stages</caption>
+<thead><tr><th scope="col">Chapters</th><th scope="col">Scientific objective</th></tr></thead>
+<tbody>
+<tr><th scope="row">I–II</th><td>Understand ALOPEX and its limits</td></tr>
+<tr><th scope="row">III–IV</th><td>Examine alternative credit mechanisms</td></tr>
+<tr><th scope="row">V–VIII</th><td>Understand the dynamics of learning itself</td></tr>
+<tr><th scope="row">IX</th><td>Identify defensible open questions</td></tr>
+</tbody></table>
+</div>
 
 ## Evidence and limitations
 
-The articles distinguish measured observations from hypotheses, incomplete experiments, and historical reconstruction. The results do not establish ALOPEX as a competitive general-purpose substitute for backpropagation.
+<a href="/pro-log/alopex-evidence/">Evidence and technical appendix</a> contains shared notation, the investigation registry, source links and reproducibility boundaries. The historical imported reader remains the source for its full mathematics and archived figures. Our later Bia-inspired mechanism is not a verified reproduction of the original Bia equations. Results do not establish ALOPEX as a competitive general-purpose substitute for backpropagation.
 
-The source repository is [alopex_2026](https://github.com/protimroy/alopex_2026). Read each article for its specific experimental protocol and evidence boundaries.
+[Source research repository](https://github.com/protimroy/alopex_2026).
