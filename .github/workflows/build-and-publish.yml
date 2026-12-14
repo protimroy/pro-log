@@ -9,6 +9,8 @@ on:
       - 'pages/activation-space-alopex.md'
       - 'pages/neural-manifold-alopex-v1.md'
       - 'scripts/check-alopex-monograph.py'
+      - 'scripts/check-mobile.py'
+      - 'assets/scientific-publishing.css'
       - '.github/workflows/build-and-publish.yml'
   push:
     branches: [master]
@@ -17,6 +19,8 @@ on:
       - 'pages/activation-space-alopex.md'
       - 'pages/neural-manifold-alopex-v1.md'
       - 'scripts/check-alopex-monograph.py'
+      - 'scripts/check-mobile.py'
+      - 'assets/scientific-publishing.css'
       - '.github/workflows/build-and-publish.yml'
 
 jobs:

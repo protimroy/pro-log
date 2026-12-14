@@ -18,7 +18,7 @@ The original investigation asked whether perturbation-based correlation could su
 
 <ol>
 <li><strong><a href="/pro-log/alopex-foundations/">I — Foundations of Correlative Learning</a></strong> — Classical ALOPEX, Bia and the mathematical conventions.</li>
-<li><strong><a href="/pro-log/alopex-partial-negative-result/">II — ALOPEX: A Partial Negative Result</a></strong> — Scaling, historical experiments, and measured negative results.</li>
+<li><strong><a href="/pro-log/alopex-partial-negative-result/">II — ALOPEX: A Partial Negative Result</a></strong> — Scaling, historical experiments, and measured negative results. <a href="/pro-log/alopex-evidence/#supplemental-scaling-audit">Later scaling and ALOPEX-U evidence</a>.</li>
 <li><strong><a href="/pro-log/activation-space-alopex/">III — Activation-Space ALOPEX</a></strong> — Activation perturbations, local evidence and credit.</li>
 <li><strong><a href="/pro-log/neural-manifold-alopex-v1/">IV — Neural Manifold ALOPEX</a></strong> — Frozen v1 and subsequent credit transport and compression limits.</li>
 <li><strong><a href="/pro-log/alopex-consequence-driven-dynamics/">V — Consequence-Driven Dynamics</a></strong> — Conditional moments, normalization, persistence and diffusion.</li>

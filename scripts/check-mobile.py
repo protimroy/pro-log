@@ -57,7 +57,7 @@ with tempfile.TemporaryDirectory() as tmp:
                               if(['auto','scroll','hidden','clip'].includes(getComputedStyle(n).overflowX))return false;
                             }
                             return true;
-                          }).slice(0,12).map(e=>({tag:e.tagName,cls:String(e.className).slice(0,100),right:Math.round(e.getBoundingClientRect().right)}));
+                          }).slice(0,12).map(e=>({tag:e.tagName,cls:String(e.className).slice(0,100),right:Math.round(e.getBoundingClientRect().right),text:(e.textContent||'').trim().slice(0,80)}));
                           return {viewport:w,scrollWidth:root.scrollWidth,bodyWidth:document.body.scrollWidth,offenders,meta:!!document.querySelector('meta[name=viewport]')};
                         }""")
                         design=page.evaluate("""() => {

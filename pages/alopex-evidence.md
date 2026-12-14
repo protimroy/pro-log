@@ -64,6 +64,29 @@ Each chapter distinguishes exact mathematical identities, intervention-supported
 
 Earlier ALOPEX and activation-space evidence is preserved at <a href="/pro-log/alopex-partial-negative-result/">Chapter II</a> and <a href="/pro-log/activation-space-alopex/">Chapter III</a>; the frozen NMA v1 specification and separate Transformer diagnostic remain in <a href="/pro-log/neural-manifold-alopex-v1/">Chapter IV</a>. The imported historical article includes its own extended mathematical appendix and evidence snapshot. Different cohorts must not be combined into one performance leaderboard.
 
+
+## Supplemental scaling audit
+
+The historical Chapter II reader is retained intact. The later verifier-gated and directional-credit investigations below supplement its original evidence snapshot.
+
+For a fixed nonzero gradient $g\in\mathbb R^d$ and a vector of independent, equiprobable signs $s$, the directional cosine $c=g^\top s/(\|g\|\sqrt d)$ has mean zero and second moment $1/d$. Thus its RMS magnitude is $1/\sqrt d$, approximately 0.886% at $d=12{,}730$. This is an isotropic random-direction reference, not a bound on adaptive, structured or gradient-conditioned directions. A better directional cosine alone is not a sufficient condition for a better finite step: for quadratic objectives the first-order work and directional curvature both enter the exact loss change (see <a href="/pro-log/alopex-consequence-driven-dynamics/">Chapter V</a>). A scalar consequence does not identify the separate coordinate derivatives.
+
+<div class="scientific-table-scroll" role="region" aria-label="ALOPEX-U null gate" tabindex="0" style="overflow-x:auto">
+<table class="scientific-data-table" style="font-variant-numeric:tabular-nums">
+<caption>ALOPEX-U frozen Phase B null gate (December 2, 2026)</caption>
+<thead><tr><th scope="col">Criterion</th><th scope="col">Observed</th><th scope="col">Decision</th></tr></thead>
+<tbody>
+<tr><th scope="row">Fresh U probe events</th><td>75 across five seeds</td><td>Pass</td></tr>
+<tr><th scope="row">Accepted corrections</th><td>0/75</td><td>Pass</td></tr>
+<tr><th scope="row">Frozen example-based compute proxy</th><td>480 PE per run</td><td>Pass</td></tr>
+<tr><th scope="row">Median relative loss degradation ≤1%</th><td>51.421687%</td><td>Fail; archive</td></tr>
+</tbody></table>
+</div>
+
+The known-gradient arm executed 240 base steps, versus 120 base steps in the probe/verification arm. All five reported equal-step losses matched exactly, and the U coefficients and applied corrections were zero. This supports the fixed overhead explanation, not a general impossibility result about recovering hidden gradients. PE is the protocol's example-based proxy, not a wall-time or FLOP equivalence. The archived stop record transcribes the workstation audit; raw Parquet files and execution logs were not independently inspected. No later regimes or v0.1 release were authorized by that gate.
+
+<a href="https://github.com/protimroy/alopex_2026/blob/c76e64026d22565538d7930144b77e394d675ee6/alopex-u/docs/STOP_DECISION_2026-12-02.md">Frozen stop decision and paired endpoints</a> · <a href="https://github.com/protimroy/alopex_2026/blob/c76e64026d22565538d7930144b77e394d675ee6/alopex-u/docs/triage_diagnostic_predictions_2026-12-01.md">Predeclared directional-estimation predictions and scope</a>.
+
 ## Source records and reproducibility
 
 - [VRA_PHASE_I_SYNTHESIS](https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA_PHASE_I_SYNTHESIS.md) · [VRA_PHASE_II_SYNTHESIS](https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA_PHASE_II_SYNTHESIS.md) · [VRA_PHASE_III_SYNTHESIS](https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA_PHASE_III_SYNTHESIS.md).
