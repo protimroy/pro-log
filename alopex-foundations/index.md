@@ -50,7 +50,15 @@ Contents
 
  Here \(D\gt 0\) is a lagged adaptive normalization state. The next direction \(y_i\) equals \(x_i\) with probability \(p\). Conditional on the same history, the two logistic kernels coincide when \(T=\delta D\) and their coordinate draws are independent. Equality of one-step kernels is not proof of historical identity; the scale recurrence and initial state matter.
 
- In the recovered VRA implementation the denominator is a positive lagged exponential average with coefficient 0.5, floor \(10^{-12}\), and normalized score clipping at \(\pm 50\). The ideal formulas below assume the score is not clipped, or use the clipped score in place of \(e/D\). This is not a verified reconstruction of Bia's original recurrence. The archived notebook has a different denominator expression and reset behavior. We retain the label recovered Bia-inspired rule throughout.
+### Which loss enters the scale?
+
+ Index the stored difference by the move that ends at \(w_t\). The recovered XOR and association runs initialize the sign coordinates independently and uniformly, with \(D_0=10^{-3}\) and \(e_0=0\). At the first draw each sign is kept with probability one half. For \(t\geq 1\), write \(e_t=L(w_t)-L(w_{t-1})\). The stored-state update (https://github.com/protimroy/alopex_2026/blob/173a98e262485944a932dc203865e42ffa654242/research/consequence_driven_variation/replay/reference.py) is
+
+ Equation (I.1a)
+
+ \[ \begin{aligned} s_t&=\operatorname{clip}\!\left(\frac{-e_t}{\max(D_t,10^{-12})},-50,50\right),\\ p_t&=\sigma(s_t),\\ D_{t+1}&=\tfrac12 D_t+\tfrac12 |e_t|. \end{aligned} \]
+
+ The scale used to score a move depends only on earlier differences. The floor applies at division. The stored scale itself may fall below it. For example, the first measured change is scored against \(D_1=0.0005\), before its own magnitude enters \(D_2\). The conditional mean uses \(m_t=\tanh(s_t/2)\) with the clipped score. We reserve recovered Bia-inspired rule for this fixed-amplitude keep/flip mechanism. The historical notebook has a different denominator and reset behavior. Historical fidelity remains unresolved.
 
 ### Credit is not the same as motion
 
@@ -78,7 +86,7 @@ Contents
 
  | OU adaptation | Deviation from persistent mean | Reward relative to baseline shifts persistent mean
 
- In Ornstein–Uhlenbeck (OU) adaptation, the exploratory state \(\theta\) and the persistent mean \(\mu\) obey
+ In the memoryless Ornstein–Uhlenbeck (OU) model, the instantaneous reward is \(r=R(\theta)\) and \(\bar r\) is its running baseline. The exploratory state \(\theta\) and the persistent mean \(\mu\) obey
 
  Equation (I.3)
 
@@ -148,7 +156,7 @@ Contents
 
  Source records: GCL01 (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/general_correlative_learning/GCL01_theory.md). Primary context: Correlative Learning (2007) (https://doi.org/10.1002/9780470171455), OU adaptation (https://pmc.ncbi.nlm.nih.gov/articles/PMC11675197/), reward-modulated recurrent learning (https://elifesciences.org/articles/20899).
 
- Phase I record (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/consequence_driven_variation/VRA_PHASE_I_SYNTHESIS.md). Evidence and technical appendix (https://www.protimroy.com/pro-log/alopex-evidence/).
+ Phase I record (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/consequence_driven_variation/VRA_PHASE_I_SYNTHESIS.md) · Evidence and technical appendix (https://www.protimroy.com/pro-log/alopex-evidence/).
 
 ## Continue reading
 

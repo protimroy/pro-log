@@ -15,7 +15,7 @@ Contents
 
  What can consequence-driven correlative learning reveal about credit assignment, stochastic neural dynamics, the formation of computation and the evolution of learned representations?
 
- The original investigation asked whether perturbation-based correlation could supply useful credit without exact reverse derivatives. The later investigation asks what the learning mechanism actually regulates. The nine reports organize the evidence around observation, credit transport, dynamics, formation, interference and adaptability. They are distinct pieces of evidence, not independent confirmations of a training breakthrough.
+ The original investigation asked whether perturbation-based correlation could supply useful credit without exact reverse derivatives. The later investigation asks what the learning mechanism actually regulates. This technical monograph brings together retrospective reports from distinct cohorts. The nine reports organize the evidence around observation, credit transport, dynamics, formation, interference and adaptability. They are distinct pieces of evidence, not independent confirmations of a training breakthrough.
 
 ## Chapters
 
@@ -57,6 +57,6 @@ Contents
 
  Evidence and technical appendix (https://www.protimroy.com/pro-log/alopex-evidence/) contains shared notation, the investigation registry, source links and reproducibility boundaries. The historical imported reader remains the source for its full mathematics and archived figures. Our later Bia-inspired mechanism is not a verified reproduction of the original Bia equations. Results do not establish ALOPEX as a competitive general-purpose substitute for backpropagation.
 
- Source research repository (https://github.com/protimroy/alopex_2026).
+ Reproduce selected studies and inspect the corrections (https://github.com/protimroy/alopex_2026/blob/173a98e262485944a932dc203865e42ffa654242/research/README.md).
 
  Protim Roy (https://www.protimroy.com/) © 2026 · Built with Goku (https://github.com/sea-grass/goku)

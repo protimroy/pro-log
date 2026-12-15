@@ -116,13 +116,19 @@ Contents
 
 ### AND-06 — Conventional controls
 
- The model has a homogeneous quadratic function class:
+ Each output of the gated model is a homogeneous quadratic in the input.
 
  Equation (VI.3)
 
  \[ \begin{aligned} f(x)&=((xA)\odot(xG))B/\sqrt{128},\\ f_l(x)&=x^\top H_lx. \end{aligned} \]
 
  A symmetric lift with diagonal features \(x_i^2\) and off-diagonal features \(\sqrt{2}x_ix_j\) has 136 coordinates; Euclidean coefficient norm corresponds to symmetric-matrix Frobenius norm. The initial-linearized model \(f_0(x)+J_0(x)\Delta\theta\) fixes the Jacobian and uses Adam on the displacement. The direct quadratic model trains the lifted coefficients with Adam. These are not equivalent optimizer geometries. All sixteen AND-05 checkpoints were exactly reconstructed and reused; no independent cohort. At first competence, both controls fit all seeds. At the joint step budget, only 5/16 linearized and 0/16 lifted runs fit; do not describe the primary comparison as compute-matched.
+
+### What the width constraint implies
+
+ The direct lift has \(136\times16=2{,}176\) free coefficients. For fixed \(A,G\), each hidden unit supplies the symmetric form \((a_k g_k^\top+g_k a_k^\top)/2\). All 16 outputs use the same dictionary of 128 such forms. Its span has dimension at most 128, so a fixed dictionary excludes some quadratics that the direct lift admits.
+
+ Joint training changes the dictionary. The fact that 128 is less than 136 does not prove that some particular set of 16 target forms is impossible for every learned dictionary. The control (https://github.com/protimroy/alopex_2026/blob/173a98e262485944a932dc203865e42ffa654242/research/associative_neural_dynamics/AND06/README.md) tests how much of the observed retrieval gain a direct parameterization can reproduce. Neither strict containment of the jointly trained family nor equality of the two families follows from this experiment.
 
 Frozen59.18%
 
@@ -192,7 +198,7 @@ Figure VI.2. AND-06 · Equal anchor outputs, unequal accessibilityAll four outpu
 
 ## Limitations
 
- The nonlinear mappings form under intact consequence feedback, and disrupted controls fail in these settings. This establishes mechanism-specific feedback alignment relative to those controls, not a universal property of stochastic dynamics. No observed feature motif establishes better storage, generalization, or future adaptability. The AND models use random synthetic keys and a homogeneous quadratic function class. The linearized comparison is competence-matched rather than compute-matched; all trained models lose median accessibility relative to frozen, and the endpoint oracles use additional information. Same-seed CI reproduction is not independent replication.
+ The nonlinear mappings form under intact consequence feedback, and disrupted controls fail in these settings. This establishes mechanism-specific feedback alignment relative to those controls, not a universal property of stochastic dynamics. No observed feature motif establishes better storage, generalization, or future adaptability. The AND models use random synthetic keys and homogeneous quadratic outputs with different parameter constraints. The linearized comparison is competence-matched rather than compute-matched; all trained models lose median accessibility relative to frozen, and the endpoint oracles use additional information. Same-seed CI reproduction is not independent replication.
 
 ## Conclusion
 
@@ -202,7 +208,7 @@ Figure VI.2. AND-06 · Equal anchor outputs, unequal accessibilityAll four outpu
 
  VRA08A (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/consequence_driven_variation/VRA08A_report.md) · VRA10A (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/consequence_driven_variation/VRA10A_report.md) · VRA11A (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/consequence_driven_variation/VRA11A_report.md) · VRA12A (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/consequence_driven_variation/VRA12A_report.md) · VRA_PHASE_II_SYNTHESIS (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/consequence_driven_variation/VRA_PHASE_II_SYNTHESIS.md).
 
- Source records: AND05 (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/associative_neural_dynamics/AND05_report.md) · AND06 (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/associative_neural_dynamics/AND06/README.md). Executable and 528 verified seed-arm-angle records (https://github.com/protimroy/alopex_2026/tree/635caedd580fdf4d406359fb8dd63f567757dd59/research/associative_neural_dynamics/AND06).
+ Source records: AND05 (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/associative_neural_dynamics/AND05_report.md) · AND06 (https://github.com/protimroy/alopex_2026/blob/173a98e262485944a932dc203865e42ffa654242/research/associative_neural_dynamics/AND06/README.md). Executable and 528 verified seed-arm-angle records (https://github.com/protimroy/alopex_2026/tree/635caedd580fdf4d406359fb8dd63f567757dd59/research/associative_neural_dynamics/AND06).
 
  Related controls: Jacot et al. (2018), neural tangent kernel (https://papers.nips.cc/paper/2018/hash/5a4be1fa34e62bb8a6ec6b91d2462f5a-Abstract.html); Lee et al. (2019), linearized networks (https://proceedings.neurips.cc/paper/2019/hash/0d1a9651497a38d8b1c3871c84528bd4-Abstract.html); Chizat et al. (2019), lazy training (https://proceedings.neurips.cc/paper/2019/hash/ae614c557843b1df326cb29c57225459-Abstract.html). Evidence and technical appendix (https://www.protimroy.com/pro-log/alopex-evidence/).
 

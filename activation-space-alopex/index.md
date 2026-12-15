@@ -55,7 +55,11 @@ Contents
 
  \[ c=\frac{E(a-\sigma u)-E(a+\sigma u)}{2\sigma}. \]
 
- The sign convention makes \(cu\) a favorable-direction signal. Averaging over sampled directions estimates hidden credit; it is not automatically the full gradient. Crucially, the implementation keeps the consequence per example before using cached layer inputs to construct weight evidence. It also scales the probe radius with a running estimate of activation magnitude.
+ The frozen v43 MNIST sensor used all \(K=d=1{,}024\) rows of an unnormalized Hadamard matrix per update. It randomly permuted rows and columns and multiplied each example’s probe by an independent scalar sign. That sign exchanges the two evaluations and leaves \(cu\) unchanged. Each direction has norm \(\sqrt d\). With a uniformly chosen row, \(\mathbb E[uu^\top]=I\). Across the complete basis the sample second moment equals the identity exactly.
+
+ For smooth loss and fixed direction, \(c=-u^\top\nabla E(a)+O(\sigma^2\|u\|^3)\) when the third derivative is bounded. Averaging \(cu\) therefore recovers the favorable gradient to first order. Unit-length rows would instead give a factor \(1/d\). Full coverage removes the missing-direction error while finite radius still matters. A single intervention moves a distance \(\sigma\sqrt d\).
+
+ The sensor retains each example’s consequence before combining it with the cached layer inputs. It sets \(\sigma=\max(10^{-4},s\,q)\), where \(q\) starts at the first batch preactivation RMS and then follows an exponential average with retention 0.98. The relative scale \(s\) follows a cosine schedule from 0.03 to 0.005 over 25 epochs. The eight-epoch comparison covers only the start of this schedule.
 
  The recovered hybrid-head variant uses a supervised local output signal. Thus, even when the hidden sensor uses function evaluations, a description of the complete method must also specify what happens at the output and how evidence drives updates.
 
@@ -111,11 +115,11 @@ Contents
 
  | Method | Accuracy | Recorded time
 
- | AdamW | 97.80% 97.80% | 29.5 s
+ | AdamW |  97.80% | 29.5 s
 
- | Activation-Space · hybrid head | 97.21% 97.21% | 205.6 s
+ | Activation-Space · hybrid head |  97.21% | 205.6 s
 
- | Activation-Space · full probes | 96.87% 96.87% | 180.1 s
+ | Activation-Space · full probes |  96.87% | 180.1 s
 
 ### Short sensor-control pilot
 
@@ -123,13 +127,13 @@ Contents
 
  | Method | Accuracy
 
- | Two-Timescale Activation-Space | 29.70% 29.70%
+ | Two-Timescale Activation-Space |  29.70%
 
- | Matched-JVP Control | 28.75% 28.75%
+ | Matched-JVP Control |  28.75%
 
- | Learned Credit-Map Hybrid | 44.14% 44.14%
+ | Learned Credit-Map Hybrid |  44.14%
 
- | AdamW | 42.61% 42.61%
+ | AdamW |  42.61%
 
 ### Learned-credit hybrid on CIFAR-10
 
@@ -137,9 +141,9 @@ W512 / d7 residual MLP · 3 paired seeds · 50 epochs · mean accuracy
 
  | Method | Accuracy
 
- | Learned Credit-Map Hybrid | 57.79% 57.79%
+ | Learned Credit-Map Hybrid |  57.79%
 
- | AdamW | 60.93% 60.93%
+ | AdamW |  60.93%
 
 Recorded experiment outcomes These are different cohorts, not a combined leaderboard. Percentages are accuracy.
 
@@ -168,6 +172,8 @@ Recorded experiment outcomes These are different cohorts, not a combined leaderb
  The experiments show a useful way to restructure the credit problem: intervene in a representation, retain example-level consequences, and reconstruct local parameter evidence. They also show that improving a sensor is not the same as acquiring enough directional coverage.
 
  In the recorded learned-credit residual-MLP scaling family, the depth-32 cohort exceeded the project's five-percentage-point gap criterion. An off-policy layerwise oracle diagnostic at width 512, depth 32 (epoch 20, two calibration seeds) clarifies why: hidden-credit cosine alignment falls monotonically from 0.998 immediately below the linear head (stage 31; 99.4% of the oracle single-layer loss drop) to 0.675 at the earliest stage (stage 0; 37.9% of the oracle loss drop), and even a noise-free fresh mean Jacobian (0.721) or oracle ridge-fitted shared matrix (0.732) cannot recover input-conditioned Jacobian variation across 31 nonlinear blocks. A corrected resident-step benchmark measured 5.203 ms for the hybrid and 2.104 ms for AdamW in one session; that is not end-to-end training throughput. In a separate five-seed CIFAR-10 convolutional probe extension, extending training from 390 to 1,170 steps raised validation accuracy from 39.14% to 42.26% while AdamW rose from 51.95% to 58.06%, widening the gap from 12.80 to 15.79 percentage points. A separate 113.3-million-parameter two-timescale result demonstrates execution, not competitive convergence. No recorded autoregressive small-language-model training result establishes transfer to that setting.
+
+ The convolutional gaps use the archived means before rounding. At 390 steps the difference was \(51.948-39.144=12.804\) percentage points. At 1,170 steps it was \(58.056-42.264=15.792\). Subtracting the two-decimal labels instead shifts each displayed gap by 0.01 point.
 
 ### Temporal credit under persistent exploration
 
@@ -219,7 +225,9 @@ Figure III.1. GCL-07 · Reconstruction at persistence 0.999Relative coefficient 
 
  For the four nonzero coefficients, OLS recovers all signs in all 16 seeds at each persistence level; raw correlation does not recover all four signs in any seed at positive persistence (large budget). Median OLS reconstruction error rises from 0.67% to 19.34%, while absolute population signal-prediction RMSE rises only from 0.01039 to 0.01109. The corresponding zero-sum signal SD also falls from 1.5427 to 0.1061; stable absolute error is not stable relative predictive quality.
 
- For normalized innovations the lag correlation is \(z_j=\sum_{k=0}^j\rho^{j-k}h_k\), so \(h_j=z_j-\rho z_{j-1}\) (with \(z_{-1}=0\)). The normalization increases tag variance when \(Q=1-\rho^2\) becomes small. Filtering reward and regressors with the same linear baseline filter preserves the linear model, whereas filtering only reward changes the target. These are conventional identification controls, not a critique of all reward baselines.
+ Why does least squares improve on a known population inverse even at zero persistence? At \(\rho=0\) the inverse is the identity, but the observed Gram matrix fluctuates. The raw estimate includes \((X^\top X/N-I)h\) in its error. Least squares removes this term by solving with the observed Gram matrix. Its remaining error depends on the noise and the conditioning of the sampled design.
+
+ Let \(Q=1-\rho^2\) and define the tag \(v_{t-j}=\eta_{t-j}/Q\) with variance \(1/Q\). A unit-variance innovation \(\eta_{t-j}/\sqrt Q\) would multiply the stated correlations by \(\sqrt Q\). With the variance-divided tag the raw reward moment is \(z_j=\sum_{k=0}^j\rho^{j-k}h_k\), so \(h_j=z_j-\rho z_{j-1}\) (with \(z_{-1}=0\)). Tag variance grows as persistence approaches one. Filtering reward and regressors with the same linear baseline filter preserves the linear model, whereas filtering only reward changes the target. These are conventional identification controls, not a critique of all reward baselines.
 
  If only \(m\) fixed trace cross-moments are retained, with \(e_t=WX_t\), then
 
@@ -262,7 +270,7 @@ Figure III.1. GCL-07 · Reconstruction at persistence 0.999Relative coefficient 
 
  The pilot and learned-credit values are reader-replay summaries from src/data/chapterCloseEvidence.js, included in the wider article's evidence download. These are distinct records, not independent replications performed for this page.
 
- Source records: GCL02 (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/general_correlative_learning/GCL02_theory.md) · GCL07 (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/general_correlative_learning/GCL07_theory.md). Executable and verified per-seed results (https://github.com/protimroy/alopex_2026/tree/635caedd580fdf4d406359fb8dd63f567757dd59/research/general_correlative_learning/GCL07).
+ Source records: GCL02 (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/general_correlative_learning/GCL02_theory.md) · GCL07 (https://github.com/protimroy/alopex_2026/blob/173a98e262485944a932dc203865e42ffa654242/research/general_correlative_learning/GCL07_theory.md). Executable and verified per-seed results (https://github.com/protimroy/alopex_2026/tree/635caedd580fdf4d406359fb8dd63f567757dd59/research/general_correlative_learning/GCL07).
 
  Evidence and technical appendix (https://www.protimroy.com/pro-log/alopex-evidence/).
 
