@@ -133,7 +133,7 @@ In the recorded learned-credit residual-MLP scaling family, the depth-32 cohort 
 
 ### Temporal credit under persistent exploration
 
-GCL-07 uses a stationary scalar AR(1) process $x_t=\rho x_{t-1}+\eta_t$, $|\rho|<1$, with unit marginal variance. The lag vector $X_t=(x_t,\ldots,x_{t-16})^\top$ has covariance $\Gamma_{ij}=\rho^{|i-j|}$. Rewards obey
+GCL-07 uses a stationary scalar AR(1) process $x_t=\rho x_{t-1}+\eta_t$, $|\rho|\lt 1$, with unit marginal variance. The lag vector $X_t=(x_t,\ldots,x_{t-16})^\top$ has covariance $\Gamma_{ij}=\rho^{|i-j|}$. Rewards obey
 
 <span class="cnd-equation-number" id="eq-iii-4">Equation (III.4)</span>
 

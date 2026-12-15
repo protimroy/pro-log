@@ -1,6 +1,6 @@
 {
   "base": "dda0a6b8486598b9cc72cb80a31464a8387b2311",
-  "notes": "Editorial synthesis only; no new experiments. Historical Chapter II HTML retained verbatim. Original tables and plots preserved, with caption numbering on non-historical pages. Old dated addenda are thematic report sections. Source math and browser annotations checked. Equation numbers are external accessible labels; TeX annotations are checked against the exact source. Display containers confine long math locally.",
+  "notes": "Editorial synthesis only; no new experiments. Historical Chapter II HTML retained verbatim. Original tables and plots preserved, with caption numbering on non-historical pages. Old dated addenda are thematic report sections. Source math and browser annotations checked. Equation numbers are external accessible labels; TeX annotations are checked against the exact source. Display containers confine long math locally. Inline inequalities use TeX relation commands instead of angle brackets; browser audits source inline formula annotations as well as displays.",
   "pages": {
     "alopex-foundations": {
       "equations": 5,
@@ -36,6 +36,31 @@
           "tag": "I.5",
           "tex": "\\frac{\\mathbb E[(L(w+\\delta s)-L(w))s]}{\\delta}\n=\\nabla L(w)."
         }
+      ],
+      "inline_formulas": [
+        "\\delta\\gt 0",
+        "x_i\\in\\{-1,1\\}",
+        "e=L(w_t)-L(w_{t-1})",
+        "C_i=\\delta x_i e",
+        "P(y_i=-1)=\\sigma(C_i/T)",
+        "T\\gt 0",
+        "D\\gt 0",
+        "y_i",
+        "x_i",
+        "p",
+        "T=\\delta D",
+        "10^{-12}",
+        "\\pm 50",
+        "e/D",
+        "\\theta",
+        "\\mu",
+        "\\mu",
+        "\\epsilon=\\theta-\\mu",
+        "\\lambda\\gt 0",
+        "C=\\Sigma\\Sigma^\\top/(2\\lambda)",
+        "s",
+        "L",
+        "\\mathbb E[ss^\\top]=I"
       ]
     },
     "alopex-partial-negative-result": {
@@ -87,6 +112,45 @@
           "tag": "III.6",
           "tex": "\\begin{aligned}\n\\mathbb E[e_t r_t]&=W\\Gamma h,\\\\\n\\operatorname{rank}(W\\Gamma)&\\leq m.\n\\end{aligned}"
         }
+      ],
+      "inline_formulas": [
+        "a",
+        "E",
+        "u",
+        "\\sigma",
+        "cu",
+        "G",
+        "n",
+        "d",
+        "a",
+        "x",
+        "a",
+        "G",
+        "G+Z",
+        "a^\\top Z=0",
+        "a_t^\\top\\otimes x_t^\\top",
+        "\\operatorname{vec}(G^\\top)",
+        "G",
+        "nd",
+        "g",
+        "P_S",
+        "S",
+        "x_t=\\rho x_{t-1}+\\eta_t",
+        "|\\rho|\\lt 1",
+        "X_t=(x_t,\\ldots,x_{t-16})^\\top",
+        "\\Gamma_{ij}=\\rho^{|i-j|}",
+        "h=\\Gamma^{-1}c",
+        "X",
+        "\\sigma^2",
+        "\\sigma^2(X^\\top X)^{-1}",
+        "\\rho=1",
+        "z_j=\\sum_{k=0}^j\\rho^{j-k}h_k",
+        "h_j=z_j-\\rho z_{j-1}",
+        "z_{-1}=0",
+        "Q=1-\\rho^2",
+        "m",
+        "e_t=WX_t",
+        "1.43\\times10^{-16}"
       ]
     },
     "neural-manifold-alopex-v1": {
@@ -115,6 +179,19 @@
           "tag": "IV.3",
           "tex": "\\delta_j=\\sum_i J_{ij}^\\top\\delta_i^{\\mathrm{out}},\n\\qquad J_{ij}=\\frac{\\partial h_i^{\\mathrm{out}}}{\\partial h_j}."
         }
+      ],
+      "inline_formulas": [
+        "Z_l=H_{l-1}W_l",
+        "U_l\\in\\mathbb R^{d_l\\times k_l}",
+        "E=\\mathrm{softmax}(O)-Y",
+        "Q_L=E",
+        "F_l",
+        "G_l=H_{l-1}^\\top Q_l/B",
+        "g",
+        "D_l",
+        "M_l",
+        "\\Delta W_l=M_l U_l^\\top",
+        "j"
       ]
     },
     "alopex-consequence-driven-dynamics": {
@@ -164,6 +241,46 @@
           "tag": "V.7",
           "tex": "\\begin{aligned}\nS_j&=K(j,D)\\\\\n&\\quad-(1-\\beta)\\sum_{k\\geq1}\\beta^{k-1}K(j,D+k),\\\\\n\\mathbb E[x_{t-j}(r_t-b_t)]&=gS_j.\n\\end{aligned}"
         }
+      ],
+      "inline_formulas": [
+        "v=\\delta y",
+        "x",
+        "p",
+        "m",
+        "h",
+        "x",
+        "y",
+        "\\mathcal H",
+        "td\\delta^2",
+        "t",
+        "g",
+        "H",
+        "L_a(t)=a(3t^2-2t^3)",
+        "[0,1]",
+        "a",
+        "p,q",
+        "d|p-q|",
+        "\\epsilon_t=A\\epsilon_{t-1}+\\eta_t",
+        "A",
+        "C=ACA^\\top+Q",
+        "r_t=R(\\mu+\\epsilon_t)",
+        "g=\\mathbb E[\\nabla R(\\mu+\\epsilon)]",
+        "\\mathbb E[\\epsilon_t r_{t-k}]=A^k Cg",
+        "A=\\rho I",
+        "(1-\\rho)/(1-\\beta\\rho)",
+        "\\lambda/(\\lambda+\\kappa)",
+        "\\lambda,\\kappa",
+        "R(\\epsilon)=\\sin(0.4+a^\\top\\epsilon)+0.1\\|\\epsilon\\|^2",
+        "a=(0.6,0.6,0.6)",
+        "\\beta=0.9",
+        "D=8",
+        "D",
+        "r_t=R(x_{t-D})",
+        "g=\\mathbb E[R'(x)]",
+        "g\\rho^{|j-D|}",
+        "K(j,D)=\\rho^{|j-D|}",
+        "j\\lt D",
+        "g\\rho^{j-D}"
       ]
     },
     "alopex-formation-of-computation": {
@@ -193,6 +310,20 @@
           "tag": "VI.3",
           "tex": "\\begin{aligned}\nf(x)&=((xA)\\odot(xG))B/\\sqrt{128},\\\\\nf_l(x)&=x^\\top H_lx.\n\\end{aligned}"
         }
+      ],
+      "inline_formulas": [
+        "c=a^\\top k",
+        "k",
+        "a",
+        "F_0,F_1",
+        "B_0,B_1",
+        "x_i^2",
+        "\\sqrt{2}x_ix_j",
+        "f_0(x)+J_0(x)\\Delta\\theta",
+        "D=Y_{\\mathrm{joint}}-Y_0",
+        "L",
+        "\\Delta C=L^+D",
+        "\\Delta\\theta=J_0^+\\operatorname{vec}(D)"
       ]
     },
     "alopex-associative-interference": {
@@ -227,6 +358,35 @@
           "tag": "VII.4",
           "tex": "\\begin{aligned}\nu&=Pa,\\\\\n\\Delta W&=ur^\\top/\\|u\\|^2.\n\\end{aligned}"
         }
+      ],
+      "inline_formulas": [
+        "L=n^{-1}\\sum_i\\ell_i",
+        "\\ell_i",
+        "m\\gt 0",
+        "G",
+        "a",
+        "a^\\top G",
+        "Z",
+        "a^\\top Z=0",
+        "F",
+        "V",
+        "S=FF^\\top",
+        "c=\\operatorname{tr}(S)/64",
+        "W",
+        "2\\times10^{-15}",
+        "\\|FW-V\\|_F^2/2",
+        "0\\lt \\eta\\lt 2/\\lambda_{\\max}(S)",
+        "q",
+        "-q",
+        "F",
+        "P=I-F^+F",
+        "a",
+        "r=v-W^\\top a",
+        "u\\ne0",
+        "b",
+        "r(b^\\top u)/\\|u\\|^2",
+        "u",
+        "1.166\\times10^{-15}"
       ]
     },
     "alopex-stability-adaptability": {
@@ -261,6 +421,25 @@
           "tag": "VIII.4",
           "tex": "\\begin{aligned}\ne&=L_B(w_t)-L_A(w_{t-1}),\\\\\n\\Delta_B&=L_B(w_t)-L_B(w_{t-1}),\\\\\nb&=L_B(w_{t-1})-L_A(w_{t-1}),\\\\\ne&=\\Delta_B+b.\n\\end{aligned}"
         }
+      ],
+      "inline_formulas": [
+        "J",
+        "m",
+        "F",
+        "Q",
+        "P",
+        "a",
+        "r",
+        "\\|Pa\\|",
+        "Pa=0",
+        "r\\ne0",
+        "U",
+        "b=U^\\top a",
+        "M=U^\\top\\mathbb E[\\phi\\phi^\\top]U+\\lambda I",
+        "b",
+        "z=Ah+b",
+        "P",
+        "z'=PAh+Pb"
       ]
     },
     "alopex-beyond": {
@@ -269,7 +448,8 @@
       "table_rows": 12,
       "abstract": true,
       "original_equations_preserved": 0,
-      "numbered_tags": []
+      "numbered_tags": [],
+      "inline_formulas": []
     },
     "alopex-evidence": {
       "equations": 2,
@@ -292,6 +472,30 @@
           "tag": "A.2",
           "tex": "\\begin{aligned}\nP^{-1}&=P_0^{-1}+X^\\top R^{-1}X,\\\\\nM&=P_0^{1/2}X^\\top R^{-1}XP_0^{1/2},\\\\\nI(g;y)&=\\tfrac12\\log\\det(I+M).\n\\end{aligned}"
         }
+      ],
+      "inline_formulas": [
+        "g\\in\\mathbb R^d",
+        "s",
+        "c=g^\\top s/(\\|g\\|\\sqrt d)",
+        "1/d",
+        "1/\\sqrt d",
+        "d=12{,}730",
+        "s^\\top Hs",
+        "Hs",
+        "d",
+        "d(d+1)/2",
+        "(1,0,0)",
+        "\\operatorname{diag}(1,1,1)",
+        "\\operatorname{diag}(1,9,1)",
+        "0.2e_2",
+        "2.22\\times10^{-16}",
+        "g",
+        "P_0",
+        "y=Xg+\\epsilon",
+        "R",
+        "\\sigma^2",
+        "x",
+        "\\tfrac12\\log(1+x^\\top Px/\\sigma^2)"
       ]
     },
     "alopex-thread": {
@@ -300,7 +504,8 @@
       "table_rows": 5,
       "abstract": false,
       "original_equations_preserved": 0,
-      "numbered_tags": []
+      "numbered_tags": [],
+      "inline_formulas": []
     }
   },
   "historical_body_sha": "original historical source kept as suffix after framing; exact equality asserted before commit"

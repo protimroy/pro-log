@@ -86,3 +86,11 @@ for slug,m in editorial["pages"].items():
         assert source.index("## Abstract") < source.index("## Introduction") < source.index("## Discussion") < source.index("## Conclusion") < source.index("## Continue reading"),slug
     assert "*Technical update ·" not in source,slug
 print("PASS report structure and display-equation counts")
+
+for slug,m in editorial["pages"].items():
+    if slug=="alopex-partial-negative-result": continue
+    source=(ROOT/"pages"/(slug+".md")).read_text()
+    inline=re.findall(r"(?<!\$)\$(?!\$)([^\n$]+?)\$(?!\$)",source)
+    assert inline==m["inline_formulas"],(slug,"inline source changed")
+    assert all("<" not in t and ">" not in t for t in inline),(slug,"unescaped angle in inline math")
+print("PASS inline equation source audit")

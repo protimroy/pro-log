@@ -46,7 +46,7 @@ We use loss minimization for ALOPEX and reward maximization for OU adaptation. T
 
 ### What is being correlated?
 
-Use loss minimization, a fixed coordinate displacement magnitude $\delta>0$, a preceding direction $x_i\in\{-1,1\}$, and a measured same-objective difference $e=L(w_t)-L(w_{t-1})$. One conventional logistic form uses $C_i=\delta x_i e$ and $P(y_i=-1)=\sigma(C_i/T)$, where $T>0$ is a scale. The recovered rule studied in Chapters V–VIII instead expresses the transition as independent keep-or-flip decisions:
+Use loss minimization, a fixed coordinate displacement magnitude $\delta\gt 0$, a preceding direction $x_i\in\{-1,1\}$, and a measured same-objective difference $e=L(w_t)-L(w_{t-1})$. One conventional logistic form uses $C_i=\delta x_i e$ and $P(y_i=-1)=\sigma(C_i/T)$, where $T\gt 0$ is a scale. The recovered rule studied in Chapters V–VIII instead expresses the transition as independent keep-or-flip decisions:
 
 <span class="cnd-equation-number" id="eq-i-1">Equation (I.1)</span>
 
@@ -54,7 +54,7 @@ $$
 \begin{aligned}p&=\sigma(-e/D),\\m&=2p-1\\&=-\tanh(e/(2D)).\end{aligned}
 $$
 
-Here $D>0$ is a lagged adaptive normalization state. The next direction $y_i$ equals $x_i$ with probability $p$. Conditional on the same history, the two logistic kernels coincide when $T=\delta D$ and their coordinate draws are independent. Equality of one-step kernels is not proof of historical identity; the scale recurrence and initial state matter.
+Here $D\gt 0$ is a lagged adaptive normalization state. The next direction $y_i$ equals $x_i$ with probability $p$. Conditional on the same history, the two logistic kernels coincide when $T=\delta D$ and their coordinate draws are independent. Equality of one-step kernels is not proof of historical identity; the scale recurrence and initial state matter.
 
 In the recovered VRA implementation the denominator is a positive lagged exponential average with coefficient 0.5, floor $10^{-12}$, and normalized score clipping at $\pm 50$. The ideal formulas below assume the score is not clipped, or use the clipped score in place of $e/D$. This is not a verified reconstruction of Bia's original recurrence. The archived notebook has a different denominator expression and reset behavior. We retain the label **recovered Bia-inspired rule** throughout.
 
@@ -98,7 +98,7 @@ d\bar r&=\kappa(r-\bar r)dt.
 \end{aligned}
 $$
 
-For frozen $\mu$, stationary Gaussian deviation $\epsilon=\theta-\mu$ and scalar rate $\lambda>0$, the covariance is $C=\Sigma\Sigma^\top/(2\lambda)$. Gaussian integration by parts, with a constant baseline independent of the deviation, gives
+For frozen $\mu$, stationary Gaussian deviation $\epsilon=\theta-\mu$ and scalar rate $\lambda\gt 0$, the covariance is $C=\Sigma\Sigma^\top/(2\lambda)$. Gaussian integration by parts, with a constant baseline independent of the deviation, gives
 
 <span class="cnd-equation-number" id="eq-i-4">Equation (I.4)</span>
 

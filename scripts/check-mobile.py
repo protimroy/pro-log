@@ -184,10 +184,20 @@ with tempfile.TemporaryDirectory() as tmp:
                                 for eq_i,eq in enumerate(page.locator('.article-content .katex-display').all(),1):
                                     eq.screenshot(path=str(REPORT/(f'equation-{chapter}-{eq_i}-{width}-{scheme}.png')))
                                 page.evaluate('window.scrollTo(0,0)')
+                        inline_expected=editorial.get(chapter,{}).get("inline_formulas",[])
+                        inline_ok=True
+                        if inline_expected:
+                            from collections import Counter
+                            normalize=lambda tex: "".join(tex.split())
+                            inline_observed=page.locator(".article-content .katex:not(.katex-display .katex) annotation[encoding='application/x-tex']").all_text_contents()
+                            missing=Counter(map(normalize,inline_expected))-Counter(map(normalize,inline_observed))
+                            inline_ok=not missing
+                            if missing: print("Inline math mismatch",chapter,dict(missing),flush=True)
+                            good=good and inline_ok
                         # Re-measure after KaTeX and figure rendering; local scroll is allowed.
                         final_width=page.evaluate("document.documentElement.scrollWidth")
                         good=good and final_width<=metrics["viewport"]+2 and not errors
-                        record={"route":route,"width":width,"scheme":scheme,"pass":bool(good),"toc_ok":bool(toc_ok),"design_ok":bool(design_ok),"design":design,"page_errors":errors,"equation_ok":equation_ok,"expected_equations":equation_count,"rendered_equations":rendered_equations,"final_width":final_width,**metrics}
+                        record={"route":route,"width":width,"scheme":scheme,"pass":bool(good),"toc_ok":bool(toc_ok),"design_ok":bool(design_ok),"design":design,"page_errors":errors,"equation_ok":equation_ok,"inline_ok":inline_ok,"expected_equations":equation_count,"rendered_equations":rendered_equations,"final_width":final_width,**metrics}
                         rows.append(record)
                         if not good or width in (390,1440) or route in (routes[0],routes[-1]):
                             name=(route.strip("/").replace("/","-") or "home")+f"-{width}-{scheme}.png"

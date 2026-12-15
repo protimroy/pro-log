@@ -177,7 +177,7 @@ S_j&=K(j,D)\\
 \end{aligned}
 $$
 
-A state observed after the rewarded event can be correlated with that event without causing it. Normalized independent innovation tags have zero expected raw correlation for $j<D$, and $g\rho^{j-D}$ otherwise. Older tags can correlate with prior rewards in the baseline, changing sign; this is relative-reward credit, not universal gradient error.
+A state observed after the rewarded event can be correlated with that event without causing it. Normalized independent innovation tags have zero expected raw correlation for $j\lt D$, and $g\rho^{j-D}$ otherwise. Older tags can correlate with prior rewards in the baseline, changing sign; this is relative-reward credit, not universal gradient error.
 
 <figure class="scientific-figure cnd-figure" data-cnd-figure="gcl06-delay">
 <div class="cnd-chart-scroll" tabindex="0" role="region" aria-label="GCL-06 · Delayed reward and the baseline; complete chart">

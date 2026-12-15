@@ -37,7 +37,7 @@ $$
 \delta m\nabla\ell_i(w)^\top x.
 $$
 
-After a globally successful prior movement, $m>0$. This reinforces its directional effects, including positive derivatives on some associations. Zero-sum changes across associations are invisible in the mean difference on that step. This is not a claim that every improving update harms a key, or that scalar feedback cannot learn the aggregate objective.
+After a globally successful prior movement, $m\gt 0$. This reinforces its directional effects, including positive derivatives on some associations. Zero-sum changes across associations are invisible in the mean difference on that step. This is not a claim that every improving update harms a key, or that scalar feedback cannot learn the aggregate objective.
 
 ### What information is missing?
 
@@ -99,7 +99,7 @@ $$
 FW_t=[I-(I-\eta S)^t]V
 $$
 
-for step size $0<\eta<2/\lambda_{\max}(S)$. The first step is proportional to the Hebbian construction and the limit is minimum-norm regression. Gram inversion removes key cross-talk; ridge regularization shrinks low-eigenvalue modes. This is established spectral filtering.
+for step size $0\lt \eta\lt 2/\lambda_{\max}(S)$. The first step is proportional to the Hebbian construction and the limit is minimum-norm regression. Gram inversion removes key cross-talk; ridge regularization shrinks low-eigenvalue modes. This is established spectral filtering.
 
 <figure class="scientific-figure cnd-figure" data-cnd-figure="and02-angle">
 <div class="cnd-chart-scroll" tabindex="0" role="region" aria-label="AND-02 · Retrieval versus angular displacement; complete chart">
