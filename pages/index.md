@@ -80,8 +80,6 @@ template: page.html
   </tbody>
 </table>
 
-<a href="/pro-log/archive/">Research archive</a>
-
 #### About
 
 Research notes on neural computation and machine learning. Inspired by [Distill Circuits](https://distill.pub/2020/circuits/), [World Models](https://worldmodels.github.io), [Transformer Circuits](https://transformer-circuits.pub/), and [Lilian Weng](https://lilianweng.github.io).
