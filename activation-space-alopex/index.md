@@ -11,6 +11,10 @@ What happens when correlative learning measures consequences inside a neural net
 
 Contents
 
+
+
+**Technical erratum — December 15, 2026.** The FS-2T / Forward-CS comparison does not isolate coverage: C/S normalizes a smoothed signal by its own smoothed square, with clipping at 0.08. At the first nonzero observation the unclipped ratio approaches 10 (nu=0.99, negligible epsilon), and for constant signal it approaches 1. The basis transport is explicitly heuristic. CNN v70 restricts spatial credit to the channel-DC mode; its ladder is configuration-specific, with timing and pairing concerns. The v59 normalize/restore branch is algebraically redundant away from degenerate scales; its suffix indexing and test coverage require further review. Unsupported historical MSE ratios are withdrawn. HFD-JP resident timing uses 16/128 measurement examples, FP16 tangent operands, and must not be paired with canonical FP32 quality as a single experiment. [Source-level audit and evidence index](https://github.com/protimroy/alopex_2026/blob/472fc8d16b57fe358dcd4a83643de6d26be57ecd/docs/AUDIT_ERRATA_2026-12-15.md).
+
 ## Abstract
 
  Hidden activation interventions reduce the dimension at which consequences are measured and preserve example-specific evidence, but do not eliminate the problem of credit identification. The recorded sensor replacement pilot yielded mixed changes (+0.04 and −1.94 percentage points); later learned-credit controls exposed input-dependent hidden Jacobians and substantial compute cost. Independent fixed-state and delayed-consequence identification experiments explain why exact local measurements and persistent eligibility cannot substitute for sufficient observation rank. Conventional lagged regression identifies the tested stationary delayed coefficients but becomes ill-conditioned under highly persistent exploration. The evidence supports a distinction between sensor accuracy, directional coverage, credit transport and actuator cost.

@@ -12,6 +12,10 @@ A frozen correlative learner, its MLP benchmarks, and the credit-transport failu
 
 Contents
 
+
+
+**Technical erratum — December 15, 2026.** The observed rank growth and CPU/Transformer timing failures apply to the registered widths, tasks and transport implementations. NMA uses exact output error and local activation derivatives; it is not classical scalar ALOPEX. Zero of 30 fresh-projection configurations reached the specified 1.2× speedup, not proof that no forward method can ever win. Byte-count reductions are not measured physical bandwidth or energy advantages. [Source-level audit and evidence index](https://github.com/protimroy/alopex_2026/blob/472fc8d16b57fe358dcd4a83643de6d26be57ecd/docs/AUDIT_ERRATA_2026-12-15.md).
+
 ## Abstract
 
  Neural Manifold ALOPEX (NMA) uses supervised vector feedback, passive compact regression and a stochastic signed actuator to approximate hidden-layer credit. The frozen MLP reference is reproducible in the archived environment; its initial 180-run study improves over an adapted scalar-feedback control but not over the strongest backpropagation comparator in most groups. In a tiny Transformer, query-only transport omits task-relevant off-query credit. Later shared-state compression studies show that capturing activity variance is not equivalent to capturing credit, and that estimation and lifting can cost more than exact factored transport. The evidence supports a frozen reference and a negative compression/transport gate, not a production optimizer.
