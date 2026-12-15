@@ -241,7 +241,7 @@ Figure A.1. GCL-04 · Information under correlated noiseExact Gaussian-design in
 
  | No change | 4 | 0 | 20 | −0.002615
 
- Margin is a separate endpoint; the paired results, not the MSE win counts, should be used to calculate margin win/tie/loss counts.
+ Margin is a separate endpoint. At 0.80 rad the archived paired CSV gives margin win/tie/loss counts: uniform mean 24/0/0, first order 22/1/1, second order 7/15/2, ablation 12/7/5, no change 3/0/21. These counts were checked directly against the public paired summary and are not the MSE counts in Table A.6.
 
 ### Numerical checks and availability
 
