@@ -16,18 +16,25 @@ Contents
 
 ## Final archival audit
 
-**Verdict: PASS — source and archival integrity (December 15, 2026).** The subsequent local re-audit supplied by the author examined research commit [5a2780d](https://github.com/protimroy/alopex_2026/commit/5a2780df1ff2398fec5a274b68dd6e0835d37ccc), the final two commit diffs, notebook JSON and Python syntax, the equation summary and the reference PDF blob hash. It reported no remaining defects among the four tracked follow-up items. The results below are the reported local verification, not a new independent reproduction by the site.
+ Verdict: PASS — source and archival integrity (December 15, 2026). The subsequent local re-audit supplied by the author examined research commit 5a2780d (https://github.com/protimroy/alopex_2026/commit/5a2780df1ff2398fec5a274b68dd6e0835d37ccc), the final two commit diffs, notebook JSON and Python syntax, the equation summary and the reference PDF blob hash. It reported no remaining defects among the four tracked follow-up items. The results below are the reported local verification, not a new independent reproduction by the site.
 
-Final audit disposition and verification scope.
+ Final audit disposition and verification scope. 
 
-- Equation notation — PASS — Eq. 3b and balanced display delimiters in summary and repaired notebook; no duplicate Eq. 4.
-- Bia provenance and scoring — PASS — Reference PDF blob hash 60a0d12237d51d509e09ed47a8c6d158052c8696; current-error scoring and reset distinguished from lagged convention. Full historical algorithm fidelity not established.
-- ALOPEX-U scale — PASS — Illustrative raw norm/cap ratio ≈446; scaled by gap_alpha=0.5, ≈223 before clipping. Not a measured non-null outcome.
-- CNN v70 repair — PASS — Manifest records source, parent, protocol predecessor/revision, spatial modes, paired RNG and single-forward AdamW.
-- Notebook integrity — PASS — Both repaired notebooks passed Python AST checks; no stale outputs; original historical files untouched.
-- Repaired training outcomes — Not tested — No new training, matched timing or full empirical reproduction; selected earlier replay checks remain separately scoped below.
+ | Item | Disposition | Evidence boundary
 
-The archival audit is closed. This does not reopen the tested differentiable optimizer campaign or establish a new algorithm. The separate scientific question about whether experienced consequences provide incremental information beyond gradient and associative-memory statistics remains open.
+ | Equation notation | PASS | Eq. 3b and balanced display delimiters in summary and repaired notebook; no duplicate Eq. 4.
+
+ | Bia provenance and scoring | PASS | Reference PDF blob hash 60a0d12237d51d509e09ed47a8c6d158052c8696; current-error scoring and reset distinguished from lagged convention. Full historical algorithm fidelity not established.
+
+ | ALOPEX-U scale | PASS | Illustrative raw norm/cap ratio ≈446; scaled by gap_alpha=0.5, ≈223 before clipping. Not a measured non-null outcome.
+
+ | CNN v70 repair | PASS | Manifest records source, parent, protocol predecessor/revision, spatial modes, paired RNG and single-forward AdamW.
+
+ | Notebook integrity | PASS | Both repaired notebooks passed Python AST checks; no stale outputs; original historical files untouched.
+
+ | Repaired training outcomes | Not tested | No new training, matched timing or full empirical reproduction; selected earlier replay checks remain separately scoped below.
+
+ The archival audit is closed. This does not reopen the tested differentiable optimizer campaign or establish a new algorithm. The separate scientific question about whether experienced consequences provide incremental information beyond gradient and associative-memory statistics remains open.
 
 ## How to read the evidence
 
