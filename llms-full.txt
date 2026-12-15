@@ -849,7 +849,7 @@ Figure V.3. GCL-06 · Delayed reward and the baselineRecorded values at four sam
 
 ## Limitations
 
- The recovered Bia-inspired law has fixed step amplitude and a specific normalization recurrence. Historical Bia equations remain unresolved. The XOR continuation compares active-coordinate regimes with different trajectories. GCL-05/06 use stationary Gaussian exploration, a frozen mean, known reward construction and no neural training; time observations are dependent, and the reported seed standard-error comparisons are descriptive, not multiplicity-adjusted inference. No full moving-mean drift, nonstationary objective or plasticity benefit was measured.
+ The recovered Bia-inspired law has fixed step amplitude and a specific normalization recurrence. The local re-audit identifies the positive-decay EMA in Bia's Eq. (19); full historical algorithm fidelity remains unestablished, and the current-error notebook score differs from the recovered lagged score. The XOR continuation compares active-coordinate regimes with different trajectories. GCL-05/06 use stationary Gaussian exploration, a frozen mean, known reward construction and no neural training; time observations are dependent, and the reported seed standard-error comparisons are descriptive, not multiplicity-adjusted inference. No full moving-mean drift, nonstationary objective or plasticity benefit was measured.
 
 ## Conclusion
 
@@ -1110,7 +1110,7 @@ Figure A.1. GCL-04 · Information under correlated noiseExact Gaussian-design in
 -  Research repository (https://github.com/protimroy/alopex_2026) and published historical reader (https://www.protimroy.com/pro-log/alopex-partial-negative-result/).
 -  MSc thesis (https://hdl.handle.net/10214/27818), Bia 2001 abstract (https://pubmed.ncbi.nlm.nih.gov/11852435/), Haykin et al. 2004 (https://doi.org/10.1109/TSP.2004.831067), OUA (https://pmc.ncbi.nlm.nih.gov/articles/PMC11675197/).
 
- The historical Bia full recurrence has not been verified. Raw experimental archives and independent environment reproduction are not all publicly available. Do not equate the public reports with a complete reproducibility package. Frozen MLP RC1 and later NMA variants are separate mechanisms. This registry is a navigation and provenance aid, not a claim of complete historical coverage.
+ The local source re-audit identifies Bia (2001), PDF p. 4, Eq. (19), as the positive-decay EMA and reports inconsistent signs in Eqs. (18)/(20); the page was not independently rendered in this follow-up. The sign-repaired notebook incorporates the current absolute error before scoring and retains a small-denominator reset, unlike the recovered lagged-score convention. Full historical algorithm fidelity is not established. Raw experimental archives and independent environment reproduction are not all publicly available. Do not equate the public reports with a complete reproducibility package. Frozen MLP RC1 and later NMA variants are separate mechanisms. This registry is a navigation and provenance aid, not a claim of complete historical coverage.
 
 ## Editorial provenance
 
@@ -1382,7 +1382,7 @@ Contents
 
  | Unnikrishnan & Venugopal (1994) | Neural ALOPEX for feedforward and recurrent networks | Original neural formulation; not the same as every later variant
 
- | Bia (2001) | ALOPEX-B; derivative-free learning without annealing, as described in the abstract | Full original equations not verified
+ | Bia (2001) | ALOPEX-B; derivative-free learning without annealing, as described in the abstract | Local re-audit identifies Eq. (19) smoothing; full algorithm fidelity unestablished
 
  | Haykin, Chen & Becker (2004) | Stochastic correlative learning algorithms | Broader family; description of B differs from Bia's abstract
 
@@ -1426,7 +1426,7 @@ Contents
 
 ### GCL-01 — A comparative learning mechanism
 
- An independent General Correlative Learning (GCL) investigation separates the observation, eligibility, exploratory state and persistent state. Correlative learning is already a broad established family; the taxonomy is not a novelty claim. A three-factor description is not an equivalence theorem. The original Bia recurrence remains unverified, so the recovered binary rule in this chapter must not be silently identified with the historical algorithm.
+ An independent General Correlative Learning (GCL) investigation separates the observation, eligibility, exploratory state and persistent state. Correlative learning is already a broad established family; the taxonomy is not a novelty claim. A three-factor description is not an equivalence theorem. Full historical Bia algorithm fidelity remains unestablished, so the recovered binary rule in this chapter must not be silently identified with the historical algorithm.
 
  Table I.2. Mechanism and information access 
 
