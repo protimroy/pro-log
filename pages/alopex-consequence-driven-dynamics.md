@@ -255,7 +255,7 @@ At persistence 0.99, the current state retains 92.27% of the correctly aligned r
 
 GCL-07 uses a stationary scalar AR(1) process $x_t=\rho x_{t-1}+\eta_t$, $|\rho|\lt 1$, with unit marginal variance. The lag vector $X_t=(x_t,\ldots,x_{t-16})^\top$ has covariance $\Gamma_{ij}=\rho^{|i-j|}$. Rewards obey
 
-<span class="cnd-equation-number" id="eq-iii-4">Equation (III.4)</span>
+<span class="cnd-equation-number" id="eq-v-8">Equation (V.8)</span>
 
 $$
 \begin{aligned}
@@ -268,7 +268,7 @@ The population inverse $h=\Gamma^{-1}c$ is valid when the covariance is invertib
 
 The deliberately conflicting impulse response was
 
-<span class="cnd-equation-number" id="eq-iii-5">Equation (III.5)</span>
+<span class="cnd-equation-number" id="eq-v-9">Equation (V.9)</span>
 
 $$
 \begin{aligned}
@@ -311,7 +311,7 @@ Let $Q=1-\rho^2$ and define the tag $v_{t-j}=\eta_{t-j}/Q$ with variance $1/Q$. 
 
 If only $m$ fixed trace cross-moments are retained, with $e_t=WX_t$, then
 
-<span class="cnd-equation-number" id="eq-iii-6">Equation (III.6)</span>
+<span class="cnd-equation-number" id="eq-v-10">Equation (V.10)</span>
 
 $$
 \begin{aligned}
@@ -336,7 +336,7 @@ The binary rule and the OU-inspired diagnostic illustrate different roles for hi
 
 ## Limitations
 
-The recovered Bia-inspired law has fixed step amplitude and a specific normalization recurrence. The local re-audit identifies the positive-decay EMA in Bia's Eq. (19); full historical algorithm fidelity remains unestablished, and the current-error notebook score differs from the recovered lagged score. The XOR continuation compares active-coordinate regimes with different trajectories. GCL-05/06 use stationary Gaussian exploration, a frozen mean, known reward construction and no neural training; time observations are dependent, and the reported seed standard-error comparisons are descriptive, not multiplicity-adjusted inference. No full moving-mean drift, nonstationary objective or plasticity benefit was measured.
+The recovered Bia-inspired law has fixed step amplitude and a specific normalization recurrence. The local re-audit identifies the positive-decay EMA in Bia's Eq. (19); full historical algorithm fidelity remains unestablished, and the current-error notebook score differs from the recovered lagged score. The XOR continuation compares active-coordinate regimes with different trajectories. GCL-05/06/07 use stationary Gaussian exploration, a frozen mean, known reward construction and no neural training; time observations are dependent, and the reported seed standard-error comparisons are descriptive, not multiplicity-adjusted inference. No full moving-mean drift, nonstationary objective or plasticity benefit was measured.
 
 ## Conclusion
 

@@ -173,11 +173,11 @@ The connection between the two experimental families is an information restricti
 
 ## Limitations
 
-The source's separate schema-v2 campaign remains staging. It cannot support new headline performance, causal, or multiseed conclusions until complete and its release checks pass. No experiment was rerun for this article. The identification experiment supplies the correct lag horizon and, where needed, persistence. It assumes fixed exogenous linear coefficients and independent noise. Its seed-based reconstruction results do not establish general hidden neural credit or improved training.
+The source's separate schema-v2 campaign remains staging. It cannot support new headline performance, causal, or multiseed conclusions until complete and its release checks pass. No experiment was rerun for this article. The identification experiments use fixed exogenous coefficients and controlled observation designs. The delayed-model assumptions and finite-sample limits are examined in Chapter V; they do not establish general hidden neural credit or improved training.
 
 ## Conclusion
 
-Local interventions improve differentiation of the observations, not the fundamental rank requirement. Within the stationary delayed model, conventional methods suffice and the branch is closed. The remaining architectural question is how to preserve relevant token- and input-dependent credit economically; Chapter IV tests that question.
+Local interventions improve differentiation of the observations, not the fundamental rank requirement. Within the stationary delayed model, conventional methods resolve the identifiable coefficients (Chapter V). The remaining architectural question is how to preserve relevant token- and input-dependent credit economically; Chapter IV tests that question.
 
 <span id="sources-and-further-reading"></span>
 
