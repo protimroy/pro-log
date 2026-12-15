@@ -11,7 +11,7 @@ Rendered public text (figures and interactive behavior may be omitted):
 
 Research notes on neural computation, mechanistic interpretability, and machine learning.
 
-  |  Research series ALOPEX (https://www.protimroy.com/pro-log/alopex-thread/) From correlative learning to neural dynamics — nine research chapters Updated December 14, 2026  
+  |  Research series ALOPEX (https://www.protimroy.com/pro-log/alopex-thread/) From correlative learning to neural dynamics — nine research chapters; GCL and AND technical results integrated Updated December 15, 2026  
 
   |  I — Foundations of Correlative Learning (https://www.protimroy.com/pro-log/alopex-foundations/) Classical ALOPEX, Bia and the mathematical conventions.  
 

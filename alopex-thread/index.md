@@ -11,7 +11,7 @@ Nine chapters on foundations, credit assignment, stochastic dynamics, neural com
 
 Contents
 
- Research series · December 14, 2026
+ Research series · Updated December 15, 2026
 
  What can consequence-driven correlative learning reveal about credit assignment, stochastic neural dynamics, the formation of computation and the evolution of learned representations?
 
@@ -42,6 +42,10 @@ Contents
  | V–VIII | Understand the dynamics of learning itself
 
  | IX | Identify defensible open questions
+
+## Technical update — December 15, 2026
+
+ The nine-chapter structure and the historical reader are unchanged. This revision integrates the completed independent GCL-01–07 and AND-01–06 investigations into the relevant chapters, with source-linked derivations, exact-value tables and quantitative figures. The stationary temporal-identification and synthetic quadratic branches are closed; neither demonstrated a unique correlative-learning benefit. See the evidence registry (https://www.protimroy.com/pro-log/alopex-evidence/) for the record-to-chapter map.
 
 ## Evidence and limitations
 

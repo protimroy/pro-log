@@ -144,4 +144,18 @@ a8abb493f217902da3dc6ee8e7607719e7a20db4ef92db72288e0e86e07c8ef1
 
  Decision: keep RC1 frozen, do not automatically resume scaling or approximate credit development. The research question changes in Chapter V (https://www.protimroy.com/pro-log/alopex-consequence-driven-dynamics/) from credit engineering to consequence-driven dynamics. See the evidence appendix (https://www.protimroy.com/pro-log/alopex-evidence/).
 
+## Technical comparison — Compressing activity versus credit
+
+ Technical update · December 15, 2026. Independent follow-up study; no new ALOPEX training.
+
+ The independent GCL studies clarify why a low-dimensional observation basis is not automatically an economical credit representation. Activity variance, task-conditioned credit energy, and identification precision are distinct. The later NMA V2-02 shared-state screen measures this directly; the comparison below visualizes its already-recorded evidence, not a new experiment.
+
+Activity basis81.51%
+
+Oracle basis97.31%
+
+NMA V2-02 · Rank-16 credit energy capturedMedian measured credit energy in the respective rank-16 bases; oracle uses additional credit information. Compact speedup was 0.418× versus dense, not an efficiency gain.Source record (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/neural_manifold/nma_v2/V2_02_report.md)
+
+ At the tested dimensions, exact factored operators are a stronger reference than an unnecessarily dense implementation. V2-03 found zero of 30 fresh-projection cells reaching its 1.2× gate. Neither the GCL population inverse nor the quadratic AND controls introduce a new credit-transport mechanism. The frozen RC1 and the separate later diagnostic decisions are unchanged. See the temporal-identifiability comparison in Chapter III (https://www.protimroy.com/pro-log/activation-space-alopex/) and the evidence appendix (https://www.protimroy.com/pro-log/alopex-evidence/).
+
  Protim Roy (https://www.protimroy.com/) © 2026 · Built with Goku (https://github.com/sea-grass/goku)

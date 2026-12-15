@@ -1,4 +1,4 @@
-# Conditional squared-step allocation
+# Centered measurement: 32, -0.07914
 
 Canonical URL: https://www.protimroy.com/pro-log/alopex-consequence-driven-dynamics/
 Author/site attribution: Protim Roy
@@ -55,6 +55,58 @@ Figure 1. Theoretical squared-step partition.Directed fraction is m² and innova
 ## Conclusion
 
  The recovered mechanism regulates directional coherence and stochastic innovation, not a separate memory-consolidation objective. Continuing to move does not establish useful exploration. VRA Phase I (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA_PHASE_I_SYNTHESIS.md) · VRA09A (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA09A_report.md).
+
+## GCL-05 — Running reward baselines are temporal filters
+
+ Technical update · December 15, 2026. Independent follow-up study; no new ALOPEX training.
+
+ Consider a frozen mean and stationary Gaussian vector exploration \(\epsilon_t=A\epsilon_{t-1}+\eta_t\), with stable \(A\) and independent innovations. Its stationary covariance satisfies \(C=ACA^\top+Q\). Let \(r_t=R(\mu+\epsilon_t)\), \(g=\mathbb E[\nabla R(\mu+\epsilon)]\), and the strictly lagged baseline be \( b_t=(1-\beta)\sum_{k\geq1}\beta^{k-1}r_{t-k}. \) Gaussian integration by parts gives \(\mathbb E[\epsilon_t r_{t-k}]=A^k Cg\). Summing the geometric series gives \( \begin{aligned} T&=(I-A)(I-\beta A)^{-1},\\ \mathbb E[\epsilon_t(r_t-b_t)]&=TCg. \end{aligned} \) For \(A=\rho I\), the attenuation is \((1-\rho)/(1-\beta\rho)\). In the scalar continuous-time OU limit it is \(\lambda/(\lambda+\kappa)\), for exploration and baseline rates \(\lambda,\kappa\). This is a stationary diagnostic, not the full moving-mean learning drift.
+
+ Sixteen fresh seeds, 200,000 retained time points each after a 2,000-point warmup, three independent Gaussian coordinates with identical marginal variances and distinct persistence. Reward \(R(\epsilon)=\sin(0.4+a^\top\epsilon)+0.1\|\epsilon\|^2\) with \(a=(0.6,0.6,0.6)\). Baseline retention \(\beta=0.9\). The raw theoretical correlation is 0.32204801 per coordinate.
+
+ GCL-05 — Expected and measured centered correlation 
+
+ | Persistence | Theory | Measured | Retained (%)
+
+ | 0 | .322048 | .322211 | 100.00
+
+ | 0.9 | .169499 | .170188 | 52.63
+
+ | 0.99 | .029546 | .029343 | 9.17
+
+Persistence 0100.00%
+
+Persistence 0.952.63%
+
+Persistence 0.999.17%
+
+GCL-05 · Baseline-filtered signal retentionExact scalar attenuation for beta = 0.9. Fixed marginal covariance; increasing persistence changes innovation variance.Source record (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/general_correlative_learning/GCL05_theory.md)
+
+ All three centered measurements agree with prediction within 1.62 descriptive seed standard errors. Different coordinate rates rotate the theoretical update by 34.516 degrees despite identical marginal covariance and equal expected gradient components. The retained 3.2 million time points are dependent; the seed is the statistical unit.
+
+### GCL-06 — Delayed consequences
+
+ With scalar stationary exploration and fixed delay \(D=8\), let \(r_t=R(x_{t-D})\), \(g=\mathbb E[R'(x)]\). The uncentered lag correlation is \(g\rho^{|j-D|}\); define \(K(j,D)=\rho^{|j-D|}\). Then \( \begin{aligned} S_j&=K(j,D)\\ &\quad-(1-\beta)\sum_{k\geq1}\beta^{k-1}K(j,D+k),\\ \mathbb E[x_{t-j}(r_t-b_t)]&=gS_j. \end{aligned} \) A state observed after the rewarded event can be correlated with that event without causing it. Normalized independent innovation tags have zero expected raw correlation for \(j
+
+Raw theoryCentered theoryCentered measurement
+
+GCL-06 · Delayed reward and the baselineRecorded values at four sampled lags; line segments guide the eye, not additional measured points. Delay 8, persistence and baseline retention 0.9. Sixteen paired seeds.Source record (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/general_correlative_learning/GCL06_theory.md)
+
+ GCL-06 — State correlation at persistence 0.9 
+
+ | Lag | Raw theory | Centered theory | Centered measured
+
+ | 0 | 0.198704 | 0.104581 | 0.104955
+
+ | 8 | 0.461601 | 0.242948 | 0.243229
+
+ | 16 | 0.198704 | −0.072045 | −0.072069
+
+ | 32 | 0.036820 | −0.078808 | −0.079140
+
+ At persistence 0.99, the current state retains 92.27% of the correctly aligned raw correlation. Across 16 seeds, three persistence levels and 9.6 million retained dependent time points, all 60 raw and centered summary quantities were within 2.20 descriptive seed standard errors of theory. No neural training, moving mean or adaptability test was performed. These are Gaussian covariance and temporal-filtering results, not new ALOPEX dynamics. The stationary identification controls in Chapter III resolve the linear multi-delay extension.
+
+ Source records: GCL05 (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/general_correlative_learning/GCL05_theory.md) · GCL06 (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/general_correlative_learning/GCL06_theory.md).
 
 ## Continue reading
 

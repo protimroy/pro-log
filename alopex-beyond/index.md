@@ -46,6 +46,30 @@ Contents
 
  The research source repository contains reports and some recorded results. Some executable archives and raw data remain local and are not independently replicated public releases. No experiment was rerun for this publication. The technical appendix (https://www.protimroy.com/pro-log/alopex-evidence/) identifies the evidence by investigation and makes these limits explicit. VRA_PHASE_I_SYNTHESIS (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA_PHASE_I_SYNTHESIS.md) · VRA_PHASE_II_SYNTHESIS (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA_PHASE_II_SYNTHESIS.md) · VRA_PHASE_III_SYNTHESIS (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA_PHASE_III_SYNTHESIS.md).
 
+## December 15 synthesis — What the independent controls resolved
+
+ Technical update · December 15, 2026. Independent follow-up study; no new ALOPEX training.
+
+ The research mission is a mechanistic understanding of how consequence-driven correlative learning influences the formation, organization and evolution of neural computation. The two independent programs introduced above have now completed their bounded investigations, GCL-01–07 and AND-01–06. These results do not establish a complementary advantage for ALOPEX. They clarify the hypotheses that must survive conventional alternatives.
+
+ Evidence and decision ledger 
+
+ | Finding | Conventional explanation | Disposition
+
+ | Scalar feedback hides labeled contributions | Linear inverse problems and known observation design | Do not reopen generic aggregate-credit estimation
+
+ | Persistent exploration smears lag attribution | Autocovariance, prewhitening, lagged regression | Close stationary temporal branch
+
+ | Exact memory retention can coexist with retrieval loss | Projection geometry and query alignment | Close fixed synthetic memory branch
+
+ | Joint adaptation loses less accessibility than readout alone | Initial-linearized Adam and explicit quadratic regression explain most of aggregate gain | Close synthetic quadratic branch
+
+ | Synaptic movement persists without established plasticity | Fixed step size and conventional stochastic dynamics | VRA campaign remains closed
+
+ The next scientifically relevant question is whether consequence-driven correlations can selectively regulate the persistence of useful learned features in a genuinely nonquadratic representation. This is a hypothesis, not a result or algorithm proposal. Prior work on reward-modulated Hebbian learning, metaplasticity, continual learning and feature selection must be audited before any intervention. Do not confuse regulation of a learning rate, activity magnitude or parameter mobility with preservation of task-relevant computation. Historical Bia full recurrence remains unresolved.
+
+ Chapter VI (https://www.protimroy.com/pro-log/alopex-formation-of-computation/) reports the AND-06 negative mechanism audit. Chapter III (https://www.protimroy.com/pro-log/activation-space-alopex/) reports the GCL-07 conventional identification controls. The technical appendix (https://www.protimroy.com/pro-log/alopex-evidence/) maps the complete independent investigation registry to the present monograph. No new experiment is proposed merely to extend these closed branches.
+
 ## Continue reading
 
  Previous: VIII — Stability and Adaptability (https://www.protimroy.com/pro-log/alopex-stability-adaptability/).

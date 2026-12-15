@@ -140,4 +140,54 @@ useful credit = credit in the measured span + credit outside it
 
  The historical Hadamard implementation and its variants are documented in the structured-direction implementation (https://github.com/protimroy/alopex_2026/blob/c76e64026d22565538d7930144b77e394d675ee6/current_experimentation/hfd_final_core.py) and research master log (https://github.com/protimroy/alopex_2026/blob/c76e64026d22565538d7930144b77e394d675ee6/docs/alopex_master_log.md). The latter records 98.41% MNIST accuracy for the v42 Adam-slot actuator and 97.28% for the v43 C/S actuator, with widespread clipping in the latter. These are recorded historical variant results, not a new matched-compute replication or an isolated causal estimate of the actuator effect. The relevant conclusion is to separate the measurement geometry from the actuator and its compute cost. The later ALOPEX-U null gate (https://www.protimroy.com/pro-log/alopex-evidence/#supplemental-scaling-audit) demonstrates why successful rejection of a zero residual still does not guarantee an economical training procedure.
 
+## GCL-02 and GCL-07 — Identifiability is not credit strength
+
+ Technical update · December 15, 2026. Independent follow-up study; no new ALOPEX training.
+
+ The following independent theory studies formalize the information bottleneck without assuming a particular network or ALOPEX estimator. Let \(G\) stack the gradients of \(n\) individual associations in \(d\) coordinates, \(a\) be known aggregation weights, and \(x\) a probe direction. At a fixed state the first-order scalar measurement is \[ e/\delta=a^\top Gx. \] For fixed \(a\), replacing \(G\) by \(G+Z\) with \(a^\top Z=0\) leaves every such observation unchanged. Even exact finite aggregate evaluations cannot distinguish two differently labeled decompositions of the same loss function. Known component labels or component loss access can remove the ambiguity. Varying both exposures and directions yields design rows \(a_t^\top\otimes x_t^\top\) acting on \(\operatorname{vec}(G^\top)\). Recovery of unrestricted fixed \(G\) requires joint rank \(nd\), not merely many observations. In a four-association, eight-coordinate Hadamard construction, fixed aggregation has rank 8 and nullity 24; full crossed exposure and direction design has rank 32. This is an exact linear inverse-problem diagnostic (GCL-02).
+
+### Temporal credit under persistent exploration
+
+ GCL-07 uses a stationary scalar AR(1) process \(x_t=\rho x_{t-1}+\eta_t\), \(|\rho|<1\), with unit marginal variance. The lag vector \(X_t=(x_t,\ldots,x_{t-16})^\top\) has covariance \(\Gamma_{ij}=\rho^{|i-j|}\). Rewards obey \[ \begin{aligned} r_t&=h^\top X_t+\xi_t,\\ c&=\mathbb E[X_t r_t]=\Gamma h. \end{aligned} \] The population inverse \(h=\Gamma^{-1}c\) is valid when the covariance is invertible. Conditional on the full exogenous design matrix \(X\) and independent Gaussian noise of variance \(\sigma^2\), least squares has covariance \(\sigma^2(X^\top X)^{-1}\). At \(\rho=1\) with constant random state only the sum of coefficients is observable. Conditioning worsens before identifiability is lost.
+
+ The deliberately conflicting impulse response was \[ \begin{aligned} r_t={}&x_{t-3}-0.8x_{t-8}\\ &+0.5x_{t-12}-0.7x_{t-13}+\xi_t. \end{aligned} \] Sixteen paired seeds, four persistence levels, two nested budgets (4,096 and 32,768 observations), seven estimators, independent noise SD 0.5. The true lag horizon and persistence are supplied to relevant controls. There are 896 records, not 896 independent seeds.
+
+ GCL-07 — Median relative coefficient error (%) at N = 32,768 
+
+ | Estimator | 0 | 0.9 | 0.99 | 0.999
+
+ | Raw correlation | 2.39 | 99.11 | 96.21 | 99.54
+
+ | Population covariance inverse | 2.39 | 2.99 | 6.49 | 19.49
+
+ | Lagged OLS | 0.67 | 1.89 | 6.11 | 19.34
+
+ | Innovation deconvolution | 2.39 | 2.96 | 6.28 | 18.88
+
+ | Prewhitening | 2.39 | 2.90 | 6.70 | 19.52
+
+ | Reward-only baseline | 13.12 | 16.40 | 22.68 | 31.90
+
+ | Matched baseline filtering | 0.69 | 1.89 | 6.11 | 19.35
+
+Raw correlation99.54%
+
+Lagged OLS19.34%
+
+Innovation deconvolution18.88%
+
+Reward-only baseline31.90%
+
+Matched baseline19.35%
+
+GCL-07 · Reconstruction at persistence 0.999Relative coefficient L2 error; lower is better. Seed medians, 32,768 observations per seed. No equal-compute or superiority claim.Source record (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/general_correlative_learning/GCL07_theory.md)
+
+ For the four nonzero coefficients, OLS recovers all signs in all 16 seeds at each persistence level; raw correlation does not recover all four signs in any seed at positive persistence (large budget). Median OLS reconstruction error rises from 0.67% to 19.34%, while absolute population signal-prediction RMSE rises only from 0.01039 to 0.01109. The corresponding zero-sum signal SD also falls from 1.5427 to 0.1061; stable absolute error is not stable relative predictive quality.
+
+ For normalized innovations the lag correlation is \(z_j=\sum_{k=0}^j\rho^{j-k}h_k\), so \(h_j=z_j-\rho z_{j-1}\) (with \(z_{-1}=0\)). The normalization increases tag variance when \(Q=1-\rho^2\) becomes small. Filtering reward and regressors with the same linear baseline filter preserves the linear model, whereas filtering only reward changes the target. These are conventional identification controls, not a critique of all reward baselines.
+
+ If only \(m\) fixed trace cross-moments are retained, with \(e_t=WX_t\), then \[ \begin{aligned} \mathbb E[e_t r_t]&=W\Gamma h,\\ \operatorname{rank}(W\Gamma)&\leq m. \end{aligned} \] Four truncated exponential traces leave 13 unidentified dimensions among 17 coefficients; a constructed unit null vector changes the coefficient vector without changing the four retained moments (residual at most \(1.43\times10^{-16}\)). This does not constrain all adaptive eligibility systems or other statistics. GCL-07 closes the stationary temporal-identification branch. No new neural learner or ALOPEX advantage is established.
+
+ Source records: GCL02 (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/general_correlative_learning/GCL02_theory.md) · GCL07 (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/general_correlative_learning/GCL07_theory.md). Executable and verified per-seed results (https://github.com/protimroy/alopex_2026/tree/635caedd580fdf4d406359fb8dd63f567757dd59/research/general_correlative_learning/GCL07).
+
  Protim Roy (https://www.protimroy.com/) © 2026 · Built with Goku (https://github.com/sea-grass/goku)

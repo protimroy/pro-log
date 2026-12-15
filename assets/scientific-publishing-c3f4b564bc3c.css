@@ -95,3 +95,17 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
   }
   .site-reference #content .article-content .content .katex-display { width:100%; max-width:100%; }
 }
+
+/* Responsive, data-derived report figures. No page-level clipping. */
+.content .cnd-figure {min-width:0;max-width:100%;box-sizing:border-box;}
+.content .cnd-bars {display:grid;gap:.65rem;min-width:0;max-width:100%;}
+.content .cnd-bar-row {min-width:0;}
+.content .cnd-bar-label {display:flex;justify-content:space-between;align-items:baseline;gap:.5rem;flex-wrap:wrap;font-size:.9em;line-height:1.4;}
+.content .cnd-bar-label strong {font-variant-numeric:tabular-nums;white-space:nowrap;}
+.content .cnd-bar-track {height:.68rem;background:var(--article-panel,transparent);border:1px solid var(--article-line,currentColor);box-sizing:border-box;}
+.content .cnd-bar-fill {height:100%;background:var(--site-data-positive,currentColor);}
+.content .cnd-chart-scroll {max-width:100%;min-width:0;width:100%;overflow-x:auto;overscroll-behavior-inline:contain;box-sizing:border-box;position:relative;}
+.content .cnd-chart-scroll > svg {max-width:none;}
+.content .cnd-legend {display:flex;flex-wrap:wrap;gap:.4rem 1rem;font-size:.88em;margin-top:.4rem;}
+.content .cnd-legend > span {display:inline-flex;align-items:center;gap:.35rem;}
+.content .cnd-legend-key {width:1.5rem;display:inline-block;}
