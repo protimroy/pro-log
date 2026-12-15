@@ -14,7 +14,7 @@ template: article.html
   <span class="research-thread-meta">Chapter IV of IX · Frozen v1.0 RC1, December 12, 2026</span>
 </nav>
 
-<aside class="research-audit-erratum" aria-label="December 15 research audit"><p><strong>Technical erratum — December 15, 2026.</strong> The observed rank growth and CPU/Transformer timing failures apply to the registered widths, tasks and transport implementations. NMA uses exact output error and local activation derivatives; it is not classical scalar ALOPEX. Zero of 30 fresh-projection configurations reached the specified 1.2× speedup, not proof that no forward method can ever win. Byte-count reductions are not measured physical bandwidth or energy advantages. <a href="https://github.com/protimroy/alopex_2026/blob/472fc8d16b57fe358dcd4a83643de6d26be57ecd/docs/AUDIT_ERRATA_2026-12-15.md">Source-level audit and evidence index</a>.</p></aside>
+<aside class="research-audit-erratum" aria-label="December 15 research audit"><p><strong>Technical erratum — December 15, 2026.</strong> The observed rank growth and CPU/Transformer timing failures apply to the registered widths, tasks and transport implementations. NMA uses exact output error and local activation derivatives; it is not classical scalar ALOPEX. Zero of 30 fresh-projection configurations reached the specified 1.2× speedup, not proof that no forward method can ever win. Byte-count reductions are not measured physical bandwidth or energy advantages. <a href="https://github.com/protimroy/alopex_2026/blob/5a2780df1ff2398fec5a274b68dd6e0835d37ccc/docs/AUDIT_ERRATA_2026-12-15.md">Source-level audit and evidence index</a>.</p></aside>
 
 
 

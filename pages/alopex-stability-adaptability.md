@@ -14,7 +14,7 @@ template: article.html
 <span class="research-thread-meta">Chapter VIII of IX · December 14, 2026</span>
 </nav>
 
-<aside class="research-audit-erratum" aria-label="December 15 research audit"><p><strong>Technical erratum — December 15, 2026.</strong> The fixed-cadence ALOPEX-U result (0/75 accepted corrections, 51.42% median degradation) is a null economic failure with half the PE budget spent on probes. It does not test non-null adaptation or plateau-triggered control. Its coordinate-wise normalized correction has a scale/span confound in non-null regimes. Historical results remain unchanged; no new optimizer or continual-learning mechanism has been validated by this audit. <a href="https://github.com/protimroy/alopex_2026/blob/472fc8d16b57fe358dcd4a83643de6d26be57ecd/docs/AUDIT_ERRATA_2026-12-15.md">Source-level audit and evidence index</a>.</p></aside>
+<aside class="research-audit-erratum" aria-label="December 15 research audit"><p><strong>Technical erratum — December 15, 2026.</strong> The fixed-cadence ALOPEX-U result (0/75 accepted corrections, 51.42% median degradation) is a null economic failure with half the PE budget spent on probes. It does not test non-null adaptation or plateau-triggered control. Its coordinate-wise normalized correction has a scale/span confound in non-null regimes. The illustrative raw norm/cap ratio is about 446, or 223 after gap_alpha=0.5 and before clipping; neither is a measured non-null result. Historical results remain unchanged; no new optimizer or continual-learning mechanism has been validated by this audit. <a href="https://github.com/protimroy/alopex_2026/blob/5a2780df1ff2398fec5a274b68dd6e0835d37ccc/docs/AUDIT_ERRATA_2026-12-15.md">Source-level audit and evidence index</a>.</p></aside>
 
 
 

@@ -14,7 +14,7 @@ template: article.html
 <span class="research-thread-meta">Chapter V of IX · December 14, 2026</span>
 </nav>
 
-<aside class="research-audit-erratum" aria-label="December 15 research audit"><p><strong>Technical erratum — December 15, 2026.</strong> The fixed-radius conditional moments assume independent coordinate flips with a common persistence parameter. The quadratic excess relative to the conditional mean is proportional to the trace of the Hessian and is nonnegative for PSD curvature (or nonnegative trace), not arbitrary nonconvex quadratics. A real-valued scalar is not literally one bit absent a precision/noise model. Historical implementation defects do not invalidate independently derived conditional identities; neither do those identities establish universal optimizer impossibility. <a href="https://github.com/protimroy/alopex_2026/blob/472fc8d16b57fe358dcd4a83643de6d26be57ecd/docs/AUDIT_ERRATA_2026-12-15.md">Source-level audit and evidence index</a>.</p></aside>
+<aside class="research-audit-erratum" aria-label="December 15 research audit"><p><strong>Technical erratum — December 15, 2026.</strong> The fixed-radius conditional moments assume independent coordinate flips with a common persistence parameter. The quadratic excess relative to the conditional mean is proportional to the trace of the Hessian and is nonnegative for PSD curvature (or nonnegative trace), not arbitrary nonconvex quadratics. A real-valued scalar is not literally one bit absent a precision/noise model. Historical implementation defects do not invalidate independently derived conditional identities; neither do those identities establish universal optimizer impossibility. <a href="https://github.com/protimroy/alopex_2026/blob/5a2780df1ff2398fec5a274b68dd6e0835d37ccc/docs/AUDIT_ERRATA_2026-12-15.md">Source-level audit and evidence index</a>.</p></aside>
 
 
 
@@ -248,7 +248,7 @@ The binary rule and the OU-inspired diagnostic illustrate different roles for hi
 
 ## Limitations
 
-The recovered Bia-inspired law has fixed step amplitude and a specific normalization recurrence. Historical Bia equations remain unresolved. The XOR continuation compares active-coordinate regimes with different trajectories. GCL-05/06 use stationary Gaussian exploration, a frozen mean, known reward construction and no neural training; time observations are dependent, and the reported seed standard-error comparisons are descriptive, not multiplicity-adjusted inference. No full moving-mean drift, nonstationary objective or plasticity benefit was measured.
+The recovered Bia-inspired law has fixed step amplitude and a specific normalization recurrence. The local re-audit identifies the positive-decay EMA in Bia's Eq. (19); full historical algorithm fidelity remains unestablished, and the current-error notebook score differs from the recovered lagged score. The XOR continuation compares active-coordinate regimes with different trajectories. GCL-05/06 use stationary Gaussian exploration, a frozen mean, known reward construction and no neural training; time observations are dependent, and the reported seed standard-error comparisons are descriptive, not multiplicity-adjusted inference. No full moving-mean drift, nonstationary objective or plasticity benefit was measured.
 
 ## Conclusion
 

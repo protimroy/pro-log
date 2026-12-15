@@ -14,7 +14,7 @@ template: article.html
 <span class="research-thread-meta">Chapter I of IX · December 14, 2026</span>
 </nav>
 
-<aside class="research-audit-erratum" aria-label="December 15 research audit"><p><strong>Technical erratum — December 15, 2026.</strong> The historical reference notebook has a sign error: its exponential-average coefficient is lambda minus one rather than one minus lambda. Those XOR results are not a faithful test of the corrected EMA. The V8 minibatch notebook also uses exact gradient directions during epoch zero; its MNIST results are warm-started, not purely derivative-free. The original Bia recurrence remains unverified. <a href="https://github.com/protimroy/alopex_2026/blob/472fc8d16b57fe358dcd4a83643de6d26be57ecd/docs/AUDIT_ERRATA_2026-12-15.md">Source-level audit and evidence index</a>.</p></aside>
+<aside class="research-audit-erratum" aria-label="December 15 research audit"><p><strong>Technical erratum — December 15, 2026.</strong> The historical reference notebook has a sign error: its exponential-average coefficient is lambda minus one rather than one minus lambda. Those XOR results are not a faithful test of the corrected EMA. The V8 minibatch notebook also uses exact gradient directions during epoch zero; its MNIST results are warm-started, not purely derivative-free. The local source re-audit identifies Bia (2001), PDF p. 4, Eq. (19), as the positive-decay EMA and reports inconsistent signs in Eqs. (18)/(20); the page was not independently rendered in this follow-up. The sign-repaired notebook incorporates the current absolute error before scoring and retains a small-denominator reset, unlike the recovered lagged-score convention. Full historical algorithm fidelity is not established. <a href="https://github.com/protimroy/alopex_2026/blob/5a2780df1ff2398fec5a274b68dd6e0835d37ccc/docs/AUDIT_ERRATA_2026-12-15.md">Source-level audit and evidence index</a>.</p></aside>
 
 
 
@@ -36,7 +36,7 @@ Can a neural system learn by correlating its own changes with experienced conseq
 <thead><tr><th scope="col">Work</th><th scope="col">Contribution</th><th scope="col">Evidence boundary</th></tr></thead>
 <tbody>
 <tr><th scope="row">Unnikrishnan &amp; Venugopal (1994)</th><td>Neural ALOPEX for feedforward and recurrent networks</td><td>Original neural formulation; not the same as every later variant</td></tr>
-<tr><th scope="row">Bia (2001)</th><td>ALOPEX-B; derivative-free learning without annealing, as described in the abstract</td><td>Full original equations not verified</td></tr>
+<tr><th scope="row">Bia (2001)</th><td>ALOPEX-B; derivative-free learning without annealing, as described in the abstract</td><td>Local re-audit identifies Eq. (19) smoothing; full algorithm fidelity unestablished</td></tr>
 <tr><th scope="row">Haykin, Chen &amp; Becker (2004)</th><td>Stochastic correlative learning algorithms</td><td>Broader family; description of B differs from Bia's abstract</td></tr>
 <tr><th scope="row">Roy, MSc thesis and recovered code</th><td>Mini-batch correlative neural training</td><td>Recovered translation includes a default gradient-seeded warmup; exact submitted notebook equivalence unresolved</td></tr>
 </tbody></table>
@@ -90,7 +90,7 @@ A scalar work observation need not identify a high-dimensional gradient or assig
 
 ### GCL-01 — A comparative learning mechanism
 
-An independent General Correlative Learning (GCL) investigation separates the observation, eligibility, exploratory state and persistent state. Correlative learning is already a broad established family; the taxonomy is not a novelty claim. A three-factor description is not an equivalence theorem. The original Bia recurrence remains unverified, so the recovered binary rule in this chapter must not be silently identified with the historical algorithm.
+An independent General Correlative Learning (GCL) investigation separates the observation, eligibility, exploratory state and persistent state. Correlative learning is already a broad established family; the taxonomy is not a novelty claim. A three-factor description is not an equivalence theorem. Full historical Bia algorithm fidelity remains unestablished, so the recovered binary rule in this chapter must not be silently identified with the historical algorithm.
 
 <div class="scientific-table-scroll" role="region" aria-label="Mechanism and information access" tabindex="0" style="overflow-x:auto">
 <table class="scientific-data-table" style="font-variant-numeric:tabular-nums">
