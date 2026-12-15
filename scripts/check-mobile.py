@@ -143,6 +143,25 @@ with tempfile.TemporaryDirectory() as tmp:
                                 });
                             }""")
                             good=good and table_ok and not errors
+                        # Inspect new technical figures and all newly typeset math.
+                        report_figures=page.locator(".cnd-figure")
+                        if report_figures.count():
+                            page.wait_for_selector(".article-content .katex",timeout=15000) if chapter in monograph_math|{"activation-space-alopex","alopex-evidence"} else None
+                            figure_ok=page.evaluate("""() => [...document.querySelectorAll('.cnd-figure')].every(f=>{
+                              const r=f.getBoundingClientRect();
+                              const caption=f.querySelector('figcaption');
+                              const scroll=f.querySelector('.cnd-chart-scroll');
+                              const bars=[...f.querySelectorAll('.cnd-bar-row')];
+                              return r.width>0 && !!caption && !!caption.querySelector('a[href]') &&
+                                (!scroll || (scroll.clientWidth>0 && ['auto','scroll'].includes(getComputedStyle(scroll).overflowX) && scroll.querySelector('svg').getBoundingClientRect().width>0)) &&
+                                bars.every(b=>b.querySelector('.cnd-bar-label').getBoundingClientRect().width>0 && b.querySelector('.cnd-bar-track').getBoundingClientRect().width>0);
+                            })""")
+                            good=good and figure_ok and not page.locator(".katex-error").count()
+                            if width in (390,1440):
+                                for fig in report_figures.all():
+                                    fid=fig.get_attribute("data-cnd-figure")
+                                    fig.screenshot(path=str(REPORT/(f"figure-{fid}-{width}-{scheme}.png")))
+                                page.evaluate("window.scrollTo(0,0)")
                         record={"route":route,"width":width,"scheme":scheme,"pass":bool(good),"toc_ok":bool(toc_ok),"design_ok":bool(design_ok),"design":design,"page_errors":errors,**metrics}
                         rows.append(record)
                         if not good or width in (390,1440) or route in (routes[0],routes[-1]):

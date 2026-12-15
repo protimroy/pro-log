@@ -113,3 +113,72 @@ The pilot and learned-credit values are reader-replay summaries from `src/data/c
 Activation-space measurements reduce the dimension of a local probe relative to probing all synaptic coordinates, but they do not remove the information requirement. Structured Hadamard directions can improve coverage; exact directional derivatives do not determine a full gradient without a sufficient span or justified structure. Per-output feedback is more differentiated than a single aggregate signal, but hidden credit remains input- and depth-dependent. For differentiable end-to-end systems, exact backpropagation remains the reference; a useful complementary mechanism is not established by credit estimation alone. Subsequent NMA experiments are consolidated in <a href="/pro-log/neural-manifold-alopex-v1/">Chapter IV</a>. See <a href="/pro-log/alopex-consequence-driven-dynamics/">Chapter V</a> for the separate mechanistic question.
 
 The historical Hadamard implementation and its variants are documented in the <a href="https://github.com/protimroy/alopex_2026/blob/c76e64026d22565538d7930144b77e394d675ee6/current_experimentation/hfd_final_core.py">structured-direction implementation</a> and <a href="https://github.com/protimroy/alopex_2026/blob/c76e64026d22565538d7930144b77e394d675ee6/docs/alopex_master_log.md">research master log</a>. The latter records 98.41% MNIST accuracy for the v42 Adam-slot actuator and 97.28% for the v43 C/S actuator, with widespread clipping in the latter. These are recorded historical variant results, not a new matched-compute replication or an isolated causal estimate of the actuator effect. The relevant conclusion is to separate the measurement geometry from the actuator and its compute cost. The later <a href="/pro-log/alopex-evidence/#supplemental-scaling-audit">ALOPEX-U null gate</a> demonstrates why successful rejection of a zero residual still does not guarantee an economical training procedure.
+
+## GCL-02 and GCL-07 — Identifiability is not credit strength
+
+*Technical update · December 15, 2026. Independent follow-up study; no new ALOPEX training.*
+
+The following independent theory studies formalize the information bottleneck without assuming a particular network or ALOPEX estimator. Let $G$ stack the gradients of $n$ individual associations in $d$ coordinates, $a$ be known aggregation weights, and $x$ a probe direction. At a fixed state the first-order scalar measurement is
+$$
+e/\delta=a^\top Gx.
+$$
+For fixed $a$, replacing $G$ by $G+Z$ with $a^\top Z=0$ leaves every such observation unchanged. Even exact finite aggregate evaluations cannot distinguish two differently labeled decompositions of the same loss function. Known component labels or component loss access can remove the ambiguity. Varying both exposures and directions yields design rows $a_t^\top\otimes x_t^\top$ acting on $\operatorname{vec}(G^\top)$. Recovery of unrestricted fixed $G$ requires joint rank $nd$, not merely many observations. In a four-association, eight-coordinate Hadamard construction, fixed aggregation has rank 8 and nullity 24; full crossed exposure and direction design has rank 32. This is an exact linear inverse-problem diagnostic (GCL-02).
+
+### Temporal credit under persistent exploration
+
+GCL-07 uses a stationary scalar AR(1) process $x_t=\rho x_{t-1}+\eta_t$, $|\rho|<1$, with unit marginal variance. The lag vector $X_t=(x_t,\ldots,x_{t-16})^\top$ has covariance $\Gamma_{ij}=\rho^{|i-j|}$. Rewards obey
+$$
+\begin{aligned}
+r_t&=h^\top X_t+\xi_t,\\
+c&=\mathbb E[X_t r_t]=\Gamma h.
+\end{aligned}
+$$
+The population inverse $h=\Gamma^{-1}c$ is valid when the covariance is invertible. Conditional on the full exogenous design matrix $X$ and independent Gaussian noise of variance $\sigma^2$, least squares has covariance $\sigma^2(X^\top X)^{-1}$. At $\rho=1$ with constant random state only the sum of coefficients is observable. Conditioning worsens before identifiability is lost.
+
+The deliberately conflicting impulse response was
+$$
+\begin{aligned}
+r_t={}&x_{t-3}-0.8x_{t-8}\\
+&+0.5x_{t-12}-0.7x_{t-13}+\xi_t.
+\end{aligned}
+$$
+Sixteen paired seeds, four persistence levels, two nested budgets (4,096 and 32,768 observations), seven estimators, independent noise SD 0.5. The true lag horizon and persistence are supplied to relevant controls. There are 896 records, not 896 independent seeds.
+
+<div class="scientific-table-scroll" role="region" aria-label="GCL-07 — Median relative coefficient error (%) at N = 32,768" tabindex="0" style="overflow-x:auto">
+<table class="scientific-data-table" style="font-variant-numeric:tabular-nums">
+<caption>GCL-07 — Median relative coefficient error (%) at N = 32,768</caption>
+<thead><tr><th scope="col">Estimator</th><th scope="col" style="text-align:right">0</th><th scope="col" style="text-align:right">0.9</th><th scope="col" style="text-align:right">0.99</th><th scope="col" style="text-align:right">0.999</th></tr></thead>
+<tbody>
+<tr><th scope="row">Raw correlation</th><td style="text-align:right;white-space:nowrap">2.39</td><td style="text-align:right;white-space:nowrap">99.11</td><td style="text-align:right;white-space:nowrap">96.21</td><td style="text-align:right;white-space:nowrap">99.54</td></tr>
+<tr><th scope="row">Population covariance inverse</th><td style="text-align:right;white-space:nowrap">2.39</td><td style="text-align:right;white-space:nowrap">2.99</td><td style="text-align:right;white-space:nowrap">6.49</td><td style="text-align:right;white-space:nowrap">19.49</td></tr>
+<tr><th scope="row">Lagged OLS</th><td style="text-align:right;white-space:nowrap">0.67</td><td style="text-align:right;white-space:nowrap">1.89</td><td style="text-align:right;white-space:nowrap">6.11</td><td style="text-align:right;white-space:nowrap">19.34</td></tr>
+<tr><th scope="row">Innovation deconvolution</th><td style="text-align:right;white-space:nowrap">2.39</td><td style="text-align:right;white-space:nowrap">2.96</td><td style="text-align:right;white-space:nowrap">6.28</td><td style="text-align:right;white-space:nowrap">18.88</td></tr>
+<tr><th scope="row">Prewhitening</th><td style="text-align:right;white-space:nowrap">2.39</td><td style="text-align:right;white-space:nowrap">2.90</td><td style="text-align:right;white-space:nowrap">6.70</td><td style="text-align:right;white-space:nowrap">19.52</td></tr>
+<tr><th scope="row">Reward-only baseline</th><td style="text-align:right;white-space:nowrap">13.12</td><td style="text-align:right;white-space:nowrap">16.40</td><td style="text-align:right;white-space:nowrap">22.68</td><td style="text-align:right;white-space:nowrap">31.90</td></tr>
+<tr><th scope="row">Matched baseline filtering</th><td style="text-align:right;white-space:nowrap">0.69</td><td style="text-align:right;white-space:nowrap">1.89</td><td style="text-align:right;white-space:nowrap">6.11</td><td style="text-align:right;white-space:nowrap">19.35</td></tr>
+</tbody></table>
+</div>
+
+<figure class="scientific-figure cnd-figure" data-cnd-figure="gcl07-persistent" aria-label="GCL-07 · Reconstruction at persistence 0.999">
+<div class="cnd-bars" role="list" aria-label="GCL-07 · Reconstruction at persistence 0.999; zero baseline, maximum 100 %">
+<div class="cnd-bar-row" role="listitem" data-value="99.54250849288728"><div class="cnd-bar-label"><span>Raw correlation</span><strong>99.54%</strong></div><div class="cnd-bar-track" aria-hidden="true"><div class="cnd-bar-fill" style="width:99.54250849288728%"></div></div></div>
+<div class="cnd-bar-row" role="listitem" data-value="19.339405604048903"><div class="cnd-bar-label"><span>Lagged OLS</span><strong>19.34%</strong></div><div class="cnd-bar-track" aria-hidden="true"><div class="cnd-bar-fill" style="width:19.339405604048903%"></div></div></div>
+<div class="cnd-bar-row" role="listitem" data-value="18.8802085982896"><div class="cnd-bar-label"><span>Innovation deconvolution</span><strong>18.88%</strong></div><div class="cnd-bar-track" aria-hidden="true"><div class="cnd-bar-fill" style="width:18.8802085982896%"></div></div></div>
+<div class="cnd-bar-row" role="listitem" data-value="31.895577775054118"><div class="cnd-bar-label"><span>Reward-only baseline</span><strong>31.90%</strong></div><div class="cnd-bar-track" aria-hidden="true"><div class="cnd-bar-fill" style="width:31.895577775054118%"></div></div></div>
+<div class="cnd-bar-row" role="listitem" data-value="19.350336840043486"><div class="cnd-bar-label"><span>Matched baseline</span><strong>19.35%</strong></div><div class="cnd-bar-track" aria-hidden="true"><div class="cnd-bar-fill" style="width:19.350336840043486%"></div></div></div>
+</div><figcaption><span class="figure-label">GCL-07 · Reconstruction at persistence 0.999</span><span class="figure-explanation">Relative coefficient L2 error; lower is better. Seed medians, 32,768 observations per seed. No equal-compute or superiority claim.</span><span class="figure-source"><a href="https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/general_correlative_learning/GCL07_theory.md">Source record</a></span></figcaption></figure>
+
+For the four nonzero coefficients, OLS recovers all signs in all 16 seeds at each persistence level; raw correlation does not recover all four signs in any seed at positive persistence (large budget). Median OLS reconstruction error rises from 0.67% to 19.34%, while absolute population signal-prediction RMSE rises only from 0.01039 to 0.01109. The corresponding zero-sum signal SD also falls from 1.5427 to 0.1061; stable absolute error is not stable relative predictive quality.
+
+For normalized innovations the lag correlation is $z_j=\sum_{k=0}^j\rho^{j-k}h_k$, so $h_j=z_j-\rho z_{j-1}$ (with $z_{-1}=0$). The normalization increases tag variance when $Q=1-\rho^2$ becomes small. Filtering reward and regressors with the same linear baseline filter preserves the linear model, whereas filtering only reward changes the target. These are conventional identification controls, not a critique of all reward baselines.
+
+If only $m$ fixed trace cross-moments are retained, with $e_t=WX_t$, then
+$$
+\begin{aligned}
+\mathbb E[e_t r_t]&=W\Gamma h,\\
+\operatorname{rank}(W\Gamma)&\leq m.
+\end{aligned}
+$$
+Four truncated exponential traces leave 13 unidentified dimensions among 17 coefficients; a constructed unit null vector changes the coefficient vector without changing the four retained moments (residual at most $1.43\times10^{-16}$). This does not constrain all adaptive eligibility systems or other statistics. GCL-07 closes the stationary temporal-identification branch. No new neural learner or ALOPEX advantage is established.
+
+Source records: <a href="https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/general_correlative_learning/GCL02_theory.md">GCL02</a> · <a href="https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/general_correlative_learning/GCL07_theory.md">GCL07</a>. <a href="https://github.com/protimroy/alopex_2026/tree/635caedd580fdf4d406359fb8dd63f567757dd59/research/general_correlative_learning/GCL07">Executable and verified per-seed results</a>.

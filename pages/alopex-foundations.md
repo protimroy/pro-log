@@ -55,6 +55,51 @@ A scalar work observation need not identify a high-dimensional gradient or assig
 ## Scope of the evidence
 
 The research includes historical reconstructions, synthetic experiments, offline controls, and same-state counterfactuals. None is interchangeable with a modern language-model training result. The two main lines — approximate credit (Chapters III–IV) and stochastic dynamics (V–VIII) — deliberately ask different questions. [Phase I record](https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA_PHASE_I_SYNTHESIS.md).
+
+## GCL-01 — A comparative learning mechanism
+
+*Technical update · December 15, 2026. Independent follow-up study; no new ALOPEX training.*
+
+An independent General Correlative Learning (GCL) investigation separates the observation, eligibility, exploratory state and persistent state. Correlative learning is already a broad established family; the taxonomy is not a novelty claim. A three-factor description is not an equivalence theorem. The original Bia recurrence remains unverified, so the recovered binary rule in this chapter must not be silently identified with the historical algorithm.
+
+<div class="scientific-table-scroll" role="region" aria-label="Mechanism and information access" tabindex="0" style="overflow-x:auto">
+<table class="scientific-data-table" style="font-variant-numeric:tabular-nums">
+<caption>Mechanism and information access</caption>
+<thead><tr><th scope="col">Mechanism</th><th scope="col">Local quantity</th><th scope="col">Consequence / update target</th></tr></thead>
+<tbody>
+<tr><th scope="row">Plain Hebbian memory</th><td>Key and value activity</td><td>Outer-product storage; no scalar reward required</td></tr>
+<tr><th scope="row">Recovered ALOPEX</th><td>Previous synaptic sign</td><td>Normalized loss difference controls next sign persistence</td></tr>
+<tr><th scope="row">Node perturbation</th><td>Presynaptic activity × independently sampled neuronal perturbation</td><td>Reward modulates eligibility; specific assumptions matter</td></tr>
+<tr><th scope="row">OU adaptation</th><td>Deviation from persistent mean</td><td>Reward relative to baseline shifts persistent mean</td></tr>
+</tbody></table>
+</div>
+
+In Ornstein–Uhlenbeck (OU) adaptation, the exploratory state $\theta$ and the persistent mean $\mu$ obey
+$
+\begin{aligned}
+d\theta&=\lambda(\mu-\theta)dt+\Sigma dW,\\
+d\mu&=\eta(r-\bar r)(\theta-\mu)dt,\\
+d\bar r&=\kappa(r-\bar r)dt.
+\end{aligned}
+$
+For frozen $\mu$, stationary Gaussian deviation $\epsilon=\theta-\mu$ and scalar rate $\lambda>0$, the covariance is $C=\Sigma\Sigma^\top/(2\lambda)$. Gaussian integration by parts, with a constant baseline independent of the deviation, gives
+$
+\begin{aligned}
+\widetilde R(\mu)&=\mathbb E[R(\mu+\epsilon)],\\
+\mathbb E[(r-\bar r)\epsilon]&=C\nabla_\mu\widetilde R(\mu).
+\end{aligned}
+$
+Adequate smoothness and integrability are assumed. The result identifies a covariance-weighted smoothed reward gradient; it does not prove a non-gradient mechanism for consolidation. Under a flat reward and a matching baseline, the mean is fixed and the OU deviation has bounded stationary variance, unlike the fixed-amplitude neutral random walk in Chapter V. In the full adaptive process the moving mean and baseline can depend on exploration. The independence assumption is removed for a frozen mean in GCL-05 (Chapter V).
+
+A separate exact check uses independent symmetric signs $s$ and a quadratic loss $L$:
+$
+\frac{\mathbb E[(L(w+\delta s)-L(w))s]}{\delta}
+=\nabla L(w).
+$
+The linear term survives because $\mathbb E[ss^\top]=I$; cubic sign moments vanish, eliminating the quadratic contribution to the correlation. Selected historical directions need not satisfy these assumptions. This is an established perturbation identity, not a claim of unbiased credit for ALOPEX's history-conditioned transition.
+
+Source records: <a href="https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/general_correlative_learning/GCL01_theory.md">GCL01</a>. Primary context: <a href="https://doi.org/10.1002/9780470171455">Correlative Learning (2007)</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11675197/">OU adaptation</a>, <a href="https://elifesciences.org/articles/20899">reward-modulated recurrent learning</a>.
+
 ## Continue reading
 
 Next: <a href="/pro-log/alopex-partial-negative-result/">II — ALOPEX: A Partial Negative Result</a>.

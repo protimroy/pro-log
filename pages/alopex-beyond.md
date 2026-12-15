@@ -46,6 +46,30 @@ The VRA characterization campaign is closed, not the research subject. Further A
 ## Reproducibility and limitations
 
 The research source repository contains reports and some recorded results. Some executable archives and raw data remain local and are not independently replicated public releases. No experiment was rerun for this publication. The <a href="/pro-log/alopex-evidence/">technical appendix</a> identifies the evidence by investigation and makes these limits explicit. [VRA_PHASE_I_SYNTHESIS](https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA_PHASE_I_SYNTHESIS.md) · [VRA_PHASE_II_SYNTHESIS](https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA_PHASE_II_SYNTHESIS.md) · [VRA_PHASE_III_SYNTHESIS](https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA_PHASE_III_SYNTHESIS.md).
+
+## December 15 synthesis — What the independent controls resolved
+
+*Technical update · December 15, 2026. Independent follow-up study; no new ALOPEX training.*
+
+The research mission is a mechanistic understanding of how consequence-driven correlative learning influences the formation, organization and evolution of neural computation. The two independent programs introduced above have now completed their bounded investigations, GCL-01–07 and AND-01–06. These results do not establish a complementary advantage for ALOPEX. They clarify the hypotheses that must survive conventional alternatives.
+
+<div class="scientific-table-scroll" role="region" aria-label="Evidence and decision ledger" tabindex="0" style="overflow-x:auto">
+<table class="scientific-data-table" style="font-variant-numeric:tabular-nums">
+<caption>Evidence and decision ledger</caption>
+<thead><tr><th scope="col">Finding</th><th scope="col">Conventional explanation</th><th scope="col">Disposition</th></tr></thead>
+<tbody>
+<tr><th scope="row">Scalar feedback hides labeled contributions</th><td>Linear inverse problems and known observation design</td><td>Do not reopen generic aggregate-credit estimation</td></tr>
+<tr><th scope="row">Persistent exploration smears lag attribution</th><td>Autocovariance, prewhitening, lagged regression</td><td>Close stationary temporal branch</td></tr>
+<tr><th scope="row">Exact memory retention can coexist with retrieval loss</th><td>Projection geometry and query alignment</td><td>Close fixed synthetic memory branch</td></tr>
+<tr><th scope="row">Joint adaptation loses less accessibility than readout alone</th><td>Initial-linearized Adam and explicit quadratic regression explain most of aggregate gain</td><td>Close synthetic quadratic branch</td></tr>
+<tr><th scope="row">Synaptic movement persists without established plasticity</th><td>Fixed step size and conventional stochastic dynamics</td><td>VRA campaign remains closed</td></tr>
+</tbody></table>
+</div>
+
+The next scientifically relevant question is whether consequence-driven correlations can selectively regulate the persistence of useful learned features in a genuinely nonquadratic representation. This is a hypothesis, not a result or algorithm proposal. Prior work on reward-modulated Hebbian learning, metaplasticity, continual learning and feature selection must be audited before any intervention. Do not confuse regulation of a learning rate, activity magnitude or parameter mobility with preservation of task-relevant computation. Historical Bia full recurrence remains unresolved.
+
+<a href="/pro-log/alopex-formation-of-computation/">Chapter VI</a> reports the AND-06 negative mechanism audit. <a href="/pro-log/activation-space-alopex/">Chapter III</a> reports the GCL-07 conventional identification controls. <a href="/pro-log/alopex-evidence/">The technical appendix</a> maps the complete independent investigation registry to the present monograph. No new experiment is proposed merely to extend these closed branches.
+
 ## Continue reading
 
 Previous: <a href="/pro-log/alopex-stability-adaptability/">VIII — Stability and Adaptability</a>.

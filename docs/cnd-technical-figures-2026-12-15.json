@@ -1,0 +1,364 @@
+{
+  "source_commit": "635caedd580fdf4d406359fb8dd63f567757dd59",
+  "notes": "Data from pinned research reports or recorded CSVs; GCL-05 attenuation calculated from exact equation. No new experimental measurements. Values in figure source are embedded in generated pages. Line segments connect recorded discrete points, not interpolated data.",
+  "figures": {
+    "gcl07-persistent": {
+      "type": "bar",
+      "title": "GCL-07 · Reconstruction at persistence 0.999",
+      "rows": [
+        [
+          "Raw correlation",
+          99.54250849288728
+        ],
+        [
+          "Lagged OLS",
+          19.339405604048903
+        ],
+        [
+          "Innovation deconvolution",
+          18.8802085982896
+        ],
+        [
+          "Reward-only baseline",
+          31.895577775054118
+        ],
+        [
+          "Matched baseline",
+          19.350336840043486
+        ]
+      ],
+      "max": 100,
+      "unit": "%",
+      "source": "https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/general_correlative_learning/GCL07_theory.md"
+    },
+    "nma-energy": {
+      "type": "bar",
+      "title": "NMA V2-02 · Rank-16 credit energy captured",
+      "rows": [
+        [
+          "Activity basis",
+          81.51
+        ],
+        [
+          "Oracle basis",
+          97.31
+        ]
+      ],
+      "max": 100,
+      "unit": "%",
+      "source": "https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/neural_manifold/nma_v2/V2_02_report.md"
+    },
+    "gcl05-retention": {
+      "type": "bar",
+      "title": "GCL-05 · Baseline-filtered signal retention",
+      "rows": [
+        [
+          "Persistence 0",
+          100
+        ],
+        [
+          "Persistence 0.9",
+          52.63157894736842
+        ],
+        [
+          "Persistence 0.99",
+          9.174311926605505
+        ]
+      ],
+      "max": 100,
+      "unit": "%",
+      "source": "https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/general_correlative_learning/GCL05_theory.md"
+    },
+    "gcl06-delay": {
+      "type": "line",
+      "title": "GCL-06 · Delayed reward and the baseline",
+      "xs": [
+        0,
+        8,
+        16,
+        32
+      ],
+      "series": [
+        {
+          "name": "Raw theory",
+          "values": [
+            0.198704,
+            0.461601,
+            0.198704,
+            0.03682
+          ]
+        },
+        {
+          "name": "Centered theory",
+          "values": [
+            0.104581,
+            0.242948,
+            -0.072045,
+            -0.078808
+          ]
+        },
+        {
+          "name": "Centered measurement",
+          "values": [
+            0.104955,
+            0.243229,
+            -0.072069,
+            -0.07914
+          ]
+        }
+      ],
+      "ymin": -0.1,
+      "ymax": 0.5,
+      "ticks": [
+        -0.1,
+        0,
+        0.1,
+        0.2,
+        0.3,
+        0.4,
+        0.5
+      ],
+      "xlabel": "Stored state lag (steps)",
+      "ylabel": "Reward correlation",
+      "source": "https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/general_correlative_learning/GCL06_theory.md"
+    },
+    "and06-accuracy": {
+      "type": "bar",
+      "title": "AND-06 · Old-query accessibility at first competence",
+      "rows": [
+        [
+          "Frozen",
+          59.1796875
+        ],
+        [
+          "Readout only",
+          48.92578125
+        ],
+        [
+          "Joint nonlinear",
+          52.880859375
+        ],
+        [
+          "Initial-linearized Adam",
+          52.294921875
+        ],
+        [
+          "Lifted quadratic Adam",
+          53.076171875
+        ]
+      ],
+      "max": 100,
+      "unit": "%",
+      "source": "https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/associative_neural_dynamics/AND06/README.md"
+    },
+    "and06-oracles": {
+      "type": "bar",
+      "title": "AND-06 · Equal anchor outputs, unequal accessibility",
+      "rows": [
+        [
+          "Joint nonlinear",
+          52.880859375
+        ],
+        [
+          "Min-change quadratic oracle",
+          55.712890625
+        ],
+        [
+          "Fixed-readout oracle",
+          50.244140625
+        ],
+        [
+          "Initial-Jacobian oracle",
+          51.66015625
+        ]
+      ],
+      "max": 100,
+      "unit": "%",
+      "source": "https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/associative_neural_dynamics/AND06/README.md"
+    },
+    "and02-angle": {
+      "type": "line",
+      "title": "AND-02 · Retrieval versus angular displacement",
+      "xs": [
+        0,
+        0.25,
+        0.5,
+        0.75,
+        1
+      ],
+      "series": [
+        {
+          "name": "Hebbian",
+          "values": [
+            100,
+            100,
+            99.8047,
+            93.9209,
+            44.4092
+          ]
+        },
+        {
+          "name": "Ridge",
+          "values": [
+            100,
+            100,
+            100,
+            98.6572,
+            49.0479
+          ]
+        },
+        {
+          "name": "Least squares",
+          "values": [
+            100,
+            100,
+            100,
+            98.4619,
+            47.7783
+          ]
+        }
+      ],
+      "ymin": 0,
+      "ymax": 100,
+      "ticks": [
+        0,
+        25,
+        50,
+        75,
+        100
+      ],
+      "xlabel": "Query angle (radians)",
+      "ylabel": "Accuracy (%)",
+      "source": "https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/associative_neural_dynamics/AND02_report.md"
+    },
+    "and03-sequential": {
+      "type": "line",
+      "title": "AND-03 · Accessibility during exact sequential writes",
+      "xs": [
+        0,
+        1,
+        4,
+        8,
+        16
+      ],
+      "series": [
+        {
+          "name": "Old-only decoder",
+          "values": [
+            98.6084,
+            98.4863,
+            98.1934,
+            97.8516,
+            96.8994
+          ]
+        },
+        {
+          "name": "Expanded decoder",
+          "values": [
+            98.6084,
+            98.4619,
+            98.1201,
+            97.583,
+            96.3867
+          ]
+        }
+      ],
+      "ymin": 0,
+      "ymax": 100,
+      "ticks": [
+        0,
+        25,
+        50,
+        75,
+        100
+      ],
+      "xlabel": "Number of new writes",
+      "ylabel": "Accuracy (%)",
+      "source": "https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/associative_neural_dynamics/AND03_report.md"
+    },
+    "and01-alignment": {
+      "type": "bar",
+      "title": "AND-01 · Retrieval with the same stored memory",
+      "rows": [
+        [
+          "Raw rotated queries",
+          40.625
+        ],
+        [
+          "Fitted alignment",
+          100
+        ],
+        [
+          "Shuffled anchors",
+          1.5625
+        ],
+        [
+          "Exact inverse",
+          100
+        ]
+      ],
+      "max": 100,
+      "unit": "%",
+      "source": "https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/associative_neural_dynamics/AND01_report.md"
+    },
+    "and04-norm": {
+      "type": "line",
+      "title": "AND-04 · Cost of exact protected writes",
+      "xs": [
+        0,
+        1,
+        2,
+        4,
+        6
+      ],
+      "series": [
+        {
+          "name": "Write norm / anchor-only norm",
+          "values": [
+            1,
+            1.18069,
+            1.425027,
+            2.399285,
+            6.869697
+          ]
+        }
+      ],
+      "ymin": 0,
+      "ymax": 7,
+      "ticks": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "xlabel": "Protected samples per old key",
+      "ylabel": "Norm ratio",
+      "source": "https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/associative_neural_dynamics/AND04_report.md"
+    },
+    "gcl04-information": {
+      "type": "bar",
+      "title": "GCL-04 · Information under correlated noise",
+      "rows": [
+        [
+          "Repeated axis",
+          0.835341
+        ],
+        [
+          "Balanced cycling",
+          15.06468
+        ],
+        [
+          "Near-collinear",
+          2.639661
+        ]
+      ],
+      "max": 16,
+      "unit": " nats",
+      "source": "https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/general_correlative_learning/GCL04_theory.md"
+    }
+  }
+}

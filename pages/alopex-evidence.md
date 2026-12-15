@@ -99,3 +99,73 @@ The historical Bia full recurrence has not been verified. Raw experimental archi
 ## Editorial provenance
 
 December 14, 2026: nine-chapter consolidation. Preserve existing historical reader and article routes. New prose synthesizes recorded results and does not alter underlying experiments.
+
+## Supplemental scaling evidence — GCL-03 and GCL-04
+
+*Technical update · December 15, 2026. Independent follow-up study; no new ALOPEX training.*
+
+At a current point, a gradient is insufficient to predict arbitrary finite work. For a smooth loss the exact integral remainder is
+$$
+\begin{aligned}
+\Delta L={}&g^\top s\\
+&+\int_0^1(1-t)s^\top H(w+ts)s\,dt.
+\end{aligned}
+$$
+For quadratic loss, a symmetric finite difference identifies $s^\top Hs$; a gradient secant identifies $Hs$. An unrestricted symmetric Hessian in dimension $d$ has $d(d+1)/2$ independent entries. In GCL-03, two quadratics with identical gradient $(1,0,0)$ at the origin and Hessians $\operatorname{diag}(1,1,1)$ and $\operatorname{diag}(1,9,1)$ agree exactly on losses and gradients at 11 points along the first axis; a step $0.2e_2$ changes loss by 0.02 versus 0.18. Six independent symmetric directional measurements recover the six Hessian coordinates in dimension three to $2.22\times10^{-16}$. Historical observations limited to an old span cannot identify arbitrary transverse curvature.
+
+GCL-04 studies a fixed unknown Gaussian vector $g$ with prior covariance $P_0$, exogenous linear measurements $y=Xg+\epsilon$ and known positive-definite Gaussian noise covariance $R$. The posterior covariance and mutual information satisfy
+$$
+\begin{aligned}
+P^{-1}&=P_0^{-1}+X^\top R^{-1}X,\\
+M&=P_0^{1/2}X^\top R^{-1}XP_0^{1/2},\\
+I(g;y)&=\tfrac12\log\det(I+M).
+\end{aligned}
+$$
+For a new independent measurement of variance $\sigma^2$ along direction $x$, the incremental information is $\tfrac12\log(1+x^\top Px/\sigma^2)$. Correlated noise requires conditional innovations or the full covariance. Under an isotropic prior, fixed total design energy and independent isotropic noise, equally spread information eigenvalues maximize log determinant when feasible. Target-specific utility may differ.
+
+<div class="scientific-table-scroll" role="region" aria-label="GCL-04 — Eight dimensions, 64 unit directions" tabindex="0" style="overflow-x:auto">
+<table class="scientific-data-table" style="font-variant-numeric:tabular-nums">
+<caption>GCL-04 — Eight dimensions, 64 unit directions</caption>
+<thead><tr><th scope="col">Design</th><th scope="col" style="text-align:right">Rank</th><th scope="col" style="text-align:right">IID information (nats)</th><th scope="col" style="text-align:right">AR(1) information (nats)</th></tr></thead>
+<tbody>
+<tr><th scope="row">Repeated axis</th><td style="text-align:right;white-space:nowrap">1</td><td style="text-align:right;white-space:nowrap">2.087194</td><td style="text-align:right;white-space:nowrap">0.835341</td></tr>
+<tr><th scope="row">Balanced cycling</th><td style="text-align:right;white-space:nowrap">8</td><td style="text-align:right;white-space:nowrap">8.788898</td><td style="text-align:right;white-space:nowrap">15.064680</td></tr>
+<tr><th scope="row">Near-collinear</th><td style="text-align:right;white-space:nowrap">8</td><td style="text-align:right;white-space:nowrap">2.317093</td><td style="text-align:right;white-space:nowrap">2.639661</td></tr>
+</tbody></table>
+</div>
+
+<figure class="scientific-figure cnd-figure" data-cnd-figure="gcl04-information" aria-label="GCL-04 · Information under correlated noise">
+<div class="cnd-bars" role="list" aria-label="GCL-04 · Information under correlated noise; zero baseline, maximum 16  nats">
+<div class="cnd-bar-row" role="listitem" data-value="0.835341"><div class="cnd-bar-label"><span>Repeated axis</span><strong>0.835 nats</strong></div><div class="cnd-bar-track" aria-hidden="true"><div class="cnd-bar-fill" style="width:5.22088125%"></div></div></div>
+<div class="cnd-bar-row" role="listitem" data-value="15.06468"><div class="cnd-bar-label"><span>Balanced cycling</span><strong>15.065 nats</strong></div><div class="cnd-bar-track" aria-hidden="true"><div class="cnd-bar-fill" style="width:94.15424999999999%"></div></div></div>
+<div class="cnd-bar-row" role="listitem" data-value="2.639661"><div class="cnd-bar-label"><span>Near-collinear</span><strong>2.640 nats</strong></div><div class="cnd-bar-track" aria-hidden="true"><div class="cnd-bar-fill" style="width:16.49788125%"></div></div></div>
+</div><figcaption><span class="figure-label">GCL-04 · Information under correlated noise</span><span class="figure-explanation">Exact Gaussian-design information with AR(1) observation noise correlation 0.9. Balanced cycling exploits low-noise contrasts; rank alone does not determine precision.</span><span class="figure-source"><a href="https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/general_correlative_learning/GCL04_theory.md">Source record</a></span></figcaption></figure>
+
+The near-collinear design has full rank but small minimum information eigenvalue (0.009977 in the IID case). Correlation is not uniformly detrimental: design and noise geometry interact. These deterministic Bayesian calculations do not model measured Bia noise or establish learning sample complexity. They supplement the historical scaling record without modifying its imported source.
+
+Source records: <a href="https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/general_correlative_learning/GCL03_theory.md">GCL03</a> · <a href="https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/general_correlative_learning/GCL04_theory.md">GCL04</a>.
+
+### Supplemental evidence registry — independent investigations
+
+<div class="scientific-table-scroll" role="region" aria-label="GCL and AND coverage through December 15, 2026" tabindex="0" style="overflow-x:auto">
+<table class="scientific-data-table" style="font-variant-numeric:tabular-nums">
+<caption>GCL and AND coverage through December 15, 2026</caption>
+<thead><tr><th scope="col">Record</th><th scope="col">Question</th><th scope="col">Location</th><th scope="col">Evidence maturity</th></tr></thead>
+<tbody>
+<tr><th scope="row">GCL-01</th><td>Conditional equivalence and smoothed gradient</td><td>I</td><td>Analytical identities</td></tr>
+<tr><th scope="row">GCL-02</th><td>Aggregate observation rank</td><td>III</td><td>Exact fixed-state check</td></tr>
+<tr><th scope="row">GCL-03</th><td>Unobserved transverse curvature</td><td>Appendix / II</td><td>Counterexample</td></tr>
+<tr><th scope="row">GCL-04</th><td>Bayesian information and design</td><td>Appendix / II</td><td>Deterministic design</td></tr>
+<tr><th scope="row">GCL-05</th><td>Baseline temporal filtering</td><td>V</td><td>Theory and simulation</td></tr>
+<tr><th scope="row">GCL-06</th><td>Delayed rewards and innovation</td><td>V</td><td>Theory and simulation</td></tr>
+<tr><th scope="row">GCL-07</th><td>Distributed temporal contributions</td><td>III</td><td>Seeded system identification</td></tr>
+<tr><th scope="row">AND-01</th><td>Query-side alignment</td><td>VIII</td><td>Synthetic intervention</td></tr>
+<tr><th scope="row">AND-02</th><td>Gram interference</td><td>VII</td><td>Synthetic memory comparison</td></tr>
+<tr><th scope="row">AND-03</th><td>Exact retention versus access</td><td>VII</td><td>Sequential exact writes</td></tr>
+<tr><th scope="row">AND-04</th><td>Neighborhood protection</td><td>VIII</td><td>Constrained writes</td></tr>
+<tr><th scope="row">AND-05</th><td>Feature/readout learning</td><td>VI</td><td>Paired neural experiment</td></tr>
+<tr><th scope="row">AND-06</th><td>Linearized and quadratic controls</td><td>VI</td><td>Same-cohort mechanism audit</td></tr>
+</tbody></table>
+</div>
+
+Pinned report index: <a href="https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/general_correlative_learning/GCL01_theory.md">GCL01</a> · <a href="https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/general_correlative_learning/GCL02_theory.md">GCL02</a> · <a href="https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/general_correlative_learning/GCL03_theory.md">GCL03</a> · <a href="https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/general_correlative_learning/GCL04_theory.md">GCL04</a> · <a href="https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/general_correlative_learning/GCL05_theory.md">GCL05</a> · <a href="https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/general_correlative_learning/GCL06_theory.md">GCL06</a> · <a href="https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/general_correlative_learning/GCL07_theory.md">GCL07</a> · <a href="https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/associative_neural_dynamics/AND01_report.md">AND01</a> · <a href="https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/associative_neural_dynamics/AND02_report.md">AND02</a> · <a href="https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/associative_neural_dynamics/AND03_report.md">AND03</a> · <a href="https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/associative_neural_dynamics/AND04_report.md">AND04</a> · <a href="https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/associative_neural_dynamics/AND05_report.md">AND05</a> · <a href="https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/associative_neural_dynamics/AND06/README.md">AND06</a>. The executable result packages for <a href="https://github.com/protimroy/alopex_2026/tree/635caedd580fdf4d406359fb8dd63f567757dd59/research/general_correlative_learning/GCL07">GCL-07</a> and <a href="https://github.com/protimroy/alopex_2026/tree/635caedd580fdf4d406359fb8dd63f567757dd59/research/associative_neural_dynamics/AND06">AND-06</a> have same-seed reproduction records and exact local/CI CSV hash matches. Other reports summarize their recorded local archives; a full artifact release is not claimed. This editorial update publishes derived results and figures, not the private working archive. No new training or historical Bia verification was performed.
