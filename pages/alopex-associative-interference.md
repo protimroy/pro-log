@@ -39,6 +39,23 @@ $$
 
 After a globally successful prior movement, $m\gt 0$. This reinforces its directional effects, including positive derivatives on some associations. Zero-sum changes across associations are invisible in the mean difference on that step. This is not a claim that every improving update harms a key, or that scalar feedback cannot learn the aggregate objective.
 
+### Why harm need not repeat
+
+A previously harmed key is identified by a finite difference. Equation (VII.1) uses a derivative at the end of that move. For a step $\delta x$ ending at $w_t$, Taylor expansion backwards with bounded third derivatives gives
+
+<span class="cnd-equation-number" id="eq-vii-1a">Equation (VII.1a)</span>
+
+$$
+\begin{aligned}
+\ell_i(w_t)-\ell_i(w_{t-1})
+&=\delta\nabla\ell_i(w_t)^\top x\\
+&\quad-\tfrac12\delta^2 x^\top H_i(w_t)x\\
+&\quad+O(\delta^3\|x\|^3).
+\end{aligned}
+$$
+
+Here $H_i$ is the individual loss Hessian. A positive preceding difference need not imply a positive endpoint slope. The [VRA-13A analysis](https://github.com/protimroy/alopex_2026/blob/173a98e262485944a932dc203865e42ffa654242/research/consequence_driven_variation/replay/vra13.py) records both signs. The 99.77% agreement below is an empirical frequency. The expansion shows a possible source of disagreement without attributing the exceptions to a particular term. The realized next move adds another source of variation because its signs are sampled.
+
 ### What information is missing?
 
 At fixed state, if $G$ stacks association gradients, and $a$ is a fixed aggregation vector, arbitrarily many directional measurements identify at most $a^\top G$ in the linearized model. Adding any $Z$ with $a^\top Z=0$ leaves the observations unchanged. This is ordinary inverse-problem geometry, not a new identifiability theorem. Known component losses or structured exposures can change the information available. Gradient-conflict methods already study related interference ([PCGrad](https://arxiv.org/abs/2001.06782)).
@@ -71,7 +88,7 @@ For intact feedback, a median 99.77% of previously harmed occurrences had positi
 
 ### Which observations count as evidence of harm?
 
-The acquisition and replay studies use different denominators. In [VRA-12A](https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/consequence_driven_variation/VRA12A_report.md), the 44.35% figure counts the share of all eight keys whose cross-entropy rose on a globally improving step. In [VRA-13A](https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/consequence_driven_variation/VRA13A_report.md), the question is conditional. Given that a specific key just got worse, what happens to that key next?
+The acquisition and replay studies use different denominators. In [VRA-12A](https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/consequence_driven_variation/VRA12A_report.md), the 44.35% figure counts the share of all eight keys whose cross-entropy rose on a globally improving step. In [VRA-13A](https://github.com/protimroy/alopex_2026/blob/173a98e262485944a932dc203865e42ffa654242/research/consequence_driven_variation/VRA13A_report.md), the question is conditional. Given that a specific key just got worse, what happens to that key next?
 
 We selected mean-improving steps before the first crossing of cross-entropy 0.1 and required at least one key to worsen by more than one trillionth. The 12,539 selected steps contain 44,455 harmed and 55,857 helped key occurrences. A single key can appear repeatedly. For the intervention, we kept eligible states whose update number was divisible by 20 and reused each random draw across feedback rules. This pairing holds the current network fixed while changing the rule that selects its next move.
 
@@ -184,7 +201,7 @@ Global improvement is compatible with local harm, and exact anchor retention is 
 
 ## References and reproducibility
 
-[VRA12A](https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/consequence_driven_variation/VRA12A_report.md) · [VRA13A](https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/consequence_driven_variation/VRA13A_report.md).
+[VRA12A](https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/consequence_driven_variation/VRA12A_report.md) · [VRA13A](https://github.com/protimroy/alopex_2026/blob/173a98e262485944a932dc203865e42ffa654242/research/consequence_driven_variation/VRA13A_report.md).
 
 Source records: <a href="https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/associative_neural_dynamics/AND02_report.md">AND02</a> · <a href="https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/associative_neural_dynamics/AND03_report.md">AND03</a>.
 

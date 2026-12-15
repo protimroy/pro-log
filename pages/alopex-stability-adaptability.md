@@ -88,7 +88,9 @@ $$
 
 Nested constraints cannot increase $\|Pa\|$. When $Pa=0$ and $r\ne0$, exact acquisition is infeasible. In a homogeneous quadratic function class, exact vector protection on an open spherical cap implies the polynomial difference is zero everywhere (extend to an open cone by homogeneity). This is not a classification-margin impossibility.
 
-AND-04 used 16 fresh seeds, 64 old keys, eight candidate new keys per seed, 512 fixed features and independent protection/held-out tangent queries at 0.75 rad. Candidate writes fork from the same original memory, not sequentially. There are 128 candidate writes per arm.
+[AND-04](https://github.com/protimroy/alopex_2026/blob/173a98e262485944a932dc203865e42ffa654242/research/associative_neural_dynamics/AND04/run.py) used 16 seeds (50400–50415), 64 old keys and eight candidate new keys per seed. Inputs and values have dimension $d=32$. The homogeneous quadratic lift has $32\times33/2=528$ coordinates, enough for 512 independent gated features. Chapter VI used a different, 16-dimensional task. Each old key had 16 protection queries and 32 independent evaluation queries at 0.75 radians. All 128 candidate writes per arm forked from their seed’s original memory.
+
+With $k$ hard protection queries per old key, the stacked matrix has $64(1+k)$ rows and 512 columns. The observed ranks leave $\max(512-64(1+k),0)$ dimensions. This count uses the measured rank at relative tolerance $10^{-10}$. Dependent constraints could leave more dimensions.
 
 <div class="scientific-table-scroll" role="region" aria-label="AND-04 — Hard protection" tabindex="0" style="overflow-x:auto">
 <table class="scientific-data-table" style="font-variant-numeric:tabular-nums">
@@ -110,7 +112,9 @@ AND-04 used 16 fresh seeds, 64 old keys, eight candidate new keys per seed, 512 
 <svg viewBox="0 0 370 270" role="img" aria-label="AND-04 · Cost of exact protected writes; Write norm / anchor-only norm; Norm ratio from 0 to 7" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:500px;height:auto;color:inherit"><g font-family="inherit" font-size="13.5" fill="currentColor"><path d="M54 215H352" stroke="currentColor" opacity="0.5" fill="none"/><text x="46" y="219" text-anchor="end">0</text><path d="M54 187.143H352" stroke="currentColor" opacity="0.16" fill="none"/><text x="46" y="191.143" text-anchor="end">1</text><path d="M54 159.286H352" stroke="currentColor" opacity="0.16" fill="none"/><text x="46" y="163.286" text-anchor="end">2</text><path d="M54 131.429H352" stroke="currentColor" opacity="0.16" fill="none"/><text x="46" y="135.429" text-anchor="end">3</text><path d="M54 103.571H352" stroke="currentColor" opacity="0.16" fill="none"/><text x="46" y="107.571" text-anchor="end">4</text><path d="M54 75.714H352" stroke="currentColor" opacity="0.16" fill="none"/><text x="46" y="79.714" text-anchor="end">5</text><path d="M54 47.857H352" stroke="currentColor" opacity="0.16" fill="none"/><text x="46" y="51.857" text-anchor="end">6</text><path d="M54 20H352" stroke="currentColor" opacity="0.16" fill="none"/><text x="46" y="24" text-anchor="end">7</text><path d="M54 20V215H352" stroke="currentColor" fill="none"/><text x="54" y="234" text-anchor="middle">0</text><text x="103.667" y="234" text-anchor="middle">1</text><text x="153.333" y="234" text-anchor="middle">2</text><text x="252.667" y="234" text-anchor="middle">4</text><text x="352" y="234" text-anchor="middle">6</text><polyline points="54,187.143 103.667,182.109 153.333,175.303 252.667,148.163 352,23.63" fill="none" stroke="var(--site-data-positive,currentColor)" stroke-width="2.1"/><circle cx="54" cy="187.143" r="2.7" fill="var(--site-data-positive,currentColor)" data-value="1"><title>Write norm / anchor-only norm: 0, 1</title></circle><circle cx="103.667" cy="182.109" r="2.7" fill="var(--site-data-positive,currentColor)" data-value="1.18069"><title>Write norm / anchor-only norm: 1, 1.18069</title></circle><circle cx="153.333" cy="175.303" r="2.7" fill="var(--site-data-positive,currentColor)" data-value="1.425027"><title>Write norm / anchor-only norm: 2, 1.425027</title></circle><circle cx="252.667" cy="148.163" r="2.7" fill="var(--site-data-positive,currentColor)" data-value="2.399285"><title>Write norm / anchor-only norm: 4, 2.399285</title></circle><circle cx="352" cy="23.63" r="2.7" fill="var(--site-data-positive,currentColor)" data-value="6.869697"><title>Write norm / anchor-only norm: 6, 6.869697</title></circle><text x="203" y="260" text-anchor="middle">Protected samples per old key</text><text transform="translate(13 117.5) rotate(-90)" text-anchor="middle">Norm ratio</text></g></svg>
 </div><div class="cnd-legend"><span><span class="cnd-legend-key" style="border-top:solid 3px var(--site-data-positive,currentColor)" aria-hidden="true"></span>Write norm / anchor-only norm</span></div><figcaption><span class="figure-label">Figure VIII.2. AND-04 · Cost of exact protected writes</span><span class="figure-explanation">Seed means then cohort medians. At seven and eight samples per key no candidate write was feasible; omitted from the curve, not treated as zero.</span><span class="figure-source"><a href="https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/associative_neural_dynamics/AND04_report.md">Source record</a></span></figcaption></figure>
 
-The soft covariance control constrains exact old/new anchors and minimizes a quadratic drift penalty. Let $U$ be an old-null orthonormal basis, $b=U^\top a$, $M=U^\top\mathbb E[\phi\phi^\top]U+\lambda I$; the constrained solution is
+The soft penalty estimates the mean squared output change. With $\mu=\mathbb E[\phi]$, the uncentered second moment is $\mathbb E[\phi\phi^\top]=\operatorname{Cov}(\phi)+\mu\mu^\top$. Centering would remove the penalty on the mean output shift. Even for a uniform unit input, a gated product has mean $a_k^\top g_k/d$, generally nonzero for fixed gates. Here the implementation uses the 1,024 protection rows projected into the 448-dimensional old-key null space. It divides the resulting Gram matrix by 1,024 without subtracting a mean.
+
+The soft second-moment control constrains exact old/new anchors and minimizes a quadratic drift penalty. Let $U$ be an old-null orthonormal basis, $b=U^\top a$, $M=U^\top\mathbb E[\phi\phi^\top]U+\lambda I$; the constrained solution is
 
 <span class="cnd-equation-number" id="eq-viii-3">Equation (VIII.3)</span>
 
@@ -119,7 +123,7 @@ $$
 \frac{UM^{-1}br^\top}{b^\top M^{-1}b}.
 $$
 
-At the fixed 0.1 regularization ratio to the mean covariance eigenvalue, all 128 candidates are feasible; median held-out RMS drift is 0.009890 versus 0.011700 anchor-only, with paired median ratio 0.837089 (descriptive interval 0.831720–0.843414), lower in all seeds. Write norm rises 1.609635×; there is no demonstrated substantial accuracy gain. This uses additional covariance information and is standard constrained regression, not an ALOPEX-specific consolidation mechanism.
+At the fixed 0.1 regularization ratio to the mean eigenvalue of the projected second moment before regularization, all 128 candidates are feasible; median held-out RMS drift is 0.009890 versus 0.011700 anchor-only, with paired median ratio 0.837089 (descriptive interval 0.831720–0.843414), lower in all seeds. Write norm rises 1.609635×; there is no demonstrated substantial accuracy gain. This uses additional query second-moment information and is standard constrained regression, not an ALOPEX-specific consolidation mechanism.
 
 ## Study C — Objective drift and subsequent acquisition
 
@@ -146,14 +150,17 @@ VRA-16A evaluated 384 state/swap conditions nested within 64 late network states
 
 <div class="scientific-table-scroll" role="region" aria-label="VRA-16A finite objective work after a switch" tabindex="0" style="overflow-x:auto">
 <table class="scientific-data-table" style="font-variant-numeric:tabular-nums">
-<caption>Table VIII.3. VRA-16A finite objective work after a switch</caption>
-<thead><tr><th scope="col">Condition</th><th scope="col" style="text-align:right">Median seed-mean loss change</th></tr></thead>
+<caption>Table VIII.3. VRA-16A work on the new objective, medians of 16 seed means</caption>
+<thead><tr><th scope="col">Condition</th><th scope="col" style="text-align:right">First-order work</th><th scope="col" style="text-align:right">Finite loss change</th><th scope="col" style="text-align:right">Downhill draws</th></tr></thead>
 <tbody>
-<tr><th scope="row">Inherited</th><td style="text-align:right;white-space:nowrap">+0.001432</td></tr>
-<tr><th scope="row">Reset</th><td style="text-align:right;white-space:nowrap">−0.000629</td></tr>
-<tr><th scope="row">Fresh sign</th><td style="text-align:right;white-space:nowrap">−0.009933</td></tr>
+<tr><th scope="row">Inherited</th><td style="text-align:right;white-space:nowrap">+0.002331</td><td style="text-align:right;white-space:nowrap">+0.001432</td><td style="text-align:right;white-space:nowrap">47.25%</td></tr>
+<tr><th scope="row">Reset</th><td style="text-align:right;white-space:nowrap">0</td><td style="text-align:right;white-space:nowrap">−0.000629</td><td style="text-align:right;white-space:nowrap">50.93%</td></tr>
+<tr><th scope="row">Fresh sign</th><td style="text-align:right;white-space:nowrap">−0.008970</td><td style="text-align:right;white-space:nowrap">−0.009933</td><td style="text-align:right;white-space:nowrap">64.97%</td></tr>
+<tr><th scope="row">Cross-objective</th><td style="text-align:right;white-space:nowrap">−0.001198</td><td style="text-align:right;white-space:nowrap">−0.001709</td><td style="text-align:right;white-space:nowrap">54.17%</td></tr>
 </tbody></table>
 </div>
+
+Within each seed we averaged over four checkpoints and six swaps. Negative work lowers new-task loss. The [fourth arm](https://github.com/protimroy/alopex_2026/blob/173a98e262485944a932dc203865e42ffa654242/research/consequence_driven_variation/replay/vra16.py) used $L_B(w_t)-L_A(w_{t-1})$, comparing the new objective with a cached value of the old one. Its persistence fell below −0.999 in all 384 conditions, effectively reversing the previous move. Adding a constant to the new objective can change that decision without changing its gradient. The negative median in this arm therefore provides weak evidence about the quality of the movement itself.
 
 Paired inherited minus fresh median +0.01158, descriptive interval +0.00867 to +0.01763; positive in all 16 seeds. This is an initial misalignment effect, not a measured adaptation delay.
 
@@ -172,11 +179,11 @@ VRA-17A discarded optimizer state and ran fresh SGD for 600 steps from matched C
 </tbody></table>
 </div>
 
-The retained-readout contrast with stochastic-gradient signs favored intact (paired median −0.015385; interval −0.031646 to −0.003441), but initial new-task loss also differed. Both zero-readout comparisons were inconclusive. For $z=Ah+b$, a class permutation $P$ is exactly implementable as $z'=PAh+Pb$. This tests reassignment, not new feature acquisition; six swaps are redundant when the readout starts at zero.
+The retained-readout contrast with stochastic-gradient signs favored intact (paired median −0.015385; interval −0.031646 to −0.003441), but initial new-task loss also differed. Both zero-readout comparisons were inconclusive. For $z=Ah+b$, a class permutation $P$ is exactly implementable as $z'=PAh+Pb$. This experiment measures label reassignment. In [both reset arms](https://github.com/protimroy/alopex_2026/blob/173a98e262485944a932dc203865e42ffa654242/research/consequence_driven_variation/replay/vra17.py) the 24 readout weights and four biases start at zero. Deterministic full-batch softmax SGD maps permuted labels to correspondingly permuted updates. The cross-entropy trajectory is therefore invariant across the six swaps. An asymmetric initial bias could break the symmetry. Tie-breaking in reported accuracy does not enter the loss gradient.
 
 ### Was the apparent head start already present at the switch?
 
-The retained-readout comparison in [VRA-17A](https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/consequence_driven_variation/VRA17A_report.md) began at different losses on the new labels. In 13 of 16 pairs the intact-trained network started lower than the stochastic-gradient-sign network. A time average includes that initial difference. We computed the area under each loss curve by the trapezoidal rule, divided by 600 updates, averaged the six swaps within each seed and then paired the seeds. This estimates the loss experienced over the adaptation period. It cannot by itself isolate the rate of learning.
+The retained-readout comparison in [VRA-17A](https://github.com/protimroy/alopex_2026/blob/173a98e262485944a932dc203865e42ffa654242/research/consequence_driven_variation/VRA17A_report.md) began at different losses on the new labels. In 13 of 16 pairs the intact-trained network started lower than the stochastic-gradient-sign network. A time average includes that initial difference. We computed the area under each loss curve by the trapezoidal rule, divided by 600 updates, averaged the six swaps within each seed and then paired the seeds. This estimates the loss experienced over the adaptation period. It cannot by itself isolate the rate of learning.
 
 <div class="scientific-table-scroll" role="region" aria-label="Table VIII.5. Intact minus stochastic-gradient-sign initialization. Negative values favor intact." tabindex="0" style="overflow-x:auto">
 <table class="scientific-data-table" style="font-variant-numeric:tabular-nums">
@@ -189,7 +196,7 @@ The retained-readout comparison in [VRA-17A](https://github.com/protimroy/alopex
 </tbody></table>
 </div>
 
-The two reset arms start with equal logits for every class. Permuting class labels then permutes the rows of the learned classifier in the same way. Counting each swap as a fresh task would inflate the evidence. The reset intervals include both improvement and deterioration, so these data leave the effect of the initial readout unresolved.
+As a numerical check, the largest within-seed range of time-averaged cross-entropy across the six swaps was below $2\times10^{-16}$ in both reset arms. Treating swaps as independent replicates would overstate precision. This symmetry argument does not apply to the retained head.
 
 <span id="feature-rotation-study"></span>
 
@@ -238,7 +245,7 @@ The comparison with doing nothing matters. Even the directly selected rotation i
 
 ## Discussion
 
-Together the studies separate exact retention, query alignment, neighborhood stability and new acquisition. They do not establish that synaptic mobility or consequence-driven adaptation improves any of them in real learned networks. Query-side rotation demonstrates that accessibility can change without changing a memory. Hard neighborhood protection restricts available write directions; the soft covariance control trades drift against movement norm. Neither is a demonstration of plasticity. The objective-switch result concerns stale observations, whereas the remapping result concerns learned initialization; conflating these would assign a cause that the interventions do not isolate.
+Together the studies separate exact retention, query alignment, neighborhood stability and new acquisition. They do not establish that synaptic mobility or consequence-driven adaptation improves any of them in real learned networks. Query-side rotation demonstrates that accessibility can change without changing a memory. Hard neighborhood protection restricts available write directions; the soft second-moment control trades drift against movement norm. Neither is a demonstration of plasticity. The objective-switch result concerns stale observations, whereas the remapping result concerns learned initialization; conflating these would assign a cause that the interventions do not isolate.
 
 ## Limitations
 
@@ -252,9 +259,9 @@ A learner can keep moving, preserve a set of exact outputs and still lose accura
 
 ## References and reproducibility
 
-[VRA14A](https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/consequence_driven_variation/VRA14A_report.md) · [VRA15A](https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/consequence_driven_variation/VRA15A_report.md) · [VRA16A](https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/consequence_driven_variation/VRA16A_report.md) · [VRA17A](https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/consequence_driven_variation/VRA17A_report.md) · [VRA_PHASE_III_SYNTHESIS](https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/consequence_driven_variation/VRA_PHASE_III_SYNTHESIS.md).
+[VRA14A](https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/consequence_driven_variation/VRA14A_report.md) · [VRA15A](https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/consequence_driven_variation/VRA15A_report.md) · [VRA16A](https://github.com/protimroy/alopex_2026/blob/173a98e262485944a932dc203865e42ffa654242/research/consequence_driven_variation/VRA16A_report.md) · [VRA17A](https://github.com/protimroy/alopex_2026/blob/173a98e262485944a932dc203865e42ffa654242/research/consequence_driven_variation/VRA17A_report.md) · [VRA_PHASE_III_SYNTHESIS](https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/consequence_driven_variation/VRA_PHASE_III_SYNTHESIS.md).
 
-Source records: <a href="https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/associative_neural_dynamics/AND01_report.md">AND01</a> · <a href="https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/associative_neural_dynamics/AND04_report.md">AND04</a>. Related constrained memory editing and continual learning: <a href="https://aclanthology.org/2024.findings-emnlp.903/">EMMET</a>, <a href="https://proceedings.mlr.press/v108/farajtabar20a.html">orthogonal gradient descent</a>.
+Source records: <a href="https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/associative_neural_dynamics/AND01_report.md">AND01</a> · <a href="https://github.com/protimroy/alopex_2026/blob/173a98e262485944a932dc203865e42ffa654242/research/associative_neural_dynamics/AND04_report.md">AND04</a>. Related constrained memory editing and continual learning: <a href="https://aclanthology.org/2024.findings-emnlp.903/">EMMET</a>, <a href="https://proceedings.mlr.press/v108/farajtabar20a.html">orthogonal gradient descent</a>.
 
 <a href="/pro-log/alopex-evidence/">Evidence and technical appendix</a>.
 

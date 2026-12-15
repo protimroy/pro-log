@@ -1,15 +1,16 @@
 {
   "base": "427c88c38244f1b674fdbcd938dcef65cabd1dc2",
-  "notes": "Technical report expansion and one-shot feature study. Editorial synthesis only; no new experiments. Historical Chapter II HTML retained verbatim. Original tables and plots preserved, with caption numbering on non-historical pages. Old dated addenda are thematic report sections. Source math and browser annotations checked. Equation numbers are external accessible labels; TeX annotations are checked against the exact source. Display containers confine long math locally. Inline inequalities use TeX relation commands instead of angle brackets; browser audits source inline formula annotations as well as displays. Equation V.7 is algebraically regrouped into a baseline kernel and normalized weights for narrow screens. Same-origin KaTeX 0.16.10 assets are vendored from the pinned package during the production build.",
+  "notes": "December 15 source and replay audit. Retain the historical Chapter II body. Added lagged scale, regression, actuator mean, reward and previous-work equations. Verify all formulas in rendered KaTeX and all four VRA-16A arms.",
   "pages": {
     "alopex-foundations": {
-      "equations": 5,
+      "equations": 6,
       "figure_ids": [],
       "table_rows": 16,
       "abstract": true,
       "original_equations_preserved": 5,
       "numbered_tags": [
         "I.1",
+        "I.1a",
         "I.2",
         "I.3",
         "I.4",
@@ -19,6 +20,10 @@
         {
           "tag": "I.1",
           "tex": "\\begin{aligned}p&=\\sigma(-e/D),\\\\m&=2p-1\\\\&=-\\tanh(e/(2D)).\\end{aligned}"
+        },
+        {
+          "tag": "I.1a",
+          "tex": "\\begin{aligned}\ns_t&=\\operatorname{clip}\\!\\left(\\frac{-e_t}{\\max(D_t,10^{-12})},-50,50\\right),\\\\\np_t&=\\sigma(s_t),\\\\\nD_{t+1}&=\\tfrac12 D_t+\\tfrac12 |e_t|.\n\\end{aligned}"
         },
         {
           "tag": "I.2",
@@ -49,9 +54,16 @@
         "x_i",
         "p",
         "T=\\delta D",
-        "10^{-12}",
-        "\\pm 50",
-        "e/D",
+        "w_t",
+        "D_0=10^{-3}",
+        "e_0=0",
+        "t\\geq 1",
+        "e_t=L(w_t)-L(w_{t-1})",
+        "D_1=0.0005",
+        "D_2",
+        "m_t=\\tanh(s_t/2)",
+        "r=R(\\theta)",
+        "\\bar r",
         "\\theta",
         "\\mu",
         "\\mu",
@@ -121,7 +133,17 @@
         "E",
         "u",
         "\\sigma",
+        "K=d=1{,}024",
         "cu",
+        "\\sqrt d",
+        "\\mathbb E[uu^\\top]=I",
+        "c=-u^\\top\\nabla E(a)+O(\\sigma^2\\|u\\|^3)",
+        "cu",
+        "1/d",
+        "\\sigma\\sqrt d",
+        "\\sigma=\\max(10^{-4},s\\,q)",
+        "q",
+        "s",
         "G",
         "n",
         "d",
@@ -138,6 +160,8 @@
         "g",
         "P_S",
         "S",
+        "51.948-39.144=12.804",
+        "58.056-42.264=15.792",
         "x_t=\\rho x_{t-1}+\\eta_t",
         "|\\rho|\\lt 1",
         "X_t=(x_t,\\ldots,x_{t-16})^\\top",
@@ -147,17 +171,23 @@
         "\\sigma^2",
         "\\sigma^2(X^\\top X)^{-1}",
         "\\rho=1",
+        "\\rho=0",
+        "(X^\\top X/N-I)h",
+        "Q=1-\\rho^2",
+        "v_{t-j}=\\eta_{t-j}/Q",
+        "1/Q",
+        "\\eta_{t-j}/\\sqrt Q",
+        "\\sqrt Q",
         "z_j=\\sum_{k=0}^j\\rho^{j-k}h_k",
         "h_j=z_j-\\rho z_{j-1}",
         "z_{-1}=0",
-        "Q=1-\\rho^2",
         "m",
         "e_t=WX_t",
         "1.43\\times10^{-16}"
       ]
     },
     "neural-manifold-alopex-v1": {
-      "equations": 3,
+      "equations": 5,
       "figure_ids": [
         "nma-energy",
         "nma-checkpoints"
@@ -167,7 +197,9 @@
       "original_equations_preserved": 3,
       "numbered_tags": [
         "IV.1",
+        "IV.1a",
         "IV.2",
+        "IV.2a",
         "IV.3"
       ],
       "formulas": [
@@ -176,8 +208,16 @@
           "tex": "Q_l=\\left[(Q_{l+1}F_l^\\top U_l^\\top)\\odot \\phi'(Z_l)\\right]U_l."
         },
         {
+          "tag": "IV.1a",
+          "tex": "\\begin{aligned}\nF_{\\rm LS}&=(X^\\top X)^{-1}X^\\top HT\\\\\n&=U^\\top T+(X^\\top X)^{-1}X^\\top H(I-UU^\\top)T.\n\\end{aligned}"
+        },
+        {
           "tag": "IV.2",
           "tex": "a(g)=\\eta_l\\frac{|g|}{\\mathrm{RMS}(G_l)+\\epsilon},\n\\qquad p_-=\\sigma\\left(\\frac{g}{D_l+\\epsilon}\\right)."
+        },
+        {
+          "tag": "IV.2a",
+          "tex": "\\mathbb E[M_{l,ij}\\mid G_l,D_l]=-a(g)\\tanh\\!\\left(\\frac{g}{2(D_l+\\epsilon)}\\right)."
         },
         {
           "tag": "IV.3",
@@ -191,15 +231,25 @@
         "Q_L=E",
         "F_l",
         "G_l=H_{l-1}^\\top Q_l/B",
+        "H",
+        "U=U_l",
+        "X=HU",
+        "T=W_{l+1}U_{l+1}",
+        "HT",
+        "X",
+        "T",
         "g",
         "D_l",
-        "M_l",
+        "p_-",
+        "\\epsilon=10^{-12}",
+        "-g|g|",
+        "-\\eta_l g/(\\mathrm{RMS}(G_l)+\\epsilon)",
         "\\Delta W_l=M_l U_l^\\top",
         "j"
       ]
     },
     "alopex-consequence-driven-dynamics": {
-      "equations": 7,
+      "equations": 8,
       "figure_ids": [
         "gcl05-retention",
         "gcl06-delay"
@@ -214,6 +264,7 @@
         "V.4",
         "V.5",
         "V.6",
+        "V.6a",
         "V.7"
       ],
       "formulas": [
@@ -242,6 +293,10 @@
           "tex": "\\begin{aligned}\nT&=(I-A)(I-\\beta A)^{-1},\\\\\n\\mathbb E[\\epsilon_t(r_t-b_t)]&=TCg.\n\\end{aligned}"
         },
         {
+          "tag": "V.6a",
+          "tex": "\\begin{aligned}\nR(x)&=\\sin(0.4+0.6x)+0.1x^2,\\\\\ng&=0.6\\cos(0.4)e^{-0.18}\\approx0.461601.\n\\end{aligned}"
+        },
+        {
           "tag": "V.7",
           "tex": "\\begin{gathered}\nw_k=(1-\\beta)\\beta^{k-1},\\\\\nB_j=\\sum_{k\\geq1}w_k K(j,D+k),\\\\\nS_j=K(j,D)-B_j,\\\\\n\\mathbb E[x_{t-j}(r_t-b_t)]=gS_j.\n\\end{gathered}"
         }
@@ -259,6 +314,9 @@
         "t",
         "g",
         "H",
+        "x_i^2=1",
+        "B=\\sum_{i\\ne j}H_{ij}x_i x_j",
+        "\\delta^2\\operatorname{tr}(H)/2",
         "L_a(t)=a(3t^2-2t^3)",
         "[0,1]",
         "a",
@@ -274,9 +332,18 @@
         "(1-\\rho)/(1-\\beta\\rho)",
         "\\lambda/(\\lambda+\\kappa)",
         "\\lambda,\\kappa",
+        "\\epsilon_t\\sim\\mathcal N(0,I_3)",
+        "1-\\rho_i^2",
         "R(\\epsilon)=\\sin(0.4+a^\\top\\epsilon)+0.1\\|\\epsilon\\|^2",
         "a=(0.6,0.6,0.6)",
         "\\beta=0.9",
+        "0.6\\cos(0.4)\\exp(-1.08/2)=0.32204801",
+        "x_t=\\rho x_{t-1}+\\eta_t",
+        "x_t\\sim\\mathcal N(0,1)",
+        "\\eta_t\\sim\\mathcal N(0,Q)",
+        "Q=1-\\rho^2",
+        "\\beta=0.9",
+        "\\rho=0.9",
         "D=8",
         "D",
         "r_t=R(x_{t-D})",
@@ -285,6 +352,9 @@
         "K(j,D)=\\rho^{|j-D|}",
         "B_j",
         "w_k",
+        "v_{t-j}=\\eta_{t-j}/Q",
+        "1/Q",
+        "\\sqrt Q",
         "j\\lt D",
         "g\\rho^{j-D}"
       ]
@@ -326,6 +396,9 @@
         "x_i^2",
         "\\sqrt{2}x_ix_j",
         "f_0(x)+J_0(x)\\Delta\\theta",
+        "136\\times16=2{,}176",
+        "A,G",
+        "(a_k g_k^\\top+g_k a_k^\\top)/2",
         "D=Y_{\\mathrm{joint}}-Y_0",
         "L",
         "\\Delta C=L^+D",
@@ -333,7 +406,7 @@
       ]
     },
     "alopex-associative-interference": {
-      "equations": 4,
+      "equations": 5,
       "figure_ids": [
         "and02-angle",
         "and03-sequential"
@@ -343,6 +416,7 @@
       "original_equations_preserved": 4,
       "numbered_tags": [
         "VII.1",
+        "VII.1a",
         "VII.2",
         "VII.3",
         "VII.4"
@@ -351,6 +425,10 @@
         {
           "tag": "VII.1",
           "tex": "\\mathbb E[\\Delta\\ell_i^{(1)}\\mid\\mathcal H]=\n\\delta m\\nabla\\ell_i(w)^\\top x."
+        },
+        {
+          "tag": "VII.1a",
+          "tex": "\\begin{aligned}\n\\ell_i(w_t)-\\ell_i(w_{t-1})\n&=\\delta\\nabla\\ell_i(w_t)^\\top x\\\\\n&\\quad-\\tfrac12\\delta^2 x^\\top H_i(w_t)x\\\\\n&\\quad+O(\\delta^3\\|x\\|^3).\n\\end{aligned}"
         },
         {
           "tag": "VII.2",
@@ -369,6 +447,9 @@
         "L=n^{-1}\\sum_i\\ell_i",
         "\\ell_i",
         "m\\gt 0",
+        "\\delta x",
+        "w_t",
+        "H_i",
         "G",
         "a",
         "a^\\top G",
@@ -401,7 +482,7 @@
         "and01-alignment",
         "and04-norm"
       ],
-      "table_rows": 31,
+      "table_rows": 32,
       "abstract": true,
       "original_equations_preserved": 4,
       "numbered_tags": [
@@ -444,13 +525,24 @@
         "\\|Pa\\|",
         "Pa=0",
         "r\\ne0",
+        "d=32",
+        "32\\times33/2=528",
+        "k",
+        "64(1+k)",
+        "\\max(512-64(1+k),0)",
+        "10^{-10}",
+        "\\mu=\\mathbb E[\\phi]",
+        "\\mathbb E[\\phi\\phi^\\top]=\\operatorname{Cov}(\\phi)+\\mu\\mu^\\top",
+        "a_k^\\top g_k/d",
         "U",
         "b=U^\\top a",
         "M=U^\\top\\mathbb E[\\phi\\phi^\\top]U+\\lambda I",
         "b",
+        "L_B(w_t)-L_A(w_{t-1})",
         "z=Ah+b",
         "P",
         "z'=PAh+Pb",
+        "2\\times10^{-16}",
         "r",
         "b_i",
         "i",
@@ -466,7 +558,8 @@
       "abstract": true,
       "original_equations_preserved": 0,
       "numbered_tags": [],
-      "inline_formulas": []
+      "inline_formulas": [],
+      "formulas": []
     },
     "alopex-evidence": {
       "equations": 2,
@@ -522,7 +615,8 @@
       "abstract": false,
       "original_equations_preserved": 0,
       "numbered_tags": [],
-      "inline_formulas": []
+      "inline_formulas": [],
+      "formulas": []
     }
   },
   "historical_body_sha": "original historical source kept as suffix after framing; exact equality asserted before commit"

@@ -103,6 +103,8 @@ Every proposed correction in the primary arm had zero norm. Consequently, zero a
 
 These results explain the stopping decision. The base trajectory had a measurable opportunity cost even when the supplement stayed idle. A claim about convergence at larger scale would additionally require a complete training horizon, comparable resource accounting and repeated runs. The archived reader below records which of those conditions each historical experiment met.
 
+Two later studies make the information cost precise. In <a href="/pro-log/alopex-evidence/#supplemental-scaling-evidence-gcl-03-and-gcl-04">GCL-03 and GCL-04</a>, two losses agreed in value and gradient at eleven points along one axis yet changed by 0.02 and 0.18 on the same transverse step. In the separate eight-dimensional Gaussian design, two full-rank collections of 64 probes supplied 8.789 and 2.317 nats under independent noise. The first example shows what an observed trajectory can miss. The second shows how much precision can vary even after the design reaches full rank.
+
 The derivations, comparison table, source records and information-gain figure are in the <a href="/pro-log/alopex-evidence/#supplemental-scaling-audit">supplemental scaling audit</a>. Chapter III examines local credit and Chapter IV compact transport. The full historical report below retains its original section sequence, equation index, interactive results and bibliography.
 
 ###### Constrain the claim before scaling again

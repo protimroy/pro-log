@@ -92,6 +92,8 @@ B&=x^\top Hx-A,\\
 \end{aligned}
 $$
 
+For sign vectors $x_i^2=1$, so the diagonal cancels in $B=\sum_{i\ne j}H_{ij}x_i x_j$. On a diagonal quadratic the entire second-order penalty is $\delta^2\operatorname{tr}(H)/2$ for every persistence value. At a fixed state and step size, changing persistence can still change first-order work. On a nonseparable quadratic, off-diagonal terms can change the penalty as well.
+
 The prior scalar change does not generally specify the optimal persistence. Endpoint trapezoidal work is exact for quadratics, not for arbitrary smooth objectives. As a counterexample, the one-dimensional path $L_a(t)=a(3t^2-2t^3)$ on $[0,1]$ has zero derivative at both endpoints but net change $a$. Similar one-step probabilities do not guarantee identical trajectories: with common uniforms and two fixed probabilities $p,q$, the expected number of differing sign decisions is $d|p-q|$.
 
 ## Experimental evidence
@@ -108,7 +110,7 @@ We first assess the recovered rule using the recorded XOR continuation and earli
 <tr><th scope="row"><a href="https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/consequence_driven_variation/VRA01_report.md">VRA-01</a></th><td>0/576 orientation disagreements with trapezoidal work at each radius; 3 seeds</td><td>Simplified global reversal, not coordinatewise keep/flip</td></tr>
 <tr><th scope="row"><a href="https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/consequence_driven_variation/VRA02A_report.md">VRA-02A</a></th><td>Historical finite drift 0.000315 vs current JVP 0.000317; 0/5 joint adaptation utility passes</td><td>Old associations incompletely fitted; primary incremental-information gate failed</td></tr>
 <tr><th scope="row"><a href="https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/consequence_driven_variation/VRA03A_report.md">VRA-03A</a></th><td>Mean endpoint CE 0.206138 intact hybrid, 0.206975 BP, 0.208573 replay</td><td>1.17% gain vs replay missed 2% gate; pure arm near chance</td></tr>
-<tr><th scope="row"><a href="https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/consequence_driven_variation/VRA04_report.md">VRA-04</a></th><td>Exact binary kernel and quadratic moment identity; endpoint-gradient counterexample</td><td>Theoretical equivalence, not a historical reproduction</td></tr>
+<tr><th scope="row"><a href="https://github.com/protimroy/alopex_2026/blob/173a98e262485944a932dc203865e42ffa654242/research/consequence_driven_variation/VRA04_report.md">VRA-04</a></th><td>Exact binary kernel and quadratic moment identity; endpoint-gradient counterexample</td><td>Theoretical equivalence, not a historical reproduction</td></tr>
 <tr><th scope="row"><a href="https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/consequence_driven_variation/VRA05_report.md">VRA-05</a></th><td>Mean final layer-2 1−CKA to BP: 0.000854 intact, 0.000883 yoke</td><td>Ten paired seeds; coarse organization gate failed, not equivalence</td></tr>
 <tr><th scope="row"><a href="https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/consequence_driven_variation/VRA06A_report.md">VRA-06A</a></th><td>Same-state first-order contrast negative in 5/10 seeds; primary required ≥8/10</td><td>Descriptive across-state drift accounted for 75.4% of mean signed-work difference; not causal mediation; post-hoc extension cannot rescue primary gate</td></tr>
 <tr><th scope="row"><a href="https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/consequence_driven_variation/VRA07A_report.md">VRA-07A</a></th><td>Corrected sparse-diagonal analytic test MSE 0.562723 intact vs 0.548971 BP</td><td>No useful truth recovery; null diffusion lower than IID in direct sparse setting</td></tr>
@@ -163,7 +165,7 @@ $$
 
 For $A=\rho I$, the attenuation is $(1-\rho)/(1-\beta\rho)$. In the scalar continuous-time OU limit it is $\lambda/(\lambda+\kappa)$, for exploration and baseline rates $\lambda,\kappa$. This is a stationary diagnostic, not the full moving-mean learning drift.
 
-Sixteen fresh seeds, 200,000 retained time points each after a 2,000-point warmup, three independent Gaussian coordinates with identical marginal variances and distinct persistence. Reward $R(\epsilon)=\sin(0.4+a^\top\epsilon)+0.1\|\epsilon\|^2$ with $a=(0.6,0.6,0.6)$. Baseline retention $\beta=0.9$. The raw theoretical correlation is 0.32204801 per coordinate.
+Sixteen fresh seeds, 200,000 retained time points each after a 2,000-point warmup, three independent Gaussian coordinates with stationary marginal $\epsilon_t\sim\mathcal N(0,I_3)$. The persistence coefficients are 0, 0.9 and 0.99. Independent centered Gaussian innovations have coordinate variances $1-\rho_i^2$. The [simulation](https://github.com/protimroy/alopex_2026/blob/173a98e262485944a932dc203865e42ffa654242/research/general_correlative_learning/GCL05/verify.py) uses seeds 50600–50615. Reward $R(\epsilon)=\sin(0.4+a^\top\epsilon)+0.1\|\epsilon\|^2$ with $a=(0.6,0.6,0.6)$. Baseline retention $\beta=0.9$. The raw theoretical correlation is 0.32204801 per coordinate.
 
 <div class="scientific-table-scroll" role="region" aria-label="GCL-05 — Expected and measured centered correlation" tabindex="0" style="overflow-x:auto">
 <table class="scientific-data-table" style="font-variant-numeric:tabular-nums">
@@ -183,9 +185,24 @@ Sixteen fresh seeds, 200,000 retained time points each after a 2,000-point warmu
 <div class="cnd-bar-row" role="listitem" data-value="9.174311926605505"><div class="cnd-bar-label"><span>Persistence 0.99</span><strong>9.17%</strong></div><div class="cnd-bar-track" aria-hidden="true"><div class="cnd-bar-fill" style="width:9.174311926605505%"></div></div></div>
 </div><figcaption><span class="figure-label">Figure V.2. GCL-05 · Baseline-filtered signal retention</span><span class="figure-explanation">Exact scalar attenuation for beta = 0.9. Fixed marginal covariance; increasing persistence changes innovation variance.</span><span class="figure-source"><a href="https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/general_correlative_learning/GCL05_theory.md">Source record</a></span></figcaption></figure>
 
+Each raw component is $0.6\cos(0.4)\exp(-1.08/2)=0.32204801$ to eight decimals. The quadratic reward term contributes zero to the mean gradient by symmetry.
+
 All three centered measurements agree with prediction within 1.62 descriptive seed standard errors. Different coordinate rates rotate the theoretical update by 34.516 degrees despite identical marginal covariance and equal expected gradient components. The retained 3.2 million time points are dependent; the seed is the statistical unit.
 
 ### GCL-06 — Delayed consequences
+
+The [delayed-reward experiment](https://github.com/protimroy/alopex_2026/blob/173a98e262485944a932dc203865e42ffa654242/research/general_correlative_learning/GCL06/run.py) used seeds 50700–50715, a stationary scalar process $x_t=\rho x_{t-1}+\eta_t$ with $x_t\sim\mathcal N(0,1)$ and independent innovations $\eta_t\sim\mathcal N(0,Q)$, where $Q=1-\rho^2$. Each seed retained 200,000 observations after discarding 2,000 at each persistence level. The reward and its expected derivative were
+
+<span class="cnd-equation-number" id="eq-v-6a">Equation (V.6a)</span>
+
+$$
+\begin{aligned}
+R(x)&=\sin(0.4+0.6x)+0.1x^2,\\
+g&=0.6\cos(0.4)e^{-0.18}\approx0.461601.
+\end{aligned}
+$$
+
+The strictly lagged reward baseline uses $\beta=0.9$. Table V.3 uses state tags at $\rho=0.9$.
 
 With scalar stationary exploration and fixed delay $D=8$ (here $D$ denotes delay, not the ALOPEX normalization state), let $r_t=R(x_{t-D})$, $g=\mathbb E[R'(x)]$. The uncentered lag correlation is $g\rho^{|j-D|}$; define $K(j,D)=\rho^{|j-D|}$. Then
 
@@ -200,7 +217,7 @@ S_j=K(j,D)-B_j,\\
 \end{gathered}
 $$
 
-Here $B_j$ is the contribution of the lagged baseline kernel, and the weights $w_k$ sum to one. A state observed after the rewarded event can be correlated with that event without causing it. Normalized independent innovation tags have zero expected raw correlation for $j\lt D$, and $g\rho^{j-D}$ otherwise. Older tags can correlate with prior rewards in the baseline, changing sign; this is relative-reward credit, not universal gradient error.
+Here $B_j$ is the contribution of the lagged baseline kernel, and the weights $w_k$ sum to one. A state observed after the rewarded event can be correlated with that event without causing it. The alternative tag $v_{t-j}=\eta_{t-j}/Q$ has variance $1/Q$. With unit-variance scaling the moments would be smaller by the factor $\sqrt Q$ for positive persistence. The variance-divided tags have zero expected raw correlation for $j\lt D$, and $g\rho^{j-D}$ otherwise. Older tags can correlate with prior rewards in the baseline, changing sign; this is relative-reward credit, not universal gradient error.
 
 <figure class="scientific-figure cnd-figure" data-cnd-figure="gcl06-delay">
 <div class="cnd-chart-scroll" tabindex="0" role="region" aria-label="GCL-06 · Delayed reward and the baseline; complete chart">
@@ -237,7 +254,7 @@ The recovered mechanism regulates directional coherence and stochastic innovatio
 
 [VRA Phase I](https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/consequence_driven_variation/VRA_PHASE_I_SYNTHESIS.md) · [VRA09A](https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/consequence_driven_variation/VRA09A_report.md).
 
-Source records: <a href="https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/general_correlative_learning/GCL05_theory.md">GCL05</a> · <a href="https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/general_correlative_learning/GCL06_theory.md">GCL06</a>.
+Source records: <a href="https://github.com/protimroy/alopex_2026/blob/173a98e262485944a932dc203865e42ffa654242/research/general_correlative_learning/GCL05_theory.md">GCL05</a> · <a href="https://github.com/protimroy/alopex_2026/blob/173a98e262485944a932dc203865e42ffa654242/research/general_correlative_learning/GCL06_theory.md">GCL06</a>.
 
 <a href="/pro-log/alopex-evidence/">Evidence and technical appendix</a>.
 

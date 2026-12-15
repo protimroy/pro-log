@@ -14,27 +14,27 @@ export const render = () => `
     <h3 id="family-mnist">Activation-space on MNIST</h3>
     <p>784 → 1024 → 10 · 1 seed · 8 epochs · best test accuracy</p>
     <table><thead><tr><th scope="col">Method</th><th scope="col">Accuracy</th><th scope="col">Recorded time</th></tr></thead><tbody>
-      <tr><th scope="row">AdamW</th><td><meter min="0" max="100" value="97.80">97.80%</meter> 97.80%</td><td>29.5 s</td></tr>
-      <tr><th scope="row">Activation-Space · hybrid head</th><td><meter min="0" max="100" value="97.21">97.21%</meter> 97.21%</td><td>205.6 s</td></tr>
-      <tr><th scope="row">Activation-Space · full probes</th><td><meter min="0" max="100" value="96.87">96.87%</meter> 96.87%</td><td>180.1 s</td></tr>
+      <tr><th scope="row">AdamW</th><td><meter aria-hidden="true" min="0" max="100" value="97.80"></meter> 97.80%</td><td>29.5 s</td></tr>
+      <tr><th scope="row">Activation-Space · hybrid head</th><td><meter aria-hidden="true" min="0" max="100" value="97.21"></meter> 97.21%</td><td>205.6 s</td></tr>
+      <tr><th scope="row">Activation-Space · full probes</th><td><meter aria-hidden="true" min="0" max="100" value="96.87"></meter> 96.87%</td><td>180.1 s</td></tr>
     </tbody></table>
   </section>
   <section class="family-cohort" data-cohort="pilot" aria-labelledby="family-pilot">
     <h3 id="family-pilot">Short sensor-control pilot</h3>
     <p>390 steps · 2 seeds · held-out training validation · mean accuracy</p>
     <table><thead><tr><th scope="col">Method</th><th scope="col">Accuracy</th></tr></thead><tbody>
-      <tr><th scope="row">Two-Timescale Activation-Space</th><td><meter min="0" max="100" value="29.70">29.70%</meter> 29.70%</td></tr>
-      <tr><th scope="row">Matched-JVP Control</th><td><meter min="0" max="100" value="28.75">28.75%</meter> 28.75%</td></tr>
-      <tr><th scope="row">Learned Credit-Map Hybrid</th><td><meter min="0" max="100" value="44.14">44.14%</meter> 44.14%</td></tr>
-      <tr><th scope="row">AdamW</th><td><meter min="0" max="100" value="42.61">42.61%</meter> 42.61%</td></tr>
+      <tr><th scope="row">Two-Timescale Activation-Space</th><td><meter aria-hidden="true" min="0" max="100" value="29.70"></meter> 29.70%</td></tr>
+      <tr><th scope="row">Matched-JVP Control</th><td><meter aria-hidden="true" min="0" max="100" value="28.75"></meter> 28.75%</td></tr>
+      <tr><th scope="row">Learned Credit-Map Hybrid</th><td><meter aria-hidden="true" min="0" max="100" value="44.14"></meter> 44.14%</td></tr>
+      <tr><th scope="row">AdamW</th><td><meter aria-hidden="true" min="0" max="100" value="42.61"></meter> 42.61%</td></tr>
     </tbody></table>
   </section>
   <section class="family-cohort" data-cohort="cifar" aria-labelledby="family-cifar">
     <h3 id="family-cifar">Learned-credit hybrid on CIFAR-10</h3>
     <p>W512 / d7 residual MLP · 3 paired seeds · 50 epochs · mean accuracy</p>
     <table><thead><tr><th scope="col">Method</th><th scope="col">Accuracy</th></tr></thead><tbody>
-      <tr><th scope="row">Learned Credit-Map Hybrid</th><td><meter min="0" max="100" value="57.79">57.79%</meter> 57.79%</td></tr>
-      <tr><th scope="row">AdamW</th><td><meter min="0" max="100" value="60.93">60.93%</meter> 60.93%</td></tr>
+      <tr><th scope="row">Learned Credit-Map Hybrid</th><td><meter aria-hidden="true" min="0" max="100" value="57.79"></meter> 57.79%</td></tr>
+      <tr><th scope="row">AdamW</th><td><meter aria-hidden="true" min="0" max="100" value="60.93"></meter> 60.93%</td></tr>
     </tbody></table>
   </section>
 </div>`;

@@ -50,7 +50,24 @@ $$
 
 Here $F_l$ is the corresponding learned compact map. Reduced synaptic credit is $G_l=H_{l-1}^\top Q_l/B$. This recursion is approximate reverse credit transmission, not a purely forward computational schedule.
 
-The Bia-inspired actuator samples a sign for each compact synaptic coordinate. For a credit coordinate $g$,
+### What the passive regression identifies
+
+Hold the weights and bases fixed. Center the post-activation matrix $H$ to account for the intercept and omit the bias row of the next weight matrix. Set $U=U_l$, $X=HU$ and $T=W_{l+1}U_{l+1}$. The centered target is $HT$. If $X$ has full column rank, the unregularized slope is
+
+<span class="cnd-equation-number" id="eq-iv-1a">Equation (IV.1a)</span>
+
+$$
+\begin{aligned}
+F_{\rm LS}&=(X^\top X)^{-1}X^\top HT\\
+&=U^\top T+(X^\top X)^{-1}X^\top H(I-UU^\top)T.
+\end{aligned}
+$$
+
+The second term captures the influence of omitted coordinates. It can persist with unlimited data when discarded activity is predictable from retained activity and contributes to the target. Uncorrelated blocks suffice to remove it. Cancellation through $T$ also suffices. PCA on preactivations offers no guarantee after the nonlinear tanh map. A good predictive fit can therefore give a poor estimate of the projected weight map. RC1 also uses ridge, running statistics and changing bases. The benchmark did not isolate how much error came from each source.
+
+### A sign drawn from compact credit
+
+The RC1 actuator samples a sign for each compact synaptic coordinate. For a credit coordinate $g$,
 
 <span class="cnd-equation-number" id="eq-iv-2">Equation (IV.2)</span>
 
@@ -59,14 +76,22 @@ a(g)=\eta_l\frac{|g|}{\mathrm{RMS}(G_l)+\epsilon},
 \qquad p_-=\sigma\left(\frac{g}{D_l+\epsilon}\right).
 $$
 
-$D_l$ is an exponentially averaged mean absolute credit. The signed compact update $M_l$ is lifted as $\Delta W_l=M_l U_l^\top$. The output head uses a local supervised SGD update. The deterministic control rescales the conditional mean direction to the nominal stochastic movement norm.
+RC1 initializes $D_l$ to the first mean absolute compact credit and averages its previous value equally with the current mean on later steps. It draws a new sign with probability $p_-$ of a negative move. It stores no preceding sign. With $\epsilon=10^{-12}$ the conditional mean is
+
+<span class="cnd-equation-number" id="eq-iv-2a">Equation (IV.2a)</span>
+
+$$
+\mathbb E[M_{l,ij}\mid G_l,D_l]=-a(g)\tanh\!\left(\frac{g}{2(D_l+\epsilon)}\right).
+$$
+
+Holding the scales fixed, the mean is proportional to $-g|g|$ near zero and approaches $-\eta_l g/(\mathrm{RMS}(G_l)+\epsilon)$ when the sign saturates. The amplitude varies with credit. Chapter I’s recovered transition retains the previous sign and uses a fixed amplitude. RC1 lifts the compact update as $\Delta W_l=M_l U_l^\top$. The output head uses local supervised SGD. The deterministic control rescales the conditional mean direction to the nominal stochastic movement norm.
 
 <figure class="scientific-figure">
 <svg viewBox="0 0 340 220" role="img" aria-labelledby="nma-flow-title nma-flow-desc" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;color:inherit">
-<title id="nma-flow-title">NMA reference learning pipeline</title><desc id="nma-flow-desc">Ordinary forward activations and labels feed compact regression and recursive approximate credit. The Bia-inspired actuator generates a compact matrix update that is lifted into parameter space.</desc>
+<title id="nma-flow-title">NMA reference learning pipeline</title><desc id="nma-flow-desc">Ordinary forward activations and labels feed compact regression and recursive approximate credit. The RC1 actuator generates a compact matrix update that is lifted into parameter space.</desc>
 <g fill="none" stroke="currentColor" stroke-opacity=".5"><path d="M170 43V60 M170 96V113 M170 149V166"/><path d="M166 55L170 60L174 55 M166 108L170 113L174 108 M166 161L170 166L174 161"/></g>
 <g fill="currentColor" fill-opacity=".06" stroke="currentColor" stroke-opacity=".35"><rect x="24" y="7" width="292" height="36" rx="4"/><rect x="24" y="60" width="292" height="36" rx="4"/><rect x="24" y="113" width="292" height="36" rx="4"/><rect x="24" y="166" width="292" height="36" rx="4"/></g>
-<g fill="currentColor" font-family="inherit" font-size="11.5" text-anchor="middle"><text x="170" y="29">Ordinary forward pass + vector supervision</text><text x="170" y="82">Compact regression + recursive credit</text><text x="170" y="135">Bia-inspired signed movement in k dimensions</text><text x="170" y="188">Lift compact movement into weight space</text></g>
+<g fill="currentColor" font-family="inherit" font-size="11.5" text-anchor="middle"><text x="170" y="29">Ordinary forward pass + vector supervision</text><text x="170" y="82">Compact regression + recursive credit</text><text x="170" y="135">Credit-scaled sign in k dimensions</text><text x="170" y="188">Lift compact movement into weight space</text></g>
 </svg>
 <figcaption><span class="figure-label">Figure IV.1. Frozen MLP learning path.</span><span class="figure-explanation">Conceptual schematic, not an experimental plot. Exact hidden gradients are excluded from the candidate; local output and activation derivatives are retained.</span></figcaption>
 </figure>
@@ -91,7 +116,9 @@ On sustained CIFAR-10 training (BENCH-03B-S1), the model was a four-hidden-layer
 <tr><th scope="row">BP + SGD</th><td style="text-align:right">1.5777</td><td style="text-align:right">9.82</td><td style="text-align:right">1.7237</td><td style="text-align:right">46.23%</td></tr>
 </tbody></table></div>
 
-NMA's equal-time loss was lower in this cohort, but SGD retained better accuracy and the training schedules differed. The result does not establish general compute superiority. CPU timings are affected by process concurrency and are not GPU benchmarks.
+The ordering by cross-entropy reverses mainly because the reference losses rise. Across the [three paired seeds](https://github.com/protimroy/alopex_2026/blob/173a98e262485944a932dc203865e42ffa654242/research/neural_manifold/nma_v1/BENCH03B_S1_results.csv), SGD took 4,000 updates in the fixed-step run and averaged 11,063 in the budget run. Its mean test loss rose by 0.1461 while NMA’s fell by 0.0010. SGD accuracy rose from 45.84% to 46.23%. DFA also had higher loss under the longer budget.
+
+Hard predictions can improve even as confident mistakes become more costly. SGD validation loss rose from 1.5922 to 1.7430. Overfitting, miscalibration and a learning rate poorly matched to the longer horizon are plausible. The two runs do not distinguish these causes. A comparison with validation-selected decay schedules and matched tuning budgets would be needed to attribute an efficiency advantage. The CPU timings also depend on process concurrency.
 
 ### Compression is not the same as useful credit
 
@@ -106,13 +133,13 @@ SCALE-P0 evaluated a compensated rank cap of 32, at 800 updates on CIFAR-10 vali
 <figcaption><span class="figure-label">Figure IV.2. Short-horizon compression trade-off.</span><span class="figure-explanation">800 updates, width 256, two seeds. Cap compensation matches nominal Frobenius movement, not functional movement. The cap is an experimental configuration, not RC1.</span><span class="figure-source">Source: <a href="https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/neural_manifold/nma_v1/SCALE_P0_report.md">SCALE-P0</a>.</span></figcaption>
 </figure>
 
-A later shared-state diagnostic (SCALE-A4-D1) exposed a further limitation. The cached direct-logit basis increased early-layer credit coverage from 34.60% to 48.10% and expected Bia movement cosine from 0.3939 to 0.5748. Yet the independent monitor's realized one-step loss decrease became smaller. The experiment involved a single refresh event, three existing seeds and cloned states. The nonlinear remainder includes higher-order and head interactions; it is not a pure Hessian measurement. Improved alignment alone is therefore insufficient evidence of improved sustained learning.
+A later shared-state diagnostic (SCALE-A4-D1) exposed a further limitation. The cached direct-logit basis increased early-layer credit coverage from 34.60% to 48.10% and expected signed-update cosine from 0.3939 to 0.5748. Yet the independent monitor's realized one-step loss decrease became smaller. The experiment involved a single refresh event, three existing seeds and cloned states. The nonlinear remainder includes higher-order and head interactions; it is not a pure Hessian measurement. Improved alignment alone is therefore insufficient evidence of improved sustained learning.
 
 ### A Transformer exposes the missing pathway
 
 A separate hybrid port used a 16,640-trainable-parameter, two-block causal Transformer on synthetic associative recall. It retained exact within-block vector-Jacobian products and replaced cross-block credit with query-position-only passive manifold feedback. This is not a fully backpropagation-free Transformer. In ARCH-03-P0 the stochastic hybrid reached 54.10% accuracy; BP+Bia and BP+AdamW both reached 100%. Freezing the first block actually improved hybrid accuracy to 60.77%.
 
-ARCH-03-D1 isolated the problem on three fresh paired seeds, 600 updates and an independent 2,048-example evaluation set. The same Bia actuator and schedule were retained while exact oracle credit was selectively supplied to first-block boundary token positions.
+ARCH-03-D1 isolated the problem on three fresh paired seeds, 600 updates and an independent 2,048-example evaluation set. The same RC1 sign actuator and schedule were retained while exact oracle credit was selectively supplied to first-block boundary token positions.
 
 <figure class="scientific-figure">
 <div role="img" aria-label="Mean associative recall accuracy: passive NMA 49.77%, exact query only 56.43%, first block frozen 59.77%, exact query plus key positions 54.80%, exact query plus value positions 100%, full exact 100%." style="display:grid;gap:.65rem">
@@ -210,7 +237,7 @@ NMA v1.0 RC1 is a frozen NumPy CPU reference of the nominal MECH37 MLP learner. 
 
 <pre style="overflow-x:auto"><code>a8abb493f217902da3dc6ee8e7607719e7a20db4ef92db72288e0e86e07c8ef1</code></pre>
 
-The original 24 fixed-step weight hashes were reproduced in the recorded environment; different numerical libraries may not reproduce bitwise results. The repository README and reports document the freeze, but the original learner source was not present at the expected repository path when checked. The verified archive remains the reference; a permanent public source release is still outstanding.
+The [frozen learner](https://github.com/protimroy/alopex_2026/blob/173a98e262485944a932dc203865e42ffa654242/research/neural_manifold/nma_v1/nma/learner.py), [parity tests](https://github.com/protimroy/alopex_2026/blob/173a98e262485944a932dc203865e42ffa654242/research/neural_manifold/nma_v1/tests/test_parity.py) and [180 benchmark endpoints](https://github.com/protimroy/alopex_2026/blob/173a98e262485944a932dc203865e42ffa654242/research/neural_manifold/nma_v1/results/all_runs.csv) are available together. Run the [reproduction instructions](https://github.com/protimroy/alopex_2026/blob/173a98e262485944a932dc203865e42ffa654242/research/README.md) to verify the source digest and 24 fixed-step weight hashes. All 24 matched during this audit. Numerical libraries can affect bitwise equality. Timed runs can also stop at different update counts.
 
 ## Conclusion
 
@@ -220,13 +247,13 @@ We retained RC1 as a frozen reference. The measured coverage and timing results 
 
 ## References and reproducibility
 
-- [Frozen reference documentation](https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/neural_manifold/nma_v1/README.md) and [BENCH-01](https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/neural_manifold/nma_v1/BENCH01_report.md): initial benchmarks and parity.
-- [BENCH-03B-S1](https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/neural_manifold/nma_v1/BENCH03B_S1_report.md): sustained CIFAR-10.
+- [Frozen reference documentation](https://github.com/protimroy/alopex_2026/blob/173a98e262485944a932dc203865e42ffa654242/research/neural_manifold/nma_v1/README.md) and [BENCH-01](https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/neural_manifold/nma_v1/BENCH01_report.md): initial benchmarks and parity.
+- [BENCH-03B-S1](https://github.com/protimroy/alopex_2026/blob/173a98e262485944a932dc203865e42ffa654242/research/neural_manifold/nma_v1/BENCH03B_S1_report.md): sustained CIFAR-10.
 - [SCALE-P0](https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/neural_manifold/nma_v1/SCALE_P0_report.md) and [SCALE-A4-D1](https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/neural_manifold/nma_v1/SCALE_A4_D1_report.md): compression and shared-state geometry.
 - [ARCH-03-P0](https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/neural_manifold/nma_v1/ARCH03_P0_report.md) and [ARCH-03-D1](https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/neural_manifold/nma_v1/ARCH03_D1_report.md): separate Transformer hybrid and exact-credit controls.
 - Kang et al., [Neural Manifold Noise Correlation](https://proceedings.mlr.press/v306/kang26n.html), ICML 2026: related activation-manifold credit identification via controlled noise. The passive regression approach here should not be confused with that perturbation-based mechanism.
 
-All numerical claims above are retrospective summaries of the recorded cohorts. No new training or source-mechanism modification was performed for this article.
+The historical benchmark comparisons retain their original cohorts. The source audit reran the fixed-step parity tests without repeating the full CPU timing study or changing the learner.
 
 Detailed public reports: [V2-02](https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/neural_manifold/nma_v2/V2_02_report.md), [V2-03](https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/neural_manifold/nma_v2/V2_03_report.md), [V1/V2 bridge](https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/neural_manifold/nma_v2/V1_V2_bridge_report.md), [V2-04](https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/neural_manifold/nma_v2/V2_04_report.md), [V2-05A](https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/neural_manifold/nma_v2/V2_05A_report.md). SCALE-P1 is a partial local archival record; a permanent public raw-data release remains outstanding.
 

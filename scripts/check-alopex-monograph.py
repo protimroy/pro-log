@@ -102,3 +102,18 @@ for slug,m in editorial["pages"].items():
         assert "/assets/katex-0.16.10/"+asset in built,(slug,asset)
         assert (BUILD/"assets/katex-0.16.10"/asset).is_file(),asset
 print("PASS same-origin pinned math assets")
+
+# Text extractors include meter fallback children as well as the printed value.
+family = (BUILD/"activation-space-alopex/index.html").read_text()
+meters = re.findall(r"<meter\b([^>]*)>(.*?)</meter>\s*([\d.]+)%", family, re.S)
+assert len(meters) == 9, "Missing cohort meters or numerical labels"
+for attrs, fallback, label in meters:
+    assert 'aria-hidden="true"' in attrs and not fallback.strip(), label
+    assert f'value="{label}"' in attrs, label
+switch = (BUILD/"alopex-stability-adaptability/index.html").read_text()
+table = switch.split("<caption>Table VIII.3.", 1)[1].split("</table>", 1)[0]
+assert re.findall(r'<th scope="row">([^<]+)</th>', table) == [
+    "Inherited", "Reset", "Fresh sign", "Cross-objective"
+]
+assert "−0.001709" in table
+print("PASS single cohort labels and all four VRA-16A arms")
