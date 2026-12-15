@@ -36,6 +36,8 @@ Contents
 
  | VRA-08A XOR (24) | 24/24 | 0/24 | 0/24 | 24/24
 
+ | VRA-10A XOR (24) | 24/24 | 0/24 | 0/24 | 24/24
+
  | VRA-11A XOR (24) | 24/24 | 0/24 | 0/24 | 24/24
 
  | VRA-12A multi-key (16) | 16/16 | 0/16 | 0/16 | 16/16
@@ -162,7 +164,7 @@ Figure VI.1. AND-06 · Old-query accessibility at first competenceMedian accurac
 
  | Min-change quadratic oracle | 55.71 | 16 | — | 0.07964 | 0.67334
 
- | Fixed-readout oracle | 50.24 | 16 | — | 0.12073 | 0.50952
+ | Fixed-feature (readout-only) oracle | 50.24 | 16 | — | 0.12073 | 0.50952
 
  | Initial-Jacobian oracle | 51.66 | 16 | — | 0.11181 | 0.43596
 
@@ -176,15 +178,17 @@ Figure VI.1. AND-06 · Old-query accessibility at first competenceMedian accurac
 
  The linearized fit optimized a new parameter displacement with a frozen Jacobian. The Taylor control instead inserted the displacement that the nonlinear learner actually took. A step chosen for the nonlinear model can depend on interactions absent from its linearization. This explains how the optimized linearization could reach competence in all 16 seeds while the Taylor evaluation of the original step missed it in all 16.
 
+ Key distinction. Re-optimizing a displacement in the frozen Jacobian model (16/16 competence hits) is different from evaluating the nonlinear learner's actual displacement in that Taylor model (0/16). The former can select a displacement suited to the linear model; the latter omits interactions that the nonlinear path used.
+
 ### Endpoint-matched minimum-change references
 
- Let \(D=Y_{\mathrm{joint}}-Y_0\) at all 40 exact anchors and \(L\) be their lifted feature matrix. The minimum coefficient-norm update is \(\Delta C=L^+D\). Analogous fixed-readout and full initial-Jacobian minimum-norm solutions match the same endpoint. For the vectorized tangent system, \(\Delta\theta=J_0^+\operatorname{vec}(D)\) (consistent row-major ordering). These are endpoint oracles, not independent trained predictors.
+ Let \(D=Y_{\mathrm{joint}}-Y_0\) at all 40 exact anchors and \(L\) be their lifted feature matrix. The minimum coefficient-norm update is \(\Delta C=L^+D\). Analogous fixed-feature (readout-only) and full initial-Jacobian minimum-norm solutions match the same endpoint. For the vectorized tangent system, \(\Delta\theta=J_0^+\operatorname{vec}(D)\) (consistent row-major ordering). These are endpoint oracles, not independent trained predictors. The four predictors match all 40 anchor outputs to within approximately 3e-15 yet differ in off-anchor accuracy from 50.24% to 55.71%. The decisive variable is the extension of the fitted mapping away from the anchors, not the anchor residual.
 
 Joint nonlinear52.88%
 
 Min-change quadratic oracle55.71%
 
-Fixed-readout oracle50.24%
+Fixed-feature (readout-only) oracle50.24%
 
 Initial-Jacobian oracle51.66%
 

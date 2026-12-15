@@ -80,7 +80,7 @@ Figure IV.1. Frozen MLP learning path.Conceptual schematic, not an experimental 
 
  The initial benchmark (BENCH-01) comprised 180 paired runs over Digits, synthetic multiclass classification and Breast Cancer Wisconsin tabular classification, two depths, three seeds, five arms, and equal-update and CPU-budget modes. Eighteen timing pilots are separate. NMA improved mean budget-matched test cross-entropy over the adapted scalar-feedback Bia control in all six dataset/depth groups; that control was not a faithful or tuned historical reproduction. The best backpropagation comparator remained better in five of six groups. The deterministic NMA variant improved over stochastic NMA in five groups. This is evidence of a functioning approximate-credit learner, not of a unique stochastic advantage.
 
- On sustained CIFAR-10 training (BENCH-03B-S1), the model was a four-hidden-layer tanh MLP with widths 128/128/128/64. Three paired seeds, 4,000 updates and a separate 25.72 process-CPU-second budget were used. The official test set was evaluated. The rates were inherited from the short-horizon benchmark; NMA's hidden movement decayed while the SGD and DFA reference rates remained constant.
+ The apparent equal-time cross-entropy advantage over SGD is confounded by the unscheduled constant-rate SGD reference: its accuracy rose from 45.84% to 46.23% even as calibration deteriorated. On sustained CIFAR-10 training (BENCH-03B-S1), the model was a four-hidden-layer tanh MLP with widths 128/128/128/64. Three paired seeds, 4,000 updates and a separate 25.72 process-CPU-second budget were used. The official test set was evaluated. The rates were inherited from the short-horizon benchmark; NMA's hidden movement decayed while the SGD and DFA reference rates remained constant.
 
  | Learner | 4,000-step test CE | 4,000-step CPU s | Budget test CE | Budget accuracy
 
@@ -116,7 +116,7 @@ Figure IV.2. Short-horizon compression trade-off.800 updates, width 256, two see
 
  A separate hybrid port used a 16,640-trainable-parameter, two-block causal Transformer on synthetic associative recall. It retained exact within-block vector-Jacobian products and replaced cross-block credit with query-position-only passive manifold feedback. This is not a fully backpropagation-free Transformer. In ARCH-03-P0 the stochastic hybrid reached 54.10% accuracy; BP+Bia and BP+AdamW both reached 100%. Freezing the first block actually improved hybrid accuracy to 60.77%.
 
- ARCH-03-D1 isolated the problem on three fresh paired seeds, 600 updates and an independent 2,048-example evaluation set. The same RC1 sign actuator and schedule were retained while exact oracle credit was selectively supplied to first-block boundary token positions.
+ ARCH-03-D1 isolated the problem on three fresh paired seeds, 600 updates and an independent 2,048-example evaluation set. The Bia sign actuator and schedule were retained, but the ablation used full local-VJP parameter gradients rather than RC1 compressed synaptic coordinates. Exact oracle credit was selectively supplied to first-block boundary token positions.
 
 Original passive hybrid49.77%
 
@@ -208,9 +208,9 @@ Figure IV.5. Activity-based credit coverage changed during exact trainingMedian 
 
 ## Limitations
 
- The rank-capped configuration is unpromoted. The tiny Transformer is an archived hybrid diagnostic, not part of the frozen learner. GPU scaling, matched-tuning comparisons and sustained rank-cap validation remain open. No claim of backpropagation replacement, Noise eligibility, priority, or general efficiency is supported. In particular, recurring approximate feedback is not Noise-compliant.
+ The rank-capped configuration is unpromoted. The tiny Transformer is an archived hybrid diagnostic, not part of the frozen learner. GPU scaling, matched-tuning comparisons and sustained rank-cap validation remain open. No claim of backpropagation replacement, priority, general efficiency, or eligibility for a specific derivative-free benchmark is supported.
 
- For v2, the immediate scope is economical and structurally complete credit transport across tokens and layers. Spectral shaping, preconditioning and norm regulation are deferred until the credit mechanism warrants them. Continual learning and plasticity are independent scientific questions. This separation prevents a useful negative result from turning into an open-ended optimizer search.
+ V2 examined economical and structurally complete credit transport across tokens and layers; V2-03/04 did not establish the required compute advantage. Spectral shaping, preconditioning and norm regulation were not established as remedies. Continual learning and plasticity are independent scientific questions. This separation prevents a useful negative result from turning into an open-ended optimizer search.
 
  NMA v1.0 RC1 is a frozen NumPy CPU reference of the nominal MECH37 MLP learner. Its deterministic control is retained. The archive was checked for integrity and its learner SHA-256 matched the recorded value:
 

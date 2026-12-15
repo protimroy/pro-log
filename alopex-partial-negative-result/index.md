@@ -57,6 +57,8 @@ Contents
 
 ###### Constrain the claim before scaling again
 
+Historical retrospective. The detailed reader below preserves the original evidence atlas and mathematical appendix, with scientific corrections integrated into the text. The former SLM proposal is an archived counterfactual research plan, superseded by the December 2 null-gate decision and December 15 synthesis. The original unedited historical reader remains available at the pinned source revision (https://github.com/protimroy/pro-log/blob/acb1cb84ccab60860e20c89dc037adcb63d40699/pages/alopex-partial-negative-result.md).
+
 The article uses chronological reconstruction only where source records establish the sequence. It does not assign undocumented intent to missing experiments or reinterpret unrecovered versions as successful or failed ablations.
 
 The documented sequence is: global consequence measurements; temporal reuse of consequence; same-batch replay; block-local interventions; hidden activation interventions; exact directional measurements; and finally a learned output-to-hidden credit operator. Each transition changed the information available to the learner or the representation in which that information was stored.
@@ -69,7 +71,7 @@ The primary historical baseline is now available rather than inferred from recov
 
 The general neural-training claim is evaluated below using the repository's own quality, depth, scale, and timing results together with external methods that address the same credit-assignment problem.
 
-The five research threads are connected, but they answer different questions. Threads I–III are retrospective and evidence-led. Thread IV separates the strong general-competitiveness claim from the narrower hypotheses that remain unresolved. Thread V is prospective: it asks for the missing SLM-scale test rather than redirecting the programme to a different optimization problem.
+The five research threads are connected, but they answer different questions. Threads I–III are retrospective and evidence-led. Thread IV separates the strong general-competitiveness claim from the narrower hypotheses that remain unresolved. The former Thread V outlined an unexecuted SLM-scale test; that proposal is archived, not the next experiment.
 
 Literature / external evidenceFrozen empirical evidenceDerived / analytical conclusionHypothesis / future testLimitation / evidence boundary
 
@@ -128,7 +130,7 @@ Fixed nomenclature used throughout the ALOPEX article
 
  | Matched-JVP Control | Forward-CS | Sensor-control branch replacing finite probes with matched per-example directional JVP coefficients. | Exact JVP | Same repaired C/S comparison target and custom actuator | Verified archival 2-seed pilot
 
- | Mini-Batch Correlative ALOPEX | BIA / v8 | Recovered PyTorch translation of the thesis-era mini-batch correlative branch. | Gradient-seeded warmup in recovered default; later stochastic updates | BIA-style stochastic state | Primary thesis located; code equivalence unresolved
+ | Mini-Batch Correlative ALOPEX | BIA / v8 | Recovered PyTorch translation, distinct from the available TensorFlow V8 notebook using compute_gradients at epoch zero. | Gradient-seeded warmup in recovered default; later stochastic updates | BIA-style stochastic state | Primary thesis located; code equivalence unresolved
 
  | Same-Batch Replay ALOPEX | v12 | Replays the previous batch after the update to measure the consequence on the same examples. | No analytic derivative required | Persistent replay credit | Recovered historical branch
 
@@ -436,6 +438,8 @@ Learned Credit-Map Hybrid combines a learned credit model with sparse directiona
 
 ###### Scaling and systems — where the remaining gap becomes structural
 
+Interpretation of the historical controls. FS-2T/Forward-CS changes more than coverage: the C/S actuator smooths C and its square; with nu=0.99 and negligible epsilon the first nonzero ratio approaches 10 (125 times the 0.08 cap) and constant-signal limit approaches 1 (12.5 times the cap). Basis moment transport is heuristic. The v70 CNN ladder is channel-DC-only, with an extra AdamW forward and unpaired initialization/loader RNG; the separate source repair is unexecuted. V42/v43 method bundles differ in head preconditioning, label smoothing and schedule; they are not isolated actuator comparisons. The recovered source includes v23–v42 material; the complete version-by-version lineage remains incomplete. The local full-text audit of Bia (2001) (https://github.com/protimroy/alopex_2026/blob/5a2780df1ff2398fec5a274b68dd6e0835d37ccc/reference/alopex-b.pdf) identifies Eq. (19) positive-decay smoothing and Eqs. (24)/(26) lagged error, with inconsistent signs in the printed sums (18)/(20)/(22). The sign-corrected implementation is not a paper-faithful empirical replication.
+
 A fixed directional rank sounds attractive because it avoids storing or measuring a full dense Jacobian. But fixed rank does not imply fixed difficulty as depth grows.
 
 A direction injected into an early hidden site must influence later transformations before the output can measure its consequence. Repeating that process across multiple sites creates suffix work. A persistent learned prior must also remain useful as the intervening representation changes.
@@ -484,13 +488,13 @@ Methodology · experimental units
 
  | scaling-depth64 | residual MLP; W512, 64 hidden stages | incomplete; no completed pairs | 50 epochs planned | official test
 
- | historical-v70-cnn | Historical CNN Probe Extension; exact configuration unaudited | 5 replicate aggregates | 1,170 steps | validation
+ | historical-v70-cnn | Historical CNN Probe Extension; spatial_modes=1 (channel DC only); duplicate AdamW forward and unpaired arm RNG | 5 replicate aggregates | 1,170 steps | validation
 
 Training / test examples50,000 / 10,000
 
 Directional rank per hidden site16
 
-Directions per full step112
+Directions per full step (d7; d16=256, d32=512)112
 
 Base learning rate0.001
 
@@ -572,7 +576,7 @@ Width branch: W512 → W1024 → W2048 remained inside the 5 pp engineering boun
 
 Depth branch: d16 widened to 4.37 pp and the completed d32 cohort reached 5.16 pp. The separate latest d32 GPU snapshot remained at 5.127 pp.
 
-The observed widening quality gap from depth 7 to 16 to 32 is frozen evidence. A proposed layerwise credit-attenuation explanation remains a hypothesis: this archive does not contain recovered per-layer Learned Credit-Map Hybrid credit telemetry that would establish that mechanism.
+The observed widening quality gap from depth 7 to 16 to 32 is frozen evidence. A proposed layerwise credit-attenuation explanation remains a hypothesis: the recovered per-layer off-policy diagnostic (https://github.com/protimroy/alopex_2026/blob/5a2780df1ff2398fec5a274b68dd6e0835d37ccc/hfd_prior_diagnostic_results/prior_diagnosis.json) records cosine alignment falling from 0.998 to 0.675 (fresh-mean oracle 0.721). This supports input-dependent hidden-credit degradation in that snapshot, but does not establish a unique causal account of the final accuracy gap.
 
 Experiment scale trajectory · parameter count
 
@@ -759,7 +763,7 @@ Negative results · retained in main text
 
  | MLP results transfer to convolution automatically | Historical CNN Probe Extension | 42.264% vs 58.056% AdamW at 1,170 steps; 15.792 pp gap | The MLP result did not establish architecture transfer. | historical negative · 5 replicates
 
-###### Thread IV — a partial negative result, not a closed programme
+###### Thread IV — a bounded negative result at the end of the optimizer campaign
 
 ### Distinguish the problem classes
 
@@ -778,7 +782,7 @@ A method addressing one constraint is not automatically a comparator for the oth
 
 The recorded Learned Credit-Map Hybrid results establish four facts relevant to that problem.
 
-First, the canonical W512/d7 comparison gives Learned Credit-Map Hybrid about 57.79% accuracy and AdamW about 60.93%, a mean gap of approximately 3.13 percentage points across three paired seeds. Second, the gap increases in the recorded depth sweep: approximately 4.37 points at d16 and 5.16 points at d32. Third, the corrected resident-step timing snapshot records 5.203 ms for Learned Credit-Map Hybrid and 2.104 ms for AdamW, or approximately 2.47× the resident-step latency. Fourth, the 113.3M-parameter Two-Timescale Activation-Space ALOPEX result demonstrates mechanism execution at that parameter count; it is not a convergence or quality result.
+First, the canonical W512/d7 comparison gives Learned Credit-Map Hybrid about 57.79% accuracy and AdamW about 60.93%, a mean gap of approximately 3.13 percentage points across three paired seeds. Second, the gap increases in the recorded depth sweep: approximately 4.37 points at d16 and 5.16 points at d32. Third, the corrected resident-step timing snapshot records 5.203 ms for Learned Credit-Map Hybrid and 2.104 ms for AdamW, or approximately 2.47× the resident-step latency under the separate 16-of-128 measurement-example FP16-tangent protocol, not the FP32 quality cohort. Fourth, the 113.3M-parameter Two-Timescale Activation-Space ALOPEX result demonstrates mechanism execution at that parameter count; it is not a convergence or quality result.
 
 These observations do not identify one cause for the quality gap. The depth microscope therefore keeps observed accuracy gaps separate from its non-empirical credit-retention model.
 
@@ -810,7 +814,7 @@ ALOPEX/HFD and PC-ALM evidence compared only on explicitly named dimensions; thi
 
  | Nonlinear depth | Recorded HFD-JP gap increases from d7 to d32 | Reported nonlinear residual-MLP experiments through d128 | PC-ALM depth range extends beyond the recorded HFD-JP sweep; protocols are not matched
 
- | Systems result | HFD-JP measured at ~2.47× AdamW resident-step latency in the corrected snapshot | Iterative local inference; reported setup scales inference iterations with depth | Neither record establishes a universal compute advantage
+ | Systems result | HFD-JP measured at ~2.47× AdamW resident-step latency in the separate 16/128-example FP16-tangent snapshot | Iterative local inference; reported setup scales inference iterations with depth | Neither record establishes a universal compute advantage
 
  | Target problem | Backprop-free/local hidden credit in differentiable networks | Layer-local hidden credit in differentiable networks | Direct problem overlap
 
@@ -818,11 +822,11 @@ ALOPEX/HFD and PC-ALM evidence compared only on explicitly named dimensions; thi
 
 The implication is specific. The repository contains (1) a Learned Credit-Map Hybrid quality gap that increased in the recorded depth sweep, (2) a corrected resident-step timing result above AdamW, and (3) no demonstrated quality result showing superiority over strong gradient baselines. PC-ALM addresses the same local-credit objective with an exact linear-equilibrium credit result and nonlinear residual-MLP experiments extending substantially beyond the recorded Learned Credit-Map Hybrid depth sweep. That invalidates any claim that ALOPEX is already the leading answer to local credit assignment; it does not establish how either method behaves on an autoregressive Transformer SLM.
 
-On that evidence, the strongest claim must be withdrawn: the recorded experiments do not establish ALOPEX as a competitive general-purpose neural-network trainer. A stronger negative conclusion would require the experiment we do not yet have—a matched language-model study at SLM scale. PC-ALM is therefore a demanding external reference point, not the empirical result that closes the ALOPEX programme.
+On that evidence, the strongest claim must be withdrawn: the recorded experiments do not establish ALOPEX as a competitive general-purpose neural-network trainer. The absence of a matched language-model study at SLM scale limits generalization; it does not overturn the negative findings or mandate further training. PC-ALM is therefore a demanding external reference point, not the empirical result that closes the ALOPEX programme.
 
 The failure modes separate into measurement accuracy, credit coverage, state staleness, architecture transfer, and systems cost. These dimensions matter independently: terms such as “exact,” “local,” and “forward-only” do not determine training quality or computational efficiency.
 
-###### Thread V — the unresolved SLM frontier
+###### Thread V — the historical SLM proposal (not executed)
 
 ### Parameter count was demonstrated; language-model training was not
 
@@ -861,7 +865,7 @@ The same experiment should preserve the article's four-axis decomposition. A com
 
 The programme should also keep a strong null outcome. If the quality gap grows with model scale, if the method becomes substantially more expensive without a compensating memory advantage, or if long-horizon training becomes unstable, those are publishable negative results rather than reasons to change the benchmark after the fact.
 
-###### Predeclared SLM-scale experiment
+###### Archived SLM-scale experiment design (not executed)
 
 ### Experimental question
 
@@ -944,13 +948,13 @@ External / construct
 
 Source / review completeness
 
-- The MSc thesis is now a primary source; the exact submitted TensorFlow notebook remains missing, so recovered-code equivalence is unresolved.
+- The MSc thesis is now a primary source; the recovered TensorFlow V8 notebook is available; identity with the exact submitted version remains unresolved, so recovered-code equivalence is unresolved.
 - Early HFD has a recovered digits mechanism source, but six requested historical artifacts remain unlocated.
 - A passing file hash verifies identity, not historical execution correctness.
 - The complete narrative verifier and checkpoint tensor comparison were not independently rerun during publication preparation.
 - Historical architecture and seed identities remain incomplete for some negative records.
 
-### Primary thesis located; submitted notebook still missing
+### Primary thesis located; recovered V8 notebook available; exact submitted revision unresolved
 
 The MSc thesis is now available from the University of Guelph Atrium and can support page-level claims about the written work. Roy, 2023 (https://www.protimroy.com/pro-log/alopex-partial-negative-result/#ref-roy2023thesis) The exact submitted TensorFlow notebook remains unresolved, so equivalence between the recovered PyTorch translation and the thesis-era implementation must not be assumed.
 
@@ -994,11 +998,11 @@ The article therefore treats provenance as an explicit publication requirement r
 
 ###### Conclusion — a bounded negative result
 
-The strongest recorded learned-credit branch, Learned Credit-Map Hybrid, remained below AdamW in the canonical CIFAR comparison (approximately 57.79% versus 60.93% across three paired seeds). Its accuracy gap widened with depth and exceeded the predeclared five-percentage-point practical threshold in the completed depth-32 cohorts. In the corrected resident-step timing snapshot, it took approximately 2.47× as long as AdamW per step. The separate 113.3M-parameter Two-Timescale Activation-Space execution demonstrates that its mechanism can run at large parameter count; it does not establish convergence, accuracy parity, or language-model training.
+The strongest recorded learned-credit branch, Learned Credit-Map Hybrid, remained below AdamW in the canonical CIFAR comparison (approximately 57.79% versus 60.93% across three paired seeds). Its accuracy gap widened with depth and exceeded the predeclared five-percentage-point practical threshold in the completed depth-32 cohorts. In the corrected resident-step timing snapshot, it took approximately 2.47× as long as AdamW per step, under the separate 16-of-128-example FP16-tangent measurement protocol. The reported 18.3× canonical FP32 wall-clock ratio is a distinct comparison. The separate 113.3M-parameter Two-Timescale Activation-Space execution demonstrates that its mechanism can run at large parameter count; it does not establish convergence, accuracy parity, or language-model training.
 
 The central technical finding is the separation of measurement × credit space × persistent state × actuator. Making directional measurements exact did not solve missing directional coverage in the recorded matched pilot. Learning reusable credit improved the bounded mechanism but changed the model of persistent credit and the actuator, and did not remove the observed quality and systems limitations.
 
-The main limitations are small seed counts, partially recovered historical sources, unequal access and compute contracts across some comparisons, and the absence of a matched autoregressive SLM training result. These limits prevent an inference of universal failure. A future SLM-scale comparison could narrow that uncertainty; it is not a result of this retrospective. The conclusion stands independently of that prospective experiment.
+The main limitations are small seed counts, partially recovered historical sources, unequal access and compute contracts across some comparisons, and the absence of a matched autoregressive SLM training result. These limits prevent an inference of universal failure. A matched SLM-scale comparison would address a different empirical question; none was performed. The bounded conclusion stands independently of that archived proposal.
 
 ### Complete mathematical appendix
 

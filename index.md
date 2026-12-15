@@ -11,7 +11,7 @@ Rendered public text (figures and interactive behavior may be omitted):
 
 Technical reports on correlative learning, neural computation and associative memory.
 
-  |  Research series ALOPEX (https://www.protimroy.com/pro-log/alopex-thread/) Nine technical reports on correlative learning, credit assignment and neural dynamics. Updated December 15, 2026  
+  |  Research series ALOPEX (https://www.protimroy.com/pro-log/alopex-thread/) Nine technical reports and an evidence appendix on correlative learning, credit assignment and neural dynamics. Updated December 15, 2026  
 
   |  I — Foundations of Correlative Learning (https://www.protimroy.com/pro-log/alopex-foundations/) Classical ALOPEX, Bia and the mathematical conventions.  
 
@@ -23,9 +23,9 @@ Technical reports on correlative learning, neural computation and associative me
 
   |  V — Consequence-Driven Dynamics (https://www.protimroy.com/pro-log/alopex-consequence-driven-dynamics/) Conditional moments, normalization, persistence and diffusion.  
 
-  |  VI — Formation of Neural Computation (https://www.protimroy.com/pro-log/alopex-formation-of-computation/) Nonlinear feature acquisition and co-evolution.  
+  |  VI — Formation of Neural Computation (https://www.protimroy.com/pro-log/alopex-formation-of-computation/) Nonlinear feature acquisition, linearized and lifted controls.  
 
-  |  VII — Associative Interference (https://www.protimroy.com/pro-log/alopex-associative-interference/) Global improvement and local conflict.  
+  |  VII — Associative Interference (https://www.protimroy.com/pro-log/alopex-associative-interference/) Local conflict, storage geometry and off-anchor accessibility.  
 
   |  VIII — Stability and Adaptability (https://www.protimroy.com/pro-log/alopex-stability-adaptability/) Functional sensitivity, stale feedback, remapping and the 24-seed feature-rotation study.  
 

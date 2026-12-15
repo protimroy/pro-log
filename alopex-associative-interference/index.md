@@ -72,7 +72,7 @@ Contents
 
  | Stochastic gradient signs | −0.009787 | −0.007691 | −0.010979
 
- For intact feedback, a median 99.77% of previously harmed occurrences had positive conditional expected first-order next work; realized next harm occurred for a median 65.86% of such occurrences. The first statistic is not a probability of finite harm. Intact harmed-group work exceeded IID and rotated controls in all 16 seed comparisons, while its aggregate work was lower than IID. Gradient-directed movement uses additional derivative information.
+ For intact feedback, a median 99.77% of previously harmed occurrences had positive conditional expected first-order next work; realized next harm occurred for a median 65.86% across the selected trajectory events (12,539 events; key occurrences are nested). The separate 634-state Monte Carlo sample yielded 66.80% worsening. The first statistic is not a probability of finite harm. Intact harmed-group work exceeded IID and rotated controls in all 16 seed comparisons, while its aggregate work was lower than IID. Gradient-directed movement uses additional derivative information.
 
 ### Which observations count as evidence of harm?
 
@@ -98,7 +98,7 @@ Contents
 
  \[ \begin{aligned} W_H&=F^\top V/c,\\ W_R&=F^\top(S+0.1cI)^{-1}V,\\ W_L&=F^\top S^{-1}V. \end{aligned} \]
 
- All 1,024 exact keys are classified correctly by all three rules, but clean relative value residuals are 0.564857, 0.128107 and approximately \(2\times10^{-15}\). Exact classification is not exact vector storage. At full row rank, gradient descent from zero on \(\|FW-V\|_F^2/2\) gives
+ Exact retrieval can conceal imperfect storage. All 1,024 exact keys are classified correctly by all three rules, but clean relative value residuals are 0.564857, 0.128107 and approximately \(2\times10^{-15}\). Exact classification is not exact vector storage. At full row rank, gradient descent from zero on \(\|FW-V\|_F^2/2\) gives
 
  Equation (VII.3)
 
@@ -152,13 +152,7 @@ Figure VII.2. AND-03 · Accessibility during exact sequential writesSeed medians
 
  All 256 new writes achieved exact targets and preserved prior anchor outputs (maximum prior error \(1.166\times10^{-15}\)). The paired median old-only decline after 16 writes is −1.6602 pp (descriptive interval −1.8555 to −1.5137 pp), negative in all seeds. Some queries improve; the 452 old keys with lower sampled accuracy, 59 higher and 513 unchanged show heterogeneity. The effect is off-anchor interference under exact storage, not erasure of stored values. It is explained by established projection geometry.
 
-### Tracking the same old queries through sixteen writes
-
- AND-03 used 16 independent memories and held 32 perturbed queries per original key fixed across five checkpoints. Each memory began with 64 keys. At each checkpoint the primary decoder compared predictions with just the 64 original values. A second decoder also admitted the newly written values. This design tests whether extra competitors alone can explain an apparent loss of access.
-
- With the original decoder, all 16 memories lost accuracy after the final write. The paired median change was −1.66 percentage points, with a descriptive 95% bootstrap interval of −1.86 to −1.51 points across seeds. Across the 1,024 original keys, 452 lost accuracy on their sampled queries, 59 gained and 513 stayed level. The mean direction of change therefore conceals individual gains as well as many ties. Sequential-write record (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/associative_neural_dynamics/AND03_report.md)
-
- Two numerical checks constrain the explanation. Previously written outputs changed by at most 1.17 × 10⁻¹⁵ in absolute error, and the recursive solution agreed with a batch minimum-norm fit to within 2.43 × 10⁻¹⁷ in the weights. Drift at neighboring queries remained even with the original decoder. It follows directly from their overlap with the new write direction in Equation (VII.4).
+ The recursive update agreed with the batch minimum-norm fit within 2.43 × 10⁻¹⁷ in the weights. Across 16 memories, 32 perturbed queries per original key were fixed across checkpoints; old-only decoding controls added distractors. The remaining off-anchor drift follows Equation (VII.4).
 
 ## Discussion
 

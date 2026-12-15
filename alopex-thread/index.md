@@ -24,8 +24,8 @@ Contents
 - III — Activation-Space ALOPEX (https://www.protimroy.com/pro-log/activation-space-alopex/) — Activation perturbations, local evidence and credit. 
 - IV — Neural Manifold ALOPEX (https://www.protimroy.com/pro-log/neural-manifold-alopex-v1/) — Frozen v1 and subsequent credit transport and compression limits. 
 - V — Consequence-Driven Dynamics (https://www.protimroy.com/pro-log/alopex-consequence-driven-dynamics/) — Conditional moments, normalization, persistence and diffusion. 
-- VI — Formation of Neural Computation (https://www.protimroy.com/pro-log/alopex-formation-of-computation/) — Nonlinear feature acquisition and co-evolution. 
-- VII — Associative Interference (https://www.protimroy.com/pro-log/alopex-associative-interference/) — Global improvement and local conflict. 
+- VI — Formation of Neural Computation (https://www.protimroy.com/pro-log/alopex-formation-of-computation/) — Nonlinear acquisition, feature/readout co-evolution and linearized/lifted controls. 
+- VII — Associative Interference (https://www.protimroy.com/pro-log/alopex-associative-interference/) — Global improvement, local conflict and exact-storage versus neighborhood-access controls. 
 - VIII — Stability and Adaptability (https://www.protimroy.com/pro-log/alopex-stability-adaptability/) — Functional sensitivity, stale feedback, remapping and the 24-seed feature-rotation study. 
 - IX — Beyond ALOPEX (https://www.protimroy.com/pro-log/alopex-beyond/) — What the strongest controls explain and how to test future feature reuse. 
 

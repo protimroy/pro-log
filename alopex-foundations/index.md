@@ -16,6 +16,8 @@ Contents
 
  Correlative learning links observed consequences to exploratory changes. This chapter asks what those observations identify and what they regulate. We distinguish classical logistic ALOPEX, the recovered Bia-inspired transition, local eligibility rules and Ornstein–Uhlenbeck (OU) adaptation. Under matched scales and independent coordinate draws, two logistic sign formulations share a conditional transition kernel; under stationary Gaussian exploration a reward–displacement correlation instead yields a covariance-weighted smoothed gradient. Neither equivalence identifies Bia's historical recurrence or demonstrates an advantage over backpropagation. The resulting distinction between measurement, exploration and adaptation provides the mathematical basis for the subsequent reports.
 
+ The local full-text audit of Bia (2001) (https://github.com/protimroy/alopex_2026/blob/5a2780df1ff2398fec5a274b68dd6e0835d37ccc/reference/alopex-b.pdf) identifies the positive EMA in Eq. (19), lagged absolute error in Eqs. (24)/(26), and inconsistent printed signs in Eqs. (18)/(20)/(22). The mathematical correction follows the recurrence; a paper-faithful training replication is a separate question. The sign-only notebook instead updates with the current error magnitude before scoring, with a reset.
+
 ## Introduction
 
  Can a neural system learn by correlating its own changes with experienced consequences? ALOPEX began as a correlation-based approach to experimental measurement, and later became a neural learning family. This research follows the neural-learning line without treating all formulations as interchangeable. The original question was whether consequence measurements could supply useful credit without exact reverse derivatives; the later question is what such feedback actually regulates.
@@ -28,11 +30,11 @@ Contents
 
  | Unnikrishnan & Venugopal (1994) | Neural ALOPEX for feedforward and recurrent networks | Original neural formulation; not the same as every later variant
 
- | Bia (2001) | ALOPEX-B; derivative-free learning without annealing, as described in the abstract | Local re-audit identifies Eq. (19) smoothing; full algorithm fidelity unestablished
+ | Bia (2001) | ALOPEX-B; derivative-free learning without annealing, with adaptive normalization | Local re-audit identifies Eq. (19) smoothing; full algorithm fidelity unestablished
 
- | Haykin, Chen & Becker (2004) | Stochastic correlative learning algorithms | Broader family; description of B differs from Bia's abstract
+ | Haykin, Chen & Becker (2004) | Stochastic correlative learning algorithms | Broader family; description of B uses a distinct formulation
 
- | Roy, MSc thesis and recovered code | Mini-batch correlative neural training | Recovered translation includes a default gradient-seeded warmup; exact submitted notebook equivalence unresolved
+ | Roy, MSc thesis and recovered code | Mini-batch correlative neural training | TensorFlow V8 uses compute_gradients during epoch zero; the later PyTorch translation uses a separate gradient-seeded warmup. Exact submitted notebook equivalence remains unresolved.
 
  Sources: Unnikrishnan & Venugopal, 1994 (https://dblp.uni-trier.de/rec/journals/neco/UnnikrishnanV94.html), Bia, 2001 (https://pubmed.ncbi.nlm.nih.gov/11852435/), Haykin et al., 2004 (https://doi.org/10.1109/TSP.2004.831067), thesis (https://hdl.handle.net/10214/27818). See the full historical account and mathematical appendix in Chapter II (https://www.protimroy.com/pro-log/alopex-partial-negative-result/).
 
@@ -144,7 +146,7 @@ Contents
 
 ## Limitations
 
- The research includes historical reconstructions, synthetic experiments, offline controls, and same-state counterfactuals. None is interchangeable with a modern language-model training result. The two main lines — approximate credit (Chapters III–IV) and stochastic dynamics (V–VIII) — deliberately ask different questions. Historical temperature and denominator schedules, moving-mean dynamics and the effects of correlated observations fall outside the exact identities above. The original Bia full equations have not been verified.
+ The research includes historical reconstructions, synthetic experiments, offline controls, and same-state counterfactuals. None is interchangeable with a modern language-model training result. The two main lines — approximate credit (Chapters III–IV) and stochastic dynamics (V–VIII) — deliberately ask different questions. Historical temperature and denominator schedules, moving-mean dynamics and the effects of correlated observations fall outside the exact identities above. Paper-faithful empirical replication of Bia's full algorithm remains unestablished.
 
 ## Conclusion
 

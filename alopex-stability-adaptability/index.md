@@ -22,6 +22,18 @@ Contents
 
  Stability concerns changes in an observable under perturbation; retention concerns a previously learned mapping; accessibility concerns queries to that mapping; plasticity concerns the capacity to acquire new computation under a defined learning budget. The experiments below distinguish these endpoints rather than infer any of them from nonzero synaptic movement.
 
+ Study roadmap 
+
+ | Study | Question
+
+ | A — Sensitivity | Does selected variation change outputs beyond intrinsic local geometry?
+
+ | B — Retention | Does exact memory protection preserve query access and writable capacity?
+
+ | C — Objective drift | Does inherited state help or hinder new acquisition?
+
+ | D — Feature rotation | Does measured finite consequence improve selection over local derivatives?
+
 ## Study A — Sensitivity and functional stability
 
  The conditional second-moment decomposition tests the contribution of direction selection separately from the local Jacobian. The interventions in VRA-14A and VRA-15A reuse previously acquired states.
@@ -144,7 +156,7 @@ Figure VIII.2. AND-04 · Cost of exact protected writesSeed means then cohort me
 
  Within each seed we averaged over four checkpoints and six swaps. Negative work lowers new-task loss. The fourth arm (https://github.com/protimroy/alopex_2026/blob/173a98e262485944a932dc203865e42ffa654242/research/consequence_driven_variation/replay/vra16.py) used \(L_B(w_t)-L_A(w_{t-1})\), comparing the new objective with a cached value of the old one. Its persistence fell below −0.999 in all 384 conditions, effectively reversing the previous move. Adding a constant to the new objective can change that decision without changing its gradient. The negative median in this arm therefore provides weak evidence about the quality of the movement itself.
 
- Paired inherited minus fresh median +0.01158, descriptive interval +0.00867 to +0.01763; positive in all 16 seeds. This is an initial misalignment effect, not a measured adaptation delay.
+ Paired inherited minus fresh median finite work difference +0.01158, descriptive interval +0.00867 to +0.01763; positive in all 16 seeds. This is an initial misalignment effect, not a measured adaptation delay.
 
 ### Does learned organization help subsequent learning?
 
@@ -233,6 +245,8 @@ Figure VIII.2. AND-04 · Cost of exact protected writesSeed means then cohort me
  A learner can keep moving, preserve a set of exact outputs and still lose accuracy on slightly altered cues. The one-shot tanh test also shows how strongly the answer depends on the comparator. Selecting a change helped relative to a random choice, but direct evaluation did not clear the threshold against second-order prediction. The question of future feature reuse requires a new task whose solution depends on that feature.
 
 ## References and reproducibility
+
+ Feature rotation source and replay (https://github.com/protimroy/alopex_2026/tree/173a98e262485944a932dc203865e42ffa654242/research/feature_rotation) · Elsayed and Mahmood (2024), Utility-based perturbed gradient descent (https://arxiv.org/abs/2404.00781).
 
  VRA14A (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/consequence_driven_variation/VRA14A_report.md) · VRA15A (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/consequence_driven_variation/VRA15A_report.md) · VRA16A (https://github.com/protimroy/alopex_2026/blob/173a98e262485944a932dc203865e42ffa654242/research/consequence_driven_variation/VRA16A_report.md) · VRA17A (https://github.com/protimroy/alopex_2026/blob/173a98e262485944a932dc203865e42ffa654242/research/consequence_driven_variation/VRA17A_report.md) · VRA_PHASE_III_SYNTHESIS (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/consequence_driven_variation/VRA_PHASE_III_SYNTHESIS.md).
 

@@ -75,7 +75,7 @@ Contents
 
  Learned Credit-Map Hybrid uses sparse directional measurements to train a map from output residuals to hidden credit and applies the reconstructed parameter evidence with AdamW. It changes both persistent representation and actuator, so its complete-method results cannot isolate the effect of a better sensor. It is ALOPEX-inspired, not a purely derivative-free ALOPEX implementation.
 
-### GCL-02 and GCL-07 — Identifiability is not credit strength
+### GCL-02 — Identifiability is not credit strength
 
  The independent GCL theory studies formalize the information bottleneck without assuming a particular network or ALOPEX estimator. Let \(G\) stack the gradients of \(n\) individual associations in \(d\) coordinates, \(a\) be known aggregation weights, and \(x\) a probe direction. At a fixed state the first-order scalar measurement is
 
@@ -147,7 +147,7 @@ W512 / d7 residual MLP · 3 paired seeds · 50 epochs · mean accuracy
 
 Recorded experiment outcomes These are different cohorts, not a combined leaderboard. Percentages are accuracy.
 
- The MNIST table is a single-seed, eight-epoch frozen reproduction on a shared-initialization 784-to-1024-to-10 model. Its best test accuracies are descriptive, not an uncertainty estimate. In this run the hybrid-head variant took about 206 seconds versus about 30 seconds for AdamW; equal epochs are not equal compute.
+ The MNIST table reports the 97.21% frozen reproduction, distinct from the separately archived 97.28% v43 result. It is a single-seed, eight-epoch frozen reproduction on a shared-initialization 784-to-1024-to-10 model. Its best test accuracies are descriptive, not an uncertainty estimate. In this run the hybrid-head variant took about 206 seconds versus about 30 seconds for AdamW; equal epochs are not equal compute.
 
  The 390-step pilot used two seeds and held-out training validation. Replacing the repaired derivative-free sensor with matched per-example JVPs changed the two outcomes by +0.04 and -1.94 percentage points. The mixed result does not show that exact derivatives are generally unhelpful; it says this substitution did not consistently improve the tested learner in this short pilot.
 
@@ -171,93 +171,27 @@ Recorded experiment outcomes These are different cohorts, not a combined leaderb
 
  The experiments show a useful way to restructure the credit problem: intervene in a representation, retain example-level consequences, and reconstruct local parameter evidence. They also show that improving a sensor is not the same as acquiring enough directional coverage.
 
- In the recorded learned-credit residual-MLP scaling family, the depth-32 cohort exceeded the project's five-percentage-point gap criterion. An off-policy layerwise oracle diagnostic at width 512, depth 32 (epoch 20, two calibration seeds) clarifies why: hidden-credit cosine alignment falls monotonically from 0.998 immediately below the linear head (stage 31; 99.4% of the oracle single-layer loss drop) to 0.675 at the earliest stage (stage 0; 37.9% of the oracle loss drop), and even a noise-free fresh mean Jacobian (0.721) or oracle ridge-fitted shared matrix (0.732) cannot recover input-conditioned Jacobian variation across 31 nonlinear blocks. A corrected resident-step benchmark measured 5.203 ms for the hybrid and 2.104 ms for AdamW in one session; that is not end-to-end training throughput. In a separate five-seed CIFAR-10 convolutional probe extension, extending training from 390 to 1,170 steps raised validation accuracy from 39.14% to 42.26% while AdamW rose from 51.95% to 58.06%, widening the gap from 12.80 to 15.79 percentage points. A separate 113.3-million-parameter two-timescale result demonstrates execution, not competitive convergence. No recorded autoregressive small-language-model training result establishes transfer to that setting.
+ In the recorded learned-credit residual-MLP scaling family, the depth-32 cohort exceeded the project's five-percentage-point gap criterion. An off-policy layerwise oracle diagnostic at width 512, depth 32 (epoch 20, two calibration seeds) clarifies why: hidden-credit cosine alignment falls monotonically from 0.998 immediately below the linear head (stage 31; 99.4% of the oracle single-layer loss drop) to 0.675 at the earliest stage (stage 0; 37.9% of the oracle loss drop), and even a noise-free fresh mean Jacobian (0.721) or oracle ridge-fitted shared matrix (0.732) cannot recover input-conditioned Jacobian variation across 31 nonlinear blocks. A resident-step benchmark measured 5.203 ms versus 2.104 ms (2.473×) in one session using 16 of 128 measurement examples and FP16 tangent GEMM operands. This is a separate protocol from the full-batch FP32 quality cohort, not end-to-end throughput. In a separate five-seed CIFAR-10 convolutional probe extension, extending training from 390 to 1,170 steps raised validation accuracy from 39.14% to 42.26% while AdamW rose from 51.95% to 58.06%, widening the gap from 12.80 to 15.79 percentage points. The CNN v70 comparison used spatial_modes=1 (channel DC only), an extra AdamW forward and unpaired model/data RNG; the separate repair has not been trained. A separate 113.3-million-parameter two-timescale result demonstrates execution, not competitive convergence. No recorded autoregressive small-language-model training result establishes transfer to that setting.
 
  The convolutional gaps use the archived means before rounding. At 390 steps the difference was \(51.948-39.144=12.804\) percentage points. At 1,170 steps it was \(58.056-42.264=15.792\). Subtracting the two-decimal labels instead shifts each displayed gap by 0.01 point.
 
-### Temporal credit under persistent exploration
-
- GCL-07 uses a stationary scalar AR(1) process \(x_t=\rho x_{t-1}+\eta_t\), \(|\rho|\lt 1\), with unit marginal variance. The lag vector \(X_t=(x_t,\ldots,x_{t-16})^\top\) has covariance \(\Gamma_{ij}=\rho^{|i-j|}\). Rewards obey
-
- Equation (III.4)
-
- \[ \begin{aligned} r_t&=h^\top X_t+\xi_t,\\ c&=\mathbb E[X_t r_t]=\Gamma h. \end{aligned} \]
-
- The population inverse \(h=\Gamma^{-1}c\) is valid when the covariance is invertible. Conditional on the full exogenous design matrix \(X\) and independent Gaussian noise of variance \(\sigma^2\), least squares has covariance \(\sigma^2(X^\top X)^{-1}\). At \(\rho=1\) with constant random state only the sum of coefficients is observable. Conditioning worsens before identifiability is lost.
-
- The deliberately conflicting impulse response was
-
- Equation (III.5)
-
- \[ \begin{aligned} r_t={}&x_{t-3}-0.8x_{t-8}\\ &+0.5x_{t-12}-0.7x_{t-13}+\xi_t. \end{aligned} \]
-
- Sixteen paired seeds, four persistence levels, two nested budgets (4,096 and 32,768 observations), seven estimators, independent noise SD 0.5. The true lag horizon and persistence are supplied to relevant controls. There are 896 records, not 896 independent seeds.
-
- Table III.3. GCL-07 — Median relative coefficient error (%) at N = 32,768 
-
- | Estimator | 0 | 0.9 | 0.99 | 0.999
-
- | Raw correlation | 2.39 | 99.11 | 96.21 | 99.54
-
- | Population covariance inverse | 2.39 | 2.99 | 6.49 | 19.49
-
- | Lagged OLS | 0.67 | 1.89 | 6.11 | 19.34
-
- | Innovation deconvolution | 2.39 | 2.96 | 6.28 | 18.88
-
- | Prewhitening | 2.39 | 2.90 | 6.70 | 19.52
-
- | Reward-only baseline | 13.12 | 16.40 | 22.68 | 31.90
-
- | Matched baseline filtering | 0.69 | 1.89 | 6.11 | 19.35
-
-Raw correlation99.54%
-
-Lagged OLS19.34%
-
-Innovation deconvolution18.88%
-
-Reward-only baseline31.90%
-
-Matched baseline19.35%
-
-Figure III.1. GCL-07 · Reconstruction at persistence 0.999Relative coefficient L2 error; lower is better. Seed medians, 32,768 observations per seed. No equal-compute or superiority claim.Source record (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/general_correlative_learning/GCL07_theory.md)
-
- For the four nonzero coefficients, OLS recovers all signs in all 16 seeds at each persistence level; raw correlation does not recover all four signs in any seed at positive persistence (large budget). Median OLS reconstruction error rises from 0.67% to 19.34%, while absolute population signal-prediction RMSE rises only from 0.01039 to 0.01109. The corresponding zero-sum signal SD also falls from 1.5427 to 0.1061; stable absolute error is not stable relative predictive quality.
-
- Why does least squares improve on a known population inverse even at zero persistence? At \(\rho=0\) the inverse is the identity, but the observed Gram matrix fluctuates. The raw estimate includes \((X^\top X/N-I)h\) in its error. Least squares removes this term by solving with the observed Gram matrix. Its remaining error depends on the noise and the conditioning of the sampled design.
-
- Let \(Q=1-\rho^2\) and define the tag \(v_{t-j}=\eta_{t-j}/Q\) with variance \(1/Q\). A unit-variance innovation \(\eta_{t-j}/\sqrt Q\) would multiply the stated correlations by \(\sqrt Q\). With the variance-divided tag the raw reward moment is \(z_j=\sum_{k=0}^j\rho^{j-k}h_k\), so \(h_j=z_j-\rho z_{j-1}\) (with \(z_{-1}=0\)). Tag variance grows as persistence approaches one. Filtering reward and regressors with the same linear baseline filter preserves the linear model, whereas filtering only reward changes the target. These are conventional identification controls, not a critique of all reward baselines.
-
- If only \(m\) fixed trace cross-moments are retained, with \(e_t=WX_t\), then
-
- Equation (III.6)
-
- \[ \begin{aligned} \mathbb E[e_t r_t]&=W\Gamma h,\\ \operatorname{rank}(W\Gamma)&\leq m. \end{aligned} \]
-
- Four truncated exponential traces leave 13 unidentified dimensions among 17 coefficients; a constructed unit null vector changes the coefficient vector without changing the four retained moments (residual at most \(1.43\times10^{-16}\)). This does not constrain all adaptive eligibility systems or other statistics. GCL-07 closes the stationary temporal-identification branch. No new neural learner or ALOPEX advantage is established.
-
-### Why getting four signs right can still miss the important delays
-
- At persistence 0.999, the 4,096-observation least-squares fit got the signs at all four known nonzero lags right in 16 of 16 seeds. When asked to locate those lags by taking the four largest absolute coefficients among all 17, the same fits succeeded in just 7 of 16. The first score gives the evaluator the positions. The second gives it only the count. A spurious coefficient can outrank a genuine coefficient whose sign is correct.
-
- Extending the same trajectories to 32,768 observations raised exact support recovery to 16 of 16 and reduced median relative coefficient error from 60.64% to 19.34%. At the larger budget, innovation deconvolution had slightly lower median coefficient error (18.88%), yet its signal prediction RMSE was 0.03565 compared with 0.01109 for least squares. Highly correlated lag vectors can give similar predictions for quite different coefficients. The choice of endpoint changes which estimator looks stronger. Seed summaries (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/general_correlative_learning/GCL07/summary.csv)
+ The complete stationary temporal-identification experiment, including GCL-07, is presented in Chapter V (https://www.protimroy.com/pro-log/alopex-consequence-driven-dynamics/#temporal-credit-under-persistent-exploration).
 
 ## Discussion
 
  Activation-space measurements reduce the dimension of a local probe relative to probing all synaptic coordinates, but they do not remove the information requirement. Structured Hadamard directions can improve coverage; exact directional derivatives do not determine a full gradient without a sufficient span or justified structure. Per-output feedback is more differentiated than a single aggregate signal, but hidden credit remains input- and depth-dependent. For differentiable end-to-end systems, exact backpropagation remains the reference; a useful complementary mechanism is not established by credit estimation alone. Subsequent NMA experiments are consolidated in Chapter IV (https://www.protimroy.com/pro-log/neural-manifold-alopex-v1/). See Chapter V (https://www.protimroy.com/pro-log/alopex-consequence-driven-dynamics/) for the separate mechanistic question.
 
- The historical Hadamard implementation and its variants are documented in the structured-direction implementation (https://github.com/protimroy/alopex_2026/blob/c76e64026d22565538d7930144b77e394d675ee6/current_experimentation/hfd_final_core.py) and research master log (https://github.com/protimroy/alopex_2026/blob/c76e64026d22565538d7930144b77e394d675ee6/docs/alopex_master_log.md). The latter records 98.41% MNIST accuracy for the v42 Adam-slot actuator and 97.28% for the v43 C/S actuator, with widespread clipping in the latter. These are recorded historical variant results, not a new matched-compute replication or an isolated causal estimate of the actuator effect. The relevant conclusion is to separate the measurement geometry from the actuator and its compute cost. The later ALOPEX-U null gate (https://www.protimroy.com/pro-log/alopex-evidence/#supplemental-scaling-audit) demonstrates why successful rejection of a zero residual still does not guarantee an economical training procedure.
+ The historical Hadamard implementation and its variants are documented in the structured-direction implementation (https://github.com/protimroy/alopex_2026/blob/c76e64026d22565538d7930144b77e394d675ee6/current_experimentation/hfd_final_core.py) and research master log (https://github.com/protimroy/alopex_2026/blob/c76e64026d22565538d7930144b77e394d675ee6/docs/alopex_master_log.md). The latter records 98.41% MNIST accuracy for the v42 Adam-slot actuator and 97.28% for the v43 C/S actuator, with widespread clipping in the latter. The C/S actuator smooths C and its square; ignoring epsilon, with nu=0.99 the first nonzero ratio is 10 and the constant-signal limit is 1, respectively 125 and 12.5 times the 0.08 cap. This does not establish that every coordinate clips. The reported v42/v43 method bundles also differ in label smoothing (0.05), cosine scheduling and head preconditioning from the bare constant-rate AdamW reference; they do not isolate actuator superiority. These are recorded historical variant results, not a new matched-compute replication or an isolated causal estimate of the actuator effect. The relevant conclusion is to separate the measurement geometry from the actuator and its compute cost. The later ALOPEX-U null gate (https://www.protimroy.com/pro-log/alopex-evidence/#supplemental-scaling-audit) demonstrates why successful rejection of a zero residual still does not guarantee an economical training procedure.
 
  The connection between the two experimental families is an information restriction, not shared architecture: exact directional coefficients constrain a projection, and delayed scalar outcomes mix historical effects through an input covariance. In both settings a stronger actuator cannot recover an unobserved component without further information. Conversely the population identifiability result is insufficient to guarantee a useful finite-budget learner.
 
 ## Limitations
 
- The source's separate schema-v2 campaign remains staging. It cannot support new headline performance, causal, or multiseed conclusions until complete and its release checks pass. No experiment was rerun for this article. The identification experiment supplies the correct lag horizon and, where needed, persistence. It assumes fixed exogenous linear coefficients and independent noise. Its seed-based reconstruction results do not establish general hidden neural credit or improved training.
+ The source's separate schema-v2 campaign remains staging. It cannot support new headline performance, causal, or multiseed conclusions until complete and its release checks pass. No experiment was rerun for this article. The identification experiments use fixed exogenous coefficients and controlled observation designs. The delayed-model assumptions and finite-sample limits are examined in Chapter V; they do not establish general hidden neural credit or improved training.
 
 ## Conclusion
 
- Local interventions improve differentiation of the observations, not the fundamental rank requirement. Within the stationary delayed model, conventional methods suffice and the branch is closed. The remaining architectural question is how to preserve relevant token- and input-dependent credit economically; Chapter IV tests that question.
+ Local interventions improve differentiation of the observations, not the fundamental rank requirement. Within the stationary delayed model, conventional methods resolve the identifiable coefficients (Chapter V). The remaining architectural question is how to preserve relevant token- and input-dependent credit economically; Chapter IV tests that question.
 
 ## References and reproducibility
 
