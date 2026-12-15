@@ -61,6 +61,95 @@ Intact feedback traversed a more nonmonotonic formation path than SGD, but turno
 ## Evidence boundaries
 
 The nonlinear mappings form under intact consequence feedback, and disrupted controls fail in these settings. This establishes mechanism-specific feedback alignment relative to those controls, not a universal property of stochastic dynamics. No observed feature motif establishes better storage, generalization, or future adaptability. [VRA08A](https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA08A_report.md) · [VRA10A](https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA10A_report.md) · [VRA11A](https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA11A_report.md) · [VRA12A](https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA12A_report.md) · [VRA_PHASE_II_SYNTHESIS](https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA_PHASE_II_SYNTHESIS.md).
+
+## AND-05 and AND-06 — Feature learning versus learning geometry
+
+*Technical update · December 15, 2026. Independent follow-up study; no new ALOPEX training.*
+
+The Associative Neural Dynamics (AND) track asks how stored knowledge becomes accessible. It is independent of the recovered ALOPEX rule. AND-05 trained a gated quadratic MLP with input/value dimension 16, width 128, and 6,144 parameters. The 32 original random unit keys and values were followed by eight new associations; all 40 exact keys are replayed. Sixteen seeds, shared checkpoints, Adam 0.01 with fresh optimizer state at adaptation, maximum 1,500 steps. Stop when the old and new mean squared vector errors are each at most 0.0009. Query labels are never used for training. The primary evaluation uses 32 fixed tangent queries per old key at angular displacement 0.75 rad and an old-only cosine decoder.
+
+If $F_0,F_1$ denote the initial and final feature matrices and $B_0,B_1$ the readouts, the exact midpoint identity is
+$
+\begin{aligned}
+\Delta Y={}&(F_1-F_0)(B_1+B_0)/2\\
+&+(F_1+F_0)(B_1-B_0)/2.
+\end{aligned}
+$
+For joint adaptation, the seed-median RMS components are 0.039344 (feature) and 0.092946 (readout), with positive doubled cross moment 0.001390 in the median and positive in all seeds. This is an uncentered inner-product statistic, not Pearson correlation or cancellation. Mixed endpoints are descriptive and basis-dependent. Feature-only adaptation changes accessibility without changing the readout.
+
+<div class="scientific-table-scroll" role="region" aria-label="AND-05 — Matched competence at primary angle" tabindex="0" style="overflow-x:auto">
+<table class="scientific-data-table" style="font-variant-numeric:tabular-nums">
+<caption>AND-05 — Matched competence at primary angle</caption>
+<thead><tr><th scope="col">Arm</th><th scope="col" style="text-align:right">Accuracy (%)</th><th scope="col" style="text-align:right">RMS drift</th><th scope="col" style="text-align:right">Steps</th></tr></thead>
+<tbody>
+<tr><th scope="row">Frozen</th><td style="text-align:right;white-space:nowrap">59.18</td><td style="text-align:right;white-space:nowrap">0</td><td style="text-align:right;white-space:nowrap">0</td></tr>
+<tr><th scope="row">Readout</th><td style="text-align:right;white-space:nowrap">48.93</td><td style="text-align:right;white-space:nowrap">0.130733</td><td style="text-align:right;white-space:nowrap">52.5</td></tr>
+<tr><th scope="row">Features</th><td style="text-align:right;white-space:nowrap">51.76</td><td style="text-align:right;white-space:nowrap">0.101772</td><td style="text-align:right;white-space:nowrap">92.5</td></tr>
+<tr><th scope="row">Joint</th><td style="text-align:right;white-space:nowrap">52.88</td><td style="text-align:right;white-space:nowrap">0.107499</td><td style="text-align:right;white-space:nowrap">48</td></tr>
+</tbody></table>
+</div>
+
+All trained arms reached criterion in all seeds and retained exact-key classification; their vector errors were not identical. Joint minus readout accuracy has a paired median gain of 4.5898 percentage points (descriptive 95% seed bootstrap interval 3.4180 to 4.7852; all 16 positive). Joint minus features is 1.0742 points (interval −0.1953 to 2.4414). All trained arms lose accessibility versus frozen. Parameter counts and steps differ.
+
+### AND-06 — Conventional controls
+
+The model has a homogeneous quadratic function class:
+$
+\begin{aligned}
+f(x)&=((xA)\odot(xG))B/\sqrt{128},\\
+f_l(x)&=x^\top H_lx.
+\end{aligned}
+$
+A symmetric lift with diagonal features $x_i^2$ and off-diagonal features $\sqrt{2}x_ix_j$ has 136 coordinates; Euclidean coefficient norm corresponds to symmetric-matrix Frobenius norm. The initial-linearized model $f_0(x)+J_0(x)\Delta\theta$ fixes the Jacobian and uses Adam on the displacement. The direct quadratic model trains the lifted coefficients with Adam. These are not equivalent optimizer geometries. All sixteen AND-05 checkpoints were exactly reconstructed and reused; no independent cohort. At first competence, both controls fit all seeds. At the joint step budget, only 5/16 linearized and 0/16 lifted runs fit; do not describe the primary comparison as compute-matched.
+
+<figure class="scientific-figure cnd-figure" data-cnd-figure="and06-accuracy" aria-label="AND-06 · Old-query accessibility at first competence">
+<div class="cnd-bars" role="list" aria-label="AND-06 · Old-query accessibility at first competence; zero baseline, maximum 100 %">
+<div class="cnd-bar-row" role="listitem" data-value="59.1796875"><div class="cnd-bar-label"><span>Frozen</span><strong>59.18%</strong></div><div class="cnd-bar-track" aria-hidden="true"><div class="cnd-bar-fill" style="width:59.1796875%"></div></div></div>
+<div class="cnd-bar-row" role="listitem" data-value="48.92578125"><div class="cnd-bar-label"><span>Readout only</span><strong>48.93%</strong></div><div class="cnd-bar-track" aria-hidden="true"><div class="cnd-bar-fill" style="width:48.92578125%"></div></div></div>
+<div class="cnd-bar-row" role="listitem" data-value="52.880859375"><div class="cnd-bar-label"><span>Joint nonlinear</span><strong>52.88%</strong></div><div class="cnd-bar-track" aria-hidden="true"><div class="cnd-bar-fill" style="width:52.880859375%"></div></div></div>
+<div class="cnd-bar-row" role="listitem" data-value="52.294921875"><div class="cnd-bar-label"><span>Initial-linearized Adam</span><strong>52.29%</strong></div><div class="cnd-bar-track" aria-hidden="true"><div class="cnd-bar-fill" style="width:52.294921875%"></div></div></div>
+<div class="cnd-bar-row" role="listitem" data-value="53.076171875"><div class="cnd-bar-label"><span>Lifted quadratic Adam</span><strong>53.08%</strong></div><div class="cnd-bar-track" aria-hidden="true"><div class="cnd-bar-fill" style="width:53.076171875%"></div></div></div>
+</div><figcaption><span class="figure-label">AND-06 · Old-query accessibility at first competence</span><span class="figure-explanation">Median accuracy at 0.75 rad; frozen is an untrained reference, not a competent acquisition arm. Same 16 seeds as AND-05.</span><span class="figure-source"><a href="https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/associative_neural_dynamics/AND06/README.md">Source record</a></span></figcaption></figure>
+
+<div class="scientific-table-scroll" role="region" aria-label="AND-06 — Full primary-angle comparison" tabindex="0" style="overflow-x:auto">
+<table class="scientific-data-table" style="font-variant-numeric:tabular-nums">
+<caption>AND-06 — Full primary-angle comparison</caption>
+<thead><tr><th scope="col">Arm</th><th scope="col" style="text-align:right">Accuracy (%)</th><th scope="col" style="text-align:right">Hits/16</th><th scope="col" style="text-align:right">Steps</th><th scope="col" style="text-align:right">RMS drift</th><th scope="col" style="text-align:right">Relative joint residual</th></tr></thead>
+<tbody>
+<tr><th scope="row">Frozen</th><td style="text-align:right;white-space:nowrap">59.18</td><td style="text-align:right;white-space:nowrap">0</td><td style="text-align:right;white-space:nowrap">0</td><td style="text-align:right;white-space:nowrap">0.00000</td><td style="text-align:right;white-space:nowrap">1.00000</td></tr>
+<tr><th scope="row">Readout only</th><td style="text-align:right;white-space:nowrap">48.93</td><td style="text-align:right;white-space:nowrap">16</td><td style="text-align:right;white-space:nowrap">52.5</td><td style="text-align:right;white-space:nowrap">0.13073</td><td style="text-align:right;white-space:nowrap">0.46011</td></tr>
+<tr><th scope="row">Joint nonlinear</th><td style="text-align:right;white-space:nowrap">52.88</td><td style="text-align:right;white-space:nowrap">16</td><td style="text-align:right;white-space:nowrap">48</td><td style="text-align:right;white-space:nowrap">0.10750</td><td style="text-align:right;white-space:nowrap">0.00000</td></tr>
+<tr><th scope="row">Initial-linearized Adam</th><td style="text-align:right;white-space:nowrap">52.29</td><td style="text-align:right;white-space:nowrap">16</td><td style="text-align:right;white-space:nowrap">49.5</td><td style="text-align:right;white-space:nowrap">0.10671</td><td style="text-align:right;white-space:nowrap">0.18244</td></tr>
+<tr><th scope="row">Linearized, joint steps</th><td style="text-align:right;white-space:nowrap">52.29</td><td style="text-align:right;white-space:nowrap">5</td><td style="text-align:right;white-space:nowrap">48</td><td style="text-align:right;white-space:nowrap">0.10718</td><td style="text-align:right;white-space:nowrap">0.18118</td></tr>
+<tr><th scope="row">Lifted quadratic Adam</th><td style="text-align:right;white-space:nowrap">53.08</td><td style="text-align:right;white-space:nowrap">16</td><td style="text-align:right;white-space:nowrap">52.5</td><td style="text-align:right;white-space:nowrap">0.09592</td><td style="text-align:right;white-space:nowrap">0.81716</td></tr>
+<tr><th scope="row">Lifted, joint steps</th><td style="text-align:right;white-space:nowrap">52.93</td><td style="text-align:right;white-space:nowrap">0</td><td style="text-align:right;white-space:nowrap">48</td><td style="text-align:right;white-space:nowrap">0.09787</td><td style="text-align:right;white-space:nowrap">0.82274</td></tr>
+<tr><th scope="row">Min-change quadratic oracle</th><td style="text-align:right;white-space:nowrap">55.71</td><td style="text-align:right;white-space:nowrap">16</td><td style="text-align:right;white-space:nowrap">—</td><td style="text-align:right;white-space:nowrap">0.07964</td><td style="text-align:right;white-space:nowrap">0.67334</td></tr>
+<tr><th scope="row">Fixed-readout oracle</th><td style="text-align:right;white-space:nowrap">50.24</td><td style="text-align:right;white-space:nowrap">16</td><td style="text-align:right;white-space:nowrap">—</td><td style="text-align:right;white-space:nowrap">0.12073</td><td style="text-align:right;white-space:nowrap">0.50952</td></tr>
+<tr><th scope="row">Initial-Jacobian oracle</th><td style="text-align:right;white-space:nowrap">51.66</td><td style="text-align:right;white-space:nowrap">16</td><td style="text-align:right;white-space:nowrap">—</td><td style="text-align:right;white-space:nowrap">0.11181</td><td style="text-align:right;white-space:nowrap">0.43596</td></tr>
+<tr><th scope="row">Actual-update Taylor</th><td style="text-align:right;white-space:nowrap">51.61</td><td style="text-align:right;white-space:nowrap">0</td><td style="text-align:right;white-space:nowrap">—</td><td style="text-align:right;white-space:nowrap">0.11461</td><td style="text-align:right;white-space:nowrap">0.19035</td></tr>
+</tbody></table>
+</div>
+
+The paired median improvement over readout-only is 4.5898 pp joint, 3.6621 pp linearized, and 4.5898 pp direct quadratic. Linearized Adam retains 79.79% of the original paired median gain; its paired median gap from joint is −0.4395 pp (interval −0.7812 to −0.0488). The direct lifted gap is +0.5371 pp (interval −1.0742 to +1.5625). The specified diagnostic threshold passes, not an equivalence test. The relative output discrepancy is 18.24% for linearization and 81.72% for the direct lift; comparable accuracy does not imply comparable individual outputs.
+
+### Endpoint-matched minimum-change references
+
+Let $D=Y_{\mathrm{joint}}-Y_0$ at all 40 exact anchors and $L$ be their lifted feature matrix. The minimum coefficient-norm update is $\Delta C=L^+D$. Analogous fixed-readout and full initial-Jacobian minimum-norm solutions match the same endpoint. For the vectorized tangent system, $\Delta\theta=J_0^+\operatorname{vec}(D)$ (consistent row-major ordering). These are endpoint oracles, not independent trained predictors.
+
+<figure class="scientific-figure cnd-figure" data-cnd-figure="and06-oracles" aria-label="AND-06 · Equal anchor outputs, unequal accessibility">
+<div class="cnd-bars" role="list" aria-label="AND-06 · Equal anchor outputs, unequal accessibility; zero baseline, maximum 100 %">
+<div class="cnd-bar-row" role="listitem" data-value="52.880859375"><div class="cnd-bar-label"><span>Joint nonlinear</span><strong>52.88%</strong></div><div class="cnd-bar-track" aria-hidden="true"><div class="cnd-bar-fill" style="width:52.880859375%"></div></div></div>
+<div class="cnd-bar-row" role="listitem" data-value="55.712890625"><div class="cnd-bar-label"><span>Min-change quadratic oracle</span><strong>55.71%</strong></div><div class="cnd-bar-track" aria-hidden="true"><div class="cnd-bar-fill" style="width:55.712890625%"></div></div></div>
+<div class="cnd-bar-row" role="listitem" data-value="50.244140625"><div class="cnd-bar-label"><span>Fixed-readout oracle</span><strong>50.24%</strong></div><div class="cnd-bar-track" aria-hidden="true"><div class="cnd-bar-fill" style="width:50.244140625%"></div></div></div>
+<div class="cnd-bar-row" role="listitem" data-value="51.66015625"><div class="cnd-bar-label"><span>Initial-Jacobian oracle</span><strong>51.66%</strong></div><div class="cnd-bar-track" aria-hidden="true"><div class="cnd-bar-fill" style="width:51.66015625%"></div></div></div>
+</div><figcaption><span class="figure-label">AND-06 · Equal anchor outputs, unequal accessibility</span><span class="figure-explanation">All four outputs agree at the 40 exact anchors to less than 3e−15 maximum error. The lifted oracle uses the actual joint endpoints; not a deployable competitor.</span><span class="figure-source"><a href="https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/associative_neural_dynamics/AND06/README.md">Source record</a></span></figcaption></figure>
+
+The lifted oracle preserves accessibility better in 14/16 seeds; its paired median gain over joint is 2.9297 pp. The Taylor expansion evaluated at the actual nonlinear parameter displacement fails competence in all 16 seeds, although it captures much of the output displacement. Therefore finite nonlinear interactions affect the details, but evolving the feature factorization is not necessary for most of the aggregate accuracy improvement in this restricted function class.
+
+**Decision:** close the synthetic quadratic branch. No correlative intervention was used. A next hypothesis must be independently motivated in a genuinely nonquadratic or learned representation, not another sweep seeking a positive result.
+
+Source records: <a href="https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/associative_neural_dynamics/AND05_report.md">AND05</a> · <a href="https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/associative_neural_dynamics/AND06/README.md">AND06</a>. <a href="https://github.com/protimroy/alopex_2026/tree/635caedd580fdf4d406359fb8dd63f567757dd59/research/associative_neural_dynamics/AND06">Executable and 528 verified seed-arm-angle records</a>.
+
 ## Continue reading
 
 Previous: <a href="/pro-log/alopex-consequence-driven-dynamics/">V — Consequence-Driven Dynamics</a>.

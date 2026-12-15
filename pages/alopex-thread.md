@@ -8,7 +8,7 @@ options_toc: true
 template: article.html
 ---
 
-*Research series · December 14, 2026*
+*Research series · Updated December 15, 2026*
 
 **What can consequence-driven correlative learning reveal about credit assignment, stochastic neural dynamics, the formation of computation and the evolution of learned representations?**
 
@@ -41,6 +41,10 @@ The original investigation asked whether perturbation-based correlation could su
 <tr><th scope="row">IX</th><td>Identify defensible open questions</td></tr>
 </tbody></table>
 </div>
+
+## Technical update — December 15, 2026
+
+The nine-chapter structure and the historical reader are unchanged. This revision integrates the completed independent GCL-01–07 and AND-01–06 investigations into the relevant chapters, with source-linked derivations, exact-value tables and quantitative figures. The stationary temporal-identification and synthetic quadratic branches are closed; neither demonstrated a unique correlative-learning benefit. See <a href="/pro-log/alopex-evidence/">the evidence registry</a> for the record-to-chapter map.
 
 ## Evidence and limitations
 

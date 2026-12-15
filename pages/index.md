@@ -13,8 +13,8 @@ template: page.html
       <td>
         <span class="research-series-label">Research series</span>
         <span class="post_title"><a href="/pro-log/alopex-thread/">ALOPEX</a></span>
-        <span class="post_text">From correlative learning to neural dynamics — nine research chapters</span>
-        <time class="post_date" datetime="2026-12-14">Updated December 14, 2026</time>
+        <span class="post_text">From correlative learning to neural dynamics — nine research chapters; GCL and AND technical results integrated</span>
+        <time class="post_date" datetime="2026-12-15">Updated December 15, 2026</time>
       </td>
     </tr>
     <tr class="postcontainer research-series-chapter">

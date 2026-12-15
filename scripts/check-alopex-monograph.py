@@ -37,3 +37,29 @@ for slug in ROUTES:
         assert "katex" in s.lower(),f"{slug}: math assets missing"
     print("PASS",slug)
 print("Nine-chapter generated HTML checks passed; browser reflow is separate.")
+
+# New report figures: exact data values, source links, preserved route hierarchy.
+import json
+data=json.loads((ROOT/"docs/cnd-technical-figures-2026-12-15.json").read_text())
+seen={}
+class Figures(HTMLParser):
+    def __init__(self,s):
+        super().__init__(); self.current=None; self.figures={}; self.feed(s)
+    def handle_starttag(self,t,a):
+        a=dict(a)
+        if t=="figure" and "data-cnd-figure" in a:
+            self.current=a["data-cnd-figure"]; self.figures[self.current]=[]
+        if self.current and "data-value" in a:
+            self.figures[self.current].append(float(a["data-value"]))
+    def handle_endtag(self,t):
+        if t=="figure": self.current=None
+for slug in ROUTES:
+    d=Figures((BUILD/slug/"index.html").read_text())
+    for k,v in d.figures.items():
+        assert k not in seen,k
+        seen[k]=v
+assert set(seen)==set(data["figures"]), (set(seen),set(data["figures"]))
+for k,f in data["figures"].items():
+    expected=[r[1] for r in f["rows"]] if f["type"]=="bar" else [v for s in f["series"] for v in s["values"]]
+    assert len(expected)==len(seen[k]) and all(abs(a-b)<1e-10 for a,b in zip(expected,seen[k])),k
+print("PASS source-derived figure values:",len(seen))
