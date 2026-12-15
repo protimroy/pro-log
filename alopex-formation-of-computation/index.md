@@ -12,6 +12,10 @@ Nonlinear feature formation, co-evolution and controls for generic stochastic mo
 
 Contents
 
+
+
+**Technical erratum — December 15, 2026.** The recovered-rule acquisition and AND fixed-geometry controls are distinct from early BIA notebook experiments. The sign error and exact-gradient warm start in the historical references preclude using those early experiments as evidence of purely correlative feature formation. The modern controlled results remain scoped to their tested models, not general neural computation. [Source-level audit and evidence index](https://github.com/protimroy/alopex_2026/blob/472fc8d16b57fe358dcd4a83643de6d26be57ecd/docs/AUDIT_ERRATA_2026-12-15.md).
+
 ## Abstract
 
  Can scalar consequence feedback form task-relevant nonlinear computation, and does evolving neural feature geometry explain an advantage that fixed learning geometry cannot reproduce? In the recovered-rule experiments, intact feedback learns XOR and a small multi-key mapping whereas disrupted-score controls fail; stochastic-gradient controls exhibit comparable turnover. In an independent 16-seed gated-quadratic associative-memory cohort, joint adaptation preserves more old-query accessibility than readout-only learning, but an initial-linearized Adam control retains 79.79% of the paired median gain and direct quadratic Adam matches that gain. Finite nonlinear interactions affect individual outputs and competence speed, yet are not necessary for most aggregate improvement in this restricted function class. These results support a bounded acquisition finding, not a special representational mechanism for correlative learning.

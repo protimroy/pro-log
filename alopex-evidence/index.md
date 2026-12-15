@@ -14,6 +14,10 @@ Contents
 
  ALOPEX research thread (https://www.protimroy.com/pro-log/alopex-thread/)
 
+
+
+**Technical erratum — December 15, 2026.** Audit reconciliation: the T-maze CSV contradicts the frozen-GRU incapacity explanation (best per seed 99.80%, 99.61%, 99.32%; final gate still failed; SPSA 25,600 vs 204,800 episodes). Historical q-SNR is not a validated estimator SNR. FS-2T clip saturation and heuristic moment transport confound sensor comparisons; v70 uses DC-only spatial modes, v59 has a redundant normalization branch, early BIA has an EMA sign error and V8 has an exact-gradient warm start. HFD-JP resident timing uses 16/128 examples and mixed precision; quality and timing cohorts are separate. U null overhead is exactly 240/480 PE; non-null normalization risk is untested. Unsupported MSE ratios are withdrawn. See the linked source-level dispositions for verification limits and December branch provenance. No raw result or preregistered gate has been changed. [Source-level audit and evidence index](https://github.com/protimroy/alopex_2026/blob/472fc8d16b57fe358dcd4a83643de6d26be57ecd/docs/AUDIT_ERRATA_2026-12-15.md).
+
 ## How to read the evidence
 
  Each chapter distinguishes exact mathematical identities, intervention-supported findings, descriptive observations, negative or inconclusive results, and open hypotheses. The chapters synthesize distinct historical cohorts. The audit below identifies the specific calculations and seeded runs that were replayed. Paired seed bootstrap intervals are descriptive and unadjusted, and nested events, draws, swaps and replays are not independent seeds.
