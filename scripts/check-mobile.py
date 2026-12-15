@@ -20,6 +20,7 @@ routes=[urlsplit(p["url"]).path for p in catalog["pages"]]
 if not prefix and (OUT/"search/index.html").exists(): routes.append("/search/")
 routes=list(dict.fromkeys(routes))
 rows=[]
+editorial=json.loads((ROOT/"docs/alopex-monograph-editorial-audit.json").read_text())["pages"]
 with tempfile.TemporaryDirectory() as tmp:
     mount=Path(tmp)
     if prefix:
@@ -153,7 +154,7 @@ with tempfile.TemporaryDirectory() as tmp:
                               const scroll=f.querySelector('.cnd-chart-scroll');
                               const bars=[...f.querySelectorAll('.cnd-bar-row')];
                               return r.width>0 && !!caption && !!caption.querySelector('a[href]') &&
-                                (!scroll || (scroll.clientWidth>0 && ['auto','scroll'].includes(getComputedStyle(scroll).overflowX) && scroll.querySelector('svg').getBoundingClientRect().width>0)) &&
+                                (!scroll || (scroll.clientWidth>0 && ['auto','scroll'].includes(getComputedStyle(scroll).overflowX) && scroll.querySelector('svg').getBoundingClientRect().width>0 && scroll.querySelector('svg').getBoundingClientRect().width<=scroll.clientWidth+2)) &&
                                 bars.every(b=>b.querySelector('.cnd-bar-label').getBoundingClientRect().width>0 && b.querySelector('.cnd-bar-track').getBoundingClientRect().width>0);
                             })""")
                             good=good and figure_ok and not page.locator(".katex-error").count()
@@ -162,7 +163,51 @@ with tempfile.TemporaryDirectory() as tmp:
                                     fid=fig.get_attribute("data-cnd-figure")
                                     fig.screenshot(path=str(REPORT/(f"figure-{fid}-{width}-{scheme}.png")))
                                 page.evaluate("window.scrollTo(0,0)")
-                        record={"route":route,"width":width,"scheme":scheme,"pass":bool(good),"toc_ok":bool(toc_ok),"design_ok":bool(design_ok),"design":design,"page_errors":errors,**metrics}
+                        # Validate all numbered display blocks, including those formerly rendered inline.
+                        equation_count=editorial.get(chapter,{}).get("equations",0)
+                        equation_ok=True
+                        rendered_equations=0
+                        if equation_count:
+                            page.wait_for_selector(".article-content .katex-display",timeout=15000)
+                            rendered_equations=page.locator(".article-content .katex-display").count()
+                            tags=editorial[chapter]["numbered_tags"]
+                            annotations=page.locator(".article-content .katex-display annotation[encoding='application/x-tex']").all_text_contents()
+                            normalized=lambda tex: "".join(tex.split())
+                            expected=[normalized(f["tex"]) for f in editorial[chapter]["formulas"]]
+                            observed=[normalized(a) for a in annotations]
+                            labels=page.locator(".article-content .cnd-equation-number").all_text_contents()
+                            equation_ok=(rendered_equations>=equation_count and all(a in observed for a in expected) and labels==["Equation ("+t+")" for t in tags] and page.locator(".article-content .katex-error").count()==0)
+                            if not equation_ok:
+                                print("Equation mismatch",chapter,{"missing":[a for a in expected if a not in observed],"labels":labels,"annotations":observed},flush=True)
+                            math_style=page.evaluate("""() => {
+                                const link=document.querySelector('link[href*="/assets/katex-0.16.10/katex.min.css"]');
+                                const ml=document.querySelector('.article-content .katex-display .katex-mathml');
+                                const html=document.querySelector('.article-content .katex-display .katex-html');
+                                const fonts=[...document.fonts].filter(f=>f.family.includes('KaTeX')&&f.status==='loaded');
+                                const bounds=ml?.getBoundingClientRect();
+                                return {sheet:!!link?.sheet,hiddenMathML:!!bounds&&bounds.width<=2&&bounds.height<=2&&getComputedStyle(ml).position==='absolute',visualHTML:!!html&&html.getBoundingClientRect().height>0,loadedFonts:fonts.length};
+                            }""")
+                            equation_ok=equation_ok and math_style["sheet"] and math_style["hiddenMathML"] and math_style["visualHTML"] and math_style["loadedFonts"]>0
+                            if not equation_ok: print("Math asset/layout audit",chapter,math_style,flush=True)
+                            good=good and equation_ok
+                            if width in (390,1440):
+                                for eq_i,eq in enumerate(page.locator('.article-content .katex-display').all(),1):
+                                    eq.screenshot(path=str(REPORT/(f'equation-{chapter}-{eq_i}-{width}-{scheme}.png')))
+                                page.evaluate('window.scrollTo(0,0)')
+                        inline_expected=editorial.get(chapter,{}).get("inline_formulas",[])
+                        inline_ok=True
+                        if inline_expected:
+                            from collections import Counter
+                            normalize=lambda tex: "".join(tex.split())
+                            inline_observed=page.locator(".article-content .katex:not(.katex-display .katex) annotation[encoding='application/x-tex']").all_text_contents()
+                            missing=Counter(map(normalize,inline_expected))-Counter(map(normalize,inline_observed))
+                            inline_ok=not missing
+                            if missing: print("Inline math mismatch",chapter,dict(missing),flush=True)
+                            good=good and inline_ok
+                        # Re-measure after KaTeX and figure rendering; local scroll is allowed.
+                        final_width=page.evaluate("document.documentElement.scrollWidth")
+                        good=good and final_width<=metrics["viewport"]+2 and not errors
+                        record={"route":route,"width":width,"scheme":scheme,"pass":bool(good),"toc_ok":bool(toc_ok),"design_ok":bool(design_ok),"design":design,"page_errors":errors,"equation_ok":equation_ok,"inline_ok":inline_ok,"expected_equations":equation_count,"rendered_equations":rendered_equations,"final_width":final_width,**metrics}
                         rows.append(record)
                         if not good or width in (390,1440) or route in (routes[0],routes[-1]):
                             name=(route.strip("/").replace("/","-") or "home")+f"-{width}-{scheme}.png"

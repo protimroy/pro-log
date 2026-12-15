@@ -1,0 +1,514 @@
+{
+  "base": "dda0a6b8486598b9cc72cb80a31464a8387b2311",
+  "notes": "Editorial synthesis only; no new experiments. Historical Chapter II HTML retained verbatim. Original tables and plots preserved, with caption numbering on non-historical pages. Old dated addenda are thematic report sections. Source math and browser annotations checked. Equation numbers are external accessible labels; TeX annotations are checked against the exact source. Display containers confine long math locally. Inline inequalities use TeX relation commands instead of angle brackets; browser audits source inline formula annotations as well as displays. Equation V.7 is algebraically regrouped into a baseline kernel and normalized weights for narrow screens. Same-origin KaTeX 0.16.10 assets are vendored from the pinned package during the production build.",
+  "pages": {
+    "alopex-foundations": {
+      "equations": 5,
+      "figure_ids": [],
+      "table_rows": 10,
+      "abstract": true,
+      "original_equations_preserved": 5,
+      "numbered_tags": [
+        "I.1",
+        "I.2",
+        "I.3",
+        "I.4",
+        "I.5"
+      ],
+      "formulas": [
+        {
+          "tag": "I.1",
+          "tex": "\\begin{aligned}p&=\\sigma(-e/D),\\\\m&=2p-1\\\\&=-\\tanh(e/(2D)).\\end{aligned}"
+        },
+        {
+          "tag": "I.2",
+          "tex": "L(w+s)-L(w)=\\int_0^1\\nabla L(w+ts)^\\top s\\,dt."
+        },
+        {
+          "tag": "I.3",
+          "tex": "\\begin{aligned}\nd\\theta&=\\lambda(\\mu-\\theta)dt+\\Sigma dW,\\\\\nd\\mu&=\\eta(r-\\bar r)(\\theta-\\mu)dt,\\\\\nd\\bar r&=\\kappa(r-\\bar r)dt.\n\\end{aligned}"
+        },
+        {
+          "tag": "I.4",
+          "tex": "\\begin{aligned}\n\\widetilde R(\\mu)&=\\mathbb E[R(\\mu+\\epsilon)],\\\\\n\\mathbb E[(r-\\bar r)\\epsilon]&=C\\nabla_\\mu\\widetilde R(\\mu).\n\\end{aligned}"
+        },
+        {
+          "tag": "I.5",
+          "tex": "\\frac{\\mathbb E[(L(w+\\delta s)-L(w))s]}{\\delta}\n=\\nabla L(w)."
+        }
+      ],
+      "inline_formulas": [
+        "\\delta\\gt 0",
+        "x_i\\in\\{-1,1\\}",
+        "e=L(w_t)-L(w_{t-1})",
+        "C_i=\\delta x_i e",
+        "P(y_i=-1)=\\sigma(C_i/T)",
+        "T\\gt 0",
+        "D\\gt 0",
+        "y_i",
+        "x_i",
+        "p",
+        "T=\\delta D",
+        "10^{-12}",
+        "\\pm 50",
+        "e/D",
+        "\\theta",
+        "\\mu",
+        "\\mu",
+        "\\epsilon=\\theta-\\mu",
+        "\\lambda\\gt 0",
+        "C=\\Sigma\\Sigma^\\top/(2\\lambda)",
+        "s",
+        "L",
+        "\\mathbb E[ss^\\top]=I"
+      ]
+    },
+    "alopex-partial-negative-result": {
+      "equations": 0,
+      "figure_ids": [],
+      "table_rows": 67,
+      "abstract": true,
+      "original_equations_preserved": 0,
+      "numbered_tags": []
+    },
+    "activation-space-alopex": {
+      "equations": 6,
+      "figure_ids": [
+        "gcl07-persistent"
+      ],
+      "table_rows": 13,
+      "abstract": true,
+      "original_equations_preserved": 4,
+      "numbered_tags": [
+        "III.1",
+        "III.2",
+        "III.3",
+        "III.4",
+        "III.5",
+        "III.6"
+      ],
+      "formulas": [
+        {
+          "tag": "III.1",
+          "tex": "c=\\frac{E(a-\\sigma u)-E(a+\\sigma u)}{2\\sigma}."
+        },
+        {
+          "tag": "III.2",
+          "tex": "e/\\delta=a^\\top Gx."
+        },
+        {
+          "tag": "III.3",
+          "tex": "g=P_Sg+(I-P_S)g."
+        },
+        {
+          "tag": "III.4",
+          "tex": "\\begin{aligned}\nr_t&=h^\\top X_t+\\xi_t,\\\\\nc&=\\mathbb E[X_t r_t]=\\Gamma h.\n\\end{aligned}"
+        },
+        {
+          "tag": "III.5",
+          "tex": "\\begin{aligned}\nr_t={}&x_{t-3}-0.8x_{t-8}\\\\\n&+0.5x_{t-12}-0.7x_{t-13}+\\xi_t.\n\\end{aligned}"
+        },
+        {
+          "tag": "III.6",
+          "tex": "\\begin{aligned}\n\\mathbb E[e_t r_t]&=W\\Gamma h,\\\\\n\\operatorname{rank}(W\\Gamma)&\\leq m.\n\\end{aligned}"
+        }
+      ],
+      "inline_formulas": [
+        "a",
+        "E",
+        "u",
+        "\\sigma",
+        "cu",
+        "G",
+        "n",
+        "d",
+        "a",
+        "x",
+        "a",
+        "G",
+        "G+Z",
+        "a^\\top Z=0",
+        "a_t^\\top\\otimes x_t^\\top",
+        "\\operatorname{vec}(G^\\top)",
+        "G",
+        "nd",
+        "g",
+        "P_S",
+        "S",
+        "x_t=\\rho x_{t-1}+\\eta_t",
+        "|\\rho|\\lt 1",
+        "X_t=(x_t,\\ldots,x_{t-16})^\\top",
+        "\\Gamma_{ij}=\\rho^{|i-j|}",
+        "h=\\Gamma^{-1}c",
+        "X",
+        "\\sigma^2",
+        "\\sigma^2(X^\\top X)^{-1}",
+        "\\rho=1",
+        "z_j=\\sum_{k=0}^j\\rho^{j-k}h_k",
+        "h_j=z_j-\\rho z_{j-1}",
+        "z_{-1}=0",
+        "Q=1-\\rho^2",
+        "m",
+        "e_t=WX_t",
+        "1.43\\times10^{-16}"
+      ]
+    },
+    "neural-manifold-alopex-v1": {
+      "equations": 3,
+      "figure_ids": [
+        "nma-energy"
+      ],
+      "table_rows": 12,
+      "abstract": true,
+      "original_equations_preserved": 3,
+      "numbered_tags": [
+        "IV.1",
+        "IV.2",
+        "IV.3"
+      ],
+      "formulas": [
+        {
+          "tag": "IV.1",
+          "tex": "Q_l=\\left[(Q_{l+1}F_l^\\top U_l^\\top)\\odot \\phi'(Z_l)\\right]U_l."
+        },
+        {
+          "tag": "IV.2",
+          "tex": "a(g)=\\eta_l\\frac{|g|}{\\mathrm{RMS}(G_l)+\\epsilon},\n\\qquad p_-=\\sigma\\left(\\frac{g}{D_l+\\epsilon}\\right)."
+        },
+        {
+          "tag": "IV.3",
+          "tex": "\\delta_j=\\sum_i J_{ij}^\\top\\delta_i^{\\mathrm{out}},\n\\qquad J_{ij}=\\frac{\\partial h_i^{\\mathrm{out}}}{\\partial h_j}."
+        }
+      ],
+      "inline_formulas": [
+        "Z_l=H_{l-1}W_l",
+        "U_l\\in\\mathbb R^{d_l\\times k_l}",
+        "E=\\mathrm{softmax}(O)-Y",
+        "Q_L=E",
+        "F_l",
+        "G_l=H_{l-1}^\\top Q_l/B",
+        "g",
+        "D_l",
+        "M_l",
+        "\\Delta W_l=M_l U_l^\\top",
+        "j"
+      ]
+    },
+    "alopex-consequence-driven-dynamics": {
+      "equations": 7,
+      "figure_ids": [
+        "gcl05-retention",
+        "gcl06-delay"
+      ],
+      "table_rows": 18,
+      "abstract": true,
+      "original_equations_preserved": 7,
+      "numbered_tags": [
+        "V.1",
+        "V.2",
+        "V.3",
+        "V.4",
+        "V.5",
+        "V.6",
+        "V.7"
+      ],
+      "formulas": [
+        {
+          "tag": "V.1",
+          "tex": "P(y\\mid\\mathcal H)=p^{d-h}(1-p)^h."
+        },
+        {
+          "tag": "V.2",
+          "tex": "\\begin{aligned}\n\\mathbb E[v\\mid\\mathcal H]&=\\delta m x,\\\\\n\\operatorname{Cov}(v\\mid\\mathcal H)&=\\delta^2(1-m^2)I.\n\\end{aligned}"
+        },
+        {
+          "tag": "V.3",
+          "tex": "\\begin{aligned}\n&\\|\\mathbb E[v\\mid\\mathcal H]\\|^2\\\\\n&+\\operatorname{tr}\\operatorname{Cov}(v\\mid\\mathcal H)\n=d\\delta^2.\n\\end{aligned}"
+        },
+        {
+          "tag": "V.4",
+          "tex": "\\begin{aligned}\nA&=\\operatorname{tr}H,\\\\\nB&=x^\\top Hx-A,\\\\\n\\mathbb E[\\Delta L\\mid\\mathcal H]&=\\delta m g^\\top x\\\\\n&+\\frac{\\delta^2}{2}(A+m^2 B).\n\\end{aligned}"
+        },
+        {
+          "tag": "V.5",
+          "tex": "b_t=(1-\\beta)\\sum_{k\\geq1}\\beta^{k-1}r_{t-k}."
+        },
+        {
+          "tag": "V.6",
+          "tex": "\\begin{aligned}\nT&=(I-A)(I-\\beta A)^{-1},\\\\\n\\mathbb E[\\epsilon_t(r_t-b_t)]&=TCg.\n\\end{aligned}"
+        },
+        {
+          "tag": "V.7",
+          "tex": "\\begin{gathered}\nw_k=(1-\\beta)\\beta^{k-1},\\\\\nB_j=\\sum_{k\\geq1}w_k K(j,D+k),\\\\\nS_j=K(j,D)-B_j,\\\\\n\\mathbb E[x_{t-j}(r_t-b_t)]=gS_j.\n\\end{gathered}"
+        }
+      ],
+      "inline_formulas": [
+        "v=\\delta y",
+        "x",
+        "p",
+        "m",
+        "h",
+        "x",
+        "y",
+        "\\mathcal H",
+        "td\\delta^2",
+        "t",
+        "g",
+        "H",
+        "L_a(t)=a(3t^2-2t^3)",
+        "[0,1]",
+        "a",
+        "p,q",
+        "d|p-q|",
+        "\\epsilon_t=A\\epsilon_{t-1}+\\eta_t",
+        "A",
+        "C=ACA^\\top+Q",
+        "r_t=R(\\mu+\\epsilon_t)",
+        "g=\\mathbb E[\\nabla R(\\mu+\\epsilon)]",
+        "\\mathbb E[\\epsilon_t r_{t-k}]=A^k Cg",
+        "A=\\rho I",
+        "(1-\\rho)/(1-\\beta\\rho)",
+        "\\lambda/(\\lambda+\\kappa)",
+        "\\lambda,\\kappa",
+        "R(\\epsilon)=\\sin(0.4+a^\\top\\epsilon)+0.1\\|\\epsilon\\|^2",
+        "a=(0.6,0.6,0.6)",
+        "\\beta=0.9",
+        "D=8",
+        "D",
+        "r_t=R(x_{t-D})",
+        "g=\\mathbb E[R'(x)]",
+        "g\\rho^{|j-D|}",
+        "K(j,D)=\\rho^{|j-D|}",
+        "B_j",
+        "w_k",
+        "j\\lt D",
+        "g\\rho^{j-D}"
+      ]
+    },
+    "alopex-formation-of-computation": {
+      "equations": 3,
+      "figure_ids": [
+        "and06-accuracy",
+        "and06-oracles"
+      ],
+      "table_rows": 25,
+      "abstract": true,
+      "original_equations_preserved": 3,
+      "numbered_tags": [
+        "VI.1",
+        "VI.2",
+        "VI.3"
+      ],
+      "formulas": [
+        {
+          "tag": "VI.1",
+          "tex": "\\Delta c=\\bar a^\\top\\Delta k+\\bar k^\\top\\Delta a."
+        },
+        {
+          "tag": "VI.2",
+          "tex": "\\begin{aligned}\n\\Delta Y={}&(F_1-F_0)(B_1+B_0)/2\\\\\n&+(F_1+F_0)(B_1-B_0)/2.\n\\end{aligned}"
+        },
+        {
+          "tag": "VI.3",
+          "tex": "\\begin{aligned}\nf(x)&=((xA)\\odot(xG))B/\\sqrt{128},\\\\\nf_l(x)&=x^\\top H_lx.\n\\end{aligned}"
+        }
+      ],
+      "inline_formulas": [
+        "c=a^\\top k",
+        "k",
+        "a",
+        "F_0,F_1",
+        "B_0,B_1",
+        "x_i^2",
+        "\\sqrt{2}x_ix_j",
+        "f_0(x)+J_0(x)\\Delta\\theta",
+        "D=Y_{\\mathrm{joint}}-Y_0",
+        "L",
+        "\\Delta C=L^+D",
+        "\\Delta\\theta=J_0^+\\operatorname{vec}(D)"
+      ]
+    },
+    "alopex-associative-interference": {
+      "equations": 4,
+      "figure_ids": [
+        "and02-angle",
+        "and03-sequential"
+      ],
+      "table_rows": 15,
+      "abstract": true,
+      "original_equations_preserved": 4,
+      "numbered_tags": [
+        "VII.1",
+        "VII.2",
+        "VII.3",
+        "VII.4"
+      ],
+      "formulas": [
+        {
+          "tag": "VII.1",
+          "tex": "\\mathbb E[\\Delta\\ell_i^{(1)}\\mid\\mathcal H]=\n\\delta m\\nabla\\ell_i(w)^\\top x."
+        },
+        {
+          "tag": "VII.2",
+          "tex": "\\begin{aligned}\nW_H&=F^\\top V/c,\\\\\nW_R&=F^\\top(S+0.1cI)^{-1}V,\\\\\nW_L&=F^\\top S^{-1}V.\n\\end{aligned}"
+        },
+        {
+          "tag": "VII.3",
+          "tex": "FW_t=[I-(I-\\eta S)^t]V"
+        },
+        {
+          "tag": "VII.4",
+          "tex": "\\begin{aligned}\nu&=Pa,\\\\\n\\Delta W&=ur^\\top/\\|u\\|^2.\n\\end{aligned}"
+        }
+      ],
+      "inline_formulas": [
+        "L=n^{-1}\\sum_i\\ell_i",
+        "\\ell_i",
+        "m\\gt 0",
+        "G",
+        "a",
+        "a^\\top G",
+        "Z",
+        "a^\\top Z=0",
+        "F",
+        "V",
+        "S=FF^\\top",
+        "c=\\operatorname{tr}(S)/64",
+        "W",
+        "2\\times10^{-15}",
+        "\\|FW-V\\|_F^2/2",
+        "0\\lt \\eta\\lt 2/\\lambda_{\\max}(S)",
+        "q",
+        "-q",
+        "F",
+        "P=I-F^+F",
+        "a",
+        "r=v-W^\\top a",
+        "u\\ne0",
+        "b",
+        "r(b^\\top u)/\\|u\\|^2",
+        "u",
+        "1.166\\times10^{-15}"
+      ]
+    },
+    "alopex-stability-adaptability": {
+      "equations": 4,
+      "figure_ids": [
+        "and01-alignment",
+        "and04-norm"
+      ],
+      "table_rows": 21,
+      "abstract": true,
+      "original_equations_preserved": 4,
+      "numbered_tags": [
+        "VIII.1",
+        "VIII.2",
+        "VIII.3",
+        "VIII.4"
+      ],
+      "formulas": [
+        {
+          "tag": "VIII.1",
+          "tex": "\\begin{aligned}\n\\mathbb E[\\|Jv\\|^2\\mid\\mathcal H]\n&=\\delta^2(1-m^2)\\|J\\|_F^2\\\\\n&+\\delta^2m^2\\|Jx\\|^2.\n\\end{aligned}"
+        },
+        {
+          "tag": "VIII.2",
+          "tex": "\\|\\Delta W\\|_F=\\|r\\|/\\|Pa\\|."
+        },
+        {
+          "tag": "VIII.3",
+          "tex": "\\Delta W=\n\\frac{UM^{-1}br^\\top}{b^\\top M^{-1}b}."
+        },
+        {
+          "tag": "VIII.4",
+          "tex": "\\begin{aligned}\ne&=L_B(w_t)-L_A(w_{t-1}),\\\\\n\\Delta_B&=L_B(w_t)-L_B(w_{t-1}),\\\\\nb&=L_B(w_{t-1})-L_A(w_{t-1}),\\\\\ne&=\\Delta_B+b.\n\\end{aligned}"
+        }
+      ],
+      "inline_formulas": [
+        "J",
+        "m",
+        "F",
+        "Q",
+        "P",
+        "a",
+        "r",
+        "\\|Pa\\|",
+        "Pa=0",
+        "r\\ne0",
+        "U",
+        "b=U^\\top a",
+        "M=U^\\top\\mathbb E[\\phi\\phi^\\top]U+\\lambda I",
+        "b",
+        "z=Ah+b",
+        "P",
+        "z'=PAh+Pb"
+      ]
+    },
+    "alopex-beyond": {
+      "equations": 0,
+      "figure_ids": [],
+      "table_rows": 12,
+      "abstract": true,
+      "original_equations_preserved": 0,
+      "numbered_tags": [],
+      "inline_formulas": []
+    },
+    "alopex-evidence": {
+      "equations": 2,
+      "figure_ids": [
+        "gcl04-information"
+      ],
+      "table_rows": 52,
+      "abstract": false,
+      "original_equations_preserved": 2,
+      "numbered_tags": [
+        "A.1",
+        "A.2"
+      ],
+      "formulas": [
+        {
+          "tag": "A.1",
+          "tex": "\\begin{aligned}\n\\Delta L={}&g^\\top s\\\\\n&+\\int_0^1(1-t)s^\\top H(w+ts)s\\,dt.\n\\end{aligned}"
+        },
+        {
+          "tag": "A.2",
+          "tex": "\\begin{aligned}\nP^{-1}&=P_0^{-1}+X^\\top R^{-1}X,\\\\\nM&=P_0^{1/2}X^\\top R^{-1}XP_0^{1/2},\\\\\nI(g;y)&=\\tfrac12\\log\\det(I+M).\n\\end{aligned}"
+        }
+      ],
+      "inline_formulas": [
+        "g\\in\\mathbb R^d",
+        "s",
+        "c=g^\\top s/(\\|g\\|\\sqrt d)",
+        "1/d",
+        "1/\\sqrt d",
+        "d=12{,}730",
+        "s^\\top Hs",
+        "Hs",
+        "d",
+        "d(d+1)/2",
+        "(1,0,0)",
+        "\\operatorname{diag}(1,1,1)",
+        "\\operatorname{diag}(1,9,1)",
+        "0.2e_2",
+        "2.22\\times10^{-16}",
+        "g",
+        "P_0",
+        "y=Xg+\\epsilon",
+        "R",
+        "\\sigma^2",
+        "x",
+        "\\tfrac12\\log(1+x^\\top Px/\\sigma^2)"
+      ]
+    },
+    "alopex-thread": {
+      "equations": 0,
+      "figure_ids": [],
+      "table_rows": 5,
+      "abstract": false,
+      "original_equations_preserved": 0,
+      "numbered_tags": [],
+      "inline_formulas": []
+    }
+  },
+  "historical_body_sha": "original historical source kept as suffix after framing; exact equality asserted before commit"
+}

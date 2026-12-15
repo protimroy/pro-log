@@ -12,7 +12,7 @@ template: article.html
 
 **What can consequence-driven correlative learning reveal about credit assignment, stochastic neural dynamics, the formation of computation and the evolution of learned representations?**
 
-The original investigation asked whether perturbation-based correlation could supply useful credit without exact reverse derivatives. The later investigation asks what the learning mechanism actually regulates. This monograph preserves the three original articles at their established URLs and integrates six new chapters. The chapters are distinct pieces of evidence, not independent confirmations of a training breakthrough.
+The original investigation asked whether perturbation-based correlation could supply useful credit without exact reverse derivatives. The later investigation asks what the learning mechanism actually regulates. The nine reports organize the evidence around observation, credit transport, dynamics, formation, interference and adaptability. They are distinct pieces of evidence, not independent confirmations of a training breakthrough.
 
 ## Chapters
 
@@ -32,7 +32,7 @@ The original investigation asked whether perturbation-based correlation could su
 
 <div class="scientific-table-scroll" role="region" aria-label="Research stages" tabindex="0" style="overflow-x:auto">
 <table class="scientific-data-table" style="font-variant-numeric:tabular-nums">
-<caption>Research stages</caption>
+<caption>Table T.1. Research stages</caption>
 <thead><tr><th scope="col">Chapters</th><th scope="col">Scientific objective</th></tr></thead>
 <tbody>
 <tr><th scope="row">I–II</th><td>Understand ALOPEX and its limits</td></tr>
@@ -42,9 +42,11 @@ The original investigation asked whether perturbation-based correlation could su
 </tbody></table>
 </div>
 
-## Technical update — December 15, 2026
+<span id="technical-update-december-15-2026"></span>
 
-The nine-chapter structure and the historical reader are unchanged. This revision integrates the completed independent GCL-01–07 and AND-01–06 investigations into the relevant chapters, with source-linked derivations, exact-value tables and quantitative figures. The stationary temporal-identification and synthetic quadratic branches are closed; neither demonstrated a unique correlative-learning benefit. See <a href="/pro-log/alopex-evidence/">the evidence registry</a> for the record-to-chapter map.
+## Principal findings
+
+**Observation:** scalar consequences do not identify unrestricted individual credit; exact local measurements do not recover unobserved directions. **Dynamics:** the recovered sign transition controls persistence and innovation, while temporal filtering can distort the correlations used by other learners. **Computation and memory:** intact feedback forms the tested nonlinear maps, but ordinary learning geometry explains much of the independent quadratic cohort's accessibility result. Exact retention, accessible retrieval and future plasticity are distinct. Neither the stationary temporal-identification nor synthetic quadratic branch demonstrated a unique correlative-learning benefit. See <a href="/pro-log/alopex-evidence/">the evidence registry</a> for the record-to-chapter map.
 
 ## Evidence and limitations
 

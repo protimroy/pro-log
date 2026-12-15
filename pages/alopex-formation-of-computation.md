@@ -14,17 +14,29 @@ template: article.html
 <span class="research-thread-meta">Chapter VI of IX · December 14, 2026</span>
 </nav>
 
-## Can consequence feedback form nonlinear computation?
+## Abstract
+
+Can scalar consequence feedback form task-relevant nonlinear computation, and does evolving neural feature geometry explain an advantage that fixed learning geometry cannot reproduce? In the recovered-rule experiments, intact feedback learns XOR and a small multi-key mapping whereas disrupted-score controls fail; stochastic-gradient controls exhibit comparable turnover. In an independent 16-seed gated-quadratic associative-memory cohort, joint adaptation preserves more old-query accessibility than readout-only learning, but an initial-linearized Adam control retains 79.79% of the paired median gain and direct quadratic Adam matches that gain. Finite nonlinear interactions affect individual outputs and competence speed, yet are not necessary for most aggregate improvement in this restricted function class. These results support a bounded acquisition finding, not a special representational mechanism for correlative learning.
+
+<span id="can-consequence-feedback-form-nonlinear-computation"></span>
+
+## Introduction
 
 The central test is whether an intact scalar-feedback process constructs a task-relevant mapping, not whether it beats gradient-based learning. VRA-08A, 10A and 11A used a 17-parameter 2–4–1 tanh MLP on the full XOR table; VRA-12A extended this to a 52-parameter 3–6–4 MLP with eight bipolar keys and four values. The latter keys share labels in antipodal pairs. All inputs are observed during learning, so these are acquisition tests, not generalization or capacity benchmarks.
 
-## Controls
+The independent AND experiments examine a different issue: whether the formation or reorganization of associative computation requires moving features rather than an ordinary fixed function-space parameterization. The motivation is the <a href="https://hazyresearch.stanford.edu/blog/2026-07-22-mlps-are-hebbians">MLP-as-associative-memory perspective</a>; its application to pretrained networks remains a hypothesis. The first family tests consequence alignment, the second tests a conventional explanation for a feature-learning result. They are not evidence from a common intervention.
+
+## Study A — Consequence alignment and nonlinear acquisition
+
+The experimental logic is to disrupt the association between experienced movement and its consequence while retaining aspects of the movement distribution. Derivative-informed controls distinguish generic stochastic feature dynamics from history-conditioned feedback.
+
+### Controls
 
 For the XOR experiments, compare intact feedback with independent signs, blockwise permutations or rotations of archived normalized scores, gradient-sign-biased movement, and full-batch SGD. Offline score schedules preserve blockwise marginals but not the full joint temporal law; gradient-biased controls have additional derivative information. Neither is a deployable equal-cost comparator.
 
 <div class="scientific-table-scroll" role="region" aria-label="Acquisition at cross-entropy ≤ 0.1 (seed counts)" tabindex="0" style="overflow-x:auto">
 <table class="scientific-data-table" style="font-variant-numeric:tabular-nums">
-<caption>Acquisition at cross-entropy ≤ 0.1 (seed counts)</caption>
+<caption>Table VI.1. Acquisition at cross-entropy ≤ 0.1 (seed counts)</caption>
 <thead><tr><th scope="col">Cohort</th><th scope="col" style="text-align:right">Intact</th><th scope="col" style="text-align:right">Rotated / permuted</th><th scope="col" style="text-align:right">IID</th><th scope="col" style="text-align:right">SGD</th></tr></thead>
 <tbody>
 <tr><th scope="row">VRA-08A XOR (24)</th><td style="text-align:right;white-space:nowrap">24/24</td><td style="text-align:right;white-space:nowrap">0/24</td><td style="text-align:right;white-space:nowrap">0/24</td><td style="text-align:right;white-space:nowrap">24/24</td></tr>
@@ -35,19 +47,23 @@ For the XOR experiments, compare intact feedback with independent signs, blockwi
 
 In VRA-12A intact and rotated controls had the same median mean absolute persistence (0.446363) and similar lag-one movement cosine (0.062949 vs 0.063747), yet only intact feedback learned. Thus the alignment of feedback with experienced movement matters beyond aggregate persistence.
 
-## Feature and readout co-evolution
+### Feature and readout co-evolution
 
 On XOR, write the parity coefficient of the logit as $c=a^\top k$, where $k$ contains hidden-feature parity coefficients and $a$ is the readout. The finite midpoint identity is
+
+<span class="cnd-equation-number" id="eq-vi-1">Equation (VI.1)</span>
+
 $$
 \Delta c=\bar a^\top\Delta k+\bar k^\top\Delta a.
 $$
+
 It is exact but coordinate dependent, descriptive rather than causal allocation. At matched BCE 0.1 in VRA-10A, median net feature contributions were 2.037 intact vs 1.936 SGD; readout contributions 2.703 vs 2.698. Intact cumulative feature path/net ratio was 3.954 versus 1 for SGD. From identical early states after 300 additional steps, median BCE was 0.126 intact, 0.247 head-only, 0.332 hidden-only, 0.618 disrupted-feedback, 0.499 frozen. Changing both blocks was useful in these forks, not universally necessary or unique to ALOPEX.
 
-## Is feature turnover special?
+### Is feature turnover special?
 
 <div class="scientific-table-scroll" role="region" aria-label="Matched-loss feature turnover (median per seed)" tabindex="0" style="overflow-x:auto">
 <table class="scientific-data-table" style="font-variant-numeric:tabular-nums">
-<caption>Matched-loss feature turnover (median per seed)</caption>
+<caption>Table VI.2. Matched-loss feature turnover (median per seed)</caption>
 <thead><tr><th scope="col">Cohort</th><th scope="col">Measure</th><th scope="col" style="text-align:right">Intact</th><th scope="col" style="text-align:right">Stochastic gradient signs</th><th scope="col" style="text-align:right">SGD</th></tr></thead>
 <tbody>
 <tr><th scope="row">VRA-11A XOR</th><td>Hidden sign flips per 100 updates</td><td style="text-align:right;white-space:nowrap">13.75</td><td style="text-align:right;white-space:nowrap">9.34</td><td style="text-align:right;white-space:nowrap">0.96</td></tr>
@@ -58,28 +74,30 @@ It is exact but coordinate dependent, descriptive rather than causal allocation.
 
 Intact feedback traversed a more nonmonotonic formation path than SGD, but turnover per update was comparable to the stochastic-gradient control on the multi-key task. VRA-08A found both intact and SGD networks ended with 92 of 96 hidden units exhibiting a 3:1 sign pattern; neither contained a single-unit XOR sign pattern. Shared motifs are consistent with task and architecture, not an exclusive feature type. Comparing at matched loss does not match path length or training time.
 
-## Evidence boundaries
+## Study B — Learned associations and conventional controls
 
-The nonlinear mappings form under intact consequence feedback, and disrupted controls fail in these settings. This establishes mechanism-specific feedback alignment relative to those controls, not a universal property of stochastic dynamics. No observed feature motif establishes better storage, generalization, or future adaptability. [VRA08A](https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA08A_report.md) · [VRA10A](https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA10A_report.md) · [VRA11A](https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA11A_report.md) · [VRA12A](https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA12A_report.md) · [VRA_PHASE_II_SYNTHESIS](https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA_PHASE_II_SYNTHESIS.md).
+The second family trains with backpropagation-compatible Adam only. Its question is not whether ALOPEX trains the network, but whether the apparent role of joint feature/readout adaptation survives a change of parameterization. AND-06 reuses the AND-05 cohort and defines a diagnostic threshold (retain at least 75% of the paired median gain and a median gap within one percentage point); it is not an equivalence test.
 
-## AND-05 and AND-06 — Feature learning versus learning geometry
-
-*Technical update · December 15, 2026. Independent follow-up study; no new ALOPEX training.*
+### AND-05 and AND-06 — Feature learning versus learning geometry
 
 The Associative Neural Dynamics (AND) track asks how stored knowledge becomes accessible. It is independent of the recovered ALOPEX rule. AND-05 trained a gated quadratic MLP with input/value dimension 16, width 128, and 6,144 parameters. The 32 original random unit keys and values were followed by eight new associations; all 40 exact keys are replayed. Sixteen seeds, shared checkpoints, Adam 0.01 with fresh optimizer state at adaptation, maximum 1,500 steps. Stop when the old and new mean squared vector errors are each at most 0.0009. Query labels are never used for training. The primary evaluation uses 32 fixed tangent queries per old key at angular displacement 0.75 rad and an old-only cosine decoder.
 
 If $F_0,F_1$ denote the initial and final feature matrices and $B_0,B_1$ the readouts, the exact midpoint identity is
-$
+
+<span class="cnd-equation-number" id="eq-vi-2">Equation (VI.2)</span>
+
+$$
 \begin{aligned}
 \Delta Y={}&(F_1-F_0)(B_1+B_0)/2\\
 &+(F_1+F_0)(B_1-B_0)/2.
 \end{aligned}
-$
+$$
+
 For joint adaptation, the seed-median RMS components are 0.039344 (feature) and 0.092946 (readout), with positive doubled cross moment 0.001390 in the median and positive in all seeds. This is an uncentered inner-product statistic, not Pearson correlation or cancellation. Mixed endpoints are descriptive and basis-dependent. Feature-only adaptation changes accessibility without changing the readout.
 
 <div class="scientific-table-scroll" role="region" aria-label="AND-05 — Matched competence at primary angle" tabindex="0" style="overflow-x:auto">
 <table class="scientific-data-table" style="font-variant-numeric:tabular-nums">
-<caption>AND-05 — Matched competence at primary angle</caption>
+<caption>Table VI.3. AND-05 — Matched competence at primary angle</caption>
 <thead><tr><th scope="col">Arm</th><th scope="col" style="text-align:right">Accuracy (%)</th><th scope="col" style="text-align:right">RMS drift</th><th scope="col" style="text-align:right">Steps</th></tr></thead>
 <tbody>
 <tr><th scope="row">Frozen</th><td style="text-align:right;white-space:nowrap">59.18</td><td style="text-align:right;white-space:nowrap">0</td><td style="text-align:right;white-space:nowrap">0</td></tr>
@@ -94,12 +112,16 @@ All trained arms reached criterion in all seeds and retained exact-key classific
 ### AND-06 — Conventional controls
 
 The model has a homogeneous quadratic function class:
-$
+
+<span class="cnd-equation-number" id="eq-vi-3">Equation (VI.3)</span>
+
+$$
 \begin{aligned}
 f(x)&=((xA)\odot(xG))B/\sqrt{128},\\
 f_l(x)&=x^\top H_lx.
 \end{aligned}
-$
+$$
+
 A symmetric lift with diagonal features $x_i^2$ and off-diagonal features $\sqrt{2}x_ix_j$ has 136 coordinates; Euclidean coefficient norm corresponds to symmetric-matrix Frobenius norm. The initial-linearized model $f_0(x)+J_0(x)\Delta\theta$ fixes the Jacobian and uses Adam on the displacement. The direct quadratic model trains the lifted coefficients with Adam. These are not equivalent optimizer geometries. All sixteen AND-05 checkpoints were exactly reconstructed and reused; no independent cohort. At first competence, both controls fit all seeds. At the joint step budget, only 5/16 linearized and 0/16 lifted runs fit; do not describe the primary comparison as compute-matched.
 
 <figure class="scientific-figure cnd-figure" data-cnd-figure="and06-accuracy" aria-label="AND-06 · Old-query accessibility at first competence">
@@ -109,11 +131,11 @@ A symmetric lift with diagonal features $x_i^2$ and off-diagonal features $\sqrt
 <div class="cnd-bar-row" role="listitem" data-value="52.880859375"><div class="cnd-bar-label"><span>Joint nonlinear</span><strong>52.88%</strong></div><div class="cnd-bar-track" aria-hidden="true"><div class="cnd-bar-fill" style="width:52.880859375%"></div></div></div>
 <div class="cnd-bar-row" role="listitem" data-value="52.294921875"><div class="cnd-bar-label"><span>Initial-linearized Adam</span><strong>52.29%</strong></div><div class="cnd-bar-track" aria-hidden="true"><div class="cnd-bar-fill" style="width:52.294921875%"></div></div></div>
 <div class="cnd-bar-row" role="listitem" data-value="53.076171875"><div class="cnd-bar-label"><span>Lifted quadratic Adam</span><strong>53.08%</strong></div><div class="cnd-bar-track" aria-hidden="true"><div class="cnd-bar-fill" style="width:53.076171875%"></div></div></div>
-</div><figcaption><span class="figure-label">AND-06 · Old-query accessibility at first competence</span><span class="figure-explanation">Median accuracy at 0.75 rad; frozen is an untrained reference, not a competent acquisition arm. Same 16 seeds as AND-05.</span><span class="figure-source"><a href="https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/associative_neural_dynamics/AND06/README.md">Source record</a></span></figcaption></figure>
+</div><figcaption><span class="figure-label">Figure VI.1. AND-06 · Old-query accessibility at first competence</span><span class="figure-explanation">Median accuracy at 0.75 rad; frozen is an untrained reference, not a competent acquisition arm. Same 16 seeds as AND-05.</span><span class="figure-source"><a href="https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/associative_neural_dynamics/AND06/README.md">Source record</a></span></figcaption></figure>
 
 <div class="scientific-table-scroll" role="region" aria-label="AND-06 — Full primary-angle comparison" tabindex="0" style="overflow-x:auto">
 <table class="scientific-data-table" style="font-variant-numeric:tabular-nums">
-<caption>AND-06 — Full primary-angle comparison</caption>
+<caption>Table VI.4. AND-06 — Full primary-angle comparison</caption>
 <thead><tr><th scope="col">Arm</th><th scope="col" style="text-align:right">Accuracy (%)</th><th scope="col" style="text-align:right">Hits/16</th><th scope="col" style="text-align:right">Steps</th><th scope="col" style="text-align:right">RMS drift</th><th scope="col" style="text-align:right">Relative joint residual</th></tr></thead>
 <tbody>
 <tr><th scope="row">Frozen</th><td style="text-align:right;white-space:nowrap">59.18</td><td style="text-align:right;white-space:nowrap">0</td><td style="text-align:right;white-space:nowrap">0</td><td style="text-align:right;white-space:nowrap">0.00000</td><td style="text-align:right;white-space:nowrap">1.00000</td></tr>
@@ -142,13 +164,31 @@ Let $D=Y_{\mathrm{joint}}-Y_0$ at all 40 exact anchors and $L$ be their lifted f
 <div class="cnd-bar-row" role="listitem" data-value="55.712890625"><div class="cnd-bar-label"><span>Min-change quadratic oracle</span><strong>55.71%</strong></div><div class="cnd-bar-track" aria-hidden="true"><div class="cnd-bar-fill" style="width:55.712890625%"></div></div></div>
 <div class="cnd-bar-row" role="listitem" data-value="50.244140625"><div class="cnd-bar-label"><span>Fixed-readout oracle</span><strong>50.24%</strong></div><div class="cnd-bar-track" aria-hidden="true"><div class="cnd-bar-fill" style="width:50.244140625%"></div></div></div>
 <div class="cnd-bar-row" role="listitem" data-value="51.66015625"><div class="cnd-bar-label"><span>Initial-Jacobian oracle</span><strong>51.66%</strong></div><div class="cnd-bar-track" aria-hidden="true"><div class="cnd-bar-fill" style="width:51.66015625%"></div></div></div>
-</div><figcaption><span class="figure-label">AND-06 · Equal anchor outputs, unequal accessibility</span><span class="figure-explanation">All four outputs agree at the 40 exact anchors to less than 3e−15 maximum error. The lifted oracle uses the actual joint endpoints; not a deployable competitor.</span><span class="figure-source"><a href="https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/associative_neural_dynamics/AND06/README.md">Source record</a></span></figcaption></figure>
+</div><figcaption><span class="figure-label">Figure VI.2. AND-06 · Equal anchor outputs, unequal accessibility</span><span class="figure-explanation">All four outputs agree at the 40 exact anchors to less than 3e−15 maximum error. The lifted oracle uses the actual joint endpoints; not a deployable competitor.</span><span class="figure-source"><a href="https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/associative_neural_dynamics/AND06/README.md">Source record</a></span></figcaption></figure>
 
 The lifted oracle preserves accessibility better in 14/16 seeds; its paired median gain over joint is 2.9297 pp. The Taylor expansion evaluated at the actual nonlinear parameter displacement fails competence in all 16 seeds, although it captures much of the output displacement. Therefore finite nonlinear interactions affect the details, but evolving the feature factorization is not necessary for most of the aggregate accuracy improvement in this restricted function class.
 
-**Decision:** close the synthetic quadratic branch. No correlative intervention was used. A next hypothesis must be independently motivated in a genuinely nonquadratic or learned representation, not another sweep seeking a positive result.
+## Discussion
+
+The VRA acquisition tests establish that correctly coupled consequence feedback matters in the tested sign process. They do not establish a distinctive learned feature type. The AND study then asks whether measured accessibility requires a changing feature map; the fixed-Jacobian and explicit-lift controls show that ordinary learning geometry is sufficient for much of the measured gain. Endpoint-matched oracles further demonstrate that matching stored-key outputs leaves the behavior at nearby queries underdetermined. These are complementary observations about formation and access, not causal evidence linking ALOPEX to the AND gain.
+
+<span id="evidence-boundaries"></span>
+
+## Limitations
+
+The nonlinear mappings form under intact consequence feedback, and disrupted controls fail in these settings. This establishes mechanism-specific feedback alignment relative to those controls, not a universal property of stochastic dynamics. No observed feature motif establishes better storage, generalization, or future adaptability. The AND models use random synthetic keys and a homogeneous quadratic function class. The linearized comparison is competence-matched rather than compute-matched; all trained models lose median accessibility relative to frozen, and the endpoint oracles use additional information. Same-seed CI reproduction is not independent replication.
+
+## Conclusion
+
+Intact consequence feedback can construct the tested nonlinear mappings. The apparent advantage of joint feature adaptation in the separate associative cohort does not require a uniquely nonlinear reorganization mechanism. close the synthetic quadratic branch. No correlative intervention was used. A next hypothesis must be independently motivated in a genuinely nonquadratic or learned representation, not another sweep seeking a positive result. Any investigation of selective feature persistence must start from a nonquadratic or independently learned representation and a well-specified intervention.
+
+## References and reproducibility
+
+[VRA08A](https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA08A_report.md) · [VRA10A](https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA10A_report.md) · [VRA11A](https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA11A_report.md) · [VRA12A](https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA12A_report.md) · [VRA_PHASE_II_SYNTHESIS](https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA_PHASE_II_SYNTHESIS.md).
 
 Source records: <a href="https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/associative_neural_dynamics/AND05_report.md">AND05</a> · <a href="https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/associative_neural_dynamics/AND06/README.md">AND06</a>. <a href="https://github.com/protimroy/alopex_2026/tree/635caedd580fdf4d406359fb8dd63f567757dd59/research/associative_neural_dynamics/AND06">Executable and 528 verified seed-arm-angle records</a>.
+
+Related controls: <a href="https://papers.nips.cc/paper/2018/hash/5a4be1fa34e62bb8a6ec6b91d2462f5a-Abstract.html">Jacot et al. (2018), neural tangent kernel</a>; <a href="https://proceedings.neurips.cc/paper/2019/hash/0d1a9651497a38d8b1c3871c84528bd4-Abstract.html">Lee et al. (2019), linearized networks</a>; <a href="https://proceedings.neurips.cc/paper/2019/hash/ae614c557843b1df326cb29c57225459-Abstract.html">Chizat et al. (2019), lazy training</a>. <a href="/pro-log/alopex-evidence/">Evidence and technical appendix</a>.
 
 ## Continue reading
 

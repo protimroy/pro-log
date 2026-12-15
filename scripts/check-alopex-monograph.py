@@ -63,3 +63,42 @@ for k,f in data["figures"].items():
     expected=[r[1] for r in f["rows"]] if f["type"]=="bar" else [v for s in f["series"] for v in s["values"]]
     assert len(expected)==len(seen[k]) and all(abs(a-b)<1e-10 for a,b in zip(expected,seen[k])),k
 print("PASS source-derived figure values:",len(seen))
+
+
+# Report editorial contract: verify every display equation, not just KaTeX presence.
+editorial=json.loads((ROOT/"docs/alopex-monograph-editorial-audit.json").read_text())
+for slug,m in editorial["pages"].items():
+    source=(ROOT/"pages"/(slug+".md")).read_text()
+    built=(BUILD/slug/"index.html").read_text()
+    assert not re.search(r"(?m)^\$$",source), (slug,"single-dollar display delimiter")
+    blocks=re.findall(r"(?ms)^\$\$\s*\n(.*?)\n\$\$$",source)
+    assert len(blocks)==m["equations"], (slug,"display count")
+    if slug!="alopex-partial-negative-result":
+        assert len(re.findall(r"\\\[",built))>=len(blocks),(slug,"generated display count")
+        for b,f in zip(blocks,m.get("formulas",[])):
+            tag=f["tag"]
+            assert b.strip()==f["tex"],(slug,tag,"source equation changed")
+            assert 'id="eq-'+tag.lower().replace(".","-")+'"' in built,(slug,tag)
+            assert "Equation ("+tag+")" in built,(slug,tag)
+    if m["abstract"]:
+        assert "## Abstract" in source and 'id="abstract"' in built,slug
+    if slug not in {"alopex-partial-negative-result","alopex-thread","alopex-evidence"}:
+        assert source.index("## Abstract") < source.index("## Introduction") < source.index("## Discussion") < source.index("## Conclusion") < source.index("## Continue reading"),slug
+    assert "*Technical update ·" not in source,slug
+print("PASS report structure and display-equation counts")
+
+for slug,m in editorial["pages"].items():
+    if slug=="alopex-partial-negative-result": continue
+    source=(ROOT/"pages"/(slug+".md")).read_text()
+    inline=re.findall(r"(?<!\$)\$(?!\$)([^\n$]+?)\$(?!\$)",source)
+    assert inline==m["inline_formulas"],(slug,"inline source changed")
+    assert all("<" not in t and ">" not in t for t in inline),(slug,"unescaped angle in inline math")
+print("PASS inline equation source audit")
+
+for slug,m in editorial["pages"].items():
+    if not m["equations"]: continue
+    built=(BUILD/slug/"index.html").read_text()
+    for asset in ["katex.min.css","katex.min.js","contrib/auto-render.min.js"]:
+        assert "/assets/katex-0.16.10/"+asset in built,(slug,asset)
+        assert (BUILD/"assets/katex-0.16.10"/asset).is_file(),asset
+print("PASS same-origin pinned math assets")
