@@ -64,6 +64,14 @@ Contents
 
  For intact feedback, a median 99.77% of previously harmed occurrences had positive conditional expected first-order next work; realized next harm occurred for a median 65.86% of such occurrences. The first statistic is not a probability of finite harm. Intact harmed-group work exceeded IID and rotated controls in all 16 seed comparisons, while its aggregate work was lower than IID. Gradient-directed movement uses additional derivative information.
 
+### Which observations count as evidence of harm?
+
+ The acquisition and replay studies use different denominators. In VRA-12A (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/consequence_driven_variation/VRA12A_report.md), the 44.35% figure counts the share of all eight keys whose cross-entropy rose on a globally improving step. In VRA-13A (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/consequence_driven_variation/VRA13A_report.md), the question is conditional. Given that a specific key just got worse, what happens to that key next?
+
+ We selected mean-improving steps before the first crossing of cross-entropy 0.1 and required at least one key to worsen by more than one trillionth. The 12,539 selected steps contain 44,455 harmed and 55,857 helped key occurrences. A single key can appear repeatedly. For the intervention, we kept eligible states whose update number was divisible by 20 and reused each random draw across feedback rules. This pairing holds the current network fixed while changing the rule that selects its next move.
+
+ Three quantities answer different questions. The sign of expected first-order work describes local direction. The observed next loss includes both the sampled signs and curvature. The 64-draw comparison estimates the average effect of changing the feedback at a shared state. For intact feedback, the median estimated global first-order work over the sampled states was −0.001766, compared with a finite loss change of −0.000699. The difference includes Monte Carlo error. Following each alternative for many steps would also change the states it visits.
+
 ### What about recovery?
 
  The fraction of previously harmed occurrences at or below their pre-harm loss at horizons 1, 10 and 50 was 17.67%, 40.57%, and 56.24% (median seed summaries). Eligible sets change with horizon; these are endpoints, not first-recovery times. Ordinary progress and regression to the mean are not separated. There is no evidence here for an explicit repair or memory coordination mechanism.
@@ -134,6 +142,14 @@ Figure VII.2. AND-03 · Accessibility during exact sequential writesSeed medians
 
  All 256 new writes achieved exact targets and preserved prior anchor outputs (maximum prior error \(1.166\times10^{-15}\)). The paired median old-only decline after 16 writes is −1.6602 pp (descriptive interval −1.8555 to −1.5137 pp), negative in all seeds. Some queries improve; the 452 old keys with lower sampled accuracy, 59 higher and 513 unchanged show heterogeneity. The effect is off-anchor interference under exact storage, not erasure of stored values. It is explained by established projection geometry.
 
+### Tracking the same old queries through sixteen writes
+
+ AND-03 used 16 independent memories and held 32 perturbed queries per original key fixed across five checkpoints. Each memory began with 64 keys. At each checkpoint the primary decoder compared predictions with just the 64 original values. A second decoder also admitted the newly written values. This design tests whether extra competitors alone can explain an apparent loss of access.
+
+ With the original decoder, all 16 memories lost accuracy after the final write. The paired median change was −1.66 percentage points, with a descriptive 95% bootstrap interval of −1.86 to −1.51 points across seeds. Across the 1,024 original keys, 452 lost accuracy on their sampled queries, 59 gained and 513 stayed level. The mean direction of change therefore conceals individual gains as well as many ties. Sequential-write record (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/associative_neural_dynamics/AND03_report.md)
+
+ Two numerical checks constrain the explanation. Previously written outputs changed by at most 1.17 × 10⁻¹⁵ in absolute error, and the recursive solution agreed with a batch minimum-norm fit to within 2.43 × 10⁻¹⁷ in the weights. Drift at neighboring queries remained even with the original decoder. It follows directly from their overlap with the new write direction in Equation (VII.4).
+
 ## Discussion
 
  The two studies have a useful structural analogy: an aggregate statistic does not uniquely specify its components, and a set of anchor constraints does not uniquely specify the surrounding function. The first ambiguity is about observation; the second is about functional constraints. They must not be conflated. The exact projected-write formula predicts off-anchor drift from the overlap with the new residual direction, while the conditional sign law predicts only expected first-order work. Neither establishes a memory-repair policy.
@@ -148,7 +164,7 @@ Figure VII.2. AND-03 · Accessibility during exact sequential writesSeed medians
 
 ## References and reproducibility
 
- VRA12A (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA12A_report.md) · VRA13A (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA13A_report.md).
+ VRA12A (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/consequence_driven_variation/VRA12A_report.md) · VRA13A (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/consequence_driven_variation/VRA13A_report.md).
 
  Source records: AND02 (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/associative_neural_dynamics/AND02_report.md) · AND03 (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/associative_neural_dynamics/AND03_report.md).
 

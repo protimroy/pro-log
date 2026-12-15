@@ -9,9 +9,9 @@ Rendered public text (figures and interactive behavior may be omitted):
 
 #   Pro-Log 
 
-Research notes on neural computation, mechanistic interpretability, and machine learning.
+Technical reports on correlative learning, neural computation and associative memory.
 
-  |  Research series ALOPEX (https://www.protimroy.com/pro-log/alopex-thread/) From correlative learning to neural dynamics — nine research chapters; GCL and AND technical results integrated Updated December 15, 2026  
+  |  Research series ALOPEX (https://www.protimroy.com/pro-log/alopex-thread/) Nine technical reports on correlative learning, credit assignment and neural dynamics. Updated December 15, 2026  
 
   |  I — Foundations of Correlative Learning (https://www.protimroy.com/pro-log/alopex-foundations/) Classical ALOPEX, Bia and the mathematical conventions.  
 
@@ -27,9 +27,9 @@ Research notes on neural computation, mechanistic interpretability, and machine 
 
   |  VII — Associative Interference (https://www.protimroy.com/pro-log/alopex-associative-interference/) Global improvement and local conflict.  
 
-  |  VIII — Stability and Adaptability (https://www.protimroy.com/pro-log/alopex-stability-adaptability/) Functional sensitivity, stale feedback and remapping.  
+  |  VIII — Stability and Adaptability (https://www.protimroy.com/pro-log/alopex-stability-adaptability/) Functional sensitivity, stale feedback, remapping and the 24-seed feature-rotation study.  
 
-  |  IX — Beyond ALOPEX (https://www.protimroy.com/pro-log/alopex-beyond/) Synthesis and independent future research questions.  
+  |  IX — Beyond ALOPEX (https://www.protimroy.com/pro-log/alopex-beyond/) What the strongest controls explain and how to test future feature reuse.  
 
   |  Evidence and technical appendix (https://www.protimroy.com/pro-log/alopex-evidence/) Shared notation, investigation registry, source links and reproducibility boundaries.  
 

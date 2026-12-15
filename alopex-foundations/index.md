@@ -100,6 +100,36 @@ Contents
 
  The linear term survives because \(\mathbb E[ss^\top]=I\); cubic sign moments vanish, eliminating the quadratic contribution to the correlation. Selected historical directions need not satisfy these assumptions. This is an established perturbation identity, not a claim of unbiased credit for ALOPEX's history-conditioned transition.
 
+## What a single observation can tell us
+
+ Suppose two weights both moved upward. In an additive model, a loss decrease of one unit is consistent with the first weight helping by two units while the second cost one. Exchanging their roles gives the same total. The recovered rule assigns the same probability of keeping each sign in both cases. Even a perfectly measured decrease leaves the identity of the helpful coordinate unresolved.
+
+### A two-coordinate check
+
+ Take the linear loss \(L(w)=2w_1+w_2\) and start at the origin. With a unit step, the table enumerates all possible sign pairs. Its last two columns multiply the loss change by each sign, as in Equation (I.5). This is a worked example with an exact gradient of \((2,1)\).
+
+ Table I.3. Exact enumeration under independent, equally likely signs 
+
+ | First sign | Second sign | Loss change | First product | Second product
+
+ | +1 | +1 | +3 | +3 | +3
+
+ | +1 | −1 | +1 | +1 | −1
+
+ | −1 | +1 | −1 | +1 | −1
+
+ | −1 | −1 | −3 | +3 | +3
+
+ | Mean | — | 0 | 2 | 1
+
+ Averaging all four rows recovers the gradient. Sampling only the first and last rows with equal probability keeps both coordinates individually balanced, yet the same calculation gives \((3,3)\). Both signs always move together. The probe covariance has rank one and loses the direction in which the two coordinates move oppositely.
+
+ This example isolates the role of the sampling law. For independent resampling, the four outcomes each carry probability one quarter. Conditional on a previous direction in the keep-or-flip process, their probabilities depend on the last loss change. A proof that averages over the first law cannot certify the second. The relevant empirical questions become which directions the learner visits, and how its feedback changes the next visit.
+
+### Checks on the derivation
+
+ GCL-01 checked the logistic transitions on 100 random histories with matched scales. It separately enumerated binary perturbations for a quadratic loss and used Gaussian quadrature for a quadratic reward. These checks can catch a sign error or an inconsistent normalization. They have no training set, accuracy endpoint or independent model replicates. Chapter III returns to the information lost when individual examples share one loss signal.
+
 ## Discussion
 
  The exact sign-kernel equivalence shows that renaming the actuator does not by itself create a new source of credit. In contrast, OU adaptation explicitly separates the exploratory state from the persistent mean. Its stationary identity explains why a correlation can behave like a gradient estimator without using reverse derivatives. The distinction between the exploratory and persistent states is mechanistic; it is not evidence that the stored computation is better consolidated. Chapter V relaxes baseline independence, while Chapter III investigates which latent contributions can be distinguished from the available measurements.
@@ -118,7 +148,7 @@ Contents
 
  Source records: GCL01 (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/general_correlative_learning/GCL01_theory.md). Primary context: Correlative Learning (2007) (https://doi.org/10.1002/9780470171455), OU adaptation (https://pmc.ncbi.nlm.nih.gov/articles/PMC11675197/), reward-modulated recurrent learning (https://elifesciences.org/articles/20899).
 
- Phase I record (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA_PHASE_I_SYNTHESIS.md).. Evidence and technical appendix (https://www.protimroy.com/pro-log/alopex-evidence/).
+ Phase I record (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/consequence_driven_variation/VRA_PHASE_I_SYNTHESIS.md). Evidence and technical appendix (https://www.protimroy.com/pro-log/alopex-evidence/).
 
 ## Continue reading
 

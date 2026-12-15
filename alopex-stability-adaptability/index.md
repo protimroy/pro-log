@@ -14,7 +14,7 @@ Contents
 
 ## Abstract
 
- Continued parameter movement is not evidence of functional stability or capacity for future learning. Same-state sensitivity tests on the recovered ALOPEX acquisition cohort do not establish special robustness or selection of insensitive directions. After an objective switch, inherited consequence feedback can be strongly misaligned; fresh SGD remapping tests do not isolate superior feature plasticity. Independent alignment and constrained-write studies further separate unchanged stored memory from accessible queries, and quantify the acquisition cost of exact neighborhood protection. The combined evidence rejects treating mobility, retention and adaptability as interchangeable, while leaving selective feature persistence an open question.
+ We tested how movement affects current predictions, old associations and subsequent learning. Inherited feedback was often misaligned immediately after a label switch. A common-optimizer remapping test gave inconclusive results after resetting the readout. In a separate tanh study, scoring every candidate rotation reduced old-query error relative to uniform selection in all 24 seeds. Against a second-order approximation, direct scoring won eight times, tied 15 times and lost once. The paired median benefit was zero. The experiments delimit what we can infer about adaptation from measures of immediate stability.
 
 ## Introduction
 
@@ -154,21 +154,79 @@ Figure VIII.2. AND-04 · Cost of exact protected writesSeed means then cohort me
 
  The retained-readout contrast with stochastic-gradient signs favored intact (paired median −0.015385; interval −0.031646 to −0.003441), but initial new-task loss also differed. Both zero-readout comparisons were inconclusive. For \(z=Ah+b\), a class permutation \(P\) is exactly implementable as \(z'=PAh+Pb\). This tests reassignment, not new feature acquisition; six swaps are redundant when the readout starts at zero.
 
+### Was the apparent head start already present at the switch?
+
+ The retained-readout comparison in VRA-17A (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/consequence_driven_variation/VRA17A_report.md) began at different losses on the new labels. In 13 of 16 pairs the intact-trained network started lower than the stochastic-gradient-sign network. A time average includes that initial difference. We computed the area under each loss curve by the trapezoidal rule, divided by 600 updates, averaged the six swaps within each seed and then paired the seeds. This estimates the loss experienced over the adaptation period. It cannot by itself isolate the rate of learning.
+
+ Table VIII.5. Intact minus stochastic-gradient-sign initialization. Negative values favor intact. 
+
+ | Readout and hidden weights | Paired median CE difference | 95% bootstrap interval
+
+ | Retained, all trainable | −0.015385 | [−0.031646, −0.003441]
+
+ | Zeroed, all trainable | −0.000019 | [−0.007965, +0.020740]
+
+ | Zeroed, hidden frozen | +0.009844 | [−0.004933, +0.020780]
+
+ The two reset arms start with equal logits for every class. Permuting class labels then permutes the rows of the learned classifier in the same way. Counting each swap as a fresh task would inflate the evidence. The reset intervals include both improvement and deterioration, so these data leave the effect of the initial readout unresolved.
+
+## Study D — Selecting a feature change in a tanh network
+
+ The previous tests concerned a stale observation or a change of labels. We next asked a narrower question. Given a fixed set of possible changes to a learned feature, does measuring the consequence of every change protect recall better than estimating it from local derivatives? A nonlinear activation lets the finite response depart from its Taylor expansion. The reference is the directional second-order approximation with activation curvature included. Feature ablation provides a different comparison motivated by utility-based perturbed gradient descent (https://arxiv.org/abs/2404.00781).
+
+### Design and held-out evaluation
+
+ We trained 24 independently initialized tanh networks on separate sets of 32 random unit key–value pairs in 16 dimensions. Each network had 64 hidden units and a linear readout. After 600 full-batch Adam updates, the largest clean training error across seeds was 0.001201, below the required 0.002. Error here is the mean squared Euclidean distance between predicted and target vectors.
+
+ For each unit we drew one random direction orthogonal to its incoming weight vector. Rotating the vector in that plane preserves its length. A candidate changes just that unit, holding the readout and every other unit fixed. The four scoring rules ranked the same 64 candidates using 16 independently perturbed selection cues per key. We then evaluated its choice on 128 fresh cues per key. Both sets lay 0.55 radians from the original keys. The split measures retrieval around familiar keys. The 4,096 evaluation cues per seed share a network and its stored values.
+
+### What the second-order control knows
+
+ For a single query let \(r\) be the current prediction minus the target, \(b_i\) the outgoing vector of unit \(i\), and \(d_i\) its finite change in activation. Expanding the squared error gives an exact identity.
+
+ Equation (VIII.5)
+
+ \[ \Delta L_i=2d_i r^\top b_i+d_i^2\lVert b_i\rVert^2. \]
+
+ The exact rule uses the measured change in tanh output. The first-order rule retains only the linear response to the incoming weight displacement. The second-order rule also includes the squared linear response and the curvature of tanh multiplied by the residual. The two approximations are evaluated along the actual weight displacement. Ablation instead estimates the loss from removing the unit entirely. The uniform reference averages over all 64 candidates exactly.
+
+ Table VIII.6. Direct scoring versus each control at 0.80 radians. Positive error reduction favors direct scoring. 
+
+ | Control | Median error reduction | 95% bootstrap interval | Wins / ties / losses
+
+ | Uniform selection | +0.040403 | [+0.038177, +0.042342] | 24 / 0 / 0
+
+ | First order | +0.034730 | [+0.024846, +0.048555] | 23 / 1 / 0
+
+ | Ablation | +0.001804 | [0, +0.004465] | 15 / 7 / 2
+
+ | Second order | 0 | [0, +0.003333] | 8 / 15 / 1
+
+ | No change | −0.004140 | [−0.007467, −0.001967] | 4 / 0 / 20
+
+### Decision and uncertainty
+
+ At the small control rotation of 0.10 radians, the exact and second-order rules chose the same feature on all 24 seeds. At 0.80 radians they agreed on 15. Exact scoring won eight of the nine disagreements, but conditioning on disagreements selects a subset after observing the choices. The primary analysis included all 24 seeds. The 95% intervals above are descriptive percentile intervals from 10,000 paired seed resamples.
+
+ The protocol required lower test error on at least 18 seeds, a median reduction of at least 0.10 after scaling by each seed’s mean absolute candidate effect, and a median cosine-margin gain of at least 0.002. The margin measures the correct value’s cosine similarity minus that of the strongest competitor. We observed eight wins, zero median scaled improvement and zero median margin gain. None of the three criteria passed.
+
+ The comparison with doing nothing matters. Even the directly selected rotation increased error on 20 seeds. A reason to accept a costly change would be faster learning of something new. This experiment presented no new task. It tested a single decision with exhaustive access to candidate consequences and old targets. Protocol, evidence and replay checks (https://www.protimroy.com/pro-log/alopex-evidence/#feature-persistence-record)
+
 ## Discussion
 
  Together the studies separate exact retention, query alignment, neighborhood stability and new acquisition. They do not establish that synaptic mobility or consequence-driven adaptation improves any of them in real learned networks. Query-side rotation demonstrates that accessibility can change without changing a memory. Hard neighborhood protection restricts available write directions; the soft covariance control trades drift against movement norm. Neither is a demonstration of plasticity. The objective-switch result concerns stale observations, whereas the remapping result concerns learned initialization; conflating these would assign a cause that the interventions do not isolate.
 
 ## Limitations
 
- The VRA sensitivity and remapping studies reuse the same acquisition cohort. Class swaps can be implemented by a readout permutation and therefore do not test acquisition of genuinely new features. Initial loss differs in a reported comparison, and zero-readout contrasts are inconclusive. AND alignment uses additional paired anchors, and the protection analysis applies to fixed homogeneous quadratic features and exact vector constraints, not arbitrary neural representations or class margins.
+ Study D uses exhaustive evaluations of individual features with access to old targets. It measures the quality of one selection, leaving the cost of an online controller and the effect of simultaneous changes unresolved. The VRA sensitivity and remapping studies reuse the same acquisition cohort. Class swaps can be implemented by a readout permutation and therefore do not test acquisition of genuinely new features. Initial loss differs in a reported comparison, and zero-readout contrasts are inconclusive. AND alignment uses additional paired anchors, and the protection analysis applies to fixed homogeneous quadratic features and exact vector constraints, not arbitrary neural representations or class margins.
 
 ## Conclusion
 
- Close the bounded stability and remapping investigations. Nonvanishing synaptic movement is established by the fixed-amplitude rule; functional plasticity is not. These findings neither demonstrate equivalence nor rule out every other correlative mechanism. Close the bounded VRA stability/remapping and fixed-feature protection branches; a future plasticity claim needs a genuinely new task and an independently justified measure of feature persistence.
+ A learner can keep moving, preserve a set of exact outputs and still lose accuracy on slightly altered cues. The one-shot tanh test also shows how strongly the answer depends on the comparator. Selecting a change helped relative to a random choice, but direct evaluation did not clear the threshold against second-order prediction. The question of future feature reuse requires a new task whose solution depends on that feature.
 
 ## References and reproducibility
 
- VRA14A (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA14A_report.md) · VRA15A (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA15A_report.md) · VRA16A (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA16A_report.md) · VRA17A (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA17A_report.md) · VRA_PHASE_III_SYNTHESIS (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA_PHASE_III_SYNTHESIS.md).
+ VRA14A (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/consequence_driven_variation/VRA14A_report.md) · VRA15A (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/consequence_driven_variation/VRA15A_report.md) · VRA16A (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/consequence_driven_variation/VRA16A_report.md) · VRA17A (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/consequence_driven_variation/VRA17A_report.md) · VRA_PHASE_III_SYNTHESIS (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/consequence_driven_variation/VRA_PHASE_III_SYNTHESIS.md).
 
  Source records: AND01 (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/associative_neural_dynamics/AND01_report.md) · AND04 (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/associative_neural_dynamics/AND04_report.md). Related constrained memory editing and continual learning: EMMET (https://aclanthology.org/2024.findings-emnlp.903/), orthogonal gradient descent (https://proceedings.mlr.press/v108/farajtabar20a.html).
 

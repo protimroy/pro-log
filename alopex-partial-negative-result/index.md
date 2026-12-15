@@ -21,6 +21,36 @@ Contents
 
  The later ALOPEX-U null gate (five paired seeds, 75 probe events) accepted zero corrections and matched all reported equal-step losses exactly, yet its compute-proxy-matched median loss was 51.42% worse because fewer base updates fit the budget. This was a workstation-audit transcription with an example-count proxy, not an independently verified wall-time benchmark. It closes the tested residual mechanism, not all complementary learning rules.
 
+## A controlled test of the cost of measuring credit
+
+ Can a supplementary learner safely stay idle when the base optimizer already has the gradient? The pre-v0.1 ALOPEX-U experiment placed a probe and verifier alongside the base update. Under this null condition, a useful supplement should apply zero correction and stay within a prespecified 1% median loss penalty. Those are separate requirements. The first tests cancellation, the second asks what the measurement displaced.
+
+### Paired design and endpoint
+
+ The audit matched five seeds and fixed the allowance at 480 example-based proxy units per run. The base arm spent 240 units on forward evaluations and 240 on backward evaluations. The supplemented arm spent 360 on forward evaluations and 120 on backward evaluations. That left room for 120 base steps. At step 120, the reported losses agreed for every seed. At the end of the allowance the base arm had taken twice as many updates.
+
+ Table II.1. Loss after the same 480-unit allowance, rounded for display 
+
+ | Seed | Base | With probes | Relative increase
+
+ | 11 | 0.41118 | 0.62362 | 51.66%
+
+ | 23 | 0.39721 | 0.60421 | 52.11%
+
+ | 37 | 0.43440 | 0.63819 | 46.91%
+
+ | 53 | 0.42394 | 0.62986 | 48.57%
+
+ | 71 | 0.40537 | 0.61383 | 51.42%
+
+ The last column divides the difference in each pair by its own base loss. The median of the five ratios was 51.42%. All five penalties exceeded the tolerance. The 75 probe events came from 15 repeated checks per seed, so the endpoint comparison has five pairs. The workstation audit (https://github.com/protimroy/alopex_2026/blob/c76e64026d22565538d7930144b77e394d675ee6/alopex-u/docs/STOP_DECISION_2026-12-02.md) supplies the unrounded values and the other control arms.
+
+### What the verifier actually saw
+
+ Every proposed correction in the primary arm had zero norm. Consequently, zero acceptances cannot establish whether the verifier could discriminate useful proposals from harmful ones. A separate random arm made 75 nonzero proposals. The verifier applied 20, with zero false acceptances and 18 false rejections under the protocol’s same-batch labels. Those labels concern the immediate batch. They leave the effect of applying a proposal on future batches unresolved.
+
+ These results explain the stopping decision. The base trajectory had a measurable opportunity cost even when the supplement stayed idle. A claim about convergence at larger scale would additionally require a complete training horizon, comparable resource accounting and repeated runs. The archived reader below records which of those conditions each historical experiment met.
+
  The derivations, comparison table, source records and information-gain figure are in the supplemental scaling audit (https://www.protimroy.com/pro-log/alopex-evidence/#supplemental-scaling-audit). Chapter III examines local credit and Chapter IV compact transport. The full historical report below retains its original section sequence, equation index, interactive results and bibliography.
 
 ###### Constrain the claim before scaling again

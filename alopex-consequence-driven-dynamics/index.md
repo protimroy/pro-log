@@ -70,23 +70,47 @@ Figure V.1. Theoretical squared-step partition.Directed fraction is m² and inno
 
  | Record | Observation | Interpretation
 
- | VRA-01 (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA01_report.md) | 0/576 orientation disagreements with trapezoidal work at each radius; 3 seeds | Simplified global reversal, not coordinatewise keep/flip
+ | VRA-01 (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/consequence_driven_variation/VRA01_report.md) | 0/576 orientation disagreements with trapezoidal work at each radius; 3 seeds | Simplified global reversal, not coordinatewise keep/flip
 
- | VRA-02A (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA02A_report.md) | Historical finite drift 0.000315 vs current JVP 0.000317; 0/5 joint adaptation utility passes | Old associations incompletely fitted; primary incremental-information gate failed
+ | VRA-02A (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/consequence_driven_variation/VRA02A_report.md) | Historical finite drift 0.000315 vs current JVP 0.000317; 0/5 joint adaptation utility passes | Old associations incompletely fitted; primary incremental-information gate failed
 
- | VRA-03A (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA03A_report.md) | Mean endpoint CE 0.206138 intact hybrid, 0.206975 BP, 0.208573 replay | 1.17% gain vs replay missed 2% gate; pure arm near chance
+ | VRA-03A (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/consequence_driven_variation/VRA03A_report.md) | Mean endpoint CE 0.206138 intact hybrid, 0.206975 BP, 0.208573 replay | 1.17% gain vs replay missed 2% gate; pure arm near chance
 
- | VRA-04 (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA04_report.md) | Exact binary kernel and quadratic moment identity; endpoint-gradient counterexample | Theoretical equivalence, not a historical reproduction
+ | VRA-04 (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/consequence_driven_variation/VRA04_report.md) | Exact binary kernel and quadratic moment identity; endpoint-gradient counterexample | Theoretical equivalence, not a historical reproduction
 
- | VRA-05 (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA05_report.md) | Mean final layer-2 1−CKA to BP: 0.000854 intact, 0.000883 yoke | Ten paired seeds; coarse organization gate failed, not equivalence
+ | VRA-05 (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/consequence_driven_variation/VRA05_report.md) | Mean final layer-2 1−CKA to BP: 0.000854 intact, 0.000883 yoke | Ten paired seeds; coarse organization gate failed, not equivalence
 
- | VRA-06A (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA06A_report.md) | Same-state first-order contrast negative in 5/10 seeds; primary required ≥8/10 | Descriptive across-state drift accounted for 75.4% of mean signed-work difference; not causal mediation; post-hoc extension cannot rescue primary gate
+ | VRA-06A (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/consequence_driven_variation/VRA06A_report.md) | Same-state first-order contrast negative in 5/10 seeds; primary required ≥8/10 | Descriptive across-state drift accounted for 75.4% of mean signed-work difference; not causal mediation; post-hoc extension cannot rescue primary gate
 
- | VRA-07A (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA07A_report.md) | Corrected sparse-diagonal analytic test MSE 0.562723 intact vs 0.548971 BP | No useful truth recovery; null diffusion lower than IID in direct sparse setting
+ | VRA-07A (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/consequence_driven_variation/VRA07A_report.md) | Corrected sparse-diagonal analytic test MSE 0.562723 intact vs 0.548971 BP | No useful truth recovery; null diffusion lower than IID in direct sparse setting
 
- | VRA-09A (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA09A_report.md) | 24/24 intact margin growth greater than fixed-denominator control | Adaptive normalization sustains relative feedback; not evidence of plasticity
+ | VRA-09A (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/consequence_driven_variation/VRA09A_report.md) | 24/24 intact margin growth greater than fixed-denominator control | Adaptive normalization sustains relative feedback; not evidence of plasticity
 
  VRA-09A cloned 24 mastered XOR states into six continuation arms, 1,500 additional steps, with the same coordinate amplitude 0.02 where applicable. Median margin reached 23.54 (intact), 11.63 (fixed denominator), 4.02 (IID), 69.73 (gradient signs), 22.94 (head-only intact) and 9.08 (frozen). Median absolute persistence was 0.444 intact and 0.124 fixed-denominator. The head-only arm shows substantial margin growth without hidden changes; gradient signs show historical consequence feedback is not necessary for margin growth. Different active coordinates and paths limit causal attribution. Binary cross-entropy continues to reward margins beyond perfect classification, and tanh saturation can suppress feature changes.
+
+### What continued to change after XOR was solved?
+
+ The test in VRA-09A (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/consequence_driven_variation/VRA09A_report.md) starts after the last classification error has disappeared. All 24 networks met both the all-correct criterion and a binary cross-entropy threshold of 0.01. The experiment cloned each network together with its last signs, normalization state and feedback. The six continuations therefore share a starting point within each seed. Replaying the intact continuation reproduced the uninterrupted final weights exactly.
+
+ Table V.2. XOR after 1,500 additional updates. Margins and net distances are seed medians. 
+
+ | Continuation | Minimum signed margin | Distance from fork | Always correct
+
+ | Frozen | 9.08 | 0 | 24/24
+
+ | Independent signs | 4.02 | 3.11 | 16/24
+
+ | Fixed denominator | 11.63 | 4.17 | 24/24
+
+ | Adaptive denominator | 23.54 | 14.16 | 24/24
+
+ | Readout only | 22.94 | 14.82 | 24/24
+
+ | Gradient signs | 69.73 | 84.45 | 24/24
+
+ The signed margin is positive when a logit lies on the correct side of the decision boundary. The minimum picks the weakest of the four examples. Cross-entropy keeps rewarding larger margins after accuracy reaches 100%, so a constant accuracy curve can hide substantial changes.
+
+ Holding the denominator at its fork value lowered median mean absolute persistence from 0.444 to 0.124. The adaptive rule produced a larger final margin in all 24 pairs. Yet updating just the five readout parameters also raised the median margin to 22.94. Substantial growth was possible with every hidden feature fixed. The full and readout-only paths had different lengths, and the gradient-sign arm had derivative access. These comparisons isolate possible explanations for margin growth without ranking training efficiency.
 
 ### GCL-05 — Running reward baselines are temporal filters
 
@@ -106,7 +130,7 @@ Figure V.1. Theoretical squared-step partition.Directed fraction is m² and inno
 
  Sixteen fresh seeds, 200,000 retained time points each after a 2,000-point warmup, three independent Gaussian coordinates with identical marginal variances and distinct persistence. Reward \(R(\epsilon)=\sin(0.4+a^\top\epsilon)+0.1\|\epsilon\|^2\) with \(a=(0.6,0.6,0.6)\). Baseline retention \(\beta=0.9\). The raw theoretical correlation is 0.32204801 per coordinate.
 
- Table V.2. GCL-05 — Expected and measured centered correlation 
+ Table V.3. GCL-05 — Expected and measured centered correlation 
 
  | Persistence | Theory | Measured | Retained (%)
 
@@ -140,7 +164,7 @@ Raw theoryCentered theoryCentered measurement
 
 Figure V.3. GCL-06 · Delayed reward and the baselineRecorded values at four sampled lags. Lines connect theoretical values; open circles denote measured centered correlations. Delay 8, persistence and baseline retention 0.9. Sixteen paired seeds.Source record (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/general_correlative_learning/GCL06_theory.md)
 
- Table V.3. GCL-06 — State correlation at persistence 0.9 
+ Table V.4. GCL-06 — State correlation at persistence 0.9 
 
  | Lag | Raw theory | Centered theory | Centered measured
 
@@ -168,7 +192,7 @@ Figure V.3. GCL-06 · Delayed reward and the baselineRecorded values at four sam
 
 ## References and reproducibility
 
- VRA Phase I (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA_PHASE_I_SYNTHESIS.md) · VRA09A (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA09A_report.md).
+ VRA Phase I (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/consequence_driven_variation/VRA_PHASE_I_SYNTHESIS.md) · VRA09A (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/consequence_driven_variation/VRA09A_report.md).
 
  Source records: GCL05 (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/general_correlative_learning/GCL05_theory.md) · GCL06 (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/general_correlative_learning/GCL06_theory.md).
 

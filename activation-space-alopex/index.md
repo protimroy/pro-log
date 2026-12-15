@@ -67,7 +67,7 @@ Contents
 
  Two-Timescale Activation-Space ALOPEX uses function evaluations for its sensor, persistent low-rank C/S state, and a separate full transient path for current credit. Basis refresh and state transport are part of the method; the elementwise slower-state transport is a heuristic, not exact covariance transport.
 
- Matched-JVP Control changes the repaired branch's sensor while retaining its C/S comparison target and actuator. This is the short pilot above, not a full-horizon final comparison.
+ Matched-JVP Control changes the repaired branch's sensor while retaining its C/S comparison target and actuator. This is the short pilot reported below, not a full-horizon final comparison.
 
  Learned Credit-Map Hybrid uses sparse directional measurements to train a map from output residuals to hidden credit and applies the reconstructed parameter evidence with AdamW. It changes both persistent representation and actuator, so its complete-method results cannot isolate the effect of a better sensor. It is ALOPEX-inspired, not a purely derivative-free ALOPEX implementation.
 
@@ -80,6 +80,24 @@ Contents
  \[ e/\delta=a^\top Gx. \]
 
  For fixed \(a\), replacing \(G\) by \(G+Z\) with \(a^\top Z=0\) leaves every such observation unchanged. Even exact finite aggregate evaluations cannot distinguish two differently labeled decompositions of the same loss function. Known component labels or component loss access can remove the ambiguity. Varying both exposures and directions yields design rows \(a_t^\top\otimes x_t^\top\) acting on \(\operatorname{vec}(G^\top)\). Recovery of unrestricted fixed \(G\) requires joint rank \(nd\), not merely many observations. In a four-association, eight-coordinate Hadamard construction, fixed aggregation has rank 8 and nullity 24; full crossed exposure and direction design has rank 32. This is an exact linear inverse-problem diagnostic (GCL-02).
+
+### A rank test for example-level feedback
+
+ A hidden-layer intervention can reveal more than a batch loss even when both use the same probe. Consider two examples whose directional loss changes are +1 and −1. Their mean is zero. If the incoming activations are 1 and 3, multiplying each change by its own activation before averaging yields −1. Averaging first would erase that signal. This scalar example represents one entry of the outer product used to reconstruct a weight update.
+
+ GCL-02 held four association gradients fixed, each with eight coordinates. The target therefore had 32 unknown entries. The experiment varied which examples contributed to each measurement and which direction was probed. Eight Hadamard directions spanned the coordinate space in both designs.
+
+ Table III.2. Exact identification of four labeled gradients in eight dimensions 
+
+ | Exposure design | Unknowns | Rank | Unresolved dimensions
+
+ | One fixed average | 32 | 8 | 24
+
+ | Full-rank pair exposures crossed with directions | 32 | 32 | 0
+
+ The second design crossed independent exposure patterns with all eight directions. It supplied more measurements as well as different measurements. The comparison establishes identifiability at a fixed state. Its cost cannot be inferred from the rank increase alone. If the network changes between probes, combining the rows also requires a model of how the gradients change.
+
+ A separate check enumerated all 256 sign vectors in eight dimensions. It recovered the aggregate covariance identity even in the setting where individual gradients remained ambiguous. The two tests can succeed simultaneously because they ask for different outputs.
 
 ## Results
 
@@ -169,7 +187,7 @@ Recorded experiment outcomes These are different cohorts, not a combined leaderb
 
  Sixteen paired seeds, four persistence levels, two nested budgets (4,096 and 32,768 observations), seven estimators, independent noise SD 0.5. The true lag horizon and persistence are supplied to relevant controls. There are 896 records, not 896 independent seeds.
 
- Table III.2. GCL-07 — Median relative coefficient error (%) at N = 32,768 
+ Table III.3. GCL-07 — Median relative coefficient error (%) at N = 32,768 
 
  | Estimator | 0 | 0.9 | 0.99 | 0.999
 
@@ -210,6 +228,12 @@ Figure III.1. GCL-07 · Reconstruction at persistence 0.999Relative coefficient 
  \[ \begin{aligned} \mathbb E[e_t r_t]&=W\Gamma h,\\ \operatorname{rank}(W\Gamma)&\leq m. \end{aligned} \]
 
  Four truncated exponential traces leave 13 unidentified dimensions among 17 coefficients; a constructed unit null vector changes the coefficient vector without changing the four retained moments (residual at most \(1.43\times10^{-16}\)). This does not constrain all adaptive eligibility systems or other statistics. GCL-07 closes the stationary temporal-identification branch. No new neural learner or ALOPEX advantage is established.
+
+### Why getting four signs right can still miss the important delays
+
+ At persistence 0.999, the 4,096-observation least-squares fit got the signs at all four known nonzero lags right in 16 of 16 seeds. When asked to locate those lags by taking the four largest absolute coefficients among all 17, the same fits succeeded in just 7 of 16. The first score gives the evaluator the positions. The second gives it only the count. A spurious coefficient can outrank a genuine coefficient whose sign is correct.
+
+ Extending the same trajectories to 32,768 observations raised exact support recovery to 16 of 16 and reduced median relative coefficient error from 60.64% to 19.34%. At the larger budget, innovation deconvolution had slightly lower median coefficient error (18.88%), yet its signal prediction RMSE was 0.03565 compared with 0.01109 for least squares. Highly correlated lag vectors can give similar predictions for quite different coefficients. The choice of endpoint changes which estimator looks stronger. Seed summaries (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/general_correlative_learning/GCL07/summary.csv)
 
 ## Discussion
 

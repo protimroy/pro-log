@@ -88,7 +88,7 @@ BP + SGD4.76 s · CE 1.64792
 
 0 s14 CPU s
 
-Figure IV.2. Short-horizon compression trade-off.800 updates, width 256, two seeds. Cap compensation matches nominal Frobenius movement, not functional movement. The cap is an experimental configuration, not RC1.Source: SCALE-P0 (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/neural_manifold/nma_v1/SCALE_P0_report.md).
+Figure IV.2. Short-horizon compression trade-off.800 updates, width 256, two seeds. Cap compensation matches nominal Frobenius movement, not functional movement. The cap is an experimental configuration, not RC1.Source: SCALE-P0 (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/neural_manifold/nma_v1/SCALE_P0_report.md).
 
  A later shared-state diagnostic (SCALE-A4-D1) exposed a further limitation. The cached direct-logit basis increased early-layer credit coverage from 34.60% to 48.10% and expected Bia movement cosine from 0.3939 to 0.5748. Yet the independent monitor's realized one-step loss decrease became smaller. The experiment involved a single refresh event, three existing seeds and cloned states. The nonlinear remainder includes higher-order and head interactions; it is not a pure Hessian measurement. Improved alignment alone is therefore insufficient evidence of improved sustained learning.
 
@@ -112,7 +112,7 @@ Full exact100.00%
 
 0%100% accuracy
 
-Figure IV.3. Token-credit support determines retrieval performance.Three paired seeds. The value-position and key-position masks were post-hoc exact-credit oracles. Token positions are not the internal attention V and K derivative channels.Source: ARCH-03-D1 (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/neural_manifold/nma_v1/ARCH03_D1_report.md) · raw results (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/neural_manifold/nma_v1/ARCH03_D1_results.csv).
+Figure IV.3. Token-credit support determines retrieval performance.Three paired seeds. The value-position and key-position masks were post-hoc exact-credit oracles. Token positions are not the internal attention V and K derivative channels.Source: ARCH-03-D1 (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/neural_manifold/nma_v1/ARCH03_D1_report.md) · raw results (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/neural_manifold/nma_v1/ARCH03_D1_results.csv).
 
  At initialization, 96.71% of first-block boundary credit energy was concentrated at the query token. By step 599 this had fallen to 46.81%. Exact credit at the correct value-token position alone grew from 0.41% to 26.31%.
 
@@ -158,6 +158,30 @@ Figure IV.4. NMA V2-02 · Rank-16 credit energy capturedMedian measured credit e
 
  At the tested dimensions, exact factored operators are a stronger reference than an unnecessarily dense implementation. V2-03 found zero of 30 fresh-projection cells reaching its 1.2× gate. Neither the GCL population inverse nor the quadratic AND controls introduce a new credit-transport mechanism. The frozen RC1 and the separate later diagnostic decisions are unchanged. See the temporal-identifiability comparison in Chapter III (https://www.protimroy.com/pro-log/activation-space-alopex/) and the evidence appendix (https://www.protimroy.com/pro-log/alopex-evidence/).
 
+### How the activity basis changed during training
+
+ The V2-02 comparison used a separate 64-example calibration batch and 64-example diagnostic batch at five checkpoints in each of three exact-credit runs. The diagnostic measured how much squared credit lay in a rank-16 subspace. Fitting a basis to hidden activity is available during ordinary forward computation. Fitting the oracle basis requires exact calibration credit. A random subspace measures how much coverage the rank alone provides.
+
+Step 049.4864%
+
+Step 9978.6128%
+
+Step 19981.5131%
+
+Step 29990.8715%
+
+Step 59993.2228%
+
+Figure IV.5. Activity-based credit coverage changed during exact trainingMedian held-out credit energy across three seeds per checkpoint. The trajectories used exact credit throughout. A learner using the compact basis from initialization could follow a different path.Source record (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/neural_manifold/nma_v2/V2_02_report.md)
+
+ The last checkpoint alone would suggest adequate coverage. Across all 15 states the activity basis had a median of 81.51% and a minimum of 40.43%, below the required 90% and 80%. The oracle reached 97.31% and 94.11%. At this width the rank could accommodate substantial task information. Choosing the subspace from ordinary activity was the weak link, particularly early in training.
+
+### Accounting for the work of compression
+
+ V2-03 used an exact per-head factorization as the reference. It avoided redundant dense work and achieved a median 4.713× kernel speedup over the tokenwise dense implementation. Of 30 measured configurations, four cleared the 1.2× threshold against that stronger reference with cached projections. With current weights projected afresh, lifting included and basis fitting amortized over 100 updates, zero cleared it. The largest planned shape, width 1,024 and length 512, timed out twice and is absent from that denominator.
+
+ One configuration illustrates the difference between arithmetic and communication. At width 1,024, length 32 and rank 16, the exact factored payload was 135,040 bytes. Compact transmission required 15,872 bytes plus about 655 bytes per update for amortized basis synchronization. Under the assumed receiver access, that saves a factor of 8.17 in payload while the fresh local calculation runs about 2.08 times slower. This byte count estimates traffic. The study measured neither network latency nor retained credit quality at that width.
+
 ## Discussion
 
  The MLP and Transformer results indicate distinct failure modes. A compact basis can miss relevant directions within a token, while a query-only transport operator can miss entire token pathways. Increasing coverage can improve alignment without improving finite loss reduction. The proper comparator is the complete cost and functional output of the strongest exact factored operator, not an artificially dense reference. The deterministic control further weakens any attribution of MLP performance to stochasticity itself.
@@ -176,19 +200,19 @@ a8abb493f217902da3dc6ee8e7607719e7a20db4ef92db72288e0e86e07c8ef1
 
 ## Conclusion
 
- keep RC1 frozen, do not automatically resume scaling or approximate credit development. The research question changes in Chapter V (https://www.protimroy.com/pro-log/alopex-consequence-driven-dynamics/) from credit engineering to consequence-driven dynamics. See the evidence appendix (https://www.protimroy.com/pro-log/alopex-evidence/). The study does not establish a general efficiency or accuracy advantage for compact approximate credit. The shift to consequence-driven dynamics is a new scientific question, not a promotion of the NMA variant.
+ We retained RC1 as a frozen reference. The measured coverage and timing results gave us no basis for scaling this implementation. The research question changes in Chapter V (https://www.protimroy.com/pro-log/alopex-consequence-driven-dynamics/) from credit engineering to consequence-driven dynamics. See the evidence appendix (https://www.protimroy.com/pro-log/alopex-evidence/). The study does not establish a general efficiency or accuracy advantage for compact approximate credit. The shift to consequence-driven dynamics is a new scientific question, not a promotion of the NMA variant.
 
 ## References and reproducibility
 
--  Frozen reference documentation (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/neural_manifold/nma_v1/README.md) and BENCH-01 (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/neural_manifold/nma_v1/BENCH01_report.md): initial benchmarks and parity.
--  BENCH-03B-S1 (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/neural_manifold/nma_v1/BENCH03B_S1_report.md): sustained CIFAR-10.
--  SCALE-P0 (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/neural_manifold/nma_v1/SCALE_P0_report.md) and SCALE-A4-D1 (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/neural_manifold/nma_v1/SCALE_A4_D1_report.md): compression and shared-state geometry.
--  ARCH-03-P0 (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/neural_manifold/nma_v1/ARCH03_P0_report.md) and ARCH-03-D1 (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/neural_manifold/nma_v1/ARCH03_D1_report.md): separate Transformer hybrid and exact-credit controls.
+-  Frozen reference documentation (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/neural_manifold/nma_v1/README.md) and BENCH-01 (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/neural_manifold/nma_v1/BENCH01_report.md): initial benchmarks and parity.
+-  BENCH-03B-S1 (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/neural_manifold/nma_v1/BENCH03B_S1_report.md): sustained CIFAR-10.
+-  SCALE-P0 (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/neural_manifold/nma_v1/SCALE_P0_report.md) and SCALE-A4-D1 (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/neural_manifold/nma_v1/SCALE_A4_D1_report.md): compression and shared-state geometry.
+-  ARCH-03-P0 (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/neural_manifold/nma_v1/ARCH03_P0_report.md) and ARCH-03-D1 (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/neural_manifold/nma_v1/ARCH03_D1_report.md): separate Transformer hybrid and exact-credit controls.
 -  Kang et al., Neural Manifold Noise Correlation (https://proceedings.mlr.press/v306/kang26n.html), ICML 2026: related activation-manifold credit identification via controlled noise. The passive regression approach here should not be confused with that perturbation-based mechanism.
 
  All numerical claims above are retrospective summaries of the recorded cohorts. No new training or source-mechanism modification was performed for this article.
 
- Detailed public reports: V2-02 (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/neural_manifold/nma_v2/V2_02_report.md), V2-03 (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/neural_manifold/nma_v2/V2_03_report.md), V1/V2 bridge (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/neural_manifold/nma_v2/V1_V2_bridge_report.md), V2-04 (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/neural_manifold/nma_v2/V2_04_report.md), V2-05A (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/neural_manifold/nma_v2/V2_05A_report.md). SCALE-P1 is a partial local archival record; a permanent public raw-data release remains outstanding.
+ Detailed public reports: V2-02 (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/neural_manifold/nma_v2/V2_02_report.md), V2-03 (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/neural_manifold/nma_v2/V2_03_report.md), V1/V2 bridge (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/neural_manifold/nma_v2/V1_V2_bridge_report.md), V2-04 (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/neural_manifold/nma_v2/V2_04_report.md), V2-05A (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/neural_manifold/nma_v2/V2_05A_report.md). SCALE-P1 is a partial local archival record; a permanent public raw-data release remains outstanding.
 
  Evidence and technical appendix (https://www.protimroy.com/pro-log/alopex-evidence/).
 
