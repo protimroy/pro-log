@@ -33,26 +33,35 @@ For the recovered rule, condition on the full pre-step history, including the pr
 ### Conditional law
 
 Let $v=\delta y$ with preceding sign vector $x$, and define $p$ and $m$ as in Chapter I. If $h$ is the Hamming distance between $x$ and $y$, the probability of a particular next vector is
+
+<span class="cnd-equation-number" id="eq-v-1">Equation (V.1)</span>
+
 $$
 P(y\mid\mathcal H)=p^{d-h}(1-p)^h.
-\tag{V.1}
 $$
+
 Here $\mathcal H$ denotes the full history. The conditional moments follow from independent sign draws:
+
+<span class="cnd-equation-number" id="eq-v-2">Equation (V.2)</span>
+
 $$
 \begin{aligned}
 \mathbb E[v\mid\mathcal H]&=\delta m x,\\
 \operatorname{Cov}(v\mid\mathcal H)&=\delta^2(1-m^2)I.
 \end{aligned}
-\tag{V.2}
 $$
+
+
+<span class="cnd-equation-number" id="eq-v-3">Equation (V.3)</span>
+
 $$
 \begin{aligned}
 &\|\mathbb E[v\mid\mathcal H]\|^2\\
 &+\operatorname{tr}\operatorname{Cov}(v\mid\mathcal H)
 =d\delta^2.
 \end{aligned}
-\tag{V.3}
 $$
+
 The last identity partitions squared step magnitude, not physical energy. Improvement encourages persistence; deterioration reversal; neutral feedback maximizes innovation. A common scalar creates a rank-one term in the uncentered second moment, not separately identified coordinate credit. Conditional independence need not imply independence across time.
 
 <figure class="scientific-figure">
@@ -71,6 +80,9 @@ The kernel is exactly a history-conditioned binary mutation process. Matching it
 ### Finite work and curvature
 
 For a quadratic loss with gradient $g$ and Hessian $H$ at the current state,
+
+<span class="cnd-equation-number" id="eq-v-4">Equation (V.4)</span>
+
 $$
 \begin{aligned}
 A&=\operatorname{tr}H,\\
@@ -78,8 +90,8 @@ B&=x^\top Hx-A,\\
 \mathbb E[\Delta L\mid\mathcal H]&=\delta m g^\top x\\
 &+\frac{\delta^2}{2}(A+m^2 B).
 \end{aligned}
-\tag{V.4}
 $$
+
 The prior scalar change does not generally specify the optimal persistence. Endpoint trapezoidal work is exact for quadratics, not for arbitrary smooth objectives. As a counterexample, the one-dimensional path $L_a(t)=a(3t^2-2t^3)$ on $[0,1]$ has zero derivative at both endpoints but net change $a$. Similar one-step probabilities do not guarantee identical trajectories: with common uniforms and two fixed probabilities $p,q$, the expected number of differing sign decisions is $d|p-q|$.
 
 ## Experimental evidence
@@ -109,18 +121,24 @@ VRA-09A cloned 24 mastered XOR states into six continuation arms, 1,500 addition
 ### GCL-05 — Running reward baselines are temporal filters
 
 Consider a frozen mean and stationary Gaussian vector exploration $\epsilon_t=A\epsilon_{t-1}+\eta_t$, with stable $A$ and independent innovations. Its stationary covariance satisfies $C=ACA^\top+Q$. Let $r_t=R(\mu+\epsilon_t)$, $g=\mathbb E[\nabla R(\mu+\epsilon)]$, and the strictly lagged baseline be
+
+<span class="cnd-equation-number" id="eq-v-5">Equation (V.5)</span>
+
 $$
 b_t=(1-\beta)\sum_{k\geq1}\beta^{k-1}r_{t-k}.
-\tag{V.5}
 $$
+
 Gaussian integration by parts gives $\mathbb E[\epsilon_t r_{t-k}]=A^k Cg$. Summing the geometric series gives
+
+<span class="cnd-equation-number" id="eq-v-6">Equation (V.6)</span>
+
 $$
 \begin{aligned}
 T&=(I-A)(I-\beta A)^{-1},\\
 \mathbb E[\epsilon_t(r_t-b_t)]&=TCg.
 \end{aligned}
-\tag{V.6}
 $$
+
 For $A=\rho I$, the attenuation is $(1-\rho)/(1-\beta\rho)$. In the scalar continuous-time OU limit it is $\lambda/(\lambda+\kappa)$, for exploration and baseline rates $\lambda,\kappa$. This is a stationary diagnostic, not the full moving-mean learning drift.
 
 Sixteen fresh seeds, 200,000 retained time points each after a 2,000-point warmup, three independent Gaussian coordinates with identical marginal variances and distinct persistence. Reward $R(\epsilon)=\sin(0.4+a^\top\epsilon)+0.1\|\epsilon\|^2$ with $a=(0.6,0.6,0.6)$. Baseline retention $\beta=0.9$. The raw theoretical correlation is 0.32204801 per coordinate.
@@ -148,14 +166,17 @@ All three centered measurements agree with prediction within 1.62 descriptive se
 ### GCL-06 — Delayed consequences
 
 With scalar stationary exploration and fixed delay $D=8$ (here $D$ denotes delay, not the ALOPEX normalization state), let $r_t=R(x_{t-D})$, $g=\mathbb E[R'(x)]$. The uncentered lag correlation is $g\rho^{|j-D|}$; define $K(j,D)=\rho^{|j-D|}$. Then
+
+<span class="cnd-equation-number" id="eq-v-7">Equation (V.7)</span>
+
 $$
 \begin{aligned}
 S_j&=K(j,D)\\
 &\quad-(1-\beta)\sum_{k\geq1}\beta^{k-1}K(j,D+k),\\
 \mathbb E[x_{t-j}(r_t-b_t)]&=gS_j.
 \end{aligned}
-\tag{V.7}
 $$
+
 A state observed after the rewarded event can be correlated with that event without causing it. Normalized independent innovation tags have zero expected raw correlation for $j<D$, and $g\rho^{j-D}$ otherwise. Older tags can correlate with prior rewards in the baseline, changing sign; this is relative-reward credit, not universal gradient error.
 
 <figure class="scientific-figure cnd-figure" data-cnd-figure="gcl06-delay">

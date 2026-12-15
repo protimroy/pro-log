@@ -172,7 +172,13 @@ with tempfile.TemporaryDirectory() as tmp:
                             rendered_equations=page.locator(".article-content .katex-display").count()
                             tags=editorial[chapter]["numbered_tags"]
                             annotations=page.locator(".article-content .katex-display annotation[encoding='application/x-tex']").all_text_contents()
-                            equation_ok=(rendered_equations>=equation_count and all(any("\\tag{"+tag+"}" in a for a in annotations) for tag in tags if tag) and page.locator(".article-content .katex-error").count()==0)
+                            normalized=lambda tex: "".join(tex.split())
+                            expected=[normalized(f["tex"]) for f in editorial[chapter]["formulas"]]
+                            observed=[normalized(a) for a in annotations]
+                            labels=page.locator(".article-content .cnd-equation-number").all_text_contents()
+                            equation_ok=(rendered_equations>=equation_count and all(a in observed for a in expected) and labels==["Equation ("+t+")" for t in tags] and page.locator(".article-content .katex-error").count()==0)
+                            if not equation_ok:
+                                print("Equation mismatch",chapter,{"missing":[a for a in expected if a not in observed],"labels":labels,"annotations":observed},flush=True)
                             good=good and equation_ok
                             if width in (390,1440):
                                 for eq_i,eq in enumerate(page.locator('.article-content .katex-display').all(),1):

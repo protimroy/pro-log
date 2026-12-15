@@ -50,10 +50,13 @@ In VRA-12A intact and rotated controls had the same median mean absolute persist
 ### Feature and readout co-evolution
 
 On XOR, write the parity coefficient of the logit as $c=a^\top k$, where $k$ contains hidden-feature parity coefficients and $a$ is the readout. The finite midpoint identity is
+
+<span class="cnd-equation-number" id="eq-vi-1">Equation (VI.1)</span>
+
 $$
 \Delta c=\bar a^\top\Delta k+\bar k^\top\Delta a.
-\tag{VI.1}
 $$
+
 It is exact but coordinate dependent, descriptive rather than causal allocation. At matched BCE 0.1 in VRA-10A, median net feature contributions were 2.037 intact vs 1.936 SGD; readout contributions 2.703 vs 2.698. Intact cumulative feature path/net ratio was 3.954 versus 1 for SGD. From identical early states after 300 additional steps, median BCE was 0.126 intact, 0.247 head-only, 0.332 hidden-only, 0.618 disrupted-feedback, 0.499 frozen. Changing both blocks was useful in these forks, not universally necessary or unique to ALOPEX.
 
 ### Is feature turnover special?
@@ -80,13 +83,16 @@ The second family trains with backpropagation-compatible Adam only. Its question
 The Associative Neural Dynamics (AND) track asks how stored knowledge becomes accessible. It is independent of the recovered ALOPEX rule. AND-05 trained a gated quadratic MLP with input/value dimension 16, width 128, and 6,144 parameters. The 32 original random unit keys and values were followed by eight new associations; all 40 exact keys are replayed. Sixteen seeds, shared checkpoints, Adam 0.01 with fresh optimizer state at adaptation, maximum 1,500 steps. Stop when the old and new mean squared vector errors are each at most 0.0009. Query labels are never used for training. The primary evaluation uses 32 fixed tangent queries per old key at angular displacement 0.75 rad and an old-only cosine decoder.
 
 If $F_0,F_1$ denote the initial and final feature matrices and $B_0,B_1$ the readouts, the exact midpoint identity is
+
+<span class="cnd-equation-number" id="eq-vi-2">Equation (VI.2)</span>
+
 $$
 \begin{aligned}
 \Delta Y={}&(F_1-F_0)(B_1+B_0)/2\\
 &+(F_1+F_0)(B_1-B_0)/2.
 \end{aligned}
-\tag{VI.2}
 $$
+
 For joint adaptation, the seed-median RMS components are 0.039344 (feature) and 0.092946 (readout), with positive doubled cross moment 0.001390 in the median and positive in all seeds. This is an uncentered inner-product statistic, not Pearson correlation or cancellation. Mixed endpoints are descriptive and basis-dependent. Feature-only adaptation changes accessibility without changing the readout.
 
 <div class="scientific-table-scroll" role="region" aria-label="AND-05 — Matched competence at primary angle" tabindex="0" style="overflow-x:auto">
@@ -106,13 +112,16 @@ All trained arms reached criterion in all seeds and retained exact-key classific
 ### AND-06 — Conventional controls
 
 The model has a homogeneous quadratic function class:
+
+<span class="cnd-equation-number" id="eq-vi-3">Equation (VI.3)</span>
+
 $$
 \begin{aligned}
 f(x)&=((xA)\odot(xG))B/\sqrt{128},\\
 f_l(x)&=x^\top H_lx.
 \end{aligned}
-\tag{VI.3}
 $$
+
 A symmetric lift with diagonal features $x_i^2$ and off-diagonal features $\sqrt{2}x_ix_j$ has 136 coordinates; Euclidean coefficient norm corresponds to symmetric-matrix Frobenius norm. The initial-linearized model $f_0(x)+J_0(x)\Delta\theta$ fixes the Jacobian and uses Adam on the displacement. The direct quadratic model trains the lifted coefficients with Adam. These are not equivalent optimizer geometries. All sixteen AND-05 checkpoints were exactly reconstructed and reused; no independent cohort. At first competence, both controls fit all seeds. At the joint step budget, only 5/16 linearized and 0/16 lifted runs fit; do not describe the primary comparison as compute-matched.
 
 <figure class="scientific-figure cnd-figure" data-cnd-figure="and06-accuracy" aria-label="AND-06 · Old-query accessibility at first competence">

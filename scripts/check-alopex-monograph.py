@@ -75,8 +75,11 @@ for slug,m in editorial["pages"].items():
     assert len(blocks)==m["equations"], (slug,"display count")
     if slug!="alopex-partial-negative-result":
         assert len(re.findall(r"\\\[",built))>=len(blocks),(slug,"generated display count")
-        for tag in m["numbered_tags"]:
-            assert tag and ("\\tag{"+tag+"}") in built,(slug,tag)
+        for b,f in zip(blocks,m.get("formulas",[])):
+            tag=f["tag"]
+            assert b.strip()==f["tex"],(slug,tag,"source equation changed")
+            assert 'id="eq-'+tag.lower().replace(".","-")+'"' in built,(slug,tag)
+            assert "Equation ("+tag+")" in built,(slug,tag)
     if m["abstract"]:
         assert "## Abstract" in source and 'id="abstract"' in built,slug
     if slug not in {"alopex-partial-negative-result","alopex-thread","alopex-evidence"}:

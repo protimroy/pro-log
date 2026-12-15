@@ -29,11 +29,14 @@ The objective-level analysis uses the recovered conditional sign law of Chapter 
 ### The scientific question
 
 Can a globally improving movement reinforce an individually harmful change? Let $L=n^{-1}\sum_i\ell_i$ with per-association losses $\ell_i$. The conditional first-order next work is
+
+<span class="cnd-equation-number" id="eq-vii-1">Equation (VII.1)</span>
+
 $$
 \mathbb E[\Delta\ell_i^{(1)}\mid\mathcal H]=
 \delta m\nabla\ell_i(w)^\top x.
-\tag{VII.1}
 $$
+
 After a globally successful prior movement, $m>0$. This reinforces its directional effects, including positive derivatives on some associations. Zero-sum changes across associations are invisible in the mean difference on that step. This is not a claim that every improving update harms a key, or that scalar feedback cannot learn the aggregate objective.
 
 ### What information is missing?
@@ -77,19 +80,25 @@ The AND studies hold the feature map and query distributions fixed; they introdu
 ### AND-02 and AND-03 — Memory geometry and exact retention
 
 The independent AND experiments distinguish consequence-level interference from memory-side retrieval geometry. In AND-02, 64 random unit key/value pairs in dimension 32 use 512 frozen gated quadratic features. Let $F$ contain feature rows, $V$ value rows, $S=FF^\top$, and $c=\operatorname{tr}(S)/64$. For readout matrix $W$ (features by values), compare
+
+<span class="cnd-equation-number" id="eq-vii-2">Equation (VII.2)</span>
+
 $$
 \begin{aligned}
 W_H&=F^\top V/c,\\
 W_R&=F^\top(S+0.1cI)^{-1}V,\\
 W_L&=F^\top S^{-1}V.
 \end{aligned}
-\tag{VII.2}
 $$
+
 All 1,024 exact keys are classified correctly by all three rules, but clean relative value residuals are 0.564857, 0.128107 and approximately $2\times10^{-15}$. Exact classification is not exact vector storage. At full row rank, gradient descent from zero on $\|FW-V\|_F^2/2$ gives
+
+<span class="cnd-equation-number" id="eq-vii-3">Equation (VII.3)</span>
+
 $$
 FW_t=[I-(I-\eta S)^t]V
-\tag{VII.3}
 $$
+
 for step size $0<\eta<2/\lambda_{\max}(S)$. The first step is proportional to the Hebbian construction and the limit is minimum-norm regression. Gram inversion removes key cross-talk; ridge regularization shrinks low-eigenvalue modes. This is established spectral filtering.
 
 <figure class="scientific-figure cnd-figure" data-cnd-figure="and02-angle">
@@ -113,13 +122,16 @@ Paired gains relative to Hebbian are +4.7607 pp ridge and +4.3701 pp least squar
 ### AND-03 — Exact anchor preservation does not preserve query neighborhoods
 
 Start with a minimum-norm memory on 64 keys and insert 16 independent associations. For existing feature rows $F$, define $P=I-F^+F$. Given new feature column $a$ and residual $r=v-W^\top a$, the exact protected write is
+
+<span class="cnd-equation-number" id="eq-vii-4">Equation (VII.4)</span>
+
 $$
 \begin{aligned}
 u&=Pa,\\
 \Delta W&=ur^\top/\|u\|^2.
 \end{aligned}
-\tag{VII.4}
 $$
+
 If $u\ne0$, old exact outputs are unchanged and the new target is achieved. For another query feature $b$, the output change is $r(b^\top u)/\|u\|^2$. Exact keys have zero overlap with $u$, whereas imperfect queries need not. The recursive minimum-norm update equals batch minimum norm for independent feature rows; no novel algorithm is proposed.
 
 <figure class="scientific-figure cnd-figure" data-cnd-figure="and03-sequential">

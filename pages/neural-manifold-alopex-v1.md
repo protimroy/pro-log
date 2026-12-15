@@ -41,18 +41,24 @@ Let the hidden preactivation be $Z_l=H_{l-1}W_l$, with row-wise minibatch conven
 The initial basis is estimated from training-only, label-dependent approximate preactivation credit derived from a direct logit regression. Subsequent early-layer refreshes use preactivation PCA on the ordinary minibatch; the final hidden basis remains credit-aware. Bases are refreshed every 200 updates. Compact feedback maps are ridge regressions from reduced post-activation representations (with an intercept) to the next reduced preactivation or output logits. Their sufficient statistics use exponential averaging with coefficient 0.5 and are transported between changing bases.
 
 The output error is $E=\mathrm{softmax}(O)-Y$. With $Q_L=E$ at the output (and no output basis required), approximate hidden credit is propagated recursively:
+
+<span class="cnd-equation-number" id="eq-iv-1">Equation (IV.1)</span>
+
 $$
 Q_l=\left[(Q_{l+1}F_l^\top U_l^\top)\odot \phi'(Z_l)\right]U_l.
-\tag{IV.1}
 $$
+
 Here $F_l$ is the corresponding learned compact map. Reduced synaptic credit is $G_l=H_{l-1}^\top Q_l/B$. This recursion is approximate reverse credit transmission, not a purely forward computational schedule.
 
 The Bia-inspired actuator samples a sign for each compact synaptic coordinate. For a credit coordinate $g$,
+
+<span class="cnd-equation-number" id="eq-iv-2">Equation (IV.2)</span>
+
 $$
 a(g)=\eta_l\frac{|g|}{\mathrm{RMS}(G_l)+\epsilon},
 \qquad p_-=\sigma\left(\frac{g}{D_l+\epsilon}\right).
-\tag{IV.2}
 $$
+
 $D_l$ is an exponentially averaged mean absolute credit. The signed compact update $M_l$ is lifted as $\Delta W_l=M_l U_l^\top$. The output head uses a local supervised SGD update. The deterministic control rescales the conditional mean direction to the nominal stochastic movement norm.
 
 <figure class="scientific-figure">
@@ -123,11 +129,14 @@ ARCH-03-D1 isolated the problem on three fresh paired seeds, 600 updates and an 
 At initialization, 96.71% of first-block boundary credit energy was concentrated at the query token. By step 599 this had fallen to 46.81%. Exact credit at the correct value-token position alone grew from 0.41% to 26.31%.
 
 For an attention-dependent block the exact input credit at token $j$ is
+
+<span class="cnd-equation-number" id="eq-iv-3">Equation (IV.3)</span>
+
 $$
 \delta_j=\sum_i J_{ij}^\top\delta_i^{\mathrm{out}},
 \qquad J_{ij}=\frac{\partial h_i^{\mathrm{out}}}{\partial h_j}.
-\tag{IV.3}
 $$
+
 Compressing features need not eliminate token dependencies. A query-only estimator sets off-query credit to zero regardless of its importance. The oracle result establishes the importance of these missing pathways in this task, not that attention weights alone recover credit or that the same mask suffices on language modeling.
 
 <span id="subsequent-investigations-december-14-2026"></span>

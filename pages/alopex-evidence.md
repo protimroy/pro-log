@@ -114,24 +114,30 @@ The known-gradient arm executed 240 base steps, versus 120 base steps in the pro
 ### Supplemental scaling evidence — GCL-03 and GCL-04
 
 At a current point, a gradient is insufficient to predict arbitrary finite work. For a smooth loss the exact integral remainder is
+
+<span class="cnd-equation-number" id="eq-a-1">Equation (A.1)</span>
+
 $$
 \begin{aligned}
 \Delta L={}&g^\top s\\
 &+\int_0^1(1-t)s^\top H(w+ts)s\,dt.
 \end{aligned}
-\tag{A.1}
 $$
+
 For quadratic loss, a symmetric finite difference identifies $s^\top Hs$; a gradient secant identifies $Hs$. An unrestricted symmetric Hessian in dimension $d$ has $d(d+1)/2$ independent entries. In GCL-03, two quadratics with identical gradient $(1,0,0)$ at the origin and Hessians $\operatorname{diag}(1,1,1)$ and $\operatorname{diag}(1,9,1)$ agree exactly on losses and gradients at 11 points along the first axis; a step $0.2e_2$ changes loss by 0.02 versus 0.18. Six independent symmetric directional measurements recover the six Hessian coordinates in dimension three to $2.22\times10^{-16}$. Historical observations limited to an old span cannot identify arbitrary transverse curvature.
 
 GCL-04 studies a fixed unknown Gaussian vector $g$ with prior covariance $P_0$, exogenous linear measurements $y=Xg+\epsilon$ and known positive-definite Gaussian noise covariance $R$. The posterior covariance and mutual information satisfy
+
+<span class="cnd-equation-number" id="eq-a-2">Equation (A.2)</span>
+
 $$
 \begin{aligned}
 P^{-1}&=P_0^{-1}+X^\top R^{-1}X,\\
 M&=P_0^{1/2}X^\top R^{-1}XP_0^{1/2},\\
 I(g;y)&=\tfrac12\log\det(I+M).
 \end{aligned}
-\tag{A.2}
 $$
+
 For a new independent measurement of variance $\sigma^2$ along direction $x$, the incremental information is $\tfrac12\log(1+x^\top Px/\sigma^2)$. Correlated noise requires conditional innovations or the full covariance. Under an isotropic prior, fixed total design energy and independent isotropic noise, equally spread information eigenvalues maximize log determinant when feasible. Target-specific utility may differ.
 
 <div class="scientific-table-scroll" role="region" aria-label="GCL-04 — Eight dimensions, 64 unit directions" tabindex="0" style="overflow-x:auto">

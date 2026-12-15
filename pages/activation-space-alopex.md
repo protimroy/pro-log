@@ -57,10 +57,13 @@ The sensor-level hypothesis is that differentiating the measurement across examp
 
 Consider a hidden preactivation $a$, an example loss $E$, a direction $u$, and a probe radius $\sigma$. A paired measurement compares the loss after opposite interventions:
 
+
+<span class="cnd-equation-number" id="eq-iii-1">Equation (III.1)</span>
+
 $$
 c=\frac{E(a-\sigma u)-E(a+\sigma u)}{2\sigma}.
-\tag{III.1}
 $$
+
 
 The sign convention makes $cu$ a favorable-direction signal. Averaging over sampled directions estimates hidden credit; it is not automatically the full gradient. Crucially, the implementation keeps the consequence per example before using cached layer inputs to construct weight evidence. It also scales the probe radius with a running estimate of activation magnitude.
 
@@ -81,10 +84,13 @@ The recovered hybrid-head variant uses a supervised local output signal. Thus, e
 ### GCL-02 and GCL-07 — Identifiability is not credit strength
 
 The independent GCL theory studies formalize the information bottleneck without assuming a particular network or ALOPEX estimator. Let $G$ stack the gradients of $n$ individual associations in $d$ coordinates, $a$ be known aggregation weights, and $x$ a probe direction. At a fixed state the first-order scalar measurement is
+
+<span class="cnd-equation-number" id="eq-iii-2">Equation (III.2)</span>
+
 $$
 e/\delta=a^\top Gx.
-\tag{III.2}
 $$
+
 For fixed $a$, replacing $G$ by $G+Z$ with $a^\top Z=0$ leaves every such observation unchanged. Even exact finite aggregate evaluations cannot distinguish two differently labeled decompositions of the same loss function. Known component labels or component loss access can remove the ambiguity. Varying both exposures and directions yields design rows $a_t^\top\otimes x_t^\top$ acting on $\operatorname{vec}(G^\top)$. Recovery of unrestricted fixed $G$ requires joint rank $nd$, not merely many observations. In a four-association, eight-coordinate Hadamard construction, fixed aggregation has rank 8 and nullity 24; full crossed exposure and direction design has rank 32. This is an exact linear inverse-problem diagnostic (GCL-02).
 
 ## Results
@@ -108,10 +114,13 @@ The learned-credit CIFAR-10 cohort is a different method and experiment. Its thr
 An exact directional derivative answers how the loss changes along one chosen direction. A finite difference approximates the same kind of directional measurement, with error that depends on the probe radius and local function. Neither reveals components outside the measured span.
 
 For a gradient $g$ and the orthogonal projector $P_S$ onto the sampled direction span $S$,
+
+<span class="cnd-equation-number" id="eq-iii-3">Equation (III.3)</span>
+
 $$
 g=P_Sg+(I-P_S)g.
-\tag{III.3}
 $$
+
 An exact measurement of the first term does not determine the second without additional assumptions.
 
 Cleaner coefficients can improve what is measured without recovering what is missing. In the separate 64-hidden parameter-JVP sweep, recorded final accuracy increased from 50.56% at one direction to 85.97% at 64 directions while elapsed time rose from about 34 to 539 seconds. That is one run under one protocol, not a universal monotonicity result or a direct comparison with the 1024-hidden activation-space run. An older finite-difference versus JVP frozen control failed its measurement contract and should not be used as a causal comparison.
@@ -125,23 +134,29 @@ In the recorded learned-credit residual-MLP scaling family, the depth-32 cohort 
 ### Temporal credit under persistent exploration
 
 GCL-07 uses a stationary scalar AR(1) process $x_t=\rho x_{t-1}+\eta_t$, $|\rho|<1$, with unit marginal variance. The lag vector $X_t=(x_t,\ldots,x_{t-16})^\top$ has covariance $\Gamma_{ij}=\rho^{|i-j|}$. Rewards obey
+
+<span class="cnd-equation-number" id="eq-iii-4">Equation (III.4)</span>
+
 $$
 \begin{aligned}
 r_t&=h^\top X_t+\xi_t,\\
 c&=\mathbb E[X_t r_t]=\Gamma h.
 \end{aligned}
-\tag{III.4}
 $$
+
 The population inverse $h=\Gamma^{-1}c$ is valid when the covariance is invertible. Conditional on the full exogenous design matrix $X$ and independent Gaussian noise of variance $\sigma^2$, least squares has covariance $\sigma^2(X^\top X)^{-1}$. At $\rho=1$ with constant random state only the sum of coefficients is observable. Conditioning worsens before identifiability is lost.
 
 The deliberately conflicting impulse response was
+
+<span class="cnd-equation-number" id="eq-iii-5">Equation (III.5)</span>
+
 $$
 \begin{aligned}
 r_t={}&x_{t-3}-0.8x_{t-8}\\
 &+0.5x_{t-12}-0.7x_{t-13}+\xi_t.
 \end{aligned}
-\tag{III.5}
 $$
+
 Sixteen paired seeds, four persistence levels, two nested budgets (4,096 and 32,768 observations), seven estimators, independent noise SD 0.5. The true lag horizon and persistence are supplied to relevant controls. There are 896 records, not 896 independent seeds.
 
 <div class="scientific-table-scroll" role="region" aria-label="GCL-07 — Median relative coefficient error (%) at N = 32,768" tabindex="0" style="overflow-x:auto">
@@ -173,13 +188,16 @@ For the four nonzero coefficients, OLS recovers all signs in all 16 seeds at eac
 For normalized innovations the lag correlation is $z_j=\sum_{k=0}^j\rho^{j-k}h_k$, so $h_j=z_j-\rho z_{j-1}$ (with $z_{-1}=0$). The normalization increases tag variance when $Q=1-\rho^2$ becomes small. Filtering reward and regressors with the same linear baseline filter preserves the linear model, whereas filtering only reward changes the target. These are conventional identification controls, not a critique of all reward baselines.
 
 If only $m$ fixed trace cross-moments are retained, with $e_t=WX_t$, then
+
+<span class="cnd-equation-number" id="eq-iii-6">Equation (III.6)</span>
+
 $$
 \begin{aligned}
 \mathbb E[e_t r_t]&=W\Gamma h,\\
 \operatorname{rank}(W\Gamma)&\leq m.
 \end{aligned}
-\tag{III.6}
 $$
+
 Four truncated exponential traces leave 13 unidentified dimensions among 17 coefficients; a constructed unit null vector changes the coefficient vector without changing the four retained moments (residual at most $1.43\times10^{-16}$). This does not constrain all adaptive eligibility systems or other statistics. GCL-07 closes the stationary temporal-identification branch. No new neural learner or ALOPEX advantage is established.
 
 <span id="later-perspective-december-14-2026"></span>

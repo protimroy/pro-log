@@ -113,3 +113,11 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
 /* Full line plot remains visible at phone widths. */
 .content .cnd-chart-scroll > svg {max-width:500px;min-width:0;}
 .content .cnd-legend-marker {width:.6em;height:.6em;display:inline-block;border:1.5px solid currentColor;border-radius:50%;}
+
+/* Equation labels are ordinary text rather than math table tags. Keep the accessible
+   MathML in the accessibility tree while confining visual overflow to the equation. */
+.site-reference #content .article-content .content .cnd-equation-number {display:block;font-size:.78em;line-height:1.4;font-variant-numeric:tabular-nums;color:inherit;margin-top:.8rem;}
+.site-reference #content .article-content .content > p > .katex-display {position:relative;box-sizing:border-box;width:100%;max-width:100%;overflow-x:auto;overflow-y:hidden;text-align:center;}
+.site-reference #content .article-content .content > p > .katex-display > .katex {position:relative;display:inline-block;min-width:max-content;max-width:none;}
+.site-reference #content .article-content .content > p > .katex-display .katex-mathml {position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%);}
+@media(max-width:600px){.site-reference #content .article-content .content > p > .katex-display {text-align:left;}}

@@ -47,10 +47,13 @@ We use loss minimization for ALOPEX and reward maximization for OU adaptation. T
 ### What is being correlated?
 
 Use loss minimization, a fixed coordinate displacement magnitude $\delta>0$, a preceding direction $x_i\in\{-1,1\}$, and a measured same-objective difference $e=L(w_t)-L(w_{t-1})$. One conventional logistic form uses $C_i=\delta x_i e$ and $P(y_i=-1)=\sigma(C_i/T)$, where $T>0$ is a scale. The recovered rule studied in Chapters V–VIII instead expresses the transition as independent keep-or-flip decisions:
+
+<span class="cnd-equation-number" id="eq-i-1">Equation (I.1)</span>
+
 $$
 \begin{aligned}p&=\sigma(-e/D),\\m&=2p-1\\&=-\tanh(e/(2D)).\end{aligned}
-\tag{I.1}
 $$
+
 Here $D>0$ is a lagged adaptive normalization state. The next direction $y_i$ equals $x_i$ with probability $p$. Conditional on the same history, the two logistic kernels coincide when $T=\delta D$ and their coordinate draws are independent. Equality of one-step kernels is not proof of historical identity; the scale recurrence and initial state matter.
 
 In the recovered VRA implementation the denominator is a positive lagged exponential average with coefficient 0.5, floor $10^{-12}$, and normalized score clipping at $\pm 50$. The ideal formulas below assume the score is not clipped, or use the clipped score in place of $e/D$. This is not a verified reconstruction of Bia's original recurrence. The archived notebook has a different denominator expression and reset behavior. We retain the label **recovered Bia-inspired rule** throughout.
@@ -58,10 +61,13 @@ In the recovered VRA implementation the denominator is a positive lagged exponen
 ### Credit is not the same as motion
 
 Backpropagation computes derivatives of a differentiable objective. Consequence feedback measures finite work along an actual path. With a smooth loss,
+
+<span class="cnd-equation-number" id="eq-i-2">Equation (I.2)</span>
+
 $$
 L(w+s)-L(w)=\int_0^1\nabla L(w+ts)^\top s\,dt.
-\tag{I.2}
 $$
+
 A scalar work observation need not identify a high-dimensional gradient or assign individual association credit. Conversely a derivative at one endpoint need not identify all finite consequences. These differences motivate the experimental program rather than establishing superiority of either approach.
 
 ### GCL-01 — A comparative learning mechanism
@@ -81,30 +87,39 @@ An independent General Correlative Learning (GCL) investigation separates the ob
 </div>
 
 In Ornstein–Uhlenbeck (OU) adaptation, the exploratory state $\theta$ and the persistent mean $\mu$ obey
+
+<span class="cnd-equation-number" id="eq-i-3">Equation (I.3)</span>
+
 $$
 \begin{aligned}
 d\theta&=\lambda(\mu-\theta)dt+\Sigma dW,\\
 d\mu&=\eta(r-\bar r)(\theta-\mu)dt,\\
 d\bar r&=\kappa(r-\bar r)dt.
 \end{aligned}
-\tag{I.3}
 $$
+
 For frozen $\mu$, stationary Gaussian deviation $\epsilon=\theta-\mu$ and scalar rate $\lambda>0$, the covariance is $C=\Sigma\Sigma^\top/(2\lambda)$. Gaussian integration by parts, with a constant baseline independent of the deviation, gives
+
+<span class="cnd-equation-number" id="eq-i-4">Equation (I.4)</span>
+
 $$
 \begin{aligned}
 \widetilde R(\mu)&=\mathbb E[R(\mu+\epsilon)],\\
 \mathbb E[(r-\bar r)\epsilon]&=C\nabla_\mu\widetilde R(\mu).
 \end{aligned}
-\tag{I.4}
 $$
+
 Adequate smoothness and integrability are assumed. The result identifies a covariance-weighted smoothed reward gradient; it does not prove a non-gradient mechanism for consolidation. Under a flat reward and a matching baseline, the mean is fixed and the OU deviation has bounded stationary variance, unlike the fixed-amplitude neutral random walk in Chapter V. In the full adaptive process the moving mean and baseline can depend on exploration. The independence assumption is removed for a frozen mean in GCL-05 (Chapter V).
 
 A separate exact check uses independent symmetric signs $s$ and a quadratic loss $L$:
+
+<span class="cnd-equation-number" id="eq-i-5">Equation (I.5)</span>
+
 $$
 \frac{\mathbb E[(L(w+\delta s)-L(w))s]}{\delta}
 =\nabla L(w).
-\tag{I.5}
 $$
+
 The linear term survives because $\mathbb E[ss^\top]=I$; cubic sign moments vanish, eliminating the quadratic contribution to the correlation. Selected historical directions need not satisfy these assumptions. This is an established perturbation identity, not a claim of unbiased credit for ALOPEX's history-conditioned transition.
 
 ## Discussion

@@ -33,14 +33,17 @@ The conditional second-moment decomposition tests the contribution of direction 
 ### Intrinsic and direction-conditioned sensitivity
 
 For a differentiable observable with Jacobian $J$, the linearized conditional squared output change is
+
+<span class="cnd-equation-number" id="eq-viii-1">Equation (VIII.1)</span>
+
 $$
 \begin{aligned}
 \mathbb E[\|Jv\|^2\mid\mathcal H]
 &=\delta^2(1-m^2)\|J\|_F^2\\
 &+\delta^2m^2\|Jx\|^2.
 \end{aligned}
-\tag{VIII.1}
 $$
+
 For a fixed state and magnitude of $m$, reversing its sign changes first-order objective work but not this squared sensitivity. The equation is exact for the linearized observable, not arbitrary finite nonlinear steps.
 
 <div class="scientific-table-scroll" role="region" aria-label="Matched competence and late-state diagnostics" tabindex="0" style="overflow-x:auto">
@@ -76,10 +79,13 @@ AND-01 isolates a query-side mechanism: 64 exact stored pairs with fixed gated H
 ### AND-04 — The cost of exact neighborhood protection
 
 With old feature rows $F$ and protection-query rows $Q$, exact protection restricts new writes to the null space of the stacked matrix. If $P$ is the orthogonal projector onto that null space, $a$ is the new feature column and $r$ is the residual new value, the minimum-norm exact write has Frobenius norm
+
+<span class="cnd-equation-number" id="eq-viii-2">Equation (VIII.2)</span>
+
 $$
 \|\Delta W\|_F=\|r\|/\|Pa\|.
-\tag{VIII.2}
 $$
+
 Nested constraints cannot increase $\|Pa\|$. When $Pa=0$ and $r\ne0$, exact acquisition is infeasible. In a homogeneous quadratic function class, exact vector protection on an open spherical cap implies the polynomial difference is zero everywhere (extend to an open cone by homogeneity). This is not a classification-margin impossibility.
 
 AND-04 used 16 fresh seeds, 64 old keys, eight candidate new keys per seed, 512 fixed features and independent protection/held-out tangent queries at 0.75 rad. Candidate writes fork from the same original memory, not sequentially. There are 128 candidate writes per arm.
@@ -105,11 +111,14 @@ AND-04 used 16 fresh seeds, 64 old keys, eight candidate new keys per seed, 512 
 </div><div class="cnd-legend"><span><span class="cnd-legend-key" style="border-top:solid 3px var(--site-data-positive,currentColor)" aria-hidden="true"></span>Write norm / anchor-only norm</span></div><figcaption><span class="figure-label">Figure VIII.2. AND-04 · Cost of exact protected writes</span><span class="figure-explanation">Seed means then cohort medians. At seven and eight samples per key no candidate write was feasible; omitted from the curve, not treated as zero.</span><span class="figure-source"><a href="https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/associative_neural_dynamics/AND04_report.md">Source record</a></span></figcaption></figure>
 
 The soft covariance control constrains exact old/new anchors and minimizes a quadratic drift penalty. Let $U$ be an old-null orthonormal basis, $b=U^\top a$, $M=U^\top\mathbb E[\phi\phi^\top]U+\lambda I$; the constrained solution is
+
+<span class="cnd-equation-number" id="eq-viii-3">Equation (VIII.3)</span>
+
 $$
 \Delta W=
 \frac{UM^{-1}br^\top}{b^\top M^{-1}b}.
-\tag{VIII.3}
 $$
+
 At the fixed 0.1 regularization ratio to the mean covariance eigenvalue, all 128 candidates are feasible; median held-out RMS drift is 0.009890 versus 0.011700 anchor-only, with paired median ratio 0.837089 (descriptive interval 0.831720–0.843414), lower in all seeds. Write norm rises 1.609635×; there is no demonstrated substantial accuracy gain. This uses additional covariance information and is standard constrained regression, not an ALOPEX-specific consolidation mechanism.
 
 ## Study C — Objective drift and subsequent acquisition
@@ -119,6 +128,9 @@ We return to the VRA cohort. The first intervention tests immediate misalignment
 ### The objective-switch problem
 
 A change of objective from A to B can make a historical consequence irrelevant or harmful:
+
+<span class="cnd-equation-number" id="eq-viii-4">Equation (VIII.4)</span>
+
 $$
 \begin{aligned}
 e&=L_B(w_t)-L_A(w_{t-1}),\\
@@ -126,8 +138,8 @@ e&=L_B(w_t)-L_A(w_{t-1}),\\
 b&=L_B(w_{t-1})-L_A(w_{t-1}),\\
 e&=\Delta_B+b.
 \end{aligned}
-\tag{VIII.4}
 $$
+
 The term $b$ is objective drift, not movement consequence. Even an additive offset can contaminate cross-objective differences. This is a restriction of the observation, not a universal impossibility for adaptive learning.
 
 VRA-16A evaluated 384 state/swap conditions nested within 64 late network states, four arms and 128 shared draws per condition (196,608 candidates). Inherited expected first-order movement was uphill in 58.59% of conditions, fresh-sign movement in 1.30%. Re-evaluation of the previous movement on the new objective requires additional access; holding the old persistence magnitude is a diagnostic, not a fair deployable algorithm.
