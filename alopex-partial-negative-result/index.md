@@ -11,10 +11,6 @@ From correlative neural learning to an unresolved small-language-model scale tes
 
 Contents
 
-
-
-**Technical erratum — December 15, 2026.** The historical reader is retained as a record, not a new replication. The 2.473× resident-step HFD-JP measurement used 16 measurement examples out of 128 training examples and FP16 tangent GEMM operands; the 5.16 pp gap belongs to a separate full-batch FP32 quality cohort. The audit reports 18.3× canonical FP32 wall-clock; this is a different protocol. V42 used unequal method bundles, and V8 used an exact-gradient warm start. The U null gate allocated 240 of 480 PE to probing and verification: its 51.42% median penalty is a valid failure of that cadence, not an impossibility theorem about non-null residuals. Non-null correction scaling is unvalidated. [Source-level audit and evidence index](https://github.com/protimroy/alopex_2026/blob/472fc8d16b57fe358dcd4a83643de6d26be57ecd/docs/AUDIT_ERRATA_2026-12-15.md).
-
 ## Abstract
 
  This report reconstructs the progression from global consequence feedback to local activation measurements and learned hidden-credit maps. The evidence establishes limited learning and parameter-scale execution, but not competitive convergence at small-language-model scale. Later verifier-gated and inverse-problem controls sharpen the explanation: a direction measurement is not a full gradient, finite work depends on curvature, and evaluation overhead can erase the value of an otherwise safe correction. We retain the original historical reader as the primary evidence record and interpret its results against these subsequent controls.

@@ -2204,7 +2204,7 @@ Corrected resident-step timing snapshot
 
  | Learned Credit-Map Hybrid | 5.203 ms | 4 | 512 | 1
 
-Learned Credit-Map Hybrid / AdamW ratio: 2.473×; delta: +3.099 ms. One session. Process-wide memory peaks are not isolated optimizer-memory measurements.
+Learned Credit-Map Hybrid / AdamW ratio: 2.473×; delta: +3.099 ms. Separate 16-of-128 measurement-example protocol with FP16 tangent GEMM operands. One session. Process-wide memory peaks are not isolated optimizer-memory measurements.
 
 Sensor control
 

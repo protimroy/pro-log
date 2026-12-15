@@ -17,8 +17,6 @@ Contents
 
  The original investigation asked whether perturbation-based correlation could supply useful credit without exact reverse derivatives. The later investigation asks what the learning mechanism actually regulates. This technical monograph brings together retrospective reports from distinct cohorts. The nine reports organize the evidence around observation, credit transport, dynamics, formation, interference and adaptability. They are distinct pieces of evidence, not independent confirmations of a training breakthrough.
 
-**Technical erratum — December 15, 2026.** December 15 audit reconciliation: historical results and all nine chapter boundaries are preserved. Corrected explanations distinguish protocol and source defects from mathematical limitations. In particular, T-maze final failure was not evidence of frozen-GRU incapacity; ALOPEX-U failed the fixed-cadence null economic gate, not a non-null mechanism test; HFD-JP timing and quality cohorts differ. The tested differentiable optimizer line remains closed. The research question about consequence-driven neural dynamics remains independent. [Source-level audit and evidence index](https://github.com/protimroy/alopex_2026/blob/472fc8d16b57fe358dcd4a83643de6d26be57ecd/docs/AUDIT_ERRATA_2026-12-15.md).
-
 ## Chapters
 
 - I — Foundations of Correlative Learning (https://www.protimroy.com/pro-log/alopex-foundations/) — Classical ALOPEX, Bia and the mathematical conventions. 

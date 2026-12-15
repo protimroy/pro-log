@@ -12,10 +12,6 @@ Conditional stochastic dynamics, normalization, fixed-step diffusion and the lim
 
 Contents
 
-
-
-**Technical erratum — December 15, 2026.** The fixed-radius conditional moments assume independent coordinate flips with a common persistence parameter. The quadratic excess relative to the conditional mean is proportional to the trace of the Hessian and is nonnegative for PSD curvature (or nonnegative trace), not arbitrary nonconvex quadratics. A real-valued scalar is not literally one bit absent a precision/noise model. Historical implementation defects do not invalidate independently derived conditional identities; neither do those identities establish universal optimizer impossibility. [Source-level audit and evidence index](https://github.com/protimroy/alopex_2026/blob/472fc8d16b57fe358dcd4a83643de6d26be57ecd/docs/AUDIT_ERRATA_2026-12-15.md).
-
 ## Abstract
 
  The recovered fixed-amplitude ALOPEX rule is a history-conditioned binary transition process: the scalar consequence controls the partition between directional persistence and stochastic innovation while squared movement remains fixed. Exact conditional moments and quadratic finite-work identities delimit what the previous consequence can tell the learner. In independent stationary Gaussian exploration models, a running reward baseline attenuates and can rotate the expected correlation; delayed outcomes are correlated with states that did not directly cause them. These findings separate motion, observation history and adaptation, but do not establish a useful new optimizer or transfer the Gaussian result to ALOPEX.
