@@ -232,7 +232,7 @@ Figure A.1. GCL-04 · Information under correlated noiseExact Gaussian-design in
 -  Research repository (https://github.com/protimroy/alopex_2026) and published historical reader (https://www.protimroy.com/pro-log/alopex-partial-negative-result/).
 -  MSc thesis (https://hdl.handle.net/10214/27818), Bia 2001 abstract (https://pubmed.ncbi.nlm.nih.gov/11852435/), Haykin et al. 2004 (https://doi.org/10.1109/TSP.2004.831067), OUA (https://pmc.ncbi.nlm.nih.gov/articles/PMC11675197/).
 
- The historical Bia full recurrence has not been verified. Raw experimental archives and independent environment reproduction are not all publicly available. Do not equate the public reports with a complete reproducibility package. Frozen MLP RC1 and later NMA variants are separate mechanisms. This registry is a navigation and provenance aid, not a claim of complete historical coverage.
+ The local source re-audit identifies Bia (2001), PDF p. 4, Eq. (19), as the positive-decay EMA and reports inconsistent signs in Eqs. (18)/(20); the page was not independently rendered in this follow-up. The sign-repaired notebook incorporates the current absolute error before scoring and retains a small-denominator reset, unlike the recovered lagged-score convention. Full historical algorithm fidelity is not established. Raw experimental archives and independent environment reproduction are not all publicly available. Do not equate the public reports with a complete reproducibility package. Frozen MLP RC1 and later NMA variants are separate mechanisms. This registry is a navigation and provenance aid, not a claim of complete historical coverage.
 
 ## Editorial provenance
 
