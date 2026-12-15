@@ -1,6 +1,6 @@
 {
   "base": "dda0a6b8486598b9cc72cb80a31464a8387b2311",
-  "notes": "Editorial synthesis only; no new experiments. Historical Chapter II HTML retained verbatim. Original tables and plots preserved, with caption numbering on non-historical pages. Old dated addenda are thematic report sections. Source math and browser annotations checked. Equation numbers are external accessible labels; TeX annotations are checked against the exact source. Display containers confine long math locally. Inline inequalities use TeX relation commands instead of angle brackets; browser audits source inline formula annotations as well as displays.",
+  "notes": "Editorial synthesis only; no new experiments. Historical Chapter II HTML retained verbatim. Original tables and plots preserved, with caption numbering on non-historical pages. Old dated addenda are thematic report sections. Source math and browser annotations checked. Equation numbers are external accessible labels; TeX annotations are checked against the exact source. Display containers confine long math locally. Inline inequalities use TeX relation commands instead of angle brackets; browser audits source inline formula annotations as well as displays. Equation V.7 is algebraically regrouped into a baseline kernel and normalized weights for narrow screens. Same-origin KaTeX 0.16.10 assets are vendored from the pinned package during the production build.",
   "pages": {
     "alopex-foundations": {
       "equations": 5,
@@ -239,7 +239,7 @@
         },
         {
           "tag": "V.7",
-          "tex": "\\begin{aligned}\nS_j&=K(j,D)\\\\\n&\\quad-(1-\\beta)\\sum_{k\\geq1}\\beta^{k-1}K(j,D+k),\\\\\n\\mathbb E[x_{t-j}(r_t-b_t)]&=gS_j.\n\\end{aligned}"
+          "tex": "\\begin{gathered}\nw_k=(1-\\beta)\\beta^{k-1},\\\\\nB_j=\\sum_{k\\geq1}w_k K(j,D+k),\\\\\nS_j=K(j,D)-B_j,\\\\\n\\mathbb E[x_{t-j}(r_t-b_t)]=gS_j.\n\\end{gathered}"
         }
       ],
       "inline_formulas": [
@@ -279,6 +279,8 @@
         "g=\\mathbb E[R'(x)]",
         "g\\rho^{|j-D|}",
         "K(j,D)=\\rho^{|j-D|}",
+        "B_j",
+        "w_k",
         "j\\lt D",
         "g\\rho^{j-D}"
       ]

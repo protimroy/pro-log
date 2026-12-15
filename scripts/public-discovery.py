@@ -39,7 +39,8 @@ class Page(HTMLParser):
             k = a.get("name") or a.get("property")
             if k: self.meta[k.lower()] = a.get("content", "")
         if tag == "link" and "canonical" in a.get("rel", "").split(): self.canonical.append(a.get("href", ""))
-        if tag == "title": self.title = ""
+        head_title = tag == "title" and any(f["tag"] == "head" for f in self.stack) and not skip
+        if head_title: self.title = ""
         if content and not skip:
             if tag in BLOCK: self.parts.append("\n\n")
             if re.fullmatch(r"h[1-6]", tag): self.parts.append("\n\n" + "#" * int(tag[1]) + " ")
@@ -48,7 +49,7 @@ class Page(HTMLParser):
             if tag in ("th","td"): self.parts.append(" | ")
             if tag == "img" and a.get("alt"): self.parts.append(" [Image: " + a["alt"] + "] ")
         if tag not in VOID:
-            self.stack.append({"tag": tag, "content": content, "skip": skip, "href": a.get("href") if tag == "a" else None})
+            self.stack.append({"tag": tag, "content": content, "skip": skip, "href": a.get("href") if tag == "a" else None, "head_title": head_title})
     def handle_startendtag(self, tag, attrs):
         self.handle_starttag(tag, attrs)
         if tag not in VOID: self.handle_endtag(tag)
@@ -66,7 +67,7 @@ class Page(HTMLParser):
                 break
     def handle_data(self, data):
         f = self.stack[-1] if self.stack else {}
-        if f.get("tag") == "title": self.title += data
+        if f.get("head_title"): self.title += data
         if f.get("content") and not f.get("skip"):
             in_pre = any(x["tag"] == "pre" for x in self.stack)
             self.parts.append(data if in_pre else re.sub(r"\s+", " ", data))

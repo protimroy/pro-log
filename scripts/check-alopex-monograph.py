@@ -94,3 +94,11 @@ for slug,m in editorial["pages"].items():
     assert inline==m["inline_formulas"],(slug,"inline source changed")
     assert all("<" not in t and ">" not in t for t in inline),(slug,"unescaped angle in inline math")
 print("PASS inline equation source audit")
+
+for slug,m in editorial["pages"].items():
+    if not m["equations"]: continue
+    built=(BUILD/slug/"index.html").read_text()
+    for asset in ["katex.min.css","katex.min.js","contrib/auto-render.min.js"]:
+        assert "/assets/katex-0.16.10/"+asset in built,(slug,asset)
+        assert (BUILD/"assets/katex-0.16.10"/asset).is_file(),asset
+print("PASS same-origin pinned math assets")

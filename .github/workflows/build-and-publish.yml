@@ -9,6 +9,9 @@ on:
       - 'pages/activation-space-alopex.md'
       - 'pages/neural-manifold-alopex-v1.md'
       - 'scripts/check-alopex-monograph.py'
+      - 'scripts/vendor-katex.py'
+      - 'scripts/public-discovery.py'
+      - 'scripts/test-public-discovery.py'
       - 'docs/cnd-technical-figures-2026-12-15.json'
       - 'docs/alopex-monograph-editorial-audit.json'
       - 'scripts/check-mobile.py'
@@ -22,6 +25,9 @@ on:
       - 'pages/activation-space-alopex.md'
       - 'pages/neural-manifold-alopex-v1.md'
       - 'scripts/check-alopex-monograph.py'
+      - 'scripts/vendor-katex.py'
+      - 'scripts/public-discovery.py'
+      - 'scripts/test-public-discovery.py'
       - 'docs/cnd-technical-figures-2026-12-15.json'
       - 'docs/alopex-monograph-editorial-audit.json'
       - 'scripts/check-mobile.py'
@@ -45,6 +51,8 @@ jobs:
         run: python3 scripts/test-public-discovery.py
       - name: Build
         run: zig build site
+      - name: Vendor pinned math assets
+        run: python3 scripts/vendor-katex.py
       - name: Validate ALOPEX chapter output
         run: python3 scripts/check-alopex-monograph.py
       - name: Generate public discovery files

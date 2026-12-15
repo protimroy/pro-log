@@ -170,14 +170,15 @@ With scalar stationary exploration and fixed delay $D=8$ (here $D$ denotes delay
 <span class="cnd-equation-number" id="eq-v-7">Equation (V.7)</span>
 
 $$
-\begin{aligned}
-S_j&=K(j,D)\\
-&\quad-(1-\beta)\sum_{k\geq1}\beta^{k-1}K(j,D+k),\\
-\mathbb E[x_{t-j}(r_t-b_t)]&=gS_j.
-\end{aligned}
+\begin{gathered}
+w_k=(1-\beta)\beta^{k-1},\\
+B_j=\sum_{k\geq1}w_k K(j,D+k),\\
+S_j=K(j,D)-B_j,\\
+\mathbb E[x_{t-j}(r_t-b_t)]=gS_j.
+\end{gathered}
 $$
 
-A state observed after the rewarded event can be correlated with that event without causing it. Normalized independent innovation tags have zero expected raw correlation for $j\lt D$, and $g\rho^{j-D}$ otherwise. Older tags can correlate with prior rewards in the baseline, changing sign; this is relative-reward credit, not universal gradient error.
+Here $B_j$ is the contribution of the lagged baseline kernel, and the weights $w_k$ sum to one. A state observed after the rewarded event can be correlated with that event without causing it. Normalized independent innovation tags have zero expected raw correlation for $j\lt D$, and $g\rho^{j-D}$ otherwise. Older tags can correlate with prior rewards in the baseline, changing sign; this is relative-reward credit, not universal gradient error.
 
 <figure class="scientific-figure cnd-figure" data-cnd-figure="gcl06-delay">
 <div class="cnd-chart-scroll" tabindex="0" role="region" aria-label="GCL-06 · Delayed reward and the baseline; complete chart">

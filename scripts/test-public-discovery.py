@@ -42,6 +42,11 @@ class DiscoveryTest(unittest.TestCase):
                 self.assertNotIn("cloudflareinsights",page)
                 self.assertNotIn("private",(root/"rss.xml").read_text())
                 self.assertEqual((root/"robots.txt").exists(),not prefix)
+    def test_svg_title_does_not_replace_document_title(self):
+        page=d.Page('<html><head><title>Technical Report</title></head><body><main id="content"><svg><title>Data point 42</title></svg><h2>Results</h2></main></body></html>',"https://example.org/report/")
+        self.assertEqual(page.title,"Technical Report")
+        self.assertNotIn("Data point 42",page.text())
+
     def test_explicit_static_catalog(self):
         with tempfile.TemporaryDirectory() as t:
             root=Path(t); cfg=self.fixture(root)
