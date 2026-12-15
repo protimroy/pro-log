@@ -33,8 +33,6 @@ Research notes on neural computation, mechanistic interpretability, and machine 
 
   |  Evidence and technical appendix (https://www.protimroy.com/pro-log/alopex-evidence/) Shared notation, investigation registry, source links and reproducibility boundaries.  
 
- Research archive (https://www.protimroy.com/pro-log/archive/)
-
 #### About
 
  Research notes on neural computation and machine learning. Inspired by Distill Circuits (https://distill.pub/2020/circuits/), World Models (https://worldmodels.github.io), Transformer Circuits (https://transformer-circuits.pub/), and Lilian Weng (https://lilianweng.github.io).

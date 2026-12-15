@@ -112,101 +112,11 @@
       "type": "CollectionPage"
     },
     {
-      "title": "Research Archive",
-      "url": "https://www.protimroy.com/pro-log/archive/",
-      "markdown": "https://www.protimroy.com/pro-log/archive/index.md",
-      "description": "",
-      "published": null,
-      "updated": null,
-      "type": "CollectionPage"
-    },
-    {
-      "title": "Function Space Programming: A Partial Negative Result",
-      "url": "https://www.protimroy.com/pro-log/function-space-programming-conclusion/",
-      "markdown": "https://www.protimroy.com/pro-log/function-space-programming-conclusion/index.md",
-      "description": "",
-      "published": null,
-      "updated": null,
-      "type": "TechArticle"
-    },
-    {
-      "title": "Frozen Functions Before Backpropagation",
-      "url": "https://www.protimroy.com/pro-log/function-space-programming-frozen-functions/",
-      "markdown": "https://www.protimroy.com/pro-log/function-space-programming-frozen-functions/index.md",
-      "description": "",
-      "published": null,
-      "updated": null,
-      "type": "TechArticle"
-    },
-    {
-      "title": "Random versus disagreement-driven acquisition",
-      "url": "https://www.protimroy.com/pro-log/function-space-programming-learned-replacement/",
-      "markdown": "https://www.protimroy.com/pro-log/function-space-programming-learned-replacement/index.md",
-      "description": "",
-      "published": null,
-      "updated": null,
-      "type": "TechArticle"
-    },
-    {
-      "title": "Function Synthesis Between Sharing and Compilation",
-      "url": "https://www.protimroy.com/pro-log/function-space-programming-r14-r18/",
-      "markdown": "https://www.protimroy.com/pro-log/function-space-programming-r14-r18/index.md",
-      "description": "",
-      "published": null,
-      "updated": null,
-      "type": "TechArticle"
-    },
-    {
-      "title": "Shared Functions, Lost Information",
-      "url": "https://www.protimroy.com/pro-log/function-space-programming-shared-functions/",
-      "markdown": "https://www.protimroy.com/pro-log/function-space-programming-shared-functions/index.md",
-      "description": "",
-      "published": null,
-      "updated": null,
-      "type": "TechArticle"
-    },
-    {
-      "title": "Function Space Programming — Research Thread",
-      "url": "https://www.protimroy.com/pro-log/function-space-programming-thread/",
-      "markdown": "https://www.protimroy.com/pro-log/function-space-programming-thread/index.md",
-      "description": "",
-      "published": null,
-      "updated": null,
-      "type": "CollectionPage"
-    },
-    {
-      "title": "Function Space Programming",
-      "url": "https://www.protimroy.com/pro-log/function-space-programming/",
-      "markdown": "https://www.protimroy.com/pro-log/function-space-programming/index.md",
-      "description": "",
-      "published": null,
-      "updated": null,
-      "type": "TechArticle"
-    },
-    {
-      "title": "Mechanisms of Neural Computation",
-      "url": "https://www.protimroy.com/pro-log/mechanisms-of-neural-computation/",
-      "markdown": "https://www.protimroy.com/pro-log/mechanisms-of-neural-computation/index.md",
-      "description": "",
-      "published": null,
-      "updated": null,
-      "type": "TechArticle"
-    },
-    {
       "title": "NMA reference learning pipeline",
       "url": "https://www.protimroy.com/pro-log/neural-manifold-alopex-v1/",
       "markdown": "https://www.protimroy.com/pro-log/neural-manifold-alopex-v1/index.md",
       "description": "",
       "published": "2026-12-12",
-      "updated": null,
-      "type": "TechArticle"
-    },
-    {
-      "title": "Spectral Geometry in Forward-Only Learning",
-      "url": "https://www.protimroy.com/pro-log/noise-spectral-geometry/",
-      "markdown": "https://www.protimroy.com/pro-log/noise-spectral-geometry/index.md",
-      "description": "",
-      "published": "2026-12-04",
       "updated": null,
       "type": "TechArticle"
     }

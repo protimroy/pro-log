@@ -14,17 +14,7 @@
 - [ALOPEX: A Partial Negative Result](https://www.protimroy.com/pro-log/alopex-partial-negative-result/index.md): Public page (canonical: https://www.protimroy.com/pro-log/alopex-partial-negative-result/)
 - [VIII — Stability and Adaptability](https://www.protimroy.com/pro-log/alopex-stability-adaptability/index.md): Public page (canonical: https://www.protimroy.com/pro-log/alopex-stability-adaptability/)
 - [ALOPEX: From Correlative Learning to Neural Dynamics](https://www.protimroy.com/pro-log/alopex-thread/index.md): Public page (canonical: https://www.protimroy.com/pro-log/alopex-thread/)
-- [Research Archive](https://www.protimroy.com/pro-log/archive/index.md): Public page (canonical: https://www.protimroy.com/pro-log/archive/)
-- [Function Space Programming: A Partial Negative Result](https://www.protimroy.com/pro-log/function-space-programming-conclusion/index.md): Public page (canonical: https://www.protimroy.com/pro-log/function-space-programming-conclusion/)
-- [Frozen Functions Before Backpropagation](https://www.protimroy.com/pro-log/function-space-programming-frozen-functions/index.md): Public page (canonical: https://www.protimroy.com/pro-log/function-space-programming-frozen-functions/)
-- [Random versus disagreement-driven acquisition](https://www.protimroy.com/pro-log/function-space-programming-learned-replacement/index.md): Public page (canonical: https://www.protimroy.com/pro-log/function-space-programming-learned-replacement/)
-- [Function Synthesis Between Sharing and Compilation](https://www.protimroy.com/pro-log/function-space-programming-r14-r18/index.md): Public page (canonical: https://www.protimroy.com/pro-log/function-space-programming-r14-r18/)
-- [Shared Functions, Lost Information](https://www.protimroy.com/pro-log/function-space-programming-shared-functions/index.md): Public page (canonical: https://www.protimroy.com/pro-log/function-space-programming-shared-functions/)
-- [Function Space Programming — Research Thread](https://www.protimroy.com/pro-log/function-space-programming-thread/index.md): Public page (canonical: https://www.protimroy.com/pro-log/function-space-programming-thread/)
-- [Function Space Programming](https://www.protimroy.com/pro-log/function-space-programming/index.md): Public page (canonical: https://www.protimroy.com/pro-log/function-space-programming/)
-- [Mechanisms of Neural Computation](https://www.protimroy.com/pro-log/mechanisms-of-neural-computation/index.md): Public page (canonical: https://www.protimroy.com/pro-log/mechanisms-of-neural-computation/)
 - [NMA reference learning pipeline](https://www.protimroy.com/pro-log/neural-manifold-alopex-v1/index.md): Public page (canonical: https://www.protimroy.com/pro-log/neural-manifold-alopex-v1/)
-- [Spectral Geometry in Forward-Only Learning](https://www.protimroy.com/pro-log/noise-spectral-geometry/index.md): Public page (canonical: https://www.protimroy.com/pro-log/noise-spectral-geometry/)
 
 ## Related sites
 - [Protim Roy](https://www.protimroy.com/llms.txt)
