@@ -14,7 +14,7 @@ template: article.html
 <span class="research-thread-meta">Chapter IX of IX · December 14, 2026</span>
 </nav>
 
-<aside class="research-audit-erratum" aria-label="December 15 research audit"><p><strong>Technical erratum — December 15, 2026.</strong> The audit supports keeping the tested differentiable-optimizer campaign closed, not a universal theorem that reverse mode or AdamW dominates every learning problem. Bounded black-box control, a genuinely opaque residual objective and constrained hardware are possible regimes, not established opportunities. April's proposed frozen pretrained / opaque-harness program is not validated by the subsequent from-scratch benchmarks. Any separate pilot must be preregistered and evaluation-matched against strong controls. The independent correlative-learning question about historical information beyond gradient and activation statistics remains open; no new experiment is authorized. <a href="https://github.com/protimroy/alopex_2026/blob/5a2780df1ff2398fec5a274b68dd6e0835d37ccc/docs/AUDIT_ERRATA_2026-12-15.md">Source-level audit and evidence index</a>. <strong>Final archival review: PASS.</strong> A subsequent local re-audit of research commit <a href="https://github.com/protimroy/alopex_2026/commit/5a2780df1ff2398fec5a274b68dd6e0835d37ccc">5a2780d</a> reported all four residual corrections resolved, both repaired notebooks passing Python AST checks with no stale outputs, and historical files unchanged. This closes the documentation and source-integrity audit, not empirical validation of the repairs. <a href="/pro-log/alopex-evidence/#final-archival-audit">Verification scope</a>.</p></aside>
+<aside class="research-audit-erratum" aria-label="Scientific context"><p>The tested differentiable-optimizer line did not establish a complementary advantage; the remaining question is the information available under a specified observation constraint. <a href="/pro-log/alopex-evidence/#final-archival-audit">Evidence and corrections</a>.</p></aside>
 
 
 
@@ -54,15 +54,23 @@ Two design results connect the measurement and scaling arguments. In <a href="/p
 <caption>Table IX.2. Evidence and decision ledger</caption>
 <thead><tr><th scope="col">Finding</th><th scope="col">Conventional explanation</th><th scope="col">Disposition</th></tr></thead>
 <tbody>
-<tr><th scope="row">Scalar feedback hides labeled contributions</th><td>Linear inverse problems and known observation design</td><td>Do not reopen generic aggregate-credit estimation</td></tr>
-<tr><th scope="row">Persistent exploration smears lag attribution</th><td>Autocovariance, prewhitening, lagged regression</td><td>Close stationary temporal branch</td></tr>
-<tr><th scope="row">Exact memory retention can coexist with retrieval loss</th><td>Projection geometry and query alignment</td><td>Close fixed synthetic memory branch</td></tr>
-<tr><th scope="row">Joint adaptation loses less accessibility than readout alone</th><td>Initial-linearized Adam and explicit quadratic regression explain most of aggregate gain</td><td>Close synthetic quadratic branch</td></tr>
-<tr><th scope="row">Synaptic movement persists without established plasticity</th><td>Fixed step size and conventional stochastic dynamics</td><td>VRA campaign remains closed</td></tr>
+<tr><th scope="row">Scalar feedback hides labeled contributions</th><td>Linear inverse problems and known observation design</td><td>Additional independent observations are required</td></tr>
+<tr><th scope="row">Persistent exploration smears lag attribution</th><td>Autocovariance, prewhitening, lagged regression</td><td>Conventional regression resolves the tested stationary model</td></tr>
+<tr><th scope="row">Exact memory retention can coexist with retrieval loss</th><td>Projection geometry and query alignment</td><td>Exact storage is insufficient for neighborhood access</td></tr>
+<tr><th scope="row">Joint adaptation loses less accessibility than readout alone</th><td>Initial-linearized Adam and explicit quadratic regression explain most of aggregate gain</td><td>Nonlinear feature motion is not required for most of the measured gain</td></tr>
+<tr><th scope="row">Synaptic movement persists without established plasticity</th><td>Fixed step size and conventional stochastic dynamics</td><td>Movement alone does not demonstrate improved learning capacity</td></tr>
 </tbody></table>
 </div>
 
 <span id="what-is-worth-pursuing"></span>
+
+### Three boundaries across the nine chapters
+
+**1. The observation and dimensional boundary (I–IV).** A history-conditioned rank-one direction law does not provide isotropic credit (I); the four-axis measurement/credit/state/actuator taxonomy and the 51.42% null probe penalty distinguish identifiability from economics (II). Example-level activation measurements avoid cancellation but do not restore missing directional rank, and input-conditioned Jacobians vary with depth (III). Compact activity representations did not produce a matched compute advantage in the tested transport comparisons (IV). Random-probe variance scaling is distribution- and estimator-dependent; the fixed-radius curvature identity is conditional, not an impossibility theorem for all scalar-feedback methods.
+
+**2. The geometry boundary (V–VIII).** Persistence reallocates fixed squared movement between coherent displacement and innovation (V). Nonlinear acquisition and off-anchor extension must be compared against re-optimized linearized and lifted models (VI). Exact-key storage and neighborhood accessibility separate through projection geometry (VII); logit sensitivity, finite work and constrained writes reveal limits on inferring plasticity from motion (VIII). Figure IX.1 shows the effect of strengthening the comparator: direct scoring beats random selection reliably but seldom improves on second order and rarely improves on leaving the model alone.
+
+**3. The open information-existence question (IX).** A finite displacement in a smooth nonquadratic loss can reveal higher-order terms not determined by the local gradient and Hessian. If a third-derivative bound holds, the second-order Taylor error is at most the bound times the displacement norm cubed divided by six. Measuring the full consequence can improve a ranking when this remainder exceeds the difference between predicted scores; it need not do so when measurement noise or cost dominates. Under no-replay continual learning and representation drift, a recorded consequence may contain historical information absent from a current gradient or Jacobian because past examples are inaccessible. Neither case establishes an advantage over equally budgeted derivative histories, covariance or Jacobian sketches. Test that incremental information before designing an actuator.
 
 ## What changes when the comparator gets stronger?
 
@@ -75,7 +83,7 @@ The same selection rule can look effective or unnecessary depending on the alter
 <div class="cnd-bar-row" role="listitem" data-value="8"><div class="cnd-bar-label"><span>Second order</span><strong>8 / 24</strong></div><div class="cnd-bar-track" aria-hidden="true"><div class="cnd-bar-fill" style="width:33.33333333%"></div></div></div>
 <div class="cnd-bar-row" role="listitem" data-value="15"><div class="cnd-bar-label"><span>Ablation</span><strong>15 / 24</strong></div><div class="cnd-bar-track" aria-hidden="true"><div class="cnd-bar-fill" style="width:62.50000000%"></div></div></div>
 <div class="cnd-bar-row" role="listitem" data-value="4"><div class="cnd-bar-label"><span>No change</span><strong>4 / 24</strong></div><div class="cnd-bar-track" aria-hidden="true"><div class="cnd-bar-fill" style="width:16.66666667%"></div></div></div>
-</div><figcaption><span class="figure-label">Figure IX.1. How often did direct scoring reduce held-out error?</span><span class="figure-explanation">Strict wins over each reference at 0.80 radians. Ties count separately from losses in Table VIII.6. The same 24 networks appear in every row. The uniform reference is the mean across all possible choices.</span><span class="figure-source"><a href="/pro-log/alopex-evidence/#feature-persistence-record">Source record</a></span></figcaption></figure>
+</div><figcaption><span class="figure-label">Figure IX.1. Comparator collapse — strict held-out error wins</span><span class="figure-explanation">Strict wins over each reference at 0.80 radians. Ties count separately from losses in Table VIII.6. The same 24 networks appear in every row. The uniform reference is the mean across all possible choices.</span><span class="figure-source"><a href="/pro-log/alopex-evidence/#feature-persistence-record">Source record</a></span></figcaption></figure>
 
 Two comparisons constrain the interpretation. Against second order, 15 of the 24 decisions were identical. Among the nine disagreements, the measured consequence gave lower error eight times. A median of zero is compatible with useful information in some cases. The subset is identifiable only after computing both scores, so it offers no demonstrated way to decide in advance when measuring all candidates is worthwhile.
 
@@ -85,7 +93,7 @@ Against leaving the network alone, direct scoring won just four times. Choosing 
 
 The strongest remaining questions concern the regulation of productive variation and knowledge accessibility. There is no demonstrated complementary advantage for the recovered rule in ordinary end-to-end differentiable stationary learning. A restricted information regime may provide an independent role for observed consequences, but derivative-free optimization, reward-modulated perturbation and stochastic approximation already occupy that space.
 
-Ornstein–Uhlenbeck adaptation separates an exploratory parameter from an evolving mean; under a frozen mean and stationary Gaussian perturbation, its expected reward-displacement update has a smoothed-gradient interpretation under suitable assumptions. It is not automatically a mechanism for functional consolidation. See [OUA](https://pmc.ncbi.nlm.nih.gov/articles/PMC11675197/) and [Correlative Learning](https://doi.org/10.1002/9780470171455). Historical verification of Bia remains a live research task.
+Ornstein–Uhlenbeck adaptation separates an exploratory parameter from an evolving mean; under a frozen mean and stationary Gaussian perturbation, its expected reward-displacement update has a smoothed-gradient interpretation under suitable assumptions. It is not automatically a mechanism for functional consolidation. See [OUA](https://pmc.ncbi.nlm.nih.gov/articles/PMC11675197/) and [Correlative Learning](https://doi.org/10.1002/9780470171455). The local full-text audit of [Bia (2001)](https://github.com/protimroy/alopex_2026/blob/5a2780df1ff2398fec5a274b68dd6e0835d37ccc/reference/alopex-b.pdf) identifies positive-decay smoothing in Eq. (19) and lagged absolute error in Eqs. (24)/(26); faithful empirical reproduction remains distinct from reading those equations.
 
 The negative findings are compatible with many possible learning algorithms; they are evidence against particular tested mechanisms rather than a universal impossibility theorem. The central distinction is whether a consequence-driven rule supplies new observations under a real access constraint, or merely reorganizes information already available to a conventional learner. A claimed improvement in learning capacity needs a new-task test at comparable competence and cost, not continued parameter motion.
 
@@ -93,7 +101,7 @@ The negative findings are compatible with many possible learning algorithms; the
 
 Associative Neural Dynamics studies the acquisition, organization, accessibility and reorganization of associations, motivated by the MLP-as-associative-memory perspective. General Correlative Learning is a separate question-driven theoretical inquiry into observation, eligibility and learning dynamics. Neither is evidence validating ALOPEX, and neither is constrained to extend the recovered rule.
 
-The VRA characterization campaign is closed, not the research subject. Further ALOPEX investigations should begin from a distinct scientific question, a clearly specified information regime, and appropriate conventional controls, rather than automatically modifying the optimizer.
+A distinct scientific question now concerns what information the learner can retain when old observations become inaccessible.
 
 ## Research question and falsification requirements
 
@@ -103,7 +111,7 @@ Does a feature’s history of responses to perturbations predict when preserving
 
 Consider a sequence in which the next task draws four of sixteen feature groups uniformly and independently of the past. Any ranking based only on past observations then has an expected hit fraction of one quarter among the groups it protects. That follows by symmetry for each selected group. Even an exact history of past consequences cannot predict the independent draw. This is a useful negative control for information leakage.
 
-In the main condition, tasks would reuse a recurring subset of features. We would vary how much of the input representation recurs separately from how similar the output mappings are. The distinction matters because the same useful representation can be paired with incompatible labels. [Lee, Goldt and Saxe](https://proceedings.mlr.press/v139/lee21e.html) and [Hiratani](https://papers.nips.cc/paper_files/paper/2024/hash/05cdc7feee41e3572a9a3f4acb773891-Abstract-Conference.html) study these interactions in teacher–student models.
+In the main condition, tasks would reuse a recurring subset of features. We would vary how much of the input representation recurs separately from how similar the output mappings are. The distinction matters because the same useful representation can be paired with incompatible labels. [Lee, Goldt and Saxe (2021)](https://proceedings.mlr.press/v139/lee21e.html) and [Hiratani (2024)](https://papers.nips.cc/paper_files/paper/2024/hash/05cdc7feee41e3572a9a3f4acb773891-Abstract-Conference.html) study these interactions in teacher–student models.
 
 ### What would change the conclusion?
 

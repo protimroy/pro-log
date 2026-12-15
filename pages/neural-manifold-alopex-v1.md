@@ -14,7 +14,7 @@ template: article.html
   <span class="research-thread-meta">Chapter IV of IX · Frozen v1.0 RC1, December 12, 2026</span>
 </nav>
 
-<aside class="research-audit-erratum" aria-label="December 15 research audit"><p><strong>Technical erratum — December 15, 2026.</strong> The observed rank growth and CPU/Transformer timing failures apply to the registered widths, tasks and transport implementations. NMA uses exact output error and local activation derivatives; it is not classical scalar ALOPEX. Zero of 30 fresh-projection configurations reached the specified 1.2× speedup, not proof that no forward method can ever win. Byte-count reductions are not measured physical bandwidth or energy advantages. <a href="https://github.com/protimroy/alopex_2026/blob/5a2780df1ff2398fec5a274b68dd6e0835d37ccc/docs/AUDIT_ERRATA_2026-12-15.md">Source-level audit and evidence index</a>. <strong>Final archival review: PASS.</strong> A subsequent local re-audit of research commit <a href="https://github.com/protimroy/alopex_2026/commit/5a2780df1ff2398fec5a274b68dd6e0835d37ccc">5a2780d</a> reported all four residual corrections resolved, both repaired notebooks passing Python AST checks with no stale outputs, and historical files unchanged. This closes the documentation and source-integrity audit, not empirical validation of the repairs. <a href="/pro-log/alopex-evidence/#final-archival-audit">Verification scope</a>.</p></aside>
+<aside class="research-audit-erratum" aria-label="Scientific context"><p>The observed credit-transport limits are specific to the tested models and compute budgets; compression of activity alone did not establish a training speedup. <a href="/pro-log/alopex-evidence/#final-archival-audit">Evidence and corrections</a>.</p></aside>
 
 
 
@@ -108,7 +108,7 @@ The reference is a tanh MLP with local supervised output updates. The comparator
 
 The initial benchmark (BENCH-01) comprised 180 paired runs over Digits, synthetic multiclass classification and Breast Cancer Wisconsin tabular classification, two depths, three seeds, five arms, and equal-update and CPU-budget modes. Eighteen timing pilots are separate. NMA improved mean budget-matched test cross-entropy over the adapted scalar-feedback Bia control in all six dataset/depth groups; that control was not a faithful or tuned historical reproduction. The best backpropagation comparator remained better in five of six groups. The deterministic NMA variant improved over stochastic NMA in five groups. This is evidence of a functioning approximate-credit learner, not of a unique stochastic advantage.
 
-On sustained CIFAR-10 training (BENCH-03B-S1), the model was a four-hidden-layer tanh MLP with widths 128/128/128/64. Three paired seeds, 4,000 updates and a separate 25.72 process-CPU-second budget were used. The official test set was evaluated. The rates were inherited from the short-horizon benchmark; NMA's hidden movement decayed while the SGD and DFA reference rates remained constant.
+The apparent equal-time cross-entropy advantage over SGD is confounded by the unscheduled constant-rate SGD reference: its accuracy rose from 45.84% to 46.23% even as calibration deteriorated. On sustained CIFAR-10 training (BENCH-03B-S1), the model was a four-hidden-layer tanh MLP with widths 128/128/128/64. Three paired seeds, 4,000 updates and a separate 25.72 process-CPU-second budget were used. The official test set was evaluated. The rates were inherited from the short-horizon benchmark; NMA's hidden movement decayed while the SGD and DFA reference rates remained constant.
 
 <div class="scientific-table-scroll" style="overflow-x:auto">
 <table class="scientific-data-table" style="font-variant-numeric:tabular-nums">
@@ -143,7 +143,7 @@ A later shared-state diagnostic (SCALE-A4-D1) exposed a further limitation. The 
 
 A separate hybrid port used a 16,640-trainable-parameter, two-block causal Transformer on synthetic associative recall. It retained exact within-block vector-Jacobian products and replaced cross-block credit with query-position-only passive manifold feedback. This is not a fully backpropagation-free Transformer. In ARCH-03-P0 the stochastic hybrid reached 54.10% accuracy; BP+Bia and BP+AdamW both reached 100%. Freezing the first block actually improved hybrid accuracy to 60.77%.
 
-ARCH-03-D1 isolated the problem on three fresh paired seeds, 600 updates and an independent 2,048-example evaluation set. The same RC1 sign actuator and schedule were retained while exact oracle credit was selectively supplied to first-block boundary token positions.
+ARCH-03-D1 isolated the problem on three fresh paired seeds, 600 updates and an independent 2,048-example evaluation set. The Bia sign actuator and schedule were retained, but the ablation used full local-VJP parameter gradients rather than RC1 compressed synaptic coordinates. Exact oracle credit was selectively supplied to first-block boundary token positions.
 
 <figure class="scientific-figure">
 <div role="img" aria-label="Mean associative recall accuracy: passive NMA 49.77%, exact query only 56.43%, first block frozen 59.77%, exact query plus key positions 54.80%, exact query plus value positions 100%, full exact 100%." style="display:grid;gap:.65rem">
@@ -233,9 +233,9 @@ The MLP and Transformer results indicate distinct failure modes. A compact basis
 
 ## Limitations
 
-The rank-capped configuration is unpromoted. The tiny Transformer is an archived hybrid diagnostic, not part of the frozen learner. GPU scaling, matched-tuning comparisons and sustained rank-cap validation remain open. No claim of backpropagation replacement, Noise eligibility, priority, or general efficiency is supported. In particular, recurring approximate feedback is not Noise-compliant.
+The rank-capped configuration is unpromoted. The tiny Transformer is an archived hybrid diagnostic, not part of the frozen learner. GPU scaling, matched-tuning comparisons and sustained rank-cap validation remain open. No claim of backpropagation replacement, priority, general efficiency, or eligibility for a specific derivative-free benchmark is supported.
 
-For v2, the immediate scope is economical and structurally complete credit transport across tokens and layers. Spectral shaping, preconditioning and norm regulation are deferred until the credit mechanism warrants them. Continual learning and plasticity are independent scientific questions. This separation prevents a useful negative result from turning into an open-ended optimizer search.
+V2 examined economical and structurally complete credit transport across tokens and layers; V2-03/04 did not establish the required compute advantage. Spectral shaping, preconditioning and norm regulation were not established as remedies. Continual learning and plasticity are independent scientific questions. This separation prevents a useful negative result from turning into an open-ended optimizer search.
 
 NMA v1.0 RC1 is a frozen NumPy CPU reference of the nominal MECH37 MLP learner. Its deterministic control is retained. The archive was checked for integrity and its learner SHA-256 matched the recorded value:
 

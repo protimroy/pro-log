@@ -206,9 +206,9 @@ Each seed spawned four NumPy random streams in order for training, selection cue
 
 For each seed and each control, subtract the directly chosen candidate’s test error from the control’s test error. Divide by the mean absolute deviation of the 64 candidate errors from the unchanged network for the scaled endpoint. Compute both medians across 24 seeds. The bootstrap drew 10,000 samples of 24 seeds with replacement and took the 2.5th and 97.5th percentiles of the paired medians. These intervals describe this cohort and are unadjusted for multiple comparisons.
 
-<div class="scientific-table-scroll" role="region" aria-label="Table A.6. One-shot rotation study at 0.80 radians. Each row compares direct scoring with a reference on the same 24 seeds." tabindex="0" style="overflow-x:auto">
+<div class="scientific-table-scroll" role="region" aria-label="Table A.6. One-shot rotation study at 0.80 radians. Lower/equal/higher counts refer to held-out MSE, not margin; same 24 paired seeds." tabindex="0" style="overflow-x:auto">
 <table class="scientific-data-table" style="font-variant-numeric:tabular-nums">
-<caption>Table A.6. One-shot rotation study at 0.80 radians. Each row compares direct scoring with a reference on the same 24 seeds.</caption>
+<caption>Table A.6. One-shot rotation study at 0.80 radians. Lower/equal/higher counts refer to held-out MSE, not margin; same 24 paired seeds.</caption>
 <thead><tr><th scope="col">Reference</th><th scope="col" style="text-align:right">Lower error</th><th scope="col" style="text-align:right">Equal error</th><th scope="col" style="text-align:right">Higher error</th><th scope="col" style="text-align:right">Median margin gain</th></tr></thead>
 <tbody>
 <tr><th scope="row">Uniform selection</th><td style="text-align:right;white-space:nowrap">24</td><td style="text-align:right;white-space:nowrap">0</td><td style="text-align:right;white-space:nowrap">0</td><td style="text-align:right;white-space:nowrap">+0.013309</td></tr>
@@ -219,26 +219,37 @@ For each seed and each control, subtract the directly chosen candidate’s test 
 </tbody></table>
 </div>
 
+Margin is a separate endpoint; the paired results, not the MSE win counts, should be used to calculate margin win/tie/loss counts.
+
 ### Numerical checks and availability
 
 The archived run contains 288 rows from 24 seeds, two angles and six conditions. The maximum discrepancy in the direct network prediction check was below 10⁻¹⁵. The scalar loss identity agreed within 6.1 × 10⁻¹⁵, and the derivative check by finite differences agreed within 1.44 × 10⁻⁷. A second execution in the same environment produced byte-identical result tables and manifest. This establishes deterministic replay on that setup. Independent replication remains open.
 
-The public replay produces the aggregate tables and per-seed outcomes from the specified seeds. The working archive is private. Its recorded revision is <code>37f4a8489fcba2d64d668cce9734a6292df87b5c</code>. The SHA-256 digest of the paired summary is <code>394ae2fa2d8cfee2e55d54991a370a1bace899af0299a813364e12fead57dadf</code>. These identifiers document which run the tables describe.
+The public replay produces the aggregate tables and per-seed outcomes from the specified seeds. The public source is pinned at [173a98e](https://github.com/protimroy/alopex_2026/tree/173a98e262485944a932dc203865e42ffa654242/research/feature_rotation). The working archive is private. Its recorded revision is <code>37f4a8489fcba2d64d668cce9734a6292df87b5c</code>. The SHA-256 digest of the paired summary is <code>394ae2fa2d8cfee2e55d54991a370a1bace899af0299a813364e12fead57dadf</code>. These identifiers document which run the tables describe.
 
 ## Source records and reproducibility
 
 - [VRA_PHASE_I_SYNTHESIS](https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/consequence_driven_variation/VRA_PHASE_I_SYNTHESIS.md) · [VRA_PHASE_II_SYNTHESIS](https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/consequence_driven_variation/VRA_PHASE_II_SYNTHESIS.md) · [VRA_PHASE_III_SYNTHESIS](https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/consequence_driven_variation/VRA_PHASE_III_SYNTHESIS.md).
 - [Full consequence-driven variation report directory](https://github.com/protimroy/alopex_2026/tree/635caedd580fdf4d406359fb8dd63f567757dd59/research/consequence_driven_variation/).
 - [Research repository](https://github.com/protimroy/alopex_2026) and <a href="/pro-log/alopex-partial-negative-result/">published historical reader</a>.
-- [MSc thesis](https://hdl.handle.net/10214/27818), [Bia 2001 abstract](https://pubmed.ncbi.nlm.nih.gov/11852435/), [Haykin et al. 2004](https://doi.org/10.1109/TSP.2004.831067), [OUA](https://pmc.ncbi.nlm.nih.gov/articles/PMC11675197/).
+- [MSc thesis](https://hdl.handle.net/10214/27818), [Bia 2001, full-text reference PDF](https://github.com/protimroy/alopex_2026/blob/5a2780df1ff2398fec5a274b68dd6e0835d37ccc/reference/alopex-b.pdf), [Haykin et al. 2004](https://doi.org/10.1109/TSP.2004.831067), [OUA](https://pmc.ncbi.nlm.nih.gov/articles/PMC11675197/).
 
-The local source re-audit identifies Bia (2001), PDF p. 4, Eq. (19), as the positive-decay EMA and reports inconsistent signs in Eqs. (18)/(20); the page was not independently rendered in this follow-up. The sign-repaired notebook incorporates the current absolute error before scoring and retains a small-denominator reset, unlike the recovered lagged-score convention. Full historical algorithm fidelity is not established. Raw experimental archives and independent environment reproduction are not all publicly available. Do not equate the public reports with a complete reproducibility package. Frozen MLP RC1 and later NMA variants are separate mechanisms. This registry is a navigation and provenance aid, not a claim of complete historical coverage.
+The subsequent local full-text audit identifies Bia (2001), PDF p. 4 Eq. (19), as the positive-decay EMA, p. 8 Eqs. (24)/(26) as lagged scoring, and inconsistent printed signs in Eqs. (18)/(20)/(22). The attribution is to that source audit, rather than a new independent PDF rendering. The sign-repaired notebook incorporates the current absolute error before scoring and retains a small-denominator reset, unlike the recovered lagged-score convention. Full historical algorithm fidelity is not established. Raw experimental archives and independent environment reproduction are not all publicly available. Do not equate the public reports with a complete reproducibility package. Frozen MLP RC1 and later NMA variants are separate mechanisms. This registry is a navigation and provenance aid, not a claim of complete historical coverage.
+
+### December branch provenance
+
+- [NMA / VRA / GCL / AND — 173a98e](https://github.com/protimroy/alopex_2026/tree/173a98e262485944a932dc203865e42ffa654242): independent studies and feature rotation replay.
+- [S00 — c2a873d](https://github.com/protimroy/alopex_2026/tree/c2a873ddd3f4fb2f35cff1cff1fd9a48102cbd8d): fixed-radius binary conditional results.
+- [Backprop-B — acb66fb](https://github.com/protimroy/alopex_2026/tree/acb66fbf478fd531c3d38a2f26ab2429256b5150): tested temporal mechanism closed.
+- [TCES — 3a79067](https://github.com/protimroy/alopex_2026/tree/3a7906762503bf80934b909561430014c96b2f47): draft with unit-test evidence only, no empirical optimizer claim.
+
+These are pinned source references, not merged source or a full replay.
 
 ## Editorial provenance
 
 December 14, 2026: nine-chapter consolidation. Preserve existing historical reader and article routes. New prose synthesizes recorded results and does not alter underlying experiments.
 
-December 15, 2026: The earlier synthesis integrated the independent GCL and AND records by scientific question and audited report abstracts, conclusions, numbered derivations and figure captions.
+December 15, 2026: Final archival audit and editorial revision integrated corrections into report bodies, kept the source review here, and separated historical proposals from scientific findings. The earlier synthesis integrated the independent GCL and AND records by scientific question and audited report abstracts, conclusions, numbered derivations and figure captions.
 
 
 

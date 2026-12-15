@@ -14,7 +14,7 @@ template: article.html
 <span class="research-thread-meta">Chapter VII of IX · December 14, 2026</span>
 </nav>
 
-<aside class="research-audit-erratum" aria-label="December 15 research audit"><p><strong>Technical erratum — December 15, 2026.</strong> Aggregate harm and storage/accessibility are distinct. The T-maze final gate failed even though every frozen-GRU seed reached over 99% peak deterministic accuracy with some linear-head arm (99.80%, 99.61%, 99.32%). At tiny margins, balanced expected probability is first-order insensitive to a common logit offset; drift is consistent with the observed dense/argmax divergence, not a proven unique cause. SPSA used one eighth of ARS/BIA episode budgets. These are objective-alignment and comparison limitations, not evidence of absent stored representations. <a href="https://github.com/protimroy/alopex_2026/blob/5a2780df1ff2398fec5a274b68dd6e0835d37ccc/docs/AUDIT_ERRATA_2026-12-15.md">Source-level audit and evidence index</a>. <strong>Final archival review: PASS.</strong> A subsequent local re-audit of research commit <a href="https://github.com/protimroy/alopex_2026/commit/5a2780df1ff2398fec5a274b68dd6e0835d37ccc">5a2780d</a> reported all four residual corrections resolved, both repaired notebooks passing Python AST checks with no stale outputs, and historical files unchanged. This closes the documentation and source-integrity audit, not empirical validation of the repairs. <a href="/pro-log/alopex-evidence/#final-archival-audit">Verification scope</a>.</p></aside>
+<aside class="research-audit-erratum" aria-label="Scientific context"><p>Exact anchor retention and off-anchor accessibility differ; the failed T-maze final gate is not evidence of missing frozen representations. <a href="/pro-log/alopex-evidence/#final-archival-audit">Evidence and corrections</a>.</p></aside>
 
 
 
@@ -88,7 +88,7 @@ VRA-13A replayed the 16 intact trajectories exactly and selected 12,539 precedin
 </tbody></table>
 </div>
 
-For intact feedback, a median 99.77% of previously harmed occurrences had positive conditional expected **first-order** next work; realized next harm occurred for a median 65.86% of such occurrences. The first statistic is not a probability of finite harm. Intact harmed-group work exceeded IID and rotated controls in all 16 seed comparisons, while its aggregate work was lower than IID. Gradient-directed movement uses additional derivative information.
+For intact feedback, a median 99.77% of previously harmed occurrences had positive conditional expected **first-order** next work; realized next harm occurred for a median 65.86% across the selected trajectory events (12,539 events; key occurrences are nested). The separate 634-state Monte Carlo sample yielded 66.80% worsening. The first statistic is not a probability of finite harm. Intact harmed-group work exceeded IID and rotated controls in all 16 seed comparisons, while its aggregate work was lower than IID. Gradient-directed movement uses additional derivative information.
 
 ### Which observations count as evidence of harm?
 
@@ -120,7 +120,7 @@ W_L&=F^\top S^{-1}V.
 \end{aligned}
 $$
 
-All 1,024 exact keys are classified correctly by all three rules, but clean relative value residuals are 0.564857, 0.128107 and approximately $2\times10^{-15}$. Exact classification is not exact vector storage. At full row rank, gradient descent from zero on $\|FW-V\|_F^2/2$ gives
+**Exact retrieval can conceal imperfect storage.** All 1,024 exact keys are classified correctly by all three rules, but clean relative value residuals are 0.564857, 0.128107 and approximately $2\times10^{-15}$. Exact classification is not exact vector storage. At full row rank, gradient descent from zero on $\|FW-V\|_F^2/2$ gives
 
 <span class="cnd-equation-number" id="eq-vii-3">Equation (VII.3)</span>
 
@@ -183,13 +183,7 @@ If $u\ne0$, old exact outputs are unchanged and the new target is achieved. For 
 
 All 256 new writes achieved exact targets and preserved prior anchor outputs (maximum prior error $1.166\times10^{-15}$). The paired median old-only decline after 16 writes is −1.6602 pp (descriptive interval −1.8555 to −1.5137 pp), negative in all seeds. Some queries improve; the 452 old keys with lower sampled accuracy, 59 higher and 513 unchanged show heterogeneity. The effect is off-anchor interference under exact storage, not erasure of stored values. It is explained by established projection geometry.
 
-### Tracking the same old queries through sixteen writes
-
-AND-03 used 16 independent memories and held 32 perturbed queries per original key fixed across five checkpoints. Each memory began with 64 keys. At each checkpoint the primary decoder compared predictions with just the 64 original values. A second decoder also admitted the newly written values. This design tests whether extra competitors alone can explain an apparent loss of access.
-
-With the original decoder, all 16 memories lost accuracy after the final write. The paired median change was −1.66 percentage points, with a descriptive 95% bootstrap interval of −1.86 to −1.51 points across seeds. Across the 1,024 original keys, 452 lost accuracy on their sampled queries, 59 gained and 513 stayed level. The mean direction of change therefore conceals individual gains as well as many ties. [Sequential-write record](https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/associative_neural_dynamics/AND03_report.md)
-
-Two numerical checks constrain the explanation. Previously written outputs changed by at most 1.17 × 10⁻¹⁵ in absolute error, and the recursive solution agreed with a batch minimum-norm fit to within 2.43 × 10⁻¹⁷ in the weights. Drift at neighboring queries remained even with the original decoder. It follows directly from their overlap with the new write direction in Equation (VII.4).
+The recursive update agreed with the batch minimum-norm fit within 2.43 × 10⁻¹⁷ in the weights. Across 16 memories, 32 perturbed queries per original key were fixed across checkpoints; old-only decoding controls added distractors. The remaining off-anchor drift follows Equation (VII.4).
 
 ## Discussion
 

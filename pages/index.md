@@ -13,7 +13,7 @@ template: page.html
       <td>
         <span class="research-series-label">Research series</span>
         <span class="post_title"><a href="/pro-log/alopex-thread/">ALOPEX</a></span>
-        <span class="post_text">Nine technical reports on correlative learning, credit assignment and neural dynamics.</span>
+        <span class="post_text">Nine technical reports and an evidence appendix on correlative learning, credit assignment and neural dynamics.</span>
         <time class="post_date" datetime="2026-12-15">Updated December 15, 2026</time>
       </td>
     </tr>
@@ -50,13 +50,13 @@ template: page.html
     <tr class="postcontainer research-series-chapter">
       <td>
         <span class="post_title"><a href="/pro-log/alopex-formation-of-computation/">VI — Formation of Neural Computation</a></span>
-        <span class="post_text">Nonlinear feature acquisition and co-evolution.</span>
+        <span class="post_text">Nonlinear feature acquisition, linearized and lifted controls.</span>
       </td>
     </tr>
     <tr class="postcontainer research-series-chapter">
       <td>
         <span class="post_title"><a href="/pro-log/alopex-associative-interference/">VII — Associative Interference</a></span>
-        <span class="post_text">Global improvement and local conflict.</span>
+        <span class="post_text">Local conflict, storage geometry and off-anchor accessibility.</span>
       </td>
     </tr>
     <tr class="postcontainer research-series-chapter">

@@ -14,7 +14,7 @@ template: article.html
 <span class="research-thread-meta">Chapter V of IX · December 14, 2026</span>
 </nav>
 
-<aside class="research-audit-erratum" aria-label="December 15 research audit"><p><strong>Technical erratum — December 15, 2026.</strong> The fixed-radius conditional moments assume independent coordinate flips with a common persistence parameter. The quadratic excess relative to the conditional mean is proportional to the trace of the Hessian and is nonnegative for PSD curvature (or nonnegative trace), not arbitrary nonconvex quadratics. A real-valued scalar is not literally one bit absent a precision/noise model. Historical implementation defects do not invalidate independently derived conditional identities; neither do those identities establish universal optimizer impossibility. <a href="https://github.com/protimroy/alopex_2026/blob/5a2780df1ff2398fec5a274b68dd6e0835d37ccc/docs/AUDIT_ERRATA_2026-12-15.md">Source-level audit and evidence index</a>. <strong>Final archival review: PASS.</strong> A subsequent local re-audit of research commit <a href="https://github.com/protimroy/alopex_2026/commit/5a2780df1ff2398fec5a274b68dd6e0835d37ccc">5a2780d</a> reported all four residual corrections resolved, both repaired notebooks passing Python AST checks with no stale outputs, and historical files unchanged. This closes the documentation and source-integrity audit, not empirical validation of the repairs. <a href="/pro-log/alopex-evidence/#final-archival-audit">Verification scope</a>.</p></aside>
+<aside class="research-audit-erratum" aria-label="Scientific context"><p>The fixed-radius moment identities are conditional on independent coordinate flips; the quadratic Jensen gap is nonnegative only for nonnegative Hessian trace. <a href="/pro-log/alopex-evidence/#final-archival-audit">Evidence and corrections</a>.</p></aside>
 
 
 
@@ -96,6 +96,15 @@ B&=x^\top Hx-A,\\
 \end{aligned}
 $$
 
+Subtracting the loss change at the conditional mean displacement yields
+
+$$
+\mathbb E[\Delta L\mid\mathcal H]-\Delta L(\delta m x)
+=\frac{\delta^2}{2}(1-m^2)\operatorname{tr}(H).
+$$
+
+This quadratic Jensen gap is nonnegative when the Hessian trace is nonnegative (in particular, for PSD curvature), not for every nonconvex quadratic.
+
 For sign vectors $x_i^2=1$, so the diagonal cancels in $B=\sum_{i\ne j}H_{ij}x_i x_j$. On a diagonal quadratic the entire second-order penalty is $\delta^2\operatorname{tr}(H)/2$ for every persistence value. At a fixed state and step size, changing persistence can still change first-order work. On a nonseparable quadratic, off-diagonal terms can change the penalty as well.
 
 The prior scalar change does not generally specify the optimal persistence. Endpoint trapezoidal work is exact for quadratics, not for arbitrary smooth objectives. As a counterexample, the one-dimensional path $L_a(t)=a(3t^2-2t^3)$ on $[0,1]$ has zero derivative at both endpoints but net change $a$. Similar one-step probabilities do not guarantee identical trajectories: with common uniforms and two fixed probabilities $p,q$, the expected number of differing sign decisions is $d|p-q|$.
@@ -109,16 +118,16 @@ We first assess the recovered rule using the recorded XOR continuation and earli
 <div class="scientific-table-scroll" role="region" aria-label="Bounded VRA screens" tabindex="0" style="overflow-x:auto">
 <table class="scientific-data-table" style="font-variant-numeric:tabular-nums">
 <caption>Table V.1. Bounded VRA screens</caption>
-<thead><tr><th scope="col">Record</th><th scope="col">Observation</th><th scope="col">Interpretation</th></tr></thead>
+<thead><tr><th scope="col">Question and record</th><th scope="col">Observation</th><th scope="col">Interpretation</th></tr></thead>
 <tbody>
-<tr><th scope="row"><a href="https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/consequence_driven_variation/VRA01_report.md">VRA-01</a></th><td>0/576 orientation disagreements with trapezoidal work at each radius; 3 seeds</td><td>Simplified global reversal, not coordinatewise keep/flip</td></tr>
-<tr><th scope="row"><a href="https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/consequence_driven_variation/VRA02A_report.md">VRA-02A</a></th><td>Historical finite drift 0.000315 vs current JVP 0.000317; 0/5 joint adaptation utility passes</td><td>Old associations incompletely fitted; primary incremental-information gate failed</td></tr>
-<tr><th scope="row"><a href="https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/consequence_driven_variation/VRA03A_report.md">VRA-03A</a></th><td>Mean endpoint CE 0.206138 intact hybrid, 0.206975 BP, 0.208573 replay</td><td>1.17% gain vs replay missed 2% gate; pure arm near chance</td></tr>
-<tr><th scope="row"><a href="https://github.com/protimroy/alopex_2026/blob/173a98e262485944a932dc203865e42ffa654242/research/consequence_driven_variation/VRA04_report.md">VRA-04</a></th><td>Exact binary kernel and quadratic moment identity; endpoint-gradient counterexample</td><td>Theoretical equivalence, not a historical reproduction</td></tr>
-<tr><th scope="row"><a href="https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/consequence_driven_variation/VRA05_report.md">VRA-05</a></th><td>Mean final layer-2 1−CKA to BP: 0.000854 intact, 0.000883 yoke</td><td>Ten paired seeds; coarse organization gate failed, not equivalence</td></tr>
-<tr><th scope="row"><a href="https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/consequence_driven_variation/VRA06A_report.md">VRA-06A</a></th><td>Same-state first-order contrast negative in 5/10 seeds; primary required ≥8/10</td><td>Descriptive across-state drift accounted for 75.4% of mean signed-work difference; not causal mediation; post-hoc extension cannot rescue primary gate</td></tr>
-<tr><th scope="row"><a href="https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/consequence_driven_variation/VRA07A_report.md">VRA-07A</a></th><td>Corrected sparse-diagonal analytic test MSE 0.562723 intact vs 0.548971 BP</td><td>No useful truth recovery; null diffusion lower than IID in direct sparse setting</td></tr>
-<tr><th scope="row"><a href="https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/consequence_driven_variation/VRA09A_report.md">VRA-09A</a></th><td>24/24 intact margin growth greater than fixed-denominator control</td><td>Adaptive normalization sustains relative feedback; not evidence of plasticity</td></tr>
+<tr><th scope="row"><a href="https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/consequence_driven_variation/VRA01_report.md">VRA-01</a><br/>Does finite work reverse the direction predicted by endpoint gradients?</th><td>0/576 orientation disagreements with trapezoidal work at each radius; 3 seeds</td><td>Simplified global reversal, not coordinatewise keep/flip</td></tr>
+<tr><th scope="row"><a href="https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/consequence_driven_variation/VRA02A_report.md">VRA-02A</a><br/>Does past drift add useful information beyond current sensitivity?</th><td>Historical finite drift 0.000315 vs current JVP 0.000317; 0/5 joint adaptation utility passes</td><td>Old associations incompletely fitted; primary incremental-information gate failed</td></tr>
+<tr><th scope="row"><a href="https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/consequence_driven_variation/VRA03A_report.md">VRA-03A</a><br/>Does intact feedback improve a gradient hybrid beyond replay?</th><td>Mean endpoint CE 0.206138 intact hybrid, 0.206975 BP, 0.208573 replay</td><td>1.17% gain vs replay missed 2% gate; pure arm near chance</td></tr>
+<tr><th scope="row"><a href="https://github.com/protimroy/alopex_2026/blob/173a98e262485944a932dc203865e42ffa654242/research/consequence_driven_variation/VRA04_report.md">VRA-04</a><br/>What moments follow from binary persistence?</th><td>Exact binary kernel and quadratic moment identity; endpoint-gradient counterexample</td><td>Theoretical equivalence, not a historical reproduction</td></tr>
+<tr><th scope="row"><a href="https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/consequence_driven_variation/VRA05_report.md">VRA-05</a><br/>Does feedback reorganize representations beyond a yoked control?</th><td>Mean final layer-2 1−CKA to BP: 0.000854 intact, 0.000883 yoke</td><td>Ten paired seeds; coarse organization gate failed, not equivalence</td></tr>
+<tr><th scope="row"><a href="https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/consequence_driven_variation/VRA06A_report.md">VRA-06A</a><br/>Does alignment improve work at the same state?</th><td>Same-state first-order contrast negative in 5/10 seeds; primary required ≥8/10</td><td>Descriptive across-state drift accounted for 75.4% of mean signed-work difference; not causal mediation; post-hoc extension cannot rescue primary gate</td></tr>
+<tr><th scope="row"><a href="https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/consequence_driven_variation/VRA07A_report.md">VRA-07A</a><br/>Does the rule recover the target in an underdetermined problem?</th><td>Corrected sparse-diagonal analytic test MSE 0.562723 intact vs 0.548971 BP</td><td>No useful truth recovery; null diffusion lower than IID in direct sparse setting</td></tr>
+<tr><th scope="row"><a href="https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/consequence_driven_variation/VRA09A_report.md">VRA-09A</a><br/>What keeps changing after classification is solved?</th><td>24/24 intact margin growth greater than fixed-denominator control</td><td>Adaptive normalization sustains relative feedback; not evidence of plasticity</td></tr>
 </tbody></table>
 </div>
 
@@ -206,7 +215,7 @@ g&=0.6\cos(0.4)e^{-0.18}\approx0.461601.
 \end{aligned}
 $$
 
-The strictly lagged reward baseline uses $\beta=0.9$. Table V.3 uses state tags at $\rho=0.9$.
+The strictly lagged reward baseline uses $\beta=0.9$. Table V.4 uses state tags at $\rho=0.9$.
 
 With scalar stationary exploration and fixed delay $D=8$ (here $D$ denotes delay, not the ALOPEX normalization state), let $r_t=R(x_{t-D})$, $g=\mathbb E[R'(x)]$. The uncentered lag correlation is $g\rho^{|j-D|}$; define $K(j,D)=\rho^{|j-D|}$. Then
 
@@ -242,9 +251,88 @@ Here $B_j$ is the contribution of the lagged baseline kernel, and the weights $w
 
 At persistence 0.99, the current state retains 92.27% of the correctly aligned raw correlation. Across 16 seeds, three persistence levels and 9.6 million retained dependent time points, all 60 raw and centered summary quantities were within 2.20 descriptive seed standard errors of theory. No neural training, moving mean or adaptability test was performed. These are Gaussian covariance and temporal-filtering results, not new ALOPEX dynamics. The stationary identification controls in Chapter III resolve the linear multi-delay extension.
 
+### Temporal credit under persistent exploration
+
+GCL-07 uses a stationary scalar AR(1) process $x_t=\rho x_{t-1}+\eta_t$, $|\rho|\lt 1$, with unit marginal variance. The lag vector $X_t=(x_t,\ldots,x_{t-16})^\top$ has covariance $\Gamma_{ij}=\rho^{|i-j|}$. Rewards obey
+
+<span class="cnd-equation-number" id="eq-iii-4">Equation (III.4)</span>
+
+$$
+\begin{aligned}
+r_t&=h^\top X_t+\xi_t,\\
+c&=\mathbb E[X_t r_t]=\Gamma h.
+\end{aligned}
+$$
+
+The population inverse $h=\Gamma^{-1}c$ is valid when the covariance is invertible. Conditional on the full exogenous design matrix $X$ and independent Gaussian noise of variance $\sigma^2$, least squares has covariance $\sigma^2(X^\top X)^{-1}$. At $\rho=1$ with constant random state only the sum of coefficients is observable. Conditioning worsens before identifiability is lost.
+
+The deliberately conflicting impulse response was
+
+<span class="cnd-equation-number" id="eq-iii-5">Equation (III.5)</span>
+
+$$
+\begin{aligned}
+r_t={}&x_{t-3}-0.8x_{t-8}\\
+&+0.5x_{t-12}-0.7x_{t-13}+\xi_t.
+\end{aligned}
+$$
+
+Sixteen paired seeds, four persistence levels, two nested budgets (4,096 and 32,768 observations), seven estimators, independent noise SD 0.5. The true lag horizon and persistence are supplied to relevant controls. There are 896 records, not 896 independent seeds.
+
+<div class="scientific-table-scroll" role="region" aria-label="GCL-07 — Median relative coefficient error (%) at N = 32,768" tabindex="0" style="overflow-x:auto">
+<table class="scientific-data-table" style="font-variant-numeric:tabular-nums">
+<caption>Table V.5. GCL-07 — Median relative coefficient error (%) at N = 32,768</caption>
+<thead><tr><th scope="col">Estimator</th><th scope="col" style="text-align:right">0</th><th scope="col" style="text-align:right">0.9</th><th scope="col" style="text-align:right">0.99</th><th scope="col" style="text-align:right">0.999</th></tr></thead>
+<tbody>
+<tr><th scope="row">Raw correlation</th><td style="text-align:right;white-space:nowrap">2.39</td><td style="text-align:right;white-space:nowrap">99.11</td><td style="text-align:right;white-space:nowrap">96.21</td><td style="text-align:right;white-space:nowrap">99.54</td></tr>
+<tr><th scope="row">Population covariance inverse</th><td style="text-align:right;white-space:nowrap">2.39</td><td style="text-align:right;white-space:nowrap">2.99</td><td style="text-align:right;white-space:nowrap">6.49</td><td style="text-align:right;white-space:nowrap">19.49</td></tr>
+<tr><th scope="row">Lagged OLS</th><td style="text-align:right;white-space:nowrap">0.67</td><td style="text-align:right;white-space:nowrap">1.89</td><td style="text-align:right;white-space:nowrap">6.11</td><td style="text-align:right;white-space:nowrap">19.34</td></tr>
+<tr><th scope="row">Innovation deconvolution</th><td style="text-align:right;white-space:nowrap">2.39</td><td style="text-align:right;white-space:nowrap">2.96</td><td style="text-align:right;white-space:nowrap">6.28</td><td style="text-align:right;white-space:nowrap">18.88</td></tr>
+<tr><th scope="row">Prewhitening</th><td style="text-align:right;white-space:nowrap">2.39</td><td style="text-align:right;white-space:nowrap">2.90</td><td style="text-align:right;white-space:nowrap">6.70</td><td style="text-align:right;white-space:nowrap">19.52</td></tr>
+<tr><th scope="row">Reward-only baseline</th><td style="text-align:right;white-space:nowrap">13.12</td><td style="text-align:right;white-space:nowrap">16.40</td><td style="text-align:right;white-space:nowrap">22.68</td><td style="text-align:right;white-space:nowrap">31.90</td></tr>
+<tr><th scope="row">Matched baseline filtering</th><td style="text-align:right;white-space:nowrap">0.69</td><td style="text-align:right;white-space:nowrap">1.89</td><td style="text-align:right;white-space:nowrap">6.11</td><td style="text-align:right;white-space:nowrap">19.35</td></tr>
+</tbody></table>
+</div>
+
+<figure class="scientific-figure cnd-figure" data-cnd-figure="gcl07-persistent" aria-label="GCL-07 · Reconstruction at persistence 0.999">
+<div class="cnd-bars" role="list" aria-label="GCL-07 · Reconstruction at persistence 0.999; zero baseline, maximum 100 %">
+<div class="cnd-bar-row" role="listitem" data-value="99.54250849288728"><div class="cnd-bar-label"><span>Raw correlation</span><strong>99.54%</strong></div><div class="cnd-bar-track" aria-hidden="true"><div class="cnd-bar-fill" style="width:99.54250849288728%"></div></div></div>
+<div class="cnd-bar-row" role="listitem" data-value="19.339405604048903"><div class="cnd-bar-label"><span>Lagged OLS</span><strong>19.34%</strong></div><div class="cnd-bar-track" aria-hidden="true"><div class="cnd-bar-fill" style="width:19.339405604048903%"></div></div></div>
+<div class="cnd-bar-row" role="listitem" data-value="18.8802085982896"><div class="cnd-bar-label"><span>Innovation deconvolution</span><strong>18.88%</strong></div><div class="cnd-bar-track" aria-hidden="true"><div class="cnd-bar-fill" style="width:18.8802085982896%"></div></div></div>
+<div class="cnd-bar-row" role="listitem" data-value="31.895577775054118"><div class="cnd-bar-label"><span>Reward-only baseline</span><strong>31.90%</strong></div><div class="cnd-bar-track" aria-hidden="true"><div class="cnd-bar-fill" style="width:31.895577775054118%"></div></div></div>
+<div class="cnd-bar-row" role="listitem" data-value="19.350336840043486"><div class="cnd-bar-label"><span>Matched baseline</span><strong>19.35%</strong></div><div class="cnd-bar-track" aria-hidden="true"><div class="cnd-bar-fill" style="width:19.350336840043486%"></div></div></div>
+</div><figcaption><span class="figure-label">Figure V.4. GCL-07 · Reconstruction at persistence 0.999</span><span class="figure-explanation">Relative coefficient L2 error; lower is better. Seed medians, 32,768 observations per seed. No equal-compute or superiority claim.</span><span class="figure-source"><a href="https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/general_correlative_learning/GCL07_theory.md">Source record</a></span></figcaption></figure>
+
+For the four nonzero coefficients, OLS recovers all signs in all 16 seeds at each persistence level; raw correlation does not recover all four signs in any seed at positive persistence (large budget). Median OLS reconstruction error rises from 0.67% to 19.34%, while absolute population signal-prediction RMSE rises only from 0.01039 to 0.01109. The corresponding zero-sum signal SD also falls from 1.5427 to 0.1061; stable absolute error is not stable relative predictive quality.
+
+Why does least squares improve on a known population inverse even at zero persistence? At $\rho=0$ the inverse is the identity, but the observed Gram matrix fluctuates. The raw estimate includes $(X^\top X/N-I)h$ in its error. Least squares removes this term by solving with the observed Gram matrix. Its remaining error depends on the noise and the conditioning of the sampled design.
+
+Let $Q=1-\rho^2$ and define the tag $v_{t-j}=\eta_{t-j}/Q$ with variance $1/Q$. A unit-variance innovation $\eta_{t-j}/\sqrt Q$ would multiply the stated correlations by $\sqrt Q$. With the variance-divided tag the raw reward moment is $z_j=\sum_{k=0}^j\rho^{j-k}h_k$, so $h_j=z_j-\rho z_{j-1}$ (with $z_{-1}=0$). Tag variance grows as persistence approaches one. Filtering reward and regressors with the same linear baseline filter preserves the linear model, whereas filtering only reward changes the target. These are conventional identification controls, not a critique of all reward baselines.
+
+If only $m$ fixed trace cross-moments are retained, with $e_t=WX_t$, then
+
+<span class="cnd-equation-number" id="eq-iii-6">Equation (III.6)</span>
+
+$$
+\begin{aligned}
+\mathbb E[e_t r_t]&=W\Gamma h,\\
+\operatorname{rank}(W\Gamma)&\leq m.
+\end{aligned}
+$$
+
+Four truncated exponential traces leave 13 unidentified dimensions among 17 coefficients; a constructed unit null vector changes the coefficient vector without changing the four retained moments (residual at most $1.43\times10^{-16}$). This does not constrain all adaptive eligibility systems or other statistics. GCL-07 closes the stationary temporal-identification branch. No new neural learner or ALOPEX advantage is established.
+
+<span id="later-perspective-december-14-2026"></span>
+
+### Why getting four signs right can still miss the important delays
+
+At persistence 0.999, the 4,096-observation least-squares fit got the signs at all four known nonzero lags right in 16 of 16 seeds. When asked to locate those lags by taking the four largest absolute coefficients among all 17, the same fits succeeded in just 7 of 16. The first score gives the evaluator the positions. The second gives it only the count. A spurious coefficient can outrank a genuine coefficient whose sign is correct.
+
+Extending the same trajectories to 32,768 observations raised exact support recovery to 16 of 16 and reduced median relative coefficient error from 60.64% to 19.34%. At the larger budget, innovation deconvolution had slightly lower median coefficient error (18.88%), yet its signal prediction RMSE was 0.03565 compared with 0.01109 for least squares. Highly correlated lag vectors can give similar predictions for quite different coefficients. The choice of endpoint changes which estimator looks stronger. [Seed summaries](https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/general_correlative_learning/GCL07/summary.csv)
+
 ## Discussion
 
-The binary rule and the OU-inspired diagnostic illustrate different roles for history. Binary persistence changes the distribution of the next movement; a lagged reward baseline changes the observation paired with a movement. Both can change the expected update, but a correspondence between their first moments would not establish equivalence of trajectories. For GCL-06, persistent state correlations are not causal attribution; innovations supply a more specific observation only under the exogenous model and incur a variance cost. The stationary identification results in Chapter III show that established regression methods resolve that simplified observation problem.
+The binary rule and the OU-inspired diagnostic illustrate different roles for history. Binary persistence changes the distribution of the next movement; a lagged reward baseline changes the observation paired with a movement. Both can change the expected update, but a correspondence between their first moments would not establish equivalence of trajectories. For GCL-06, persistent state correlations are not causal attribution; innovations supply a more specific observation only under the exogenous model and incur a variance cost. The stationary identification results above show that established regression methods resolve that simplified observation problem.
 
 ## Limitations
 
@@ -252,7 +340,7 @@ The recovered Bia-inspired law has fixed step amplitude and a specific normaliza
 
 ## Conclusion
 
-The recovered mechanism regulates directional coherence and stochastic innovation, not a separate memory-consolidation objective. Continuing to move does not establish useful exploration. Temporal filtering establishes that a consequence signal is conditional on how it is measured, not an unambiguous label of useful historical variation. Close the bounded stationary extension; reserve claims about learned-network adaptation for direct evidence.
+The recovered mechanism regulates directional coherence and stochastic innovation, not a separate memory-consolidation objective. Continuing to move does not establish useful exploration. Temporal filtering establishes that a consequence signal is conditional on how it is measured, not an unambiguous label of useful historical variation. In the bounded stationary model, ordinary regression resolves the identifiable temporal coefficients; adaptation in learned networks remains a separate empirical question.
 
 ## References and reproducibility
 

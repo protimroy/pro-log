@@ -14,7 +14,7 @@ template: article.html
 <span class="research-thread-meta">Chapter VIII of IX · December 14, 2026</span>
 </nav>
 
-<aside class="research-audit-erratum" aria-label="December 15 research audit"><p><strong>Technical erratum — December 15, 2026.</strong> The fixed-cadence ALOPEX-U result (0/75 accepted corrections, 51.42% median degradation) is a null economic failure with half the PE budget spent on probes. It does not test non-null adaptation or plateau-triggered control. Its coordinate-wise normalized correction has a scale/span confound in non-null regimes. The illustrative raw norm/cap ratio is about 446, or 223 after gap_alpha=0.5 and before clipping; neither is a measured non-null result. Historical results remain unchanged; no new optimizer or continual-learning mechanism has been validated by this audit. <a href="https://github.com/protimroy/alopex_2026/blob/5a2780df1ff2398fec5a274b68dd6e0835d37ccc/docs/AUDIT_ERRATA_2026-12-15.md">Source-level audit and evidence index</a>. <strong>Final archival review: PASS.</strong> A subsequent local re-audit of research commit <a href="https://github.com/protimroy/alopex_2026/commit/5a2780df1ff2398fec5a274b68dd6e0835d37ccc">5a2780d</a> reported all four residual corrections resolved, both repaired notebooks passing Python AST checks with no stale outputs, and historical files unchanged. This closes the documentation and source-integrity audit, not empirical validation of the repairs. <a href="/pro-log/alopex-evidence/#final-archival-audit">Verification scope</a>.</p></aside>
+<aside class="research-audit-erratum" aria-label="Scientific context"><p>The ALOPEX-U null result measures probe overhead at the tested cadence, not the benefit of a non-null intervention. <a href="/pro-log/alopex-evidence/#final-archival-audit">Evidence and corrections</a>.</p></aside>
 
 
 
@@ -29,6 +29,13 @@ We tested how movement affects current predictions, old associations and subsequ
 Continued parameter movement, preservation of computation, and capacity for new learning are not equivalent. VRA-14A–17A reuse the 16-seed VRA-12A cohort rather than provide four independent acquisition replications. The first two studies distinguish intrinsic geometry from direction-conditioned variation; the latter two distinguish inherited optimizer state from learned-network adaptation.
 
 Stability concerns changes in an observable under perturbation; retention concerns a previously learned mapping; accessibility concerns queries to that mapping; plasticity concerns the capacity to acquire new computation under a defined learning budget. The experiments below distinguish these endpoints rather than infer any of them from nonzero synaptic movement.
+
+| Study | Question |
+| --- | --- |
+| A — Sensitivity | Does selected variation change outputs beyond intrinsic local geometry? |
+| B — Retention | Does exact memory protection preserve query access and writable capacity? |
+| C — Objective drift | Does inherited state help or hinder new acquisition? |
+| D — Feature rotation | Does measured finite consequence improve selection over local derivatives? |
 
 ## Study A — Sensitivity and functional stability
 
@@ -166,7 +173,7 @@ VRA-16A evaluated 384 state/swap conditions nested within 64 late network states
 
 Within each seed we averaged over four checkpoints and six swaps. Negative work lowers new-task loss. The [fourth arm](https://github.com/protimroy/alopex_2026/blob/173a98e262485944a932dc203865e42ffa654242/research/consequence_driven_variation/replay/vra16.py) used $L_B(w_t)-L_A(w_{t-1})$, comparing the new objective with a cached value of the old one. Its persistence fell below −0.999 in all 384 conditions, effectively reversing the previous move. Adding a constant to the new objective can change that decision without changing its gradient. The negative median in this arm therefore provides weak evidence about the quality of the movement itself.
 
-Paired inherited minus fresh median +0.01158, descriptive interval +0.00867 to +0.01763; positive in all 16 seeds. This is an initial misalignment effect, not a measured adaptation delay.
+Paired inherited minus fresh median finite work difference +0.01158, descriptive interval +0.00867 to +0.01763; positive in all 16 seeds. This is an initial misalignment effect, not a measured adaptation delay.
 
 ### Does learned organization help subsequent learning?
 
@@ -262,6 +269,8 @@ Study D uses exhaustive evaluations of individual features with access to old ta
 A learner can keep moving, preserve a set of exact outputs and still lose accuracy on slightly altered cues. The one-shot tanh test also shows how strongly the answer depends on the comparator. Selecting a change helped relative to a random choice, but direct evaluation did not clear the threshold against second-order prediction. The question of future feature reuse requires a new task whose solution depends on that feature.
 
 ## References and reproducibility
+
+[Feature rotation source and replay](https://github.com/protimroy/alopex_2026/tree/173a98e262485944a932dc203865e42ffa654242/research/feature_rotation) · [Elsayed and Mahmood (2024), Utility-based perturbed gradient descent](https://arxiv.org/abs/2404.00781).
 
 [VRA14A](https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/consequence_driven_variation/VRA14A_report.md) · [VRA15A](https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/consequence_driven_variation/VRA15A_report.md) · [VRA16A](https://github.com/protimroy/alopex_2026/blob/173a98e262485944a932dc203865e42ffa654242/research/consequence_driven_variation/VRA16A_report.md) · [VRA17A](https://github.com/protimroy/alopex_2026/blob/173a98e262485944a932dc203865e42ffa654242/research/consequence_driven_variation/VRA17A_report.md) · [VRA_PHASE_III_SYNTHESIS](https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/consequence_driven_variation/VRA_PHASE_III_SYNTHESIS.md).
 

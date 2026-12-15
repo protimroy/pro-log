@@ -14,7 +14,7 @@ template: article.html
 <span class="research-thread-meta">Chapter I of IX · December 14, 2026</span>
 </nav>
 
-<aside class="research-audit-erratum" aria-label="December 15 research audit"><p><strong>Technical erratum — December 15, 2026.</strong> The historical reference notebook has a sign error: its exponential-average coefficient is lambda minus one rather than one minus lambda. Those XOR results are not a faithful test of the corrected EMA. The V8 minibatch notebook also uses exact gradient directions during epoch zero; its MNIST results are warm-started, not purely derivative-free. The local source re-audit identifies Bia (2001), PDF p. 4, Eq. (19), as the positive-decay EMA and reports inconsistent signs in Eqs. (18)/(20); the page was not independently rendered in this follow-up. The sign-repaired notebook incorporates the current absolute error before scoring and retains a small-denominator reset, unlike the recovered lagged-score convention. Full historical algorithm fidelity is not established. <a href="https://github.com/protimroy/alopex_2026/blob/5a2780df1ff2398fec5a274b68dd6e0835d37ccc/docs/AUDIT_ERRATA_2026-12-15.md">Source-level audit and evidence index</a>. <strong>Final archival review: PASS.</strong> A subsequent local re-audit of research commit <a href="https://github.com/protimroy/alopex_2026/commit/5a2780df1ff2398fec5a274b68dd6e0835d37ccc">5a2780d</a> reported all four residual corrections resolved, both repaired notebooks passing Python AST checks with no stale outputs, and historical files unchanged. This closes the documentation and source-integrity audit, not empirical validation of the repairs. <a href="/pro-log/alopex-evidence/#final-archival-audit">Verification scope</a>.</p></aside>
+<aside class="research-audit-erratum" aria-label="Scientific context"><p>The historical notebook has an erroneous EMA decay sign and V8 uses gradient-seeded directions. Bia's lagged recurrence and the sign-repaired notebook's current-error score are distinct conventions. <a href="/pro-log/alopex-evidence/#final-archival-audit">Evidence and corrections</a>.</p></aside>
 
 
 
@@ -23,6 +23,8 @@ template: article.html
 Correlative learning links observed consequences to exploratory changes. This chapter asks what those observations identify and what they regulate. We distinguish classical logistic ALOPEX, the recovered Bia-inspired transition, local eligibility rules and Ornstein–Uhlenbeck (OU) adaptation. Under matched scales and independent coordinate draws, two logistic sign formulations share a conditional transition kernel; under stationary Gaussian exploration a reward–displacement correlation instead yields a covariance-weighted smoothed gradient. Neither equivalence identifies Bia's historical recurrence or demonstrates an advantage over backpropagation. The resulting distinction between measurement, exploration and adaptation provides the mathematical basis for the subsequent reports.
 
 <span id="the-original-question"></span>
+
+The local full-text audit of [Bia (2001)](https://github.com/protimroy/alopex_2026/blob/5a2780df1ff2398fec5a274b68dd6e0835d37ccc/reference/alopex-b.pdf) identifies the positive EMA in Eq. (19), lagged absolute error in Eqs. (24)/(26), and inconsistent printed signs in Eqs. (18)/(20)/(22). The mathematical correction follows the recurrence; a paper-faithful training replication is a separate question. The sign-only notebook instead updates with the current error magnitude before scoring, with a reset.
 
 ## Introduction
 
@@ -36,9 +38,9 @@ Can a neural system learn by correlating its own changes with experienced conseq
 <thead><tr><th scope="col">Work</th><th scope="col">Contribution</th><th scope="col">Evidence boundary</th></tr></thead>
 <tbody>
 <tr><th scope="row">Unnikrishnan &amp; Venugopal (1994)</th><td>Neural ALOPEX for feedforward and recurrent networks</td><td>Original neural formulation; not the same as every later variant</td></tr>
-<tr><th scope="row">Bia (2001)</th><td>ALOPEX-B; derivative-free learning without annealing, as described in the abstract</td><td>Local re-audit identifies Eq. (19) smoothing; full algorithm fidelity unestablished</td></tr>
-<tr><th scope="row">Haykin, Chen &amp; Becker (2004)</th><td>Stochastic correlative learning algorithms</td><td>Broader family; description of B differs from Bia's abstract</td></tr>
-<tr><th scope="row">Roy, MSc thesis and recovered code</th><td>Mini-batch correlative neural training</td><td>Recovered translation includes a default gradient-seeded warmup; exact submitted notebook equivalence unresolved</td></tr>
+<tr><th scope="row">Bia (2001)</th><td>ALOPEX-B; derivative-free learning without annealing, with adaptive normalization</td><td>Local re-audit identifies Eq. (19) smoothing; full algorithm fidelity unestablished</td></tr>
+<tr><th scope="row">Haykin, Chen &amp; Becker (2004)</th><td>Stochastic correlative learning algorithms</td><td>Broader family; description of B uses a distinct formulation</td></tr>
+<tr><th scope="row">Roy, MSc thesis and recovered code</th><td>Mini-batch correlative neural training</td><td>TensorFlow V8 uses compute_gradients during epoch zero; the later PyTorch translation uses a separate gradient-seeded warmup. Exact submitted notebook equivalence remains unresolved.</td></tr>
 </tbody></table>
 </div>
 
@@ -177,7 +179,7 @@ The exact sign-kernel equivalence shows that renaming the actuator does not by i
 
 ## Limitations
 
-The research includes historical reconstructions, synthetic experiments, offline controls, and same-state counterfactuals. None is interchangeable with a modern language-model training result. The two main lines — approximate credit (Chapters III–IV) and stochastic dynamics (V–VIII) — deliberately ask different questions. Historical temperature and denominator schedules, moving-mean dynamics and the effects of correlated observations fall outside the exact identities above. The original Bia full equations have not been verified.
+The research includes historical reconstructions, synthetic experiments, offline controls, and same-state counterfactuals. None is interchangeable with a modern language-model training result. The two main lines — approximate credit (Chapters III–IV) and stochastic dynamics (V–VIII) — deliberately ask different questions. Historical temperature and denominator schedules, moving-mean dynamics and the effects of correlated observations fall outside the exact identities above. Paper-faithful empirical replication of Bia's full algorithm remains unestablished.
 
 ## Conclusion
 
