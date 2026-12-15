@@ -51,14 +51,18 @@ Two design results connect the measurement and scaling arguments. In <a href="/p
 
 <div class="scientific-table-scroll" role="region" aria-label="Evidence and decision ledger" tabindex="0" style="overflow-x:auto">
 <table class="scientific-data-table" style="font-variant-numeric:tabular-nums">
-<caption>Table IX.2. Evidence and decision ledger</caption>
-<thead><tr><th scope="col">Finding</th><th scope="col">Conventional explanation</th><th scope="col">Disposition</th></tr></thead>
+<caption>Table IX.2. What the nine chapters establish</caption>
+<thead><tr><th scope="col">Chapter and finding</th><th scope="col">Conventional explanation</th><th scope="col">Scientific implication</th></tr></thead>
 <tbody>
-<tr><th scope="row">Scalar feedback hides labeled contributions</th><td>Linear inverse problems and known observation design</td><td>Additional independent observations are required</td></tr>
-<tr><th scope="row">Persistent exploration smears lag attribution</th><td>Autocovariance, prewhitening, lagged regression</td><td>Conventional regression resolves the tested stationary model</td></tr>
-<tr><th scope="row">Exact memory retention can coexist with retrieval loss</th><td>Projection geometry and query alignment</td><td>Exact storage is insufficient for neighborhood access</td></tr>
-<tr><th scope="row">Joint adaptation loses less accessibility than readout alone</th><td>Initial-linearized Adam and explicit quadratic regression explain most of aggregate gain</td><td>Nonlinear feature motion is not required for most of the measured gain</td></tr>
-<tr><th scope="row">Synaptic movement persists without established plasticity</th><td>Fixed step size and conventional stochastic dynamics</td><td>Movement alone does not demonstrate improved learning capacity</td></tr>
+<tr><th scope="row">I — History-conditioned signs</th><td>Rank-one conditional observation; fresh isotropic perturbation identity has different assumptions</td><td>Correlation is not automatically unbiased gradient credit.</td></tr>
+<tr><th scope="row">II — Scaling and null probe economics</th><td>Observation rank, persistent state and actuator cost are separate; half the U budget purchased unused corrections</td><td>No competitive differentiable optimizer established in the tested regime.</td></tr>
+<tr><th scope="row">III — Activation-space credit</th><td>Per-example signals avoid aggregate cancellation but still require adequate directional coverage and input-conditioned Jacobians</td><td>A more exact sensor need not recover missing credit.</td></tr>
+<tr><th scope="row">IV — Manifold credit</th><td>Activity compression and derivative transport are different operations; local-VJP oracle tests missing token credit</td><td>Small payload did not yield the measured speedup.</td></tr>
+<tr><th scope="row">V — Consequence-driven dynamics</th><td>Fixed step size partitions coherent motion and innovation; reward baselines filter lagged correlations</td><td>Motion does not establish plasticity; regression resolves the stationary delayed model.</td></tr>
+<tr><th scope="row">VI — Formation</th><td>Initial-linearized Adam and lifted regression recover much of the paired joint gain; endpoint-matched solutions differ away from anchors</td><td>Nonlinear feature movement is not necessary for most of the measured gain.</td></tr>
+<tr><th scope="row">VII — Associative interference</th><td>Projection geometry can retain exact key outputs while changing neighboring queries</td><td>Storage is not the same as accessibility.</td></tr>
+<tr><th scope="row">VIII — Stability and adaptability</th><td>Masked logit changes, inherited-state work and second-order feature-selection controls separate the mechanisms</td><td>Neither stability nor reduced damage demonstrates improved future acquisition.</td></tr>
+<tr><th scope="row">IX — Information existence</th><td>Finite nonquadratic remainders and restricted historical access can distinguish otherwise identical local derivatives</td><td>Incremental predictive information under matched memory, measurement and compute is an open hypothesis.</td></tr>
 </tbody></table>
 </div>
 
@@ -70,7 +74,7 @@ Two design results connect the measurement and scaling arguments. In <a href="/p
 
 **2. The geometry boundary (V–VIII).** Persistence reallocates fixed squared movement between coherent displacement and innovation (V). Nonlinear acquisition and off-anchor extension must be compared against re-optimized linearized and lifted models (VI). Exact-key storage and neighborhood accessibility separate through projection geometry (VII); logit sensitivity, finite work and constrained writes reveal limits on inferring plasticity from motion (VIII). Figure IX.1 shows the effect of strengthening the comparator: direct scoring beats random selection reliably but seldom improves on second order and rarely improves on leaving the model alone.
 
-**3. The open information-existence question (IX).** A finite displacement in a smooth nonquadratic loss can reveal higher-order terms not determined by the local gradient and Hessian. If a third-derivative bound holds, the second-order Taylor error is at most the bound times the displacement norm cubed divided by six. Measuring the full consequence can improve a ranking when this remainder exceeds the difference between predicted scores; it need not do so when measurement noise or cost dominates. Under no-replay continual learning and representation drift, a recorded consequence may contain historical information absent from a current gradient or Jacobian because past examples are inaccessible. Neither case establishes an advantage over equally budgeted derivative histories, covariance or Jacobian sketches. Test that incremental information before designing an actuator.
+**3. The open information-existence question (IX).** A finite displacement in a smooth nonquadratic loss can reveal higher-order terms not determined by the local gradient and Hessian. If a third-derivative bound holds, the second-order Taylor error is at most the bound times the displacement norm cubed divided by six. Two candidates can reverse order when the signed difference of their Taylor remainders exceeds the predicted score gap in the opposite direction. Accurate finite evaluation then recovers the actual ranking on the measured data; noise, generalization to held-out data and measurement cost can still eliminate the benefit. Under no-replay continual learning and representation drift, a recorded consequence may contain historical information absent from a current gradient or Jacobian because past examples are inaccessible. Neither case establishes an advantage over equally budgeted derivative histories, covariance or Jacobian sketches. Test that incremental information before designing an actuator.
 
 ## What changes when the comparator gets stronger?
 
