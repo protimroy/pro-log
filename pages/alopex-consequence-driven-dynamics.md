@@ -98,6 +98,8 @@ $$
 
 Subtracting the loss change at the conditional mean displacement yields
 
+<span class="cnd-equation-number" id="eq-v-4a">Equation (V.4a)</span>
+
 $$
 \mathbb E[\Delta L\mid\mathcal H]-\Delta L(\delta m x)
 =\frac{\delta^2}{2}(1-m^2)\operatorname{tr}(H).

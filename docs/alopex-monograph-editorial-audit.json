@@ -1,6 +1,6 @@
 {
   "base": "427c88c38244f1b674fdbcd938dcef65cabd1dc2",
-  "notes": "December 15 source and replay audit. Retain the historical Chapter II body. Added lagged scale, regression, actuator mean, reward and previous-work equations. Verify all formulas in rendered KaTeX and all four VRA-16A arms.",
+  "notes": "December 15 source and replay audit. Retain the historical Chapter II body. Added lagged scale, regression, actuator mean, reward and previous-work equations. Verify all formulas in rendered KaTeX and all four VRA-16A arms.\nDecember 15 editorial revision: GCL-07 displays moved III→V and renumbered; V.4a added; all prior display formulas verified identical.",
   "pages": {
     "alopex-foundations": {
       "equations": 6,
@@ -87,20 +87,15 @@
       "numbered_tags": []
     },
     "activation-space-alopex": {
-      "equations": 6,
-      "figure_ids": [
-        "gcl07-persistent"
-      ],
+      "equations": 3,
+      "figure_ids": [],
       "table_rows": 16,
       "abstract": true,
       "original_equations_preserved": 4,
       "numbered_tags": [
         "III.1",
         "III.2",
-        "III.3",
-        "III.4",
-        "III.5",
-        "III.6"
+        "III.3"
       ],
       "formulas": [
         {
@@ -114,18 +109,6 @@
         {
           "tag": "III.3",
           "tex": "g=P_Sg+(I-P_S)g."
-        },
-        {
-          "tag": "III.4",
-          "tex": "\\begin{aligned}\nr_t&=h^\\top X_t+\\xi_t,\\\\\nc&=\\mathbb E[X_t r_t]=\\Gamma h.\n\\end{aligned}"
-        },
-        {
-          "tag": "III.5",
-          "tex": "\\begin{aligned}\nr_t={}&x_{t-3}-0.8x_{t-8}\\\\\n&+0.5x_{t-12}-0.7x_{t-13}+\\xi_t.\n\\end{aligned}"
-        },
-        {
-          "tag": "III.6",
-          "tex": "\\begin{aligned}\n\\mathbb E[e_t r_t]&=W\\Gamma h,\\\\\n\\operatorname{rank}(W\\Gamma)&\\leq m.\n\\end{aligned}"
         }
       ],
       "inline_formulas": [
@@ -161,29 +144,7 @@
         "P_S",
         "S",
         "51.948-39.144=12.804",
-        "58.056-42.264=15.792",
-        "x_t=\\rho x_{t-1}+\\eta_t",
-        "|\\rho|\\lt 1",
-        "X_t=(x_t,\\ldots,x_{t-16})^\\top",
-        "\\Gamma_{ij}=\\rho^{|i-j|}",
-        "h=\\Gamma^{-1}c",
-        "X",
-        "\\sigma^2",
-        "\\sigma^2(X^\\top X)^{-1}",
-        "\\rho=1",
-        "\\rho=0",
-        "(X^\\top X/N-I)h",
-        "Q=1-\\rho^2",
-        "v_{t-j}=\\eta_{t-j}/Q",
-        "1/Q",
-        "\\eta_{t-j}/\\sqrt Q",
-        "\\sqrt Q",
-        "z_j=\\sum_{k=0}^j\\rho^{j-k}h_k",
-        "h_j=z_j-\\rho z_{j-1}",
-        "z_{-1}=0",
-        "m",
-        "e_t=WX_t",
-        "1.43\\times10^{-16}"
+        "58.056-42.264=15.792"
       ]
     },
     "neural-manifold-alopex-v1": {
@@ -249,10 +210,11 @@
       ]
     },
     "alopex-consequence-driven-dynamics": {
-      "equations": 8,
+      "equations": 12,
       "figure_ids": [
         "gcl05-retention",
-        "gcl06-delay"
+        "gcl06-delay",
+        "gcl07-persistent"
       ],
       "table_rows": 25,
       "abstract": true,
@@ -262,10 +224,14 @@
         "V.2",
         "V.3",
         "V.4",
+        "V.4a",
         "V.5",
         "V.6",
         "V.6a",
-        "V.7"
+        "V.7",
+        "V.8",
+        "V.9",
+        "V.10"
       ],
       "formulas": [
         {
@@ -285,6 +251,10 @@
           "tex": "\\begin{aligned}\nA&=\\operatorname{tr}H,\\\\\nB&=x^\\top Hx-A,\\\\\n\\mathbb E[\\Delta L\\mid\\mathcal H]&=\\delta m g^\\top x\\\\\n&+\\frac{\\delta^2}{2}(A+m^2 B).\n\\end{aligned}"
         },
         {
+          "tag": "V.4a",
+          "tex": "\\mathbb E[\\Delta L\\mid\\mathcal H]-\\Delta L(\\delta m x)\n=\\frac{\\delta^2}{2}(1-m^2)\\operatorname{tr}(H)."
+        },
+        {
           "tag": "V.5",
           "tex": "b_t=(1-\\beta)\\sum_{k\\geq1}\\beta^{k-1}r_{t-k}."
         },
@@ -299,6 +269,18 @@
         {
           "tag": "V.7",
           "tex": "\\begin{gathered}\nw_k=(1-\\beta)\\beta^{k-1},\\\\\nB_j=\\sum_{k\\geq1}w_k K(j,D+k),\\\\\nS_j=K(j,D)-B_j,\\\\\n\\mathbb E[x_{t-j}(r_t-b_t)]=gS_j.\n\\end{gathered}"
+        },
+        {
+          "tag": "V.8",
+          "tex": "\\begin{aligned}\nr_t&=h^\\top X_t+\\xi_t,\\\\\nc&=\\mathbb E[X_t r_t]=\\Gamma h.\n\\end{aligned}"
+        },
+        {
+          "tag": "V.9",
+          "tex": "\\begin{aligned}\nr_t={}&x_{t-3}-0.8x_{t-8}\\\\\n&+0.5x_{t-12}-0.7x_{t-13}+\\xi_t.\n\\end{aligned}"
+        },
+        {
+          "tag": "V.10",
+          "tex": "\\begin{aligned}\n\\mathbb E[e_t r_t]&=W\\Gamma h,\\\\\n\\operatorname{rank}(W\\Gamma)&\\leq m.\n\\end{aligned}"
         }
       ],
       "inline_formulas": [
@@ -356,7 +338,29 @@
         "1/Q",
         "\\sqrt Q",
         "j\\lt D",
-        "g\\rho^{j-D}"
+        "g\\rho^{j-D}",
+        "x_t=\\rho x_{t-1}+\\eta_t",
+        "|\\rho|\\lt 1",
+        "X_t=(x_t,\\ldots,x_{t-16})^\\top",
+        "\\Gamma_{ij}=\\rho^{|i-j|}",
+        "h=\\Gamma^{-1}c",
+        "X",
+        "\\sigma^2",
+        "\\sigma^2(X^\\top X)^{-1}",
+        "\\rho=1",
+        "\\rho=0",
+        "(X^\\top X/N-I)h",
+        "Q=1-\\rho^2",
+        "v_{t-j}=\\eta_{t-j}/Q",
+        "1/Q",
+        "\\eta_{t-j}/\\sqrt Q",
+        "\\sqrt Q",
+        "z_j=\\sum_{k=0}^j\\rho^{j-k}h_k",
+        "h_j=z_j-\\rho z_{j-1}",
+        "z_{-1}=0",
+        "m",
+        "e_t=WX_t",
+        "1.43\\times10^{-16}"
       ]
     },
     "alopex-formation-of-computation": {

@@ -30,12 +30,16 @@ Continued parameter movement, preservation of computation, and capacity for new 
 
 Stability concerns changes in an observable under perturbation; retention concerns a previously learned mapping; accessibility concerns queries to that mapping; plasticity concerns the capacity to acquire new computation under a defined learning budget. The experiments below distinguish these endpoints rather than infer any of them from nonzero synaptic movement.
 
-| Study | Question |
-| --- | --- |
-| A — Sensitivity | Does selected variation change outputs beyond intrinsic local geometry? |
-| B — Retention | Does exact memory protection preserve query access and writable capacity? |
-| C — Objective drift | Does inherited state help or hinder new acquisition? |
-| D — Feature rotation | Does measured finite consequence improve selection over local derivatives? |
+<div class="scientific-table-scroll" role="region" aria-label="Study roadmap" tabindex="0" style="overflow-x:auto">
+<table class="scientific-data-table">
+<caption>Study roadmap</caption>
+<thead><tr><th scope="col">Study</th><th scope="col">Question</th></tr></thead>
+<tbody>
+<tr><th scope="row">A — Sensitivity</th><td>Does selected variation change outputs beyond intrinsic local geometry?</td></tr>
+<tr><th scope="row">B — Retention</th><td>Does exact memory protection preserve query access and writable capacity?</td></tr>
+<tr><th scope="row">C — Objective drift</th><td>Does inherited state help or hinder new acquisition?</td></tr>
+<tr><th scope="row">D — Feature rotation</th><td>Does measured finite consequence improve selection over local derivatives?</td></tr>
+</tbody></table></div>
 
 ## Study A — Sensitivity and functional stability
 
