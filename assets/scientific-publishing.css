@@ -109,3 +109,7 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
 .content .cnd-legend {display:flex;flex-wrap:wrap;gap:.4rem 1rem;font-size:.88em;margin-top:.4rem;}
 .content .cnd-legend > span {display:inline-flex;align-items:center;gap:.35rem;}
 .content .cnd-legend-key {width:1.5rem;display:inline-block;}
+
+/* Full line plot remains visible at phone widths. */
+.content .cnd-chart-scroll > svg {max-width:500px;min-width:0;}
+.content .cnd-legend-marker {width:.6em;height:.6em;display:inline-block;border:1.5px solid currentColor;border-radius:50%;}

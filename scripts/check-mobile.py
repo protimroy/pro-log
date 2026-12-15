@@ -154,7 +154,7 @@ with tempfile.TemporaryDirectory() as tmp:
                               const scroll=f.querySelector('.cnd-chart-scroll');
                               const bars=[...f.querySelectorAll('.cnd-bar-row')];
                               return r.width>0 && !!caption && !!caption.querySelector('a[href]') &&
-                                (!scroll || (scroll.clientWidth>0 && ['auto','scroll'].includes(getComputedStyle(scroll).overflowX) && scroll.querySelector('svg').getBoundingClientRect().width>0)) &&
+                                (!scroll || (scroll.clientWidth>0 && ['auto','scroll'].includes(getComputedStyle(scroll).overflowX) && scroll.querySelector('svg').getBoundingClientRect().width>0 && scroll.querySelector('svg').getBoundingClientRect().width<=scroll.clientWidth+2)) &&
                                 bars.every(b=>b.querySelector('.cnd-bar-label').getBoundingClientRect().width>0 && b.querySelector('.cnd-bar-track').getBoundingClientRect().width>0);
                             })""")
                             good=good and figure_ok and not page.locator(".katex-error").count()
@@ -174,6 +174,10 @@ with tempfile.TemporaryDirectory() as tmp:
                             annotations=page.locator(".article-content .katex-display annotation[encoding='application/x-tex']").all_text_contents()
                             equation_ok=(rendered_equations>=equation_count and all(any("\\tag{"+tag+"}" in a for a in annotations) for tag in tags if tag) and page.locator(".article-content .katex-error").count()==0)
                             good=good and equation_ok
+                            if width in (390,1440):
+                                for eq_i,eq in enumerate(page.locator('.article-content .katex-display').all(),1):
+                                    eq.screenshot(path=str(REPORT/(f'equation-{chapter}-{eq_i}-{width}-{scheme}.png')))
+                                page.evaluate('window.scrollTo(0,0)')
                         # Re-measure after KaTeX and figure rendering; local scroll is allowed.
                         final_width=page.evaluate("document.documentElement.scrollWidth")
                         good=good and final_width<=metrics["viewport"]+2 and not errors
