@@ -1,0 +1,155 @@
+{
+  "base": "dda0a6b8486598b9cc72cb80a31464a8387b2311",
+  "notes": "Editorial synthesis only; no new experiments. Historical Chapter II HTML retained verbatim. Original tables and plots preserved, with caption numbering on non-historical pages. Old dated addenda are thematic report sections. Source math and browser annotations checked.",
+  "pages": {
+    "alopex-foundations": {
+      "equations": 5,
+      "figure_ids": [],
+      "table_rows": 10,
+      "abstract": true,
+      "original_equations_preserved": 5,
+      "numbered_tags": [
+        "I.1",
+        "I.2",
+        "I.3",
+        "I.4",
+        "I.5"
+      ]
+    },
+    "alopex-partial-negative-result": {
+      "equations": 0,
+      "figure_ids": [],
+      "table_rows": 67,
+      "abstract": true,
+      "original_equations_preserved": 0,
+      "numbered_tags": []
+    },
+    "activation-space-alopex": {
+      "equations": 6,
+      "figure_ids": [
+        "gcl07-persistent"
+      ],
+      "table_rows": 13,
+      "abstract": true,
+      "original_equations_preserved": 4,
+      "numbered_tags": [
+        "III.1",
+        "III.2",
+        "III.3",
+        "III.4",
+        "III.5",
+        "III.6"
+      ]
+    },
+    "neural-manifold-alopex-v1": {
+      "equations": 3,
+      "figure_ids": [
+        "nma-energy"
+      ],
+      "table_rows": 12,
+      "abstract": true,
+      "original_equations_preserved": 3,
+      "numbered_tags": [
+        "IV.1",
+        "IV.2",
+        "IV.3"
+      ]
+    },
+    "alopex-consequence-driven-dynamics": {
+      "equations": 7,
+      "figure_ids": [
+        "gcl05-retention",
+        "gcl06-delay"
+      ],
+      "table_rows": 18,
+      "abstract": true,
+      "original_equations_preserved": 7,
+      "numbered_tags": [
+        "V.1",
+        "V.2",
+        "V.3",
+        "V.4",
+        "V.5",
+        "V.6",
+        "V.7"
+      ]
+    },
+    "alopex-formation-of-computation": {
+      "equations": 3,
+      "figure_ids": [
+        "and06-accuracy",
+        "and06-oracles"
+      ],
+      "table_rows": 25,
+      "abstract": true,
+      "original_equations_preserved": 3,
+      "numbered_tags": [
+        "VI.1",
+        "VI.2",
+        "VI.3"
+      ]
+    },
+    "alopex-associative-interference": {
+      "equations": 4,
+      "figure_ids": [
+        "and02-angle",
+        "and03-sequential"
+      ],
+      "table_rows": 15,
+      "abstract": true,
+      "original_equations_preserved": 4,
+      "numbered_tags": [
+        "VII.1",
+        "VII.2",
+        "VII.3",
+        "VII.4"
+      ]
+    },
+    "alopex-stability-adaptability": {
+      "equations": 4,
+      "figure_ids": [
+        "and01-alignment",
+        "and04-norm"
+      ],
+      "table_rows": 21,
+      "abstract": true,
+      "original_equations_preserved": 4,
+      "numbered_tags": [
+        "VIII.1",
+        "VIII.2",
+        "VIII.3",
+        "VIII.4"
+      ]
+    },
+    "alopex-beyond": {
+      "equations": 0,
+      "figure_ids": [],
+      "table_rows": 12,
+      "abstract": true,
+      "original_equations_preserved": 0,
+      "numbered_tags": []
+    },
+    "alopex-evidence": {
+      "equations": 2,
+      "figure_ids": [
+        "gcl04-information"
+      ],
+      "table_rows": 52,
+      "abstract": false,
+      "original_equations_preserved": 2,
+      "numbered_tags": [
+        "A.1",
+        "A.2"
+      ]
+    },
+    "alopex-thread": {
+      "equations": 0,
+      "figure_ids": [],
+      "table_rows": 5,
+      "abstract": false,
+      "original_equations_preserved": 0,
+      "numbered_tags": []
+    }
+  },
+  "historical_body_sha": "original historical source kept as suffix after framing; exact equality asserted before commit"
+}

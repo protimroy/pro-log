@@ -19,7 +19,7 @@ Each chapter distinguishes exact mathematical identities, intervention-supported
 
 <div class="scientific-table-scroll" role="region" aria-label="Notation" tabindex="0" style="overflow-x:auto">
 <table class="scientific-data-table" style="font-variant-numeric:tabular-nums">
-<caption>Notation</caption>
+<caption>Table A.1. Notation</caption>
 <thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th></tr></thead>
 <tbody>
 <tr><th scope="row">w</th><td>Parameter vector</td></tr>
@@ -39,7 +39,7 @@ Each chapter distinguishes exact mathematical identities, intervention-supported
 
 <div class="scientific-table-scroll" role="region" aria-label="Consequence-driven variation campaign" tabindex="0" style="overflow-x:auto">
 <table class="scientific-data-table" style="font-variant-numeric:tabular-nums">
-<caption>Consequence-driven variation campaign</caption>
+<caption>Table A.2. Consequence-driven variation campaign</caption>
 <thead><tr><th scope="col">Identifier</th><th scope="col">Question</th><th scope="col">Chapter</th></tr></thead>
 <tbody>
 <tr><th scope="row"><a href="https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA01_report.md">VRA-01</a></th><td>Simplified global orientation</td><td>V</td></tr>
@@ -64,92 +64,11 @@ Each chapter distinguishes exact mathematical identities, intervention-supported
 
 Earlier ALOPEX and activation-space evidence is preserved at <a href="/pro-log/alopex-partial-negative-result/">Chapter II</a> and <a href="/pro-log/activation-space-alopex/">Chapter III</a>; the frozen NMA v1 specification and separate Transformer diagnostic remain in <a href="/pro-log/neural-manifold-alopex-v1/">Chapter IV</a>. The imported historical article includes its own extended mathematical appendix and evidence snapshot. Different cohorts must not be combined into one performance leaderboard.
 
-
-## Supplemental scaling audit
-
-The historical Chapter II reader is retained intact. The later verifier-gated and directional-credit investigations below supplement its original evidence snapshot.
-
-For a fixed nonzero gradient $g\in\mathbb R^d$ and a vector of independent, equiprobable signs $s$, the directional cosine $c=g^\top s/(\|g\|\sqrt d)$ has mean zero and second moment $1/d$. Thus its RMS magnitude is $1/\sqrt d$, approximately 0.886% at $d=12{,}730$. This is an isotropic random-direction reference, not a bound on adaptive, structured or gradient-conditioned directions. A better directional cosine alone is not a sufficient condition for a better finite step: for quadratic objectives the first-order work and directional curvature both enter the exact loss change (see <a href="/pro-log/alopex-consequence-driven-dynamics/">Chapter V</a>). A scalar consequence does not identify the separate coordinate derivatives.
-
-<div class="scientific-table-scroll" role="region" aria-label="ALOPEX-U null gate" tabindex="0" style="overflow-x:auto">
-<table class="scientific-data-table" style="font-variant-numeric:tabular-nums">
-<caption>ALOPEX-U frozen Phase B null gate (December 2, 2026)</caption>
-<thead><tr><th scope="col">Criterion</th><th scope="col">Observed</th><th scope="col">Decision</th></tr></thead>
-<tbody>
-<tr><th scope="row">Fresh U probe events</th><td>75 across five seeds</td><td>Pass</td></tr>
-<tr><th scope="row">Accepted corrections</th><td>0/75</td><td>Pass</td></tr>
-<tr><th scope="row">Frozen example-based compute proxy</th><td>480 PE per run</td><td>Pass</td></tr>
-<tr><th scope="row">Median relative loss degradation ≤1%</th><td>51.421687%</td><td>Fail; archive</td></tr>
-</tbody></table>
-</div>
-
-The known-gradient arm executed 240 base steps, versus 120 base steps in the probe/verification arm. All five reported equal-step losses matched exactly, and the U coefficients and applied corrections were zero. This supports the fixed overhead explanation, not a general impossibility result about recovering hidden gradients. PE is the protocol's example-based proxy, not a wall-time or FLOP equivalence. The archived stop record transcribes the workstation audit; raw Parquet files and execution logs were not independently inspected. No later regimes or v0.1 release were authorized by that gate.
-
-<a href="https://github.com/protimroy/alopex_2026/blob/c76e64026d22565538d7930144b77e394d675ee6/alopex-u/docs/STOP_DECISION_2026-12-02.md">Frozen stop decision and paired endpoints</a> · <a href="https://github.com/protimroy/alopex_2026/blob/c76e64026d22565538d7930144b77e394d675ee6/alopex-u/docs/triage_diagnostic_predictions_2026-12-01.md">Predeclared directional-estimation predictions and scope</a>.
-
-## Source records and reproducibility
-
-- [VRA_PHASE_I_SYNTHESIS](https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA_PHASE_I_SYNTHESIS.md) · [VRA_PHASE_II_SYNTHESIS](https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA_PHASE_II_SYNTHESIS.md) · [VRA_PHASE_III_SYNTHESIS](https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA_PHASE_III_SYNTHESIS.md).
-- [Full consequence-driven variation report directory](https://github.com/protimroy/alopex_2026/tree/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/).
-- [Research repository](https://github.com/protimroy/alopex_2026) and [historical reader source](https://github.com/protimroy/alopex_article).
-- [MSc thesis](https://hdl.handle.net/10214/27818), [Bia 2001 abstract](https://pubmed.ncbi.nlm.nih.gov/11852435/), [Haykin et al. 2004](https://doi.org/10.1109/TSP.2004.831067), [OUA](https://pmc.ncbi.nlm.nih.gov/articles/PMC11675197/).
-
-The historical Bia full recurrence has not been verified. Raw experimental archives and independent environment reproduction are not all publicly available. Do not equate the public reports with a complete reproducibility package. Frozen MLP RC1 and later NMA variants are separate mechanisms. This registry is a navigation and provenance aid, not a claim of complete historical coverage.
-
-## Editorial provenance
-
-December 14, 2026: nine-chapter consolidation. Preserve existing historical reader and article routes. New prose synthesizes recorded results and does not alter underlying experiments.
-
-## Supplemental scaling evidence — GCL-03 and GCL-04
-
-*Technical update · December 15, 2026. Independent follow-up study; no new ALOPEX training.*
-
-At a current point, a gradient is insufficient to predict arbitrary finite work. For a smooth loss the exact integral remainder is
-$$
-\begin{aligned}
-\Delta L={}&g^\top s\\
-&+\int_0^1(1-t)s^\top H(w+ts)s\,dt.
-\end{aligned}
-$$
-For quadratic loss, a symmetric finite difference identifies $s^\top Hs$; a gradient secant identifies $Hs$. An unrestricted symmetric Hessian in dimension $d$ has $d(d+1)/2$ independent entries. In GCL-03, two quadratics with identical gradient $(1,0,0)$ at the origin and Hessians $\operatorname{diag}(1,1,1)$ and $\operatorname{diag}(1,9,1)$ agree exactly on losses and gradients at 11 points along the first axis; a step $0.2e_2$ changes loss by 0.02 versus 0.18. Six independent symmetric directional measurements recover the six Hessian coordinates in dimension three to $2.22\times10^{-16}$. Historical observations limited to an old span cannot identify arbitrary transverse curvature.
-
-GCL-04 studies a fixed unknown Gaussian vector $g$ with prior covariance $P_0$, exogenous linear measurements $y=Xg+\epsilon$ and known positive-definite Gaussian noise covariance $R$. The posterior covariance and mutual information satisfy
-$$
-\begin{aligned}
-P^{-1}&=P_0^{-1}+X^\top R^{-1}X,\\
-M&=P_0^{1/2}X^\top R^{-1}XP_0^{1/2},\\
-I(g;y)&=\tfrac12\log\det(I+M).
-\end{aligned}
-$$
-For a new independent measurement of variance $\sigma^2$ along direction $x$, the incremental information is $\tfrac12\log(1+x^\top Px/\sigma^2)$. Correlated noise requires conditional innovations or the full covariance. Under an isotropic prior, fixed total design energy and independent isotropic noise, equally spread information eigenvalues maximize log determinant when feasible. Target-specific utility may differ.
-
-<div class="scientific-table-scroll" role="region" aria-label="GCL-04 — Eight dimensions, 64 unit directions" tabindex="0" style="overflow-x:auto">
-<table class="scientific-data-table" style="font-variant-numeric:tabular-nums">
-<caption>GCL-04 — Eight dimensions, 64 unit directions</caption>
-<thead><tr><th scope="col">Design</th><th scope="col" style="text-align:right">Rank</th><th scope="col" style="text-align:right">IID information (nats)</th><th scope="col" style="text-align:right">AR(1) information (nats)</th></tr></thead>
-<tbody>
-<tr><th scope="row">Repeated axis</th><td style="text-align:right;white-space:nowrap">1</td><td style="text-align:right;white-space:nowrap">2.087194</td><td style="text-align:right;white-space:nowrap">0.835341</td></tr>
-<tr><th scope="row">Balanced cycling</th><td style="text-align:right;white-space:nowrap">8</td><td style="text-align:right;white-space:nowrap">8.788898</td><td style="text-align:right;white-space:nowrap">15.064680</td></tr>
-<tr><th scope="row">Near-collinear</th><td style="text-align:right;white-space:nowrap">8</td><td style="text-align:right;white-space:nowrap">2.317093</td><td style="text-align:right;white-space:nowrap">2.639661</td></tr>
-</tbody></table>
-</div>
-
-<figure class="scientific-figure cnd-figure" data-cnd-figure="gcl04-information" aria-label="GCL-04 · Information under correlated noise">
-<div class="cnd-bars" role="list" aria-label="GCL-04 · Information under correlated noise; zero baseline, maximum 16  nats">
-<div class="cnd-bar-row" role="listitem" data-value="0.835341"><div class="cnd-bar-label"><span>Repeated axis</span><strong>0.835 nats</strong></div><div class="cnd-bar-track" aria-hidden="true"><div class="cnd-bar-fill" style="width:5.22088125%"></div></div></div>
-<div class="cnd-bar-row" role="listitem" data-value="15.06468"><div class="cnd-bar-label"><span>Balanced cycling</span><strong>15.065 nats</strong></div><div class="cnd-bar-track" aria-hidden="true"><div class="cnd-bar-fill" style="width:94.15424999999999%"></div></div></div>
-<div class="cnd-bar-row" role="listitem" data-value="2.639661"><div class="cnd-bar-label"><span>Near-collinear</span><strong>2.640 nats</strong></div><div class="cnd-bar-track" aria-hidden="true"><div class="cnd-bar-fill" style="width:16.49788125%"></div></div></div>
-</div><figcaption><span class="figure-label">GCL-04 · Information under correlated noise</span><span class="figure-explanation">Exact Gaussian-design information with AR(1) observation noise correlation 0.9. Balanced cycling exploits low-noise contrasts; rank alone does not determine precision.</span><span class="figure-source"><a href="https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/general_correlative_learning/GCL04_theory.md">Source record</a></span></figcaption></figure>
-
-The near-collinear design has full rank but small minimum information eigenvalue (0.009977 in the IID case). Correlation is not uniformly detrimental: design and noise geometry interact. These deterministic Bayesian calculations do not model measured Bia noise or establish learning sample complexity. They supplement the historical scaling record without modifying its imported source.
-
-Source records: <a href="https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/general_correlative_learning/GCL03_theory.md">GCL03</a> · <a href="https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/general_correlative_learning/GCL04_theory.md">GCL04</a>.
-
 ### Supplemental evidence registry — independent investigations
 
 <div class="scientific-table-scroll" role="region" aria-label="GCL and AND coverage through December 15, 2026" tabindex="0" style="overflow-x:auto">
 <table class="scientific-data-table" style="font-variant-numeric:tabular-nums">
-<caption>GCL and AND coverage through December 15, 2026</caption>
+<caption>Table A.3. GCL and AND coverage through December 15, 2026</caption>
 <thead><tr><th scope="col">Record</th><th scope="col">Question</th><th scope="col">Location</th><th scope="col">Evidence maturity</th></tr></thead>
 <tbody>
 <tr><th scope="row">GCL-01</th><td>Conditional equivalence and smoothed gradient</td><td>I</td><td>Analytical identities</td></tr>
@@ -169,3 +88,86 @@ Source records: <a href="https://github.com/protimroy/alopex_2026/blob/635caedd5
 </div>
 
 Pinned report index: <a href="https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/general_correlative_learning/GCL01_theory.md">GCL01</a> · <a href="https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/general_correlative_learning/GCL02_theory.md">GCL02</a> · <a href="https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/general_correlative_learning/GCL03_theory.md">GCL03</a> · <a href="https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/general_correlative_learning/GCL04_theory.md">GCL04</a> · <a href="https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/general_correlative_learning/GCL05_theory.md">GCL05</a> · <a href="https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/general_correlative_learning/GCL06_theory.md">GCL06</a> · <a href="https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/general_correlative_learning/GCL07_theory.md">GCL07</a> · <a href="https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/associative_neural_dynamics/AND01_report.md">AND01</a> · <a href="https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/associative_neural_dynamics/AND02_report.md">AND02</a> · <a href="https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/associative_neural_dynamics/AND03_report.md">AND03</a> · <a href="https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/associative_neural_dynamics/AND04_report.md">AND04</a> · <a href="https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/associative_neural_dynamics/AND05_report.md">AND05</a> · <a href="https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/associative_neural_dynamics/AND06/README.md">AND06</a>. The executable result packages for <a href="https://github.com/protimroy/alopex_2026/tree/635caedd580fdf4d406359fb8dd63f567757dd59/research/general_correlative_learning/GCL07">GCL-07</a> and <a href="https://github.com/protimroy/alopex_2026/tree/635caedd580fdf4d406359fb8dd63f567757dd59/research/associative_neural_dynamics/AND06">AND-06</a> have same-seed reproduction records and exact local/CI CSV hash matches. Other reports summarize their recorded local archives; a full artifact release is not claimed. This editorial update publishes derived results and figures, not the private working archive. No new training or historical Bia verification was performed.
+
+## Supplemental scaling audit
+
+The historical Chapter II reader is retained intact. The later verifier-gated and directional-credit investigations below supplement its original evidence snapshot.
+
+For a fixed nonzero gradient $g\in\mathbb R^d$ and a vector of independent, equiprobable signs $s$, the directional cosine $c=g^\top s/(\|g\|\sqrt d)$ has mean zero and second moment $1/d$. Thus its RMS magnitude is $1/\sqrt d$, approximately 0.886% at $d=12{,}730$. This is an isotropic random-direction reference, not a bound on adaptive, structured or gradient-conditioned directions. A better directional cosine alone is not a sufficient condition for a better finite step: for quadratic objectives the first-order work and directional curvature both enter the exact loss change (see <a href="/pro-log/alopex-consequence-driven-dynamics/">Chapter V</a>). A scalar consequence does not identify the separate coordinate derivatives.
+
+<div class="scientific-table-scroll" role="region" aria-label="ALOPEX-U null gate" tabindex="0" style="overflow-x:auto">
+<table class="scientific-data-table" style="font-variant-numeric:tabular-nums">
+<caption>Table A.4. ALOPEX-U frozen Phase B null gate (December 2, 2026)</caption>
+<thead><tr><th scope="col">Criterion</th><th scope="col">Observed</th><th scope="col">Decision</th></tr></thead>
+<tbody>
+<tr><th scope="row">Fresh U probe events</th><td>75 across five seeds</td><td>Pass</td></tr>
+<tr><th scope="row">Accepted corrections</th><td>0/75</td><td>Pass</td></tr>
+<tr><th scope="row">Frozen example-based compute proxy</th><td>480 PE per run</td><td>Pass</td></tr>
+<tr><th scope="row">Median relative loss degradation ≤1%</th><td>51.421687%</td><td>Fail; archive</td></tr>
+</tbody></table>
+</div>
+
+The known-gradient arm executed 240 base steps, versus 120 base steps in the probe/verification arm. All five reported equal-step losses matched exactly, and the U coefficients and applied corrections were zero. This supports the fixed overhead explanation, not a general impossibility result about recovering hidden gradients. PE is the protocol's example-based proxy, not a wall-time or FLOP equivalence. The archived stop record transcribes the workstation audit; raw Parquet files and execution logs were not independently inspected. No later regimes or v0.1 release were authorized by that gate.
+
+<a href="https://github.com/protimroy/alopex_2026/blob/c76e64026d22565538d7930144b77e394d675ee6/alopex-u/docs/STOP_DECISION_2026-12-02.md">Frozen stop decision and paired endpoints</a> · <a href="https://github.com/protimroy/alopex_2026/blob/c76e64026d22565538d7930144b77e394d675ee6/alopex-u/docs/triage_diagnostic_predictions_2026-12-01.md">Predeclared directional-estimation predictions and scope</a>.
+
+### Supplemental scaling evidence — GCL-03 and GCL-04
+
+At a current point, a gradient is insufficient to predict arbitrary finite work. For a smooth loss the exact integral remainder is
+$$
+\begin{aligned}
+\Delta L={}&g^\top s\\
+&+\int_0^1(1-t)s^\top H(w+ts)s\,dt.
+\end{aligned}
+\tag{A.1}
+$$
+For quadratic loss, a symmetric finite difference identifies $s^\top Hs$; a gradient secant identifies $Hs$. An unrestricted symmetric Hessian in dimension $d$ has $d(d+1)/2$ independent entries. In GCL-03, two quadratics with identical gradient $(1,0,0)$ at the origin and Hessians $\operatorname{diag}(1,1,1)$ and $\operatorname{diag}(1,9,1)$ agree exactly on losses and gradients at 11 points along the first axis; a step $0.2e_2$ changes loss by 0.02 versus 0.18. Six independent symmetric directional measurements recover the six Hessian coordinates in dimension three to $2.22\times10^{-16}$. Historical observations limited to an old span cannot identify arbitrary transverse curvature.
+
+GCL-04 studies a fixed unknown Gaussian vector $g$ with prior covariance $P_0$, exogenous linear measurements $y=Xg+\epsilon$ and known positive-definite Gaussian noise covariance $R$. The posterior covariance and mutual information satisfy
+$$
+\begin{aligned}
+P^{-1}&=P_0^{-1}+X^\top R^{-1}X,\\
+M&=P_0^{1/2}X^\top R^{-1}XP_0^{1/2},\\
+I(g;y)&=\tfrac12\log\det(I+M).
+\end{aligned}
+\tag{A.2}
+$$
+For a new independent measurement of variance $\sigma^2$ along direction $x$, the incremental information is $\tfrac12\log(1+x^\top Px/\sigma^2)$. Correlated noise requires conditional innovations or the full covariance. Under an isotropic prior, fixed total design energy and independent isotropic noise, equally spread information eigenvalues maximize log determinant when feasible. Target-specific utility may differ.
+
+<div class="scientific-table-scroll" role="region" aria-label="GCL-04 — Eight dimensions, 64 unit directions" tabindex="0" style="overflow-x:auto">
+<table class="scientific-data-table" style="font-variant-numeric:tabular-nums">
+<caption>Table A.5. GCL-04 — Eight dimensions, 64 unit directions</caption>
+<thead><tr><th scope="col">Design</th><th scope="col" style="text-align:right">Rank</th><th scope="col" style="text-align:right">IID information (nats)</th><th scope="col" style="text-align:right">AR(1) information (nats)</th></tr></thead>
+<tbody>
+<tr><th scope="row">Repeated axis</th><td style="text-align:right;white-space:nowrap">1</td><td style="text-align:right;white-space:nowrap">2.087194</td><td style="text-align:right;white-space:nowrap">0.835341</td></tr>
+<tr><th scope="row">Balanced cycling</th><td style="text-align:right;white-space:nowrap">8</td><td style="text-align:right;white-space:nowrap">8.788898</td><td style="text-align:right;white-space:nowrap">15.064680</td></tr>
+<tr><th scope="row">Near-collinear</th><td style="text-align:right;white-space:nowrap">8</td><td style="text-align:right;white-space:nowrap">2.317093</td><td style="text-align:right;white-space:nowrap">2.639661</td></tr>
+</tbody></table>
+</div>
+
+<figure class="scientific-figure cnd-figure" data-cnd-figure="gcl04-information" aria-label="GCL-04 · Information under correlated noise">
+<div class="cnd-bars" role="list" aria-label="GCL-04 · Information under correlated noise; zero baseline, maximum 16  nats">
+<div class="cnd-bar-row" role="listitem" data-value="0.835341"><div class="cnd-bar-label"><span>Repeated axis</span><strong>0.835 nats</strong></div><div class="cnd-bar-track" aria-hidden="true"><div class="cnd-bar-fill" style="width:5.22088125%"></div></div></div>
+<div class="cnd-bar-row" role="listitem" data-value="15.06468"><div class="cnd-bar-label"><span>Balanced cycling</span><strong>15.065 nats</strong></div><div class="cnd-bar-track" aria-hidden="true"><div class="cnd-bar-fill" style="width:94.15424999999999%"></div></div></div>
+<div class="cnd-bar-row" role="listitem" data-value="2.639661"><div class="cnd-bar-label"><span>Near-collinear</span><strong>2.640 nats</strong></div><div class="cnd-bar-track" aria-hidden="true"><div class="cnd-bar-fill" style="width:16.49788125%"></div></div></div>
+</div><figcaption><span class="figure-label">Figure A.1. GCL-04 · Information under correlated noise</span><span class="figure-explanation">Exact Gaussian-design information with AR(1) observation noise correlation 0.9. Balanced cycling exploits low-noise contrasts; rank alone does not determine precision.</span><span class="figure-source"><a href="https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/general_correlative_learning/GCL04_theory.md">Source record</a></span></figcaption></figure>
+
+The near-collinear design has full rank but small minimum information eigenvalue (0.009977 in the IID case). Correlation is not uniformly detrimental: design and noise geometry interact. These deterministic Bayesian calculations do not model measured Bia noise or establish learning sample complexity. They supplement the historical scaling record without modifying its imported source.
+
+Source records: <a href="https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/general_correlative_learning/GCL03_theory.md">GCL03</a> · <a href="https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/general_correlative_learning/GCL04_theory.md">GCL04</a>.
+
+## Source records and reproducibility
+
+- [VRA_PHASE_I_SYNTHESIS](https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA_PHASE_I_SYNTHESIS.md) · [VRA_PHASE_II_SYNTHESIS](https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA_PHASE_II_SYNTHESIS.md) · [VRA_PHASE_III_SYNTHESIS](https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA_PHASE_III_SYNTHESIS.md).
+- [Full consequence-driven variation report directory](https://github.com/protimroy/alopex_2026/tree/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/).
+- [Research repository](https://github.com/protimroy/alopex_2026) and [historical reader source](https://github.com/protimroy/alopex_article).
+- [MSc thesis](https://hdl.handle.net/10214/27818), [Bia 2001 abstract](https://pubmed.ncbi.nlm.nih.gov/11852435/), [Haykin et al. 2004](https://doi.org/10.1109/TSP.2004.831067), [OUA](https://pmc.ncbi.nlm.nih.gov/articles/PMC11675197/).
+
+The historical Bia full recurrence has not been verified. Raw experimental archives and independent environment reproduction are not all publicly available. Do not equate the public reports with a complete reproducibility package. Frozen MLP RC1 and later NMA variants are separate mechanisms. This registry is a navigation and provenance aid, not a claim of complete historical coverage.
+
+## Editorial provenance
+
+December 14, 2026: nine-chapter consolidation. Preserve existing historical reader and article routes. New prose synthesizes recorded results and does not alter underlying experiments.
+
+December 15, 2026: independent GCL and AND records integrated by scientific question; report abstracts, conclusions, numbered derivations and figure captions audited. No underlying experiment was changed or rerun.
+

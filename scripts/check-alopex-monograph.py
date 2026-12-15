@@ -63,3 +63,23 @@ for k,f in data["figures"].items():
     expected=[r[1] for r in f["rows"]] if f["type"]=="bar" else [v for s in f["series"] for v in s["values"]]
     assert len(expected)==len(seen[k]) and all(abs(a-b)<1e-10 for a,b in zip(expected,seen[k])),k
 print("PASS source-derived figure values:",len(seen))
+
+
+# Report editorial contract: verify every display equation, not just KaTeX presence.
+editorial=json.loads((ROOT/"docs/alopex-monograph-editorial-audit.json").read_text())
+for slug,m in editorial["pages"].items():
+    source=(ROOT/"pages"/(slug+".md")).read_text()
+    built=(BUILD/slug/"index.html").read_text()
+    assert not re.search(r"(?m)^\$$",source), (slug,"single-dollar display delimiter")
+    blocks=re.findall(r"(?ms)^\$\$\s*\n(.*?)\n\$\$$",source)
+    assert len(blocks)==m["equations"], (slug,"display count")
+    if slug!="alopex-partial-negative-result":
+        assert len(re.findall(r"\\\[",built))>=len(blocks),(slug,"generated display count")
+        for tag in m["numbered_tags"]:
+            assert tag and ("\\tag{"+tag+"}") in built,(slug,tag)
+    if m["abstract"]:
+        assert "## Abstract" in source and 'id="abstract"' in built,slug
+    if slug not in {"alopex-partial-negative-result","alopex-thread","alopex-evidence"}:
+        assert source.index("## Abstract") < source.index("## Introduction") < source.index("## Discussion") < source.index("## Conclusion") < source.index("## Continue reading"),slug
+    assert "*Technical update ·" not in source,slug
+print("PASS report structure and display-equation counts")

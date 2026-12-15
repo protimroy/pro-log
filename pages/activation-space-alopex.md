@@ -15,15 +15,21 @@ template: article.html
   <span class="research-thread-meta">Chapter III of IX · Original article updated November 22, 2026</span>
 </nav>
 
-###### The Question
+## Abstract
+
+Hidden activation interventions reduce the dimension at which consequences are measured and preserve example-specific evidence, but do not eliminate the problem of credit identification. The recorded sensor replacement pilot yielded mixed changes (+0.04 and −1.94 percentage points); later learned-credit controls exposed input-dependent hidden Jacobians and substantial compute cost. Independent fixed-state and delayed-consequence identification experiments explain why exact local measurements and persistent eligibility cannot substitute for sufficient observation rank. Conventional lagged regression identifies the tested stationary delayed coefficients but becomes ill-conditioned under highly persistent exploration. The evidence supports a distinction between sensor accuracy, directional coverage, credit transport and actuator cost.
+
+<span id="the-question"></span>
+
+## Introduction
 
 ALOPEX is a family of methods that uses perturbations and their observed consequences to guide learning. In a neural network, the difficult question is not only whether a change improved the loss. It is how to assign that outcome to the parts of the network that caused it.
 
 Activation-Space ALOPEX changes where that question is asked. Instead of perturbing a large vector of weights, it intervenes at a hidden representation, measures the downstream consequence, and uses the input to that layer to construct local parameter evidence. The method retains correlative memory, but it does not eliminate the need for task-relevant measurements or prove that the resulting credit is complete.
 
-The experiments below are a research record, not a claim that ALOPEX has replaced backpropagation. They include a single-seed MNIST reproduction, a short sensor-control pilot, and a separate learned-credit hybrid. Their architectures, budgets, and methods differ.
+The following comparisons test changes in the information available to the learner; they do not claim that ALOPEX replaces backpropagation. They include a single-seed MNIST reproduction, a short sensor-control pilot, and a separate learned-credit hybrid. Their architectures, budgets, and methods differ.
 
-###### From Global Consequence To Local Credit
+### From Global Consequence To Local Credit
 
 The original ALOPEX work used correlations between perturbations and responses to identify visual receptive fields. Later work adapted correlative learning to feedforward and recurrent neural networks. The recovered mini-batch ALOPEX translation is a narrower historical starting point: its default includes gradient-seeded warmup, so it is not strictly gradient-free throughout. The written thesis is available, but equivalence between the recovered translation and the exact submitted notebook is unresolved.
 
@@ -31,7 +37,7 @@ The subsequent recovered branches changed how consequences were attributed:
 
 <div class="scientific-table-scroll" role="region" aria-label="Recovered credit branches" tabindex="0" style="overflow-x:auto">
 <table class="scientific-data-table" style="font-variant-numeric:tabular-nums">
-<caption>Recovered credit branches</caption>
+<caption>Table III.1. Recovered credit branches</caption>
 <thead><tr><th scope="col">Branch</th><th scope="col">Intervention or measurement</th><th scope="col">What it addressed</th><th scope="col">What remained</th></tr></thead>
 <tbody>
 <tr><th scope="row">Historical-Credit</th><td>Credit a previous move using a later loss change</td><td>Avoid explicit paired probes</td><td>A global, potentially stale signal</td></tr>
@@ -43,41 +49,24 @@ The subsequent recovered branches changed how consequences were attributed:
 
 The archive does not support a complete account of every version between Block-Replay and the recovered Activation-Space branch. Missing versions should not be read as failed experiments.
 
-###### Measuring In Activation Space
+## Mathematical framework and methods
 
-Consider a hidden preactivation `a`, an example loss `E`, a direction `u`, and a probe radius `sigma`. A paired measurement compares the loss after opposite interventions:
+The sensor-level hypothesis is that differentiating the measurement across examples and moving it to a narrower representation improves the information available for a local update. A separate question is whether the resulting operator is complete and economical. We therefore retain the complete-method controls rather than pool dissimilar models.
 
-```text
-c = [E(a - sigma u) - E(a + sigma u)] / (2 sigma)
-```
+### Measuring In Activation Space
 
-The sign convention makes `c u` a favorable-direction signal. Averaging over sampled directions estimates hidden credit; it is not automatically the full gradient. Crucially, the implementation keeps the consequence per example before using cached layer inputs to construct weight evidence. It also scales the probe radius with a running estimate of activation magnitude.
+Consider a hidden preactivation $a$, an example loss $E$, a direction $u$, and a probe radius $\sigma$. A paired measurement compares the loss after opposite interventions:
+
+$$
+c=\frac{E(a-\sigma u)-E(a+\sigma u)}{2\sigma}.
+\tag{III.1}
+$$
+
+The sign convention makes $cu$ a favorable-direction signal. Averaging over sampled directions estimates hidden credit; it is not automatically the full gradient. Crucially, the implementation keeps the consequence per example before using cached layer inputs to construct weight evidence. It also scales the probe radius with a running estimate of activation magnitude.
 
 The recovered hybrid-head variant uses a supervised local output signal. Thus, even when the hidden sensor uses function evaluations, a description of the complete method must also specify what happens at the output and how evidence drives updates.
 
-###### Experiments, Kept Separate
-
-:::interactive alopex-family-evidence.js Recorded experiment outcomes
-These are different cohorts, not a combined leaderboard. Percentages are accuracy.
-:::
-
-The MNIST table is a **single-seed, eight-epoch** frozen reproduction on a shared-initialization 784-to-1024-to-10 model. Its best test accuracies are descriptive, not an uncertainty estimate. In this run the hybrid-head variant took about 206 seconds versus about 30 seconds for AdamW; equal epochs are not equal compute.
-
-The 390-step pilot used two seeds and held-out training validation. Replacing the repaired derivative-free sensor with matched per-example JVPs changed the two outcomes by **+0.04 and -1.94 percentage points**. The mixed result does not show that exact derivatives are generally unhelpful; it says this substitution did not consistently improve the tested learner in this short pilot.
-
-The learned-credit CIFAR-10 cohort is a different method and experiment. Its three paired seeds, 50-epoch horizon, and residual-MLP architecture must not be pooled with either result above. Its practical five-point engineering criterion is not an equivalence test.
-
-###### Exactness Is Not Coverage
-
-An exact directional derivative answers how the loss changes along one chosen direction. A finite difference approximates the same kind of directional measurement, with error that depends on the probe radius and local function. Neither reveals components outside the measured span.
-
-```text
-useful credit = credit in the measured span + credit outside it
-```
-
-Cleaner coefficients can improve what is measured without recovering what is missing. In the separate 64-hidden parameter-JVP sweep, recorded final accuracy increased from 50.56% at one direction to 85.97% at 64 directions while elapsed time rose from about 34 to 539 seconds. That is one run under one protocol, not a universal monotonicity result or a direct comparison with the 1024-hidden activation-space run. An older finite-difference versus JVP frozen control failed its measurement contract and should not be used as a causal comparison.
-
-###### The Family Branches
+### The Family Branches
 
 **Activation-Space ALOPEX** uses antithetic hidden interventions, per-example consequences, local reconstruction, and persistent correlative state. Its recovered rule is distinct from the later two-timescale branch.
 
@@ -89,40 +78,49 @@ Cleaner coefficients can improve what is measured without recovering what is mis
 
 **Learned Credit-Map Hybrid** uses sparse directional measurements to train a map from output residuals to hidden credit and applies the reconstructed parameter evidence with AdamW. It changes both persistent representation and actuator, so its complete-method results cannot isolate the effect of a better sensor. It is ALOPEX-inspired, not a purely derivative-free ALOPEX implementation.
 
-###### What The Results Do And Do Not Show
+### GCL-02 and GCL-07 — Identifiability is not credit strength
+
+The independent GCL theory studies formalize the information bottleneck without assuming a particular network or ALOPEX estimator. Let $G$ stack the gradients of $n$ individual associations in $d$ coordinates, $a$ be known aggregation weights, and $x$ a probe direction. At a fixed state the first-order scalar measurement is
+$$
+e/\delta=a^\top Gx.
+\tag{III.2}
+$$
+For fixed $a$, replacing $G$ by $G+Z$ with $a^\top Z=0$ leaves every such observation unchanged. Even exact finite aggregate evaluations cannot distinguish two differently labeled decompositions of the same loss function. Known component labels or component loss access can remove the ambiguity. Varying both exposures and directions yields design rows $a_t^\top\otimes x_t^\top$ acting on $\operatorname{vec}(G^\top)$. Recovery of unrestricted fixed $G$ requires joint rank $nd$, not merely many observations. In a four-association, eight-coordinate Hadamard construction, fixed aggregation has rank 8 and nullity 24; full crossed exposure and direction design has rank 32. This is an exact linear inverse-problem diagnostic (GCL-02).
+
+## Results
+
+The evidence consists of distinct frozen neural-network cohorts and a stationary system-identification diagnostic. The latter is not an activation-space neural learning experiment; it isolates the observation geometry that the neural comparisons cannot identify on their own.
+
+### Experiments, Kept Separate
+
+:::interactive alopex-family-evidence.js Recorded experiment outcomes
+These are different cohorts, not a combined leaderboard. Percentages are accuracy.
+:::
+
+The MNIST table is a **single-seed, eight-epoch** frozen reproduction on a shared-initialization 784-to-1024-to-10 model. Its best test accuracies are descriptive, not an uncertainty estimate. In this run the hybrid-head variant took about 206 seconds versus about 30 seconds for AdamW; equal epochs are not equal compute.
+
+The 390-step pilot used two seeds and held-out training validation. Replacing the repaired derivative-free sensor with matched per-example JVPs changed the two outcomes by **+0.04 and -1.94 percentage points**. The mixed result does not show that exact derivatives are generally unhelpful; it says this substitution did not consistently improve the tested learner in this short pilot.
+
+The learned-credit CIFAR-10 cohort is a different method and experiment. Its three paired seeds, 50-epoch horizon, and residual-MLP architecture must not be pooled with either result above. Its practical five-point engineering criterion is not an equivalence test.
+
+### Exactness Is Not Coverage
+
+An exact directional derivative answers how the loss changes along one chosen direction. A finite difference approximates the same kind of directional measurement, with error that depends on the probe radius and local function. Neither reveals components outside the measured span.
+
+For a gradient $g$ and the orthogonal projector $P_S$ onto the sampled direction span $S$,
+$$
+g=P_Sg+(I-P_S)g.
+\tag{III.3}
+$$
+An exact measurement of the first term does not determine the second without additional assumptions.
+
+Cleaner coefficients can improve what is measured without recovering what is missing. In the separate 64-hidden parameter-JVP sweep, recorded final accuracy increased from 50.56% at one direction to 85.97% at 64 directions while elapsed time rose from about 34 to 539 seconds. That is one run under one protocol, not a universal monotonicity result or a direct comparison with the 1024-hidden activation-space run. An older finite-difference versus JVP frozen control failed its measurement contract and should not be used as a causal comparison.
+
+### What The Results Do And Do Not Show
 
 The experiments show a useful way to restructure the credit problem: intervene in a representation, retain example-level consequences, and reconstruct local parameter evidence. They also show that improving a sensor is not the same as acquiring enough directional coverage.
 
 In the recorded learned-credit residual-MLP scaling family, the depth-32 cohort exceeded the project's five-percentage-point gap criterion. An off-policy layerwise oracle diagnostic at width 512, depth 32 (epoch 20, two calibration seeds) clarifies why: hidden-credit cosine alignment falls monotonically from 0.998 immediately below the linear head (stage 31; 99.4% of the oracle single-layer loss drop) to 0.675 at the earliest stage (stage 0; 37.9% of the oracle loss drop), and even a noise-free fresh mean Jacobian (0.721) or oracle ridge-fitted shared matrix (0.732) cannot recover input-conditioned Jacobian variation across 31 nonlinear blocks. A corrected resident-step benchmark measured 5.203 ms for the hybrid and 2.104 ms for AdamW in one session; that is not end-to-end training throughput. In a separate five-seed CIFAR-10 convolutional probe extension, extending training from 390 to 1,170 steps raised validation accuracy from 39.14% to 42.26% while AdamW rose from 51.95% to 58.06%, widening the gap from 12.80 to 15.79 percentage points. A separate 113.3-million-parameter two-timescale result demonstrates execution, not competitive convergence. No recorded autoregressive small-language-model training result establishes transfer to that setting.
-
-The source's separate schema-v2 campaign remains staging. It cannot support new headline performance, causal, or multiseed conclusions until complete and its release checks pass. No experiment was rerun for this article.
-
-###### Sources And Further Reading
-
-- <a href="/pro-log/alopex-partial-negative-result/">ALOPEX: A Partial Negative Result</a> contains the wider research narrative, derivations, evidence boundaries, references, and reader-data download.
-- <a href="/pro-log/assets/alopex/family-frozen-statistics-d86e9abd96be.json">Frozen MNIST and parameter-JVP statistics</a> are the source reader's frozen single-seed record, including the unexecuted large-model arm.
-- [Harth and Tzanakou, 1974](https://doi.org/10.1016/0042-6989(74)90024-8), the original receptive-field ALOPEX record.
-- [Unnikrishnan and Venugopal, 1994](https://doi.org/10.1162/neco.1994.6.3.469), ALOPEX for feedforward and recurrent networks.
-- [Bia, 2001](https://doi.org/10.1142/S0129065701000928), ALOPEX-B.
-- [Roy, 2023](https://hdl.handle.net/10214/27818), *Mini-Batch Alopex-b For Training Neural Networks*.
-
-The pilot and learned-credit values are reader-replay summaries from `src/data/chapterCloseEvidence.js`, included in the wider article's evidence download. These are distinct records, not independent replications performed for this page.
-
-###### Later perspective (December 14, 2026)
-
-Activation-space measurements reduce the dimension of a local probe relative to probing all synaptic coordinates, but they do not remove the information requirement. Structured Hadamard directions can improve coverage; exact directional derivatives do not determine a full gradient without a sufficient span or justified structure. Per-output feedback is more differentiated than a single aggregate signal, but hidden credit remains input- and depth-dependent. For differentiable end-to-end systems, exact backpropagation remains the reference; a useful complementary mechanism is not established by credit estimation alone. Subsequent NMA experiments are consolidated in <a href="/pro-log/neural-manifold-alopex-v1/">Chapter IV</a>. See <a href="/pro-log/alopex-consequence-driven-dynamics/">Chapter V</a> for the separate mechanistic question.
-
-The historical Hadamard implementation and its variants are documented in the <a href="https://github.com/protimroy/alopex_2026/blob/c76e64026d22565538d7930144b77e394d675ee6/current_experimentation/hfd_final_core.py">structured-direction implementation</a> and <a href="https://github.com/protimroy/alopex_2026/blob/c76e64026d22565538d7930144b77e394d675ee6/docs/alopex_master_log.md">research master log</a>. The latter records 98.41% MNIST accuracy for the v42 Adam-slot actuator and 97.28% for the v43 C/S actuator, with widespread clipping in the latter. These are recorded historical variant results, not a new matched-compute replication or an isolated causal estimate of the actuator effect. The relevant conclusion is to separate the measurement geometry from the actuator and its compute cost. The later <a href="/pro-log/alopex-evidence/#supplemental-scaling-audit">ALOPEX-U null gate</a> demonstrates why successful rejection of a zero residual still does not guarantee an economical training procedure.
-
-## GCL-02 and GCL-07 — Identifiability is not credit strength
-
-*Technical update · December 15, 2026. Independent follow-up study; no new ALOPEX training.*
-
-The following independent theory studies formalize the information bottleneck without assuming a particular network or ALOPEX estimator. Let $G$ stack the gradients of $n$ individual associations in $d$ coordinates, $a$ be known aggregation weights, and $x$ a probe direction. At a fixed state the first-order scalar measurement is
-$$
-e/\delta=a^\top Gx.
-$$
-For fixed $a$, replacing $G$ by $G+Z$ with $a^\top Z=0$ leaves every such observation unchanged. Even exact finite aggregate evaluations cannot distinguish two differently labeled decompositions of the same loss function. Known component labels or component loss access can remove the ambiguity. Varying both exposures and directions yields design rows $a_t^\top\otimes x_t^\top$ acting on $\operatorname{vec}(G^\top)$. Recovery of unrestricted fixed $G$ requires joint rank $nd$, not merely many observations. In a four-association, eight-coordinate Hadamard construction, fixed aggregation has rank 8 and nullity 24; full crossed exposure and direction design has rank 32. This is an exact linear inverse-problem diagnostic (GCL-02).
 
 ### Temporal credit under persistent exploration
 
@@ -132,6 +130,7 @@ $$
 r_t&=h^\top X_t+\xi_t,\\
 c&=\mathbb E[X_t r_t]=\Gamma h.
 \end{aligned}
+\tag{III.4}
 $$
 The population inverse $h=\Gamma^{-1}c$ is valid when the covariance is invertible. Conditional on the full exogenous design matrix $X$ and independent Gaussian noise of variance $\sigma^2$, least squares has covariance $\sigma^2(X^\top X)^{-1}$. At $\rho=1$ with constant random state only the sum of coefficients is observable. Conditioning worsens before identifiability is lost.
 
@@ -141,12 +140,13 @@ $$
 r_t={}&x_{t-3}-0.8x_{t-8}\\
 &+0.5x_{t-12}-0.7x_{t-13}+\xi_t.
 \end{aligned}
+\tag{III.5}
 $$
 Sixteen paired seeds, four persistence levels, two nested budgets (4,096 and 32,768 observations), seven estimators, independent noise SD 0.5. The true lag horizon and persistence are supplied to relevant controls. There are 896 records, not 896 independent seeds.
 
 <div class="scientific-table-scroll" role="region" aria-label="GCL-07 — Median relative coefficient error (%) at N = 32,768" tabindex="0" style="overflow-x:auto">
 <table class="scientific-data-table" style="font-variant-numeric:tabular-nums">
-<caption>GCL-07 — Median relative coefficient error (%) at N = 32,768</caption>
+<caption>Table III.2. GCL-07 — Median relative coefficient error (%) at N = 32,768</caption>
 <thead><tr><th scope="col">Estimator</th><th scope="col" style="text-align:right">0</th><th scope="col" style="text-align:right">0.9</th><th scope="col" style="text-align:right">0.99</th><th scope="col" style="text-align:right">0.999</th></tr></thead>
 <tbody>
 <tr><th scope="row">Raw correlation</th><td style="text-align:right;white-space:nowrap">2.39</td><td style="text-align:right;white-space:nowrap">99.11</td><td style="text-align:right;white-space:nowrap">96.21</td><td style="text-align:right;white-space:nowrap">99.54</td></tr>
@@ -166,7 +166,7 @@ Sixteen paired seeds, four persistence levels, two nested budgets (4,096 and 32,
 <div class="cnd-bar-row" role="listitem" data-value="18.8802085982896"><div class="cnd-bar-label"><span>Innovation deconvolution</span><strong>18.88%</strong></div><div class="cnd-bar-track" aria-hidden="true"><div class="cnd-bar-fill" style="width:18.8802085982896%"></div></div></div>
 <div class="cnd-bar-row" role="listitem" data-value="31.895577775054118"><div class="cnd-bar-label"><span>Reward-only baseline</span><strong>31.90%</strong></div><div class="cnd-bar-track" aria-hidden="true"><div class="cnd-bar-fill" style="width:31.895577775054118%"></div></div></div>
 <div class="cnd-bar-row" role="listitem" data-value="19.350336840043486"><div class="cnd-bar-label"><span>Matched baseline</span><strong>19.35%</strong></div><div class="cnd-bar-track" aria-hidden="true"><div class="cnd-bar-fill" style="width:19.350336840043486%"></div></div></div>
-</div><figcaption><span class="figure-label">GCL-07 · Reconstruction at persistence 0.999</span><span class="figure-explanation">Relative coefficient L2 error; lower is better. Seed medians, 32,768 observations per seed. No equal-compute or superiority claim.</span><span class="figure-source"><a href="https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/general_correlative_learning/GCL07_theory.md">Source record</a></span></figcaption></figure>
+</div><figcaption><span class="figure-label">Figure III.1. GCL-07 · Reconstruction at persistence 0.999</span><span class="figure-explanation">Relative coefficient L2 error; lower is better. Seed medians, 32,768 observations per seed. No equal-compute or superiority claim.</span><span class="figure-source"><a href="https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/general_correlative_learning/GCL07_theory.md">Source record</a></span></figcaption></figure>
 
 For the four nonzero coefficients, OLS recovers all signs in all 16 seeds at each persistence level; raw correlation does not recover all four signs in any seed at positive persistence (large budget). Median OLS reconstruction error rises from 0.67% to 19.34%, while absolute population signal-prediction RMSE rises only from 0.01039 to 0.01109. The corresponding zero-sum signal SD also falls from 1.5427 to 0.1061; stable absolute error is not stable relative predictive quality.
 
@@ -178,7 +178,49 @@ $$
 \mathbb E[e_t r_t]&=W\Gamma h,\\
 \operatorname{rank}(W\Gamma)&\leq m.
 \end{aligned}
+\tag{III.6}
 $$
 Four truncated exponential traces leave 13 unidentified dimensions among 17 coefficients; a constructed unit null vector changes the coefficient vector without changing the four retained moments (residual at most $1.43\times10^{-16}$). This does not constrain all adaptive eligibility systems or other statistics. GCL-07 closes the stationary temporal-identification branch. No new neural learner or ALOPEX advantage is established.
 
+<span id="later-perspective-december-14-2026"></span>
+
+## Discussion
+
+Activation-space measurements reduce the dimension of a local probe relative to probing all synaptic coordinates, but they do not remove the information requirement. Structured Hadamard directions can improve coverage; exact directional derivatives do not determine a full gradient without a sufficient span or justified structure. Per-output feedback is more differentiated than a single aggregate signal, but hidden credit remains input- and depth-dependent. For differentiable end-to-end systems, exact backpropagation remains the reference; a useful complementary mechanism is not established by credit estimation alone. Subsequent NMA experiments are consolidated in <a href="/pro-log/neural-manifold-alopex-v1/">Chapter IV</a>. See <a href="/pro-log/alopex-consequence-driven-dynamics/">Chapter V</a> for the separate mechanistic question.
+
+The historical Hadamard implementation and its variants are documented in the <a href="https://github.com/protimroy/alopex_2026/blob/c76e64026d22565538d7930144b77e394d675ee6/current_experimentation/hfd_final_core.py">structured-direction implementation</a> and <a href="https://github.com/protimroy/alopex_2026/blob/c76e64026d22565538d7930144b77e394d675ee6/docs/alopex_master_log.md">research master log</a>. The latter records 98.41% MNIST accuracy for the v42 Adam-slot actuator and 97.28% for the v43 C/S actuator, with widespread clipping in the latter. These are recorded historical variant results, not a new matched-compute replication or an isolated causal estimate of the actuator effect. The relevant conclusion is to separate the measurement geometry from the actuator and its compute cost. The later <a href="/pro-log/alopex-evidence/#supplemental-scaling-audit">ALOPEX-U null gate</a> demonstrates why successful rejection of a zero residual still does not guarantee an economical training procedure.
+
+The connection between the two experimental families is an information restriction, not shared architecture: exact directional coefficients constrain a projection, and delayed scalar outcomes mix historical effects through an input covariance. In both settings a stronger actuator cannot recover an unobserved component without further information. Conversely the population identifiability result is insufficient to guarantee a useful finite-budget learner.
+
+## Limitations
+
+The source's separate schema-v2 campaign remains staging. It cannot support new headline performance, causal, or multiseed conclusions until complete and its release checks pass. No experiment was rerun for this article. The identification experiment supplies the correct lag horizon and, where needed, persistence. It assumes fixed exogenous linear coefficients and independent noise. Its seed-based reconstruction results do not establish general hidden neural credit or improved training.
+
+## Conclusion
+
+Local interventions improve differentiation of the observations, not the fundamental rank requirement. Within the stationary delayed model, conventional methods suffice and the branch is closed. The remaining architectural question is how to preserve relevant token- and input-dependent credit economically; Chapter IV tests that question.
+
+<span id="sources-and-further-reading"></span>
+
+## References and reproducibility
+
+- <a href="/pro-log/alopex-partial-negative-result/">ALOPEX: A Partial Negative Result</a> contains the wider research narrative, derivations, evidence boundaries, references, and reader-data download.
+- <a href="/pro-log/assets/alopex/family-frozen-statistics-d86e9abd96be.json">Frozen MNIST and parameter-JVP statistics</a> are the source reader's frozen single-seed record, including the unexecuted large-model arm.
+- [Harth and Tzanakou, 1974](https://doi.org/10.1016/0042-6989(74)90024-8), the original receptive-field ALOPEX record.
+- [Unnikrishnan and Venugopal, 1994](https://doi.org/10.1162/neco.1994.6.3.469), ALOPEX for feedforward and recurrent networks.
+- [Bia, 2001](https://doi.org/10.1142/S0129065701000928), ALOPEX-B.
+- [Roy, 2023](https://hdl.handle.net/10214/27818), *Mini-Batch Alopex-b For Training Neural Networks*.
+
+The pilot and learned-credit values are reader-replay summaries from `src/data/chapterCloseEvidence.js`, included in the wider article's evidence download. These are distinct records, not independent replications performed for this page.
+
 Source records: <a href="https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/general_correlative_learning/GCL02_theory.md">GCL02</a> · <a href="https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/general_correlative_learning/GCL07_theory.md">GCL07</a>. <a href="https://github.com/protimroy/alopex_2026/tree/635caedd580fdf4d406359fb8dd63f567757dd59/research/general_correlative_learning/GCL07">Executable and verified per-seed results</a>.
+
+<a href="/pro-log/alopex-evidence/">Evidence and technical appendix</a>.
+
+## Continue reading
+
+Previous: <a href="/pro-log/alopex-partial-negative-result/">II — ALOPEX: A Partial Negative Result</a>.
+
+Next: <a href="/pro-log/neural-manifold-alopex-v1/">IV — Neural Manifold ALOPEX</a>.
+
+<a href="/pro-log/alopex-thread/">Complete research thread</a> · <a href="/pro-log/alopex-evidence/">Evidence and technical appendix</a>.

@@ -20,6 +20,7 @@ routes=[urlsplit(p["url"]).path for p in catalog["pages"]]
 if not prefix and (OUT/"search/index.html").exists(): routes.append("/search/")
 routes=list(dict.fromkeys(routes))
 rows=[]
+editorial=json.loads((ROOT/"docs/alopex-monograph-editorial-audit.json").read_text())["pages"]
 with tempfile.TemporaryDirectory() as tmp:
     mount=Path(tmp)
     if prefix:
@@ -162,7 +163,21 @@ with tempfile.TemporaryDirectory() as tmp:
                                     fid=fig.get_attribute("data-cnd-figure")
                                     fig.screenshot(path=str(REPORT/(f"figure-{fid}-{width}-{scheme}.png")))
                                 page.evaluate("window.scrollTo(0,0)")
-                        record={"route":route,"width":width,"scheme":scheme,"pass":bool(good),"toc_ok":bool(toc_ok),"design_ok":bool(design_ok),"design":design,"page_errors":errors,**metrics}
+                        # Validate all numbered display blocks, including those formerly rendered inline.
+                        equation_count=editorial.get(chapter,{}).get("equations",0)
+                        equation_ok=True
+                        rendered_equations=0
+                        if equation_count:
+                            page.wait_for_selector(".article-content .katex-display",timeout=15000)
+                            rendered_equations=page.locator(".article-content .katex-display").count()
+                            tags=editorial[chapter]["numbered_tags"]
+                            annotations=page.locator(".article-content .katex-display annotation[encoding='application/x-tex']").all_text_contents()
+                            equation_ok=(rendered_equations>=equation_count and all(any("\\tag{"+tag+"}" in a for a in annotations) for tag in tags if tag) and page.locator(".article-content .katex-error").count()==0)
+                            good=good and equation_ok
+                        # Re-measure after KaTeX and figure rendering; local scroll is allowed.
+                        final_width=page.evaluate("document.documentElement.scrollWidth")
+                        good=good and final_width<=metrics["viewport"]+2 and not errors
+                        record={"route":route,"width":width,"scheme":scheme,"pass":bool(good),"toc_ok":bool(toc_ok),"design_ok":bool(design_ok),"design":design,"page_errors":errors,"equation_ok":equation_ok,"expected_equations":equation_count,"rendered_equations":rendered_equations,"final_width":final_width,**metrics}
                         rows.append(record)
                         if not good or width in (390,1440) or route in (routes[0],routes[-1]):
                             name=(route.strip("/").replace("/","-") or "home")+f"-{width}-{scheme}.png"
