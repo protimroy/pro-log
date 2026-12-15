@@ -11,6 +11,18 @@ From correlative neural learning to an unresolved small-language-model scale tes
 
 Contents
 
+## Abstract
+
+ This report reconstructs the progression from global consequence feedback to local activation measurements and learned hidden-credit maps. The evidence establishes limited learning and parameter-scale execution, but not competitive convergence at small-language-model scale. Later verifier-gated and inverse-problem controls sharpen the explanation: a direction measurement is not a full gradient, finite work depends on curvature, and evaluation overhead can erase the value of an otherwise safe correction. We retain the original historical reader as the primary evidence record and interpret its results against these subsequent controls.
+
+## Interpretation of the scaling evidence
+
+ The comparison must distinguish three questions: does the update contain useful credit; does the resulting finite movement improve the objective; and does the improvement justify the observation and actuator cost? For an isotropic independent sign probe in dimension 12,730, the RMS cosine to a fixed gradient is about 0.886%. This is a reference for random coverage, not an upper bound on structured or adaptive probes. GCL-03 shows that even exact loss and gradient observations along an old subspace leave transverse curvature undetermined; GCL-04 shows that repeated observations can improve precision within a span without identifying its complement.
+
+ The later ALOPEX-U null gate (five paired seeds, 75 probe events) accepted zero corrections and matched all reported equal-step losses exactly, yet its compute-proxy-matched median loss was 51.42% worse because fewer base updates fit the budget. This was a workstation-audit transcription with an example-count proxy, not an independently verified wall-time benchmark. It closes the tested residual mechanism, not all complementary learning rules.
+
+ The derivations, comparison table, source records and information-gain figure are in the supplemental scaling audit (https://www.protimroy.com/pro-log/alopex-evidence/#supplemental-scaling-audit). Chapter III examines local credit and Chapter IV compact transport. The full historical report below retains its original section sequence, equation index, interactive results and bibliography.
+
 ###### Constrain the claim before scaling again
 
 The article uses chronological reconstruction only where source records establish the sequence. It does not assign undocumented intent to missing experiments or reinterpret unrecovered versions as successful or failed ablations.

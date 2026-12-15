@@ -5,16 +5,16 @@
 ## Public pages
 - [Pro-Log](https://www.protimroy.com/pro-log/index.md): Research notes and experimental reports on neural computation and machine learning. (canonical: https://www.protimroy.com/pro-log/)
 - [Activation-Space ALOPEX](https://www.protimroy.com/pro-log/activation-space-alopex/index.md): Public page (canonical: https://www.protimroy.com/pro-log/activation-space-alopex/)
-- [Expanded decoder: 16, 96.3867](https://www.protimroy.com/pro-log/alopex-associative-interference/index.md): Public page (canonical: https://www.protimroy.com/pro-log/alopex-associative-interference/)
+- [VII — Associative Interference](https://www.protimroy.com/pro-log/alopex-associative-interference/index.md): Public page (canonical: https://www.protimroy.com/pro-log/alopex-associative-interference/)
 - [IX — Beyond ALOPEX](https://www.protimroy.com/pro-log/alopex-beyond/index.md): Public page (canonical: https://www.protimroy.com/pro-log/alopex-beyond/)
-- [Centered measurement: 32, -0.07914](https://www.protimroy.com/pro-log/alopex-consequence-driven-dynamics/index.md): Public page (canonical: https://www.protimroy.com/pro-log/alopex-consequence-driven-dynamics/)
+- [V — Consequence-Driven Dynamics](https://www.protimroy.com/pro-log/alopex-consequence-driven-dynamics/index.md): Public page (canonical: https://www.protimroy.com/pro-log/alopex-consequence-driven-dynamics/)
 - [ALOPEX — Evidence and Technical Appendix](https://www.protimroy.com/pro-log/alopex-evidence/index.md): Public page (canonical: https://www.protimroy.com/pro-log/alopex-evidence/)
 - [VI — Formation of Neural Computation](https://www.protimroy.com/pro-log/alopex-formation-of-computation/index.md): Public page (canonical: https://www.protimroy.com/pro-log/alopex-formation-of-computation/)
 - [I — Foundations of Correlative Learning](https://www.protimroy.com/pro-log/alopex-foundations/index.md): Public page (canonical: https://www.protimroy.com/pro-log/alopex-foundations/)
 - [ALOPEX: A Partial Negative Result](https://www.protimroy.com/pro-log/alopex-partial-negative-result/index.md): Public page (canonical: https://www.protimroy.com/pro-log/alopex-partial-negative-result/)
-- [Write norm / anchor-only norm: 6, 6.869697](https://www.protimroy.com/pro-log/alopex-stability-adaptability/index.md): Public page (canonical: https://www.protimroy.com/pro-log/alopex-stability-adaptability/)
+- [VIII — Stability and Adaptability](https://www.protimroy.com/pro-log/alopex-stability-adaptability/index.md): Public page (canonical: https://www.protimroy.com/pro-log/alopex-stability-adaptability/)
 - [ALOPEX: From Correlative Learning to Neural Dynamics](https://www.protimroy.com/pro-log/alopex-thread/index.md): Public page (canonical: https://www.protimroy.com/pro-log/alopex-thread/)
-- [NMA reference learning pipeline](https://www.protimroy.com/pro-log/neural-manifold-alopex-v1/index.md): Public page (canonical: https://www.protimroy.com/pro-log/neural-manifold-alopex-v1/)
+- [Neural Manifold ALOPEX](https://www.protimroy.com/pro-log/neural-manifold-alopex-v1/index.md): Public page (canonical: https://www.protimroy.com/pro-log/neural-manifold-alopex-v1/)
 
 ## Related sites
 - [Protim Roy](https://www.protimroy.com/llms.txt)

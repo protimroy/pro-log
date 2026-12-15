@@ -1,4 +1,4 @@
-# Expanded decoder: 16, 96.3867
+# VII — Associative Interference
 
 Canonical URL: https://www.protimroy.com/pro-log/alopex-associative-interference/
 Author/site attribution: Protim Roy
@@ -12,19 +12,45 @@ Aggregate improvement, association-specific conflict and the limits of recovery 
 
 Contents
 
-## The scientific question
+## Abstract
 
- Can a globally improving movement reinforce an individually harmful change? Let \(L=n^{-1}\sum_i\ell_i\) with per-association losses \(\ell_i\). The conditional first-order next work is \[ \mathbb E[\Delta\ell_i^{(1)}\mid\mathcal H]= \delta m\nabla\ell_i(w)^\top x. \] After a globally successful prior movement, \(m>0\). This reinforces its directional effects, including positive derivatives on some associations. Zero-sum changes across associations are invisible in the mean difference on that step. This is not a claim that every improving update harms a key, or that scalar feedback cannot learn the aggregate objective.
+ An update can improve mean loss while harming particular associations; a memory write can preserve every stored vector while degrading retrieval at nearby queries. These are distinct forms of interference. In the recovered sign-rule study, intact feedback harmed a median 44.35% of keys at globally improving steps, and same-state interventions show that previous harm can be compounded. In independent constructed-memory experiments, Gram-matrix correction improves noisy-query retrieval and exact projected writes preserve anchor outputs while lowering old-query accuracy. The evidence is consistent with established observation and projection geometry, not a new forgetting or repair mechanism.
 
-## Acquisition conflicts
+## Introduction
+
+ Interference is often used for several different phenomena. Here we separate conflict in an objective's per-association changes, interference between overlapping feature keys, and off-anchor changes to a stored mapping. An aggregate loss can hide the first even with exact measurements; exact vector retention can coexist with the third. Neither is automatically catastrophic forgetting.
+
+## Mathematical framework
+
+ The objective-level analysis uses the recovered conditional sign law of Chapter V. The memory-side analysis fixes a gated feature map and treats value storage as a linear readout problem. We use the first-order loss change to define local conflict; finite loss changes and query accuracy are separate measurements.
+
+### The scientific question
+
+ Can a globally improving movement reinforce an individually harmful change? Let \(L=n^{-1}\sum_i\ell_i\) with per-association losses \(\ell_i\). The conditional first-order next work is
+
+ Equation (VII.1)
+
+ \[ \mathbb E[\Delta\ell_i^{(1)}\mid\mathcal H]= \delta m\nabla\ell_i(w)^\top x. \]
+
+ After a globally successful prior movement, \(m\gt 0\). This reinforces its directional effects, including positive derivatives on some associations. Zero-sum changes across associations are invisible in the mean difference on that step. This is not a claim that every improving update harms a key, or that scalar feedback cannot learn the aggregate objective.
+
+### What information is missing?
+
+ At fixed state, if \(G\) stacks association gradients, and \(a\) is a fixed aggregation vector, arbitrarily many directional measurements identify at most \(a^\top G\) in the linearized model. Adding any \(Z\) with \(a^\top Z=0\) leaves the observations unchanged. This is ordinary inverse-problem geometry, not a new identifiability theorem. Known component losses or structured exposures can change the information available. Gradient-conflict methods already study related interference (PCGrad (https://arxiv.org/abs/2001.06782)).
+
+## Study A — Association conflict during acquisition
+
+ VRA-12A and VRA-13A compare intact feedback to rotated and IID histories and a derivative-informed stochastic sign control. The latter is an information-rich control, not an equal-access method.
+
+### Acquisition conflicts
 
  In VRA-12A, all intact, stochastic-gradient-sign and SGD runs reached CE 0.1 (16 paired seeds). At globally improving steps before matched competence, the median seed-level mean fraction of keys harmed was 44.35%, 34.62%, and 3.37%, respectively. The stochastic-gradient comparator also shows interference; the learning schedules and trajectory lengths differ.
 
-## Same-state intervention
+### Same-state intervention
 
  VRA-13A replayed the 16 intact trajectories exactly and selected 12,539 preceding globally improving events with at least one harmed association. On 634 sampled shared states, 64 common random draws were evaluated for each of four arms (162,304 finite candidates). These are nested observations, not independent training runs.
 
- Median seed-level finite next-step loss changes 
+ Table VII.1. Median seed-level finite next-step loss changes 
 
  | Feedback | Aggregate | Previously harmed keys | Previously helped keys
 
@@ -38,27 +64,35 @@ Contents
 
  For intact feedback, a median 99.77% of previously harmed occurrences had positive conditional expected first-order next work; realized next harm occurred for a median 65.86% of such occurrences. The first statistic is not a probability of finite harm. Intact harmed-group work exceeded IID and rotated controls in all 16 seed comparisons, while its aggregate work was lower than IID. Gradient-directed movement uses additional derivative information.
 
-## What about recovery?
+### What about recovery?
 
  The fraction of previously harmed occurrences at or below their pre-harm loss at horizons 1, 10 and 50 was 17.67%, 40.57%, and 56.24% (median seed summaries). Eligible sets change with horizon; these are endpoints, not first-recovery times. Ordinary progress and regression to the mean are not separated. There is no evidence here for an explicit repair or memory coordination mechanism.
 
-## What information is missing?
+## Study B — Storage geometry and neighborhood interference
 
- At fixed state, if \(G\) stacks association gradients, and \(a\) is a fixed aggregation vector, arbitrarily many directional measurements identify at most \(a^\top G\) in the linearized model. Adding any \(Z\) with \(a^\top Z=0\) leaves the observations unchanged. This is ordinary inverse-problem geometry, not a new identifiability theorem. Known component losses or structured exposures can change the information available. Gradient-conflict methods already study related interference (PCGrad (https://arxiv.org/abs/2001.06782)).
+ The AND studies hold the feature map and query distributions fixed; they introduce no ALOPEX dynamics. Their controls distinguish retrieval at stored keys from retrieval under angular displacement. Exact output fidelity is stronger than correct classification at those keys.
 
- The bounded empirical finding is that intact global feedback can compound local harm while improving the mean. It is not forgetting, capacity, or evidence of a beneficial interference mechanism. VRA12A (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA12A_report.md) · VRA13A (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA13A_report.md).
+### AND-02 and AND-03 — Memory geometry and exact retention
 
-## AND-02 and AND-03 — Memory geometry and exact retention
+ The independent AND experiments distinguish consequence-level interference from memory-side retrieval geometry. In AND-02, 64 random unit key/value pairs in dimension 32 use 512 frozen gated quadratic features. Let \(F\) contain feature rows, \(V\) value rows, \(S=FF^\top\), and \(c=\operatorname{tr}(S)/64\). For readout matrix \(W\) (features by values), compare
 
- Technical update · December 15, 2026. Independent follow-up study; no new ALOPEX training.
+ Equation (VII.2)
 
- The independent AND experiments distinguish consequence-level interference from memory-side retrieval geometry. In AND-02, 64 random unit key/value pairs in dimension 32 use 512 frozen gated quadratic features. Let \(F\) contain feature rows, \(V\) value rows, \(S=FF^\top\), and \(c=\operatorname{tr}(S)/64\). For readout matrix \(W\) (features by values), compare \( \begin{aligned} W_H&=F^\top V/c,\\ W_R&=F^\top(S+0.1cI)^{-1}V,\\ W_L&=F^\top S^{-1}V. \end{aligned} \) All 1,024 exact keys are classified correctly by all three rules, but clean relative value residuals are 0.564857, 0.128107 and approximately \(2\times10^{-15}\). Exact classification is not exact vector storage. At full row rank, gradient descent from zero on \(\|FW-V\|_F^2/2\) gives \( FW_t=[I-(I-\eta S)^t]V \) for step size \(0<\eta<2/\lambda_{\max}(S)\). The first step is proportional to the Hebbian construction and the limit is minimum-norm regression. Gram inversion removes key cross-talk; ridge regularization shrinks low-eigenvalue modes. This is established spectral filtering.
+ \[ \begin{aligned} W_H&=F^\top V/c,\\ W_R&=F^\top(S+0.1cI)^{-1}V,\\ W_L&=F^\top S^{-1}V. \end{aligned} \]
+
+ All 1,024 exact keys are classified correctly by all three rules, but clean relative value residuals are 0.564857, 0.128107 and approximately \(2\times10^{-15}\). Exact classification is not exact vector storage. At full row rank, gradient descent from zero on \(\|FW-V\|_F^2/2\) gives
+
+ Equation (VII.3)
+
+ \[ FW_t=[I-(I-\eta S)^t]V \]
+
+ for step size \(0\lt \eta\lt 2/\lambda_{\max}(S)\). The first step is proportional to the Hebbian construction and the limit is minimum-norm regression. Gram inversion removes key cross-talk; ridge regularization shrinks low-eigenvalue modes. This is established spectral filtering.
 
 HebbianRidgeLeast squares
 
-AND-02 · Retrieval versus angular displacement16 fresh seeds; common query set and cosine decoder. Seed medians at recorded angles. Construction uses different access to the full association set.Source record (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/associative_neural_dynamics/AND02_report.md)
+Figure VII.1. AND-02 · Retrieval versus angular displacement16 fresh seeds; common query set and cosine decoder. Seed medians at recorded angles. Construction uses different access to the full association set.Source record (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/associative_neural_dynamics/AND02_report.md)
 
- AND-02 — Primary angle 0.75 rad 
+ Table VII.2. AND-02 — Primary angle 0.75 rad 
 
  | Readout | Accuracy (%) | Cosine margin | Clean relative residual
 
@@ -72,13 +106,19 @@ AND-02 · Retrieval versus angular displacement16 fresh seeds; common query set 
 
 ### AND-03 — Exact anchor preservation does not preserve query neighborhoods
 
- Start with a minimum-norm memory on 64 keys and insert 16 independent associations. For existing feature rows \(F\), define \(P=I-F^+F\). Given new feature column \(a\) and residual \(r=v-W^\top a\), the exact protected write is \( \begin{aligned} u&=Pa,\\ \Delta W&=ur^\top/\|u\|^2. \end{aligned} \) If \(u\ne0\), old exact outputs are unchanged and the new target is achieved. For another query feature \(b\), the output change is \(r(b^\top u)/\|u\|^2\). Exact keys have zero overlap with \(u\), whereas imperfect queries need not. The recursive minimum-norm update equals batch minimum norm for independent feature rows; no novel algorithm is proposed.
+ Start with a minimum-norm memory on 64 keys and insert 16 independent associations. For existing feature rows \(F\), define \(P=I-F^+F\). Given new feature column \(a\) and residual \(r=v-W^\top a\), the exact protected write is
+
+ Equation (VII.4)
+
+ \[ \begin{aligned} u&=Pa,\\ \Delta W&=ur^\top/\|u\|^2. \end{aligned} \]
+
+ If \(u\ne0\), old exact outputs are unchanged and the new target is achieved. For another query feature \(b\), the output change is \(r(b^\top u)/\|u\|^2\). Exact keys have zero overlap with \(u\), whereas imperfect queries need not. The recursive minimum-norm update equals batch minimum norm for independent feature rows; no novel algorithm is proposed.
 
 Old-only decoderExpanded decoder
 
-AND-03 · Accessibility during exact sequential writesSeed medians; 16 fresh seeds and fixed 0.75-rad queries per old key. The old-only decoder controls added distractors. Vertical scale is 0–100%; exact values below.Source record (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/associative_neural_dynamics/AND03_report.md)
+Figure VII.2. AND-03 · Accessibility during exact sequential writesSeed medians; 16 fresh seeds and fixed 0.75-rad queries per old key. The old-only decoder controls added distractors. Focused vertical scale: 94–100%; exact values below.Source record (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/associative_neural_dynamics/AND03_report.md)
 
- AND-03 — Median query accuracy (%) 
+ Table VII.3. AND-03 — Median query accuracy (%) 
 
  | New writes | Old-only | Expanded
 
@@ -94,7 +134,25 @@ AND-03 · Accessibility during exact sequential writesSeed medians; 16 fresh see
 
  All 256 new writes achieved exact targets and preserved prior anchor outputs (maximum prior error \(1.166\times10^{-15}\)). The paired median old-only decline after 16 writes is −1.6602 pp (descriptive interval −1.8555 to −1.5137 pp), negative in all seeds. Some queries improve; the 452 old keys with lower sampled accuracy, 59 higher and 513 unchanged show heterogeneity. The effect is off-anchor interference under exact storage, not erasure of stored values. It is explained by established projection geometry.
 
+## Discussion
+
+ The two studies have a useful structural analogy: an aggregate statistic does not uniquely specify its components, and a set of anchor constraints does not uniquely specify the surrounding function. The first ambiguity is about observation; the second is about functional constraints. They must not be conflated. The exact projected-write formula predicts off-anchor drift from the overlap with the new residual direction, while the conditional sign law predicts only expected first-order work. Neither establishes a memory-repair policy.
+
+## Limitations
+
+ The bounded empirical finding is that intact global feedback can compound local harm while improving the mean. It is not forgetting, capacity, or evidence of a beneficial interference mechanism. Recovery horizons use different eligible event sets, and ordinary progress is not separated from regression to the mean. The AND feature map is fixed and aliases antipodal inputs; its synthetic random keys are not a pretrained language-model memory. Seed comparisons are descriptive and observations within a seed are nested.
+
+## Conclusion
+
+ Global improvement is compatible with local harm, and exact anchor retention is compatible with reduced accessibility. These findings justify measuring individual losses and query neighborhoods rather than interpreting mean loss or exact-key accuracy as sufficient evidence of memory health. Conventional inverse and projection methods account for the demonstrated effects.
+
+## References and reproducibility
+
+ VRA12A (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA12A_report.md) · VRA13A (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA13A_report.md).
+
  Source records: AND02 (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/associative_neural_dynamics/AND02_report.md) · AND03 (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/associative_neural_dynamics/AND03_report.md).
+
+ Related work: PCGrad (https://arxiv.org/abs/2001.06782); Personnaz et al., projection associative memory (https://doi.org/10.1103/PhysRevA.34.4217); recursive pseudoinverse (https://epubs.siam.org/doi/10.1137/S0895479801388194). Evidence and technical appendix (https://www.protimroy.com/pro-log/alopex-evidence/).
 
 ## Continue reading
 

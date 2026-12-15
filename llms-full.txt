@@ -55,21 +55,25 @@ What happens when correlative learning measures consequences inside a neural net
 
 Contents
 
-###### The Question
+## Abstract
+
+ Hidden activation interventions reduce the dimension at which consequences are measured and preserve example-specific evidence, but do not eliminate the problem of credit identification. The recorded sensor replacement pilot yielded mixed changes (+0.04 and −1.94 percentage points); later learned-credit controls exposed input-dependent hidden Jacobians and substantial compute cost. Independent fixed-state and delayed-consequence identification experiments explain why exact local measurements and persistent eligibility cannot substitute for sufficient observation rank. Conventional lagged regression identifies the tested stationary delayed coefficients but becomes ill-conditioned under highly persistent exploration. The evidence supports a distinction between sensor accuracy, directional coverage, credit transport and actuator cost.
+
+## Introduction
 
  ALOPEX is a family of methods that uses perturbations and their observed consequences to guide learning. In a neural network, the difficult question is not only whether a change improved the loss. It is how to assign that outcome to the parts of the network that caused it.
 
  Activation-Space ALOPEX changes where that question is asked. Instead of perturbing a large vector of weights, it intervenes at a hidden representation, measures the downstream consequence, and uses the input to that layer to construct local parameter evidence. The method retains correlative memory, but it does not eliminate the need for task-relevant measurements or prove that the resulting credit is complete.
 
- The experiments below are a research record, not a claim that ALOPEX has replaced backpropagation. They include a single-seed MNIST reproduction, a short sensor-control pilot, and a separate learned-credit hybrid. Their architectures, budgets, and methods differ.
+ The following comparisons test changes in the information available to the learner; they do not claim that ALOPEX replaces backpropagation. They include a single-seed MNIST reproduction, a short sensor-control pilot, and a separate learned-credit hybrid. Their architectures, budgets, and methods differ.
 
-###### From Global Consequence To Local Credit
+### From Global Consequence To Local Credit
 
  The original ALOPEX work used correlations between perturbations and responses to identify visual receptive fields. Later work adapted correlative learning to feedforward and recurrent neural networks. The recovered mini-batch ALOPEX translation is a narrower historical starting point: its default includes gradient-seeded warmup, so it is not strictly gradient-free throughout. The written thesis is available, but equivalence between the recovered translation and the exact submitted notebook is unresolved.
 
  The subsequent recovered branches changed how consequences were attributed:
 
- Recovered credit branches 
+ Table III.1. Recovered credit branches 
 
  | Branch | Intervention or measurement | What it addressed | What remained
 
@@ -83,17 +87,49 @@ Contents
 
  The archive does not support a complete account of every version between Block-Replay and the recovered Activation-Space branch. Missing versions should not be read as failed experiments.
 
-###### Measuring In Activation Space
+## Mathematical framework and methods
 
- Consider a hidden preactivation a, an example loss E, a direction u, and a probe radius sigma. A paired measurement compares the loss after opposite interventions:
+ The sensor-level hypothesis is that differentiating the measurement across examples and moving it to a narrower representation improves the information available for a local update. A separate question is whether the resulting operator is complete and economical. We therefore retain the complete-method controls rather than pool dissimilar models.
 
-c = [E(a - sigma u) - E(a + sigma u)] / (2 sigma)
+### Measuring In Activation Space
 
- The sign convention makes c u a favorable-direction signal. Averaging over sampled directions estimates hidden credit; it is not automatically the full gradient. Crucially, the implementation keeps the consequence per example before using cached layer inputs to construct weight evidence. It also scales the probe radius with a running estimate of activation magnitude.
+ Consider a hidden preactivation \(a\), an example loss \(E\), a direction \(u\), and a probe radius \(\sigma\). A paired measurement compares the loss after opposite interventions:
+
+ Equation (III.1)
+
+ \[ c=\frac{E(a-\sigma u)-E(a+\sigma u)}{2\sigma}. \]
+
+ The sign convention makes \(cu\) a favorable-direction signal. Averaging over sampled directions estimates hidden credit; it is not automatically the full gradient. Crucially, the implementation keeps the consequence per example before using cached layer inputs to construct weight evidence. It also scales the probe radius with a running estimate of activation magnitude.
 
  The recovered hybrid-head variant uses a supervised local output signal. Thus, even when the hidden sensor uses function evaluations, a description of the complete method must also specify what happens at the output and how evidence drives updates.
 
-###### Experiments, Kept Separate
+### The Family Branches
+
+ Activation-Space ALOPEX uses antithetic hidden interventions, per-example consequences, local reconstruction, and persistent correlative state. Its recovered rule is distinct from the later two-timescale branch.
+
+ Activation-JVP ALOPEX replaces finite hidden-space consequences with exact directional derivatives while retaining a C/S-style state and clipped update. A recovered digits source establishes a mechanism and update ordering; it is not a fresh rerun or complete recovery of the historical program.
+
+ Two-Timescale Activation-Space ALOPEX uses function evaluations for its sensor, persistent low-rank C/S state, and a separate full transient path for current credit. Basis refresh and state transport are part of the method; the elementwise slower-state transport is a heuristic, not exact covariance transport.
+
+ Matched-JVP Control changes the repaired branch's sensor while retaining its C/S comparison target and actuator. This is the short pilot above, not a full-horizon final comparison.
+
+ Learned Credit-Map Hybrid uses sparse directional measurements to train a map from output residuals to hidden credit and applies the reconstructed parameter evidence with AdamW. It changes both persistent representation and actuator, so its complete-method results cannot isolate the effect of a better sensor. It is ALOPEX-inspired, not a purely derivative-free ALOPEX implementation.
+
+### GCL-02 and GCL-07 — Identifiability is not credit strength
+
+ The independent GCL theory studies formalize the information bottleneck without assuming a particular network or ALOPEX estimator. Let \(G\) stack the gradients of \(n\) individual associations in \(d\) coordinates, \(a\) be known aggregation weights, and \(x\) a probe direction. At a fixed state the first-order scalar measurement is
+
+ Equation (III.2)
+
+ \[ e/\delta=a^\top Gx. \]
+
+ For fixed \(a\), replacing \(G\) by \(G+Z\) with \(a^\top Z=0\) leaves every such observation unchanged. Even exact finite aggregate evaluations cannot distinguish two differently labeled decompositions of the same loss function. Known component labels or component loss access can remove the ambiguity. Varying both exposures and directions yields design rows \(a_t^\top\otimes x_t^\top\) acting on \(\operatorname{vec}(G^\top)\). Recovery of unrestricted fixed \(G\) requires joint rank \(nd\), not merely many observations. In a four-association, eight-coordinate Hadamard construction, fixed aggregation has rank 8 and nullity 24; full crossed exposure and direction design has rank 32. This is an exact linear inverse-problem diagnostic (GCL-02).
+
+## Results
+
+ The evidence consists of distinct frozen neural-network cohorts and a stationary system-identification diagnostic. The latter is not an activation-space neural learning experiment; it isolates the observation geometry that the neural comparisons cannot identify on their own.
+
+### Experiments, Kept Separate
 
 ### Activation-space on MNIST
 
@@ -139,64 +175,45 @@ Recorded experiment outcomes These are different cohorts, not a combined leaderb
 
  The learned-credit CIFAR-10 cohort is a different method and experiment. Its three paired seeds, 50-epoch horizon, and residual-MLP architecture must not be pooled with either result above. Its practical five-point engineering criterion is not an equivalence test.
 
-###### Exactness Is Not Coverage
+### Exactness Is Not Coverage
 
  An exact directional derivative answers how the loss changes along one chosen direction. A finite difference approximates the same kind of directional measurement, with error that depends on the probe radius and local function. Neither reveals components outside the measured span.
 
-useful credit = credit in the measured span + credit outside it
+ For a gradient \(g\) and the orthogonal projector \(P_S\) onto the sampled direction span \(S\),
+
+ Equation (III.3)
+
+ \[ g=P_Sg+(I-P_S)g. \]
+
+ An exact measurement of the first term does not determine the second without additional assumptions.
 
  Cleaner coefficients can improve what is measured without recovering what is missing. In the separate 64-hidden parameter-JVP sweep, recorded final accuracy increased from 50.56% at one direction to 85.97% at 64 directions while elapsed time rose from about 34 to 539 seconds. That is one run under one protocol, not a universal monotonicity result or a direct comparison with the 1024-hidden activation-space run. An older finite-difference versus JVP frozen control failed its measurement contract and should not be used as a causal comparison.
 
-###### The Family Branches
-
- Activation-Space ALOPEX uses antithetic hidden interventions, per-example consequences, local reconstruction, and persistent correlative state. Its recovered rule is distinct from the later two-timescale branch.
-
- Activation-JVP ALOPEX replaces finite hidden-space consequences with exact directional derivatives while retaining a C/S-style state and clipped update. A recovered digits source establishes a mechanism and update ordering; it is not a fresh rerun or complete recovery of the historical program.
-
- Two-Timescale Activation-Space ALOPEX uses function evaluations for its sensor, persistent low-rank C/S state, and a separate full transient path for current credit. Basis refresh and state transport are part of the method; the elementwise slower-state transport is a heuristic, not exact covariance transport.
-
- Matched-JVP Control changes the repaired branch's sensor while retaining its C/S comparison target and actuator. This is the short pilot above, not a full-horizon final comparison.
-
- Learned Credit-Map Hybrid uses sparse directional measurements to train a map from output residuals to hidden credit and applies the reconstructed parameter evidence with AdamW. It changes both persistent representation and actuator, so its complete-method results cannot isolate the effect of a better sensor. It is ALOPEX-inspired, not a purely derivative-free ALOPEX implementation.
-
-###### What The Results Do And Do Not Show
+### What The Results Do And Do Not Show
 
  The experiments show a useful way to restructure the credit problem: intervene in a representation, retain example-level consequences, and reconstruct local parameter evidence. They also show that improving a sensor is not the same as acquiring enough directional coverage.
 
  In the recorded learned-credit residual-MLP scaling family, the depth-32 cohort exceeded the project's five-percentage-point gap criterion. An off-policy layerwise oracle diagnostic at width 512, depth 32 (epoch 20, two calibration seeds) clarifies why: hidden-credit cosine alignment falls monotonically from 0.998 immediately below the linear head (stage 31; 99.4% of the oracle single-layer loss drop) to 0.675 at the earliest stage (stage 0; 37.9% of the oracle loss drop), and even a noise-free fresh mean Jacobian (0.721) or oracle ridge-fitted shared matrix (0.732) cannot recover input-conditioned Jacobian variation across 31 nonlinear blocks. A corrected resident-step benchmark measured 5.203 ms for the hybrid and 2.104 ms for AdamW in one session; that is not end-to-end training throughput. In a separate five-seed CIFAR-10 convolutional probe extension, extending training from 390 to 1,170 steps raised validation accuracy from 39.14% to 42.26% while AdamW rose from 51.95% to 58.06%, widening the gap from 12.80 to 15.79 percentage points. A separate 113.3-million-parameter two-timescale result demonstrates execution, not competitive convergence. No recorded autoregressive small-language-model training result establishes transfer to that setting.
 
- The source's separate schema-v2 campaign remains staging. It cannot support new headline performance, causal, or multiseed conclusions until complete and its release checks pass. No experiment was rerun for this article.
-
-###### Sources And Further Reading
-
--  ALOPEX: A Partial Negative Result (https://www.protimroy.com/pro-log/alopex-partial-negative-result/) contains the wider research narrative, derivations, evidence boundaries, references, and reader-data download.
--  Frozen MNIST and parameter-JVP statistics (https://www.protimroy.com/pro-log/assets/alopex/family-frozen-statistics-d86e9abd96be.json) are the source reader's frozen single-seed record, including the unexecuted large-model arm.
--  Harth and Tzanakou, 1974 (https://doi.org/10.1016/0042-6989(74)90024-8), the original receptive-field ALOPEX record.
--  Unnikrishnan and Venugopal, 1994 (https://doi.org/10.1162/neco.1994.6.3.469), ALOPEX for feedforward and recurrent networks.
--  Bia, 2001 (https://doi.org/10.1142/S0129065701000928), ALOPEX-B.
--  Roy, 2023 (https://hdl.handle.net/10214/27818), Mini-Batch Alopex-b For Training Neural Networks.
-
- The pilot and learned-credit values are reader-replay summaries from src/data/chapterCloseEvidence.js, included in the wider article's evidence download. These are distinct records, not independent replications performed for this page.
-
-###### Later perspective (December 14, 2026)
-
- Activation-space measurements reduce the dimension of a local probe relative to probing all synaptic coordinates, but they do not remove the information requirement. Structured Hadamard directions can improve coverage; exact directional derivatives do not determine a full gradient without a sufficient span or justified structure. Per-output feedback is more differentiated than a single aggregate signal, but hidden credit remains input- and depth-dependent. For differentiable end-to-end systems, exact backpropagation remains the reference; a useful complementary mechanism is not established by credit estimation alone. Subsequent NMA experiments are consolidated in Chapter IV (https://www.protimroy.com/pro-log/neural-manifold-alopex-v1/). See Chapter V (https://www.protimroy.com/pro-log/alopex-consequence-driven-dynamics/) for the separate mechanistic question.
-
- The historical Hadamard implementation and its variants are documented in the structured-direction implementation (https://github.com/protimroy/alopex_2026/blob/c76e64026d22565538d7930144b77e394d675ee6/current_experimentation/hfd_final_core.py) and research master log (https://github.com/protimroy/alopex_2026/blob/c76e64026d22565538d7930144b77e394d675ee6/docs/alopex_master_log.md). The latter records 98.41% MNIST accuracy for the v42 Adam-slot actuator and 97.28% for the v43 C/S actuator, with widespread clipping in the latter. These are recorded historical variant results, not a new matched-compute replication or an isolated causal estimate of the actuator effect. The relevant conclusion is to separate the measurement geometry from the actuator and its compute cost. The later ALOPEX-U null gate (https://www.protimroy.com/pro-log/alopex-evidence/#supplemental-scaling-audit) demonstrates why successful rejection of a zero residual still does not guarantee an economical training procedure.
-
-## GCL-02 and GCL-07 — Identifiability is not credit strength
-
- Technical update · December 15, 2026. Independent follow-up study; no new ALOPEX training.
-
- The following independent theory studies formalize the information bottleneck without assuming a particular network or ALOPEX estimator. Let \(G\) stack the gradients of \(n\) individual associations in \(d\) coordinates, \(a\) be known aggregation weights, and \(x\) a probe direction. At a fixed state the first-order scalar measurement is \[ e/\delta=a^\top Gx. \] For fixed \(a\), replacing \(G\) by \(G+Z\) with \(a^\top Z=0\) leaves every such observation unchanged. Even exact finite aggregate evaluations cannot distinguish two differently labeled decompositions of the same loss function. Known component labels or component loss access can remove the ambiguity. Varying both exposures and directions yields design rows \(a_t^\top\otimes x_t^\top\) acting on \(\operatorname{vec}(G^\top)\). Recovery of unrestricted fixed \(G\) requires joint rank \(nd\), not merely many observations. In a four-association, eight-coordinate Hadamard construction, fixed aggregation has rank 8 and nullity 24; full crossed exposure and direction design has rank 32. This is an exact linear inverse-problem diagnostic (GCL-02).
-
 ### Temporal credit under persistent exploration
 
- GCL-07 uses a stationary scalar AR(1) process \(x_t=\rho x_{t-1}+\eta_t\), \(|\rho|<1\), with unit marginal variance. The lag vector \(X_t=(x_t,\ldots,x_{t-16})^\top\) has covariance \(\Gamma_{ij}=\rho^{|i-j|}\). Rewards obey \[ \begin{aligned} r_t&=h^\top X_t+\xi_t,\\ c&=\mathbb E[X_t r_t]=\Gamma h. \end{aligned} \] The population inverse \(h=\Gamma^{-1}c\) is valid when the covariance is invertible. Conditional on the full exogenous design matrix \(X\) and independent Gaussian noise of variance \(\sigma^2\), least squares has covariance \(\sigma^2(X^\top X)^{-1}\). At \(\rho=1\) with constant random state only the sum of coefficients is observable. Conditioning worsens before identifiability is lost.
+ GCL-07 uses a stationary scalar AR(1) process \(x_t=\rho x_{t-1}+\eta_t\), \(|\rho|\lt 1\), with unit marginal variance. The lag vector \(X_t=(x_t,\ldots,x_{t-16})^\top\) has covariance \(\Gamma_{ij}=\rho^{|i-j|}\). Rewards obey
 
- The deliberately conflicting impulse response was \[ \begin{aligned} r_t={}&x_{t-3}-0.8x_{t-8}\\ &+0.5x_{t-12}-0.7x_{t-13}+\xi_t. \end{aligned} \] Sixteen paired seeds, four persistence levels, two nested budgets (4,096 and 32,768 observations), seven estimators, independent noise SD 0.5. The true lag horizon and persistence are supplied to relevant controls. There are 896 records, not 896 independent seeds.
+ Equation (III.4)
 
- GCL-07 — Median relative coefficient error (%) at N = 32,768 
+ \[ \begin{aligned} r_t&=h^\top X_t+\xi_t,\\ c&=\mathbb E[X_t r_t]=\Gamma h. \end{aligned} \]
+
+ The population inverse \(h=\Gamma^{-1}c\) is valid when the covariance is invertible. Conditional on the full exogenous design matrix \(X\) and independent Gaussian noise of variance \(\sigma^2\), least squares has covariance \(\sigma^2(X^\top X)^{-1}\). At \(\rho=1\) with constant random state only the sum of coefficients is observable. Conditioning worsens before identifiability is lost.
+
+ The deliberately conflicting impulse response was
+
+ Equation (III.5)
+
+ \[ \begin{aligned} r_t={}&x_{t-3}-0.8x_{t-8}\\ &+0.5x_{t-12}-0.7x_{t-13}+\xi_t. \end{aligned} \]
+
+ Sixteen paired seeds, four persistence levels, two nested budgets (4,096 and 32,768 observations), seven estimators, independent noise SD 0.5. The true lag horizon and persistence are supplied to relevant controls. There are 896 records, not 896 independent seeds.
+
+ Table III.2. GCL-07 — Median relative coefficient error (%) at N = 32,768 
 
  | Estimator | 0 | 0.9 | 0.99 | 0.999
 
@@ -224,22 +241,65 @@ Reward-only baseline31.90%
 
 Matched baseline19.35%
 
-GCL-07 · Reconstruction at persistence 0.999Relative coefficient L2 error; lower is better. Seed medians, 32,768 observations per seed. No equal-compute or superiority claim.Source record (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/general_correlative_learning/GCL07_theory.md)
+Figure III.1. GCL-07 · Reconstruction at persistence 0.999Relative coefficient L2 error; lower is better. Seed medians, 32,768 observations per seed. No equal-compute or superiority claim.Source record (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/general_correlative_learning/GCL07_theory.md)
 
  For the four nonzero coefficients, OLS recovers all signs in all 16 seeds at each persistence level; raw correlation does not recover all four signs in any seed at positive persistence (large budget). Median OLS reconstruction error rises from 0.67% to 19.34%, while absolute population signal-prediction RMSE rises only from 0.01039 to 0.01109. The corresponding zero-sum signal SD also falls from 1.5427 to 0.1061; stable absolute error is not stable relative predictive quality.
 
  For normalized innovations the lag correlation is \(z_j=\sum_{k=0}^j\rho^{j-k}h_k\), so \(h_j=z_j-\rho z_{j-1}\) (with \(z_{-1}=0\)). The normalization increases tag variance when \(Q=1-\rho^2\) becomes small. Filtering reward and regressors with the same linear baseline filter preserves the linear model, whereas filtering only reward changes the target. These are conventional identification controls, not a critique of all reward baselines.
 
- If only \(m\) fixed trace cross-moments are retained, with \(e_t=WX_t\), then \[ \begin{aligned} \mathbb E[e_t r_t]&=W\Gamma h,\\ \operatorname{rank}(W\Gamma)&\leq m. \end{aligned} \] Four truncated exponential traces leave 13 unidentified dimensions among 17 coefficients; a constructed unit null vector changes the coefficient vector without changing the four retained moments (residual at most \(1.43\times10^{-16}\)). This does not constrain all adaptive eligibility systems or other statistics. GCL-07 closes the stationary temporal-identification branch. No new neural learner or ALOPEX advantage is established.
+ If only \(m\) fixed trace cross-moments are retained, with \(e_t=WX_t\), then
+
+ Equation (III.6)
+
+ \[ \begin{aligned} \mathbb E[e_t r_t]&=W\Gamma h,\\ \operatorname{rank}(W\Gamma)&\leq m. \end{aligned} \]
+
+ Four truncated exponential traces leave 13 unidentified dimensions among 17 coefficients; a constructed unit null vector changes the coefficient vector without changing the four retained moments (residual at most \(1.43\times10^{-16}\)). This does not constrain all adaptive eligibility systems or other statistics. GCL-07 closes the stationary temporal-identification branch. No new neural learner or ALOPEX advantage is established.
+
+## Discussion
+
+ Activation-space measurements reduce the dimension of a local probe relative to probing all synaptic coordinates, but they do not remove the information requirement. Structured Hadamard directions can improve coverage; exact directional derivatives do not determine a full gradient without a sufficient span or justified structure. Per-output feedback is more differentiated than a single aggregate signal, but hidden credit remains input- and depth-dependent. For differentiable end-to-end systems, exact backpropagation remains the reference; a useful complementary mechanism is not established by credit estimation alone. Subsequent NMA experiments are consolidated in Chapter IV (https://www.protimroy.com/pro-log/neural-manifold-alopex-v1/). See Chapter V (https://www.protimroy.com/pro-log/alopex-consequence-driven-dynamics/) for the separate mechanistic question.
+
+ The historical Hadamard implementation and its variants are documented in the structured-direction implementation (https://github.com/protimroy/alopex_2026/blob/c76e64026d22565538d7930144b77e394d675ee6/current_experimentation/hfd_final_core.py) and research master log (https://github.com/protimroy/alopex_2026/blob/c76e64026d22565538d7930144b77e394d675ee6/docs/alopex_master_log.md). The latter records 98.41% MNIST accuracy for the v42 Adam-slot actuator and 97.28% for the v43 C/S actuator, with widespread clipping in the latter. These are recorded historical variant results, not a new matched-compute replication or an isolated causal estimate of the actuator effect. The relevant conclusion is to separate the measurement geometry from the actuator and its compute cost. The later ALOPEX-U null gate (https://www.protimroy.com/pro-log/alopex-evidence/#supplemental-scaling-audit) demonstrates why successful rejection of a zero residual still does not guarantee an economical training procedure.
+
+ The connection between the two experimental families is an information restriction, not shared architecture: exact directional coefficients constrain a projection, and delayed scalar outcomes mix historical effects through an input covariance. In both settings a stronger actuator cannot recover an unobserved component without further information. Conversely the population identifiability result is insufficient to guarantee a useful finite-budget learner.
+
+## Limitations
+
+ The source's separate schema-v2 campaign remains staging. It cannot support new headline performance, causal, or multiseed conclusions until complete and its release checks pass. No experiment was rerun for this article. The identification experiment supplies the correct lag horizon and, where needed, persistence. It assumes fixed exogenous linear coefficients and independent noise. Its seed-based reconstruction results do not establish general hidden neural credit or improved training.
+
+## Conclusion
+
+ Local interventions improve differentiation of the observations, not the fundamental rank requirement. Within the stationary delayed model, conventional methods suffice and the branch is closed. The remaining architectural question is how to preserve relevant token- and input-dependent credit economically; Chapter IV tests that question.
+
+## References and reproducibility
+
+-  ALOPEX: A Partial Negative Result (https://www.protimroy.com/pro-log/alopex-partial-negative-result/) contains the wider research narrative, derivations, evidence boundaries, references, and reader-data download.
+-  Frozen MNIST and parameter-JVP statistics (https://www.protimroy.com/pro-log/assets/alopex/family-frozen-statistics-d86e9abd96be.json) are the source reader's frozen single-seed record, including the unexecuted large-model arm.
+-  Harth and Tzanakou, 1974 (https://doi.org/10.1016/0042-6989(74)90024-8), the original receptive-field ALOPEX record.
+-  Unnikrishnan and Venugopal, 1994 (https://doi.org/10.1162/neco.1994.6.3.469), ALOPEX for feedforward and recurrent networks.
+-  Bia, 2001 (https://doi.org/10.1142/S0129065701000928), ALOPEX-B.
+-  Roy, 2023 (https://hdl.handle.net/10214/27818), Mini-Batch Alopex-b For Training Neural Networks.
+
+ The pilot and learned-credit values are reader-replay summaries from src/data/chapterCloseEvidence.js, included in the wider article's evidence download. These are distinct records, not independent replications performed for this page.
 
  Source records: GCL02 (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/general_correlative_learning/GCL02_theory.md) · GCL07 (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/general_correlative_learning/GCL07_theory.md). Executable and verified per-seed results (https://github.com/protimroy/alopex_2026/tree/635caedd580fdf4d406359fb8dd63f567757dd59/research/general_correlative_learning/GCL07).
+
+ Evidence and technical appendix (https://www.protimroy.com/pro-log/alopex-evidence/).
+
+## Continue reading
+
+ Previous: II — ALOPEX: A Partial Negative Result (https://www.protimroy.com/pro-log/alopex-partial-negative-result/).
+
+ Next: IV — Neural Manifold ALOPEX (https://www.protimroy.com/pro-log/neural-manifold-alopex-v1/).
+
+ Complete research thread (https://www.protimroy.com/pro-log/alopex-thread/) · Evidence and technical appendix (https://www.protimroy.com/pro-log/alopex-evidence/).
 
  Protim Roy (https://www.protimroy.com/) © 2026 · Built with Goku (https://github.com/sea-grass/goku)
 
 
 ---
 
-# Expanded decoder: 16, 96.3867
+# VII — Associative Interference
 
 Canonical URL: https://www.protimroy.com/pro-log/alopex-associative-interference/
 Author/site attribution: Protim Roy
@@ -253,19 +313,45 @@ Aggregate improvement, association-specific conflict and the limits of recovery 
 
 Contents
 
-## The scientific question
+## Abstract
 
- Can a globally improving movement reinforce an individually harmful change? Let \(L=n^{-1}\sum_i\ell_i\) with per-association losses \(\ell_i\). The conditional first-order next work is \[ \mathbb E[\Delta\ell_i^{(1)}\mid\mathcal H]= \delta m\nabla\ell_i(w)^\top x. \] After a globally successful prior movement, \(m>0\). This reinforces its directional effects, including positive derivatives on some associations. Zero-sum changes across associations are invisible in the mean difference on that step. This is not a claim that every improving update harms a key, or that scalar feedback cannot learn the aggregate objective.
+ An update can improve mean loss while harming particular associations; a memory write can preserve every stored vector while degrading retrieval at nearby queries. These are distinct forms of interference. In the recovered sign-rule study, intact feedback harmed a median 44.35% of keys at globally improving steps, and same-state interventions show that previous harm can be compounded. In independent constructed-memory experiments, Gram-matrix correction improves noisy-query retrieval and exact projected writes preserve anchor outputs while lowering old-query accuracy. The evidence is consistent with established observation and projection geometry, not a new forgetting or repair mechanism.
 
-## Acquisition conflicts
+## Introduction
+
+ Interference is often used for several different phenomena. Here we separate conflict in an objective's per-association changes, interference between overlapping feature keys, and off-anchor changes to a stored mapping. An aggregate loss can hide the first even with exact measurements; exact vector retention can coexist with the third. Neither is automatically catastrophic forgetting.
+
+## Mathematical framework
+
+ The objective-level analysis uses the recovered conditional sign law of Chapter V. The memory-side analysis fixes a gated feature map and treats value storage as a linear readout problem. We use the first-order loss change to define local conflict; finite loss changes and query accuracy are separate measurements.
+
+### The scientific question
+
+ Can a globally improving movement reinforce an individually harmful change? Let \(L=n^{-1}\sum_i\ell_i\) with per-association losses \(\ell_i\). The conditional first-order next work is
+
+ Equation (VII.1)
+
+ \[ \mathbb E[\Delta\ell_i^{(1)}\mid\mathcal H]= \delta m\nabla\ell_i(w)^\top x. \]
+
+ After a globally successful prior movement, \(m\gt 0\). This reinforces its directional effects, including positive derivatives on some associations. Zero-sum changes across associations are invisible in the mean difference on that step. This is not a claim that every improving update harms a key, or that scalar feedback cannot learn the aggregate objective.
+
+### What information is missing?
+
+ At fixed state, if \(G\) stacks association gradients, and \(a\) is a fixed aggregation vector, arbitrarily many directional measurements identify at most \(a^\top G\) in the linearized model. Adding any \(Z\) with \(a^\top Z=0\) leaves the observations unchanged. This is ordinary inverse-problem geometry, not a new identifiability theorem. Known component losses or structured exposures can change the information available. Gradient-conflict methods already study related interference (PCGrad (https://arxiv.org/abs/2001.06782)).
+
+## Study A — Association conflict during acquisition
+
+ VRA-12A and VRA-13A compare intact feedback to rotated and IID histories and a derivative-informed stochastic sign control. The latter is an information-rich control, not an equal-access method.
+
+### Acquisition conflicts
 
  In VRA-12A, all intact, stochastic-gradient-sign and SGD runs reached CE 0.1 (16 paired seeds). At globally improving steps before matched competence, the median seed-level mean fraction of keys harmed was 44.35%, 34.62%, and 3.37%, respectively. The stochastic-gradient comparator also shows interference; the learning schedules and trajectory lengths differ.
 
-## Same-state intervention
+### Same-state intervention
 
  VRA-13A replayed the 16 intact trajectories exactly and selected 12,539 preceding globally improving events with at least one harmed association. On 634 sampled shared states, 64 common random draws were evaluated for each of four arms (162,304 finite candidates). These are nested observations, not independent training runs.
 
- Median seed-level finite next-step loss changes 
+ Table VII.1. Median seed-level finite next-step loss changes 
 
  | Feedback | Aggregate | Previously harmed keys | Previously helped keys
 
@@ -279,27 +365,35 @@ Contents
 
  For intact feedback, a median 99.77% of previously harmed occurrences had positive conditional expected first-order next work; realized next harm occurred for a median 65.86% of such occurrences. The first statistic is not a probability of finite harm. Intact harmed-group work exceeded IID and rotated controls in all 16 seed comparisons, while its aggregate work was lower than IID. Gradient-directed movement uses additional derivative information.
 
-## What about recovery?
+### What about recovery?
 
  The fraction of previously harmed occurrences at or below their pre-harm loss at horizons 1, 10 and 50 was 17.67%, 40.57%, and 56.24% (median seed summaries). Eligible sets change with horizon; these are endpoints, not first-recovery times. Ordinary progress and regression to the mean are not separated. There is no evidence here for an explicit repair or memory coordination mechanism.
 
-## What information is missing?
+## Study B — Storage geometry and neighborhood interference
 
- At fixed state, if \(G\) stacks association gradients, and \(a\) is a fixed aggregation vector, arbitrarily many directional measurements identify at most \(a^\top G\) in the linearized model. Adding any \(Z\) with \(a^\top Z=0\) leaves the observations unchanged. This is ordinary inverse-problem geometry, not a new identifiability theorem. Known component losses or structured exposures can change the information available. Gradient-conflict methods already study related interference (PCGrad (https://arxiv.org/abs/2001.06782)).
+ The AND studies hold the feature map and query distributions fixed; they introduce no ALOPEX dynamics. Their controls distinguish retrieval at stored keys from retrieval under angular displacement. Exact output fidelity is stronger than correct classification at those keys.
 
- The bounded empirical finding is that intact global feedback can compound local harm while improving the mean. It is not forgetting, capacity, or evidence of a beneficial interference mechanism. VRA12A (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA12A_report.md) · VRA13A (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA13A_report.md).
+### AND-02 and AND-03 — Memory geometry and exact retention
 
-## AND-02 and AND-03 — Memory geometry and exact retention
+ The independent AND experiments distinguish consequence-level interference from memory-side retrieval geometry. In AND-02, 64 random unit key/value pairs in dimension 32 use 512 frozen gated quadratic features. Let \(F\) contain feature rows, \(V\) value rows, \(S=FF^\top\), and \(c=\operatorname{tr}(S)/64\). For readout matrix \(W\) (features by values), compare
 
- Technical update · December 15, 2026. Independent follow-up study; no new ALOPEX training.
+ Equation (VII.2)
 
- The independent AND experiments distinguish consequence-level interference from memory-side retrieval geometry. In AND-02, 64 random unit key/value pairs in dimension 32 use 512 frozen gated quadratic features. Let \(F\) contain feature rows, \(V\) value rows, \(S=FF^\top\), and \(c=\operatorname{tr}(S)/64\). For readout matrix \(W\) (features by values), compare \( \begin{aligned} W_H&=F^\top V/c,\\ W_R&=F^\top(S+0.1cI)^{-1}V,\\ W_L&=F^\top S^{-1}V. \end{aligned} \) All 1,024 exact keys are classified correctly by all three rules, but clean relative value residuals are 0.564857, 0.128107 and approximately \(2\times10^{-15}\). Exact classification is not exact vector storage. At full row rank, gradient descent from zero on \(\|FW-V\|_F^2/2\) gives \( FW_t=[I-(I-\eta S)^t]V \) for step size \(0<\eta<2/\lambda_{\max}(S)\). The first step is proportional to the Hebbian construction and the limit is minimum-norm regression. Gram inversion removes key cross-talk; ridge regularization shrinks low-eigenvalue modes. This is established spectral filtering.
+ \[ \begin{aligned} W_H&=F^\top V/c,\\ W_R&=F^\top(S+0.1cI)^{-1}V,\\ W_L&=F^\top S^{-1}V. \end{aligned} \]
+
+ All 1,024 exact keys are classified correctly by all three rules, but clean relative value residuals are 0.564857, 0.128107 and approximately \(2\times10^{-15}\). Exact classification is not exact vector storage. At full row rank, gradient descent from zero on \(\|FW-V\|_F^2/2\) gives
+
+ Equation (VII.3)
+
+ \[ FW_t=[I-(I-\eta S)^t]V \]
+
+ for step size \(0\lt \eta\lt 2/\lambda_{\max}(S)\). The first step is proportional to the Hebbian construction and the limit is minimum-norm regression. Gram inversion removes key cross-talk; ridge regularization shrinks low-eigenvalue modes. This is established spectral filtering.
 
 HebbianRidgeLeast squares
 
-AND-02 · Retrieval versus angular displacement16 fresh seeds; common query set and cosine decoder. Seed medians at recorded angles. Construction uses different access to the full association set.Source record (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/associative_neural_dynamics/AND02_report.md)
+Figure VII.1. AND-02 · Retrieval versus angular displacement16 fresh seeds; common query set and cosine decoder. Seed medians at recorded angles. Construction uses different access to the full association set.Source record (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/associative_neural_dynamics/AND02_report.md)
 
- AND-02 — Primary angle 0.75 rad 
+ Table VII.2. AND-02 — Primary angle 0.75 rad 
 
  | Readout | Accuracy (%) | Cosine margin | Clean relative residual
 
@@ -313,13 +407,19 @@ AND-02 · Retrieval versus angular displacement16 fresh seeds; common query set 
 
 ### AND-03 — Exact anchor preservation does not preserve query neighborhoods
 
- Start with a minimum-norm memory on 64 keys and insert 16 independent associations. For existing feature rows \(F\), define \(P=I-F^+F\). Given new feature column \(a\) and residual \(r=v-W^\top a\), the exact protected write is \( \begin{aligned} u&=Pa,\\ \Delta W&=ur^\top/\|u\|^2. \end{aligned} \) If \(u\ne0\), old exact outputs are unchanged and the new target is achieved. For another query feature \(b\), the output change is \(r(b^\top u)/\|u\|^2\). Exact keys have zero overlap with \(u\), whereas imperfect queries need not. The recursive minimum-norm update equals batch minimum norm for independent feature rows; no novel algorithm is proposed.
+ Start with a minimum-norm memory on 64 keys and insert 16 independent associations. For existing feature rows \(F\), define \(P=I-F^+F\). Given new feature column \(a\) and residual \(r=v-W^\top a\), the exact protected write is
+
+ Equation (VII.4)
+
+ \[ \begin{aligned} u&=Pa,\\ \Delta W&=ur^\top/\|u\|^2. \end{aligned} \]
+
+ If \(u\ne0\), old exact outputs are unchanged and the new target is achieved. For another query feature \(b\), the output change is \(r(b^\top u)/\|u\|^2\). Exact keys have zero overlap with \(u\), whereas imperfect queries need not. The recursive minimum-norm update equals batch minimum norm for independent feature rows; no novel algorithm is proposed.
 
 Old-only decoderExpanded decoder
 
-AND-03 · Accessibility during exact sequential writesSeed medians; 16 fresh seeds and fixed 0.75-rad queries per old key. The old-only decoder controls added distractors. Vertical scale is 0–100%; exact values below.Source record (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/associative_neural_dynamics/AND03_report.md)
+Figure VII.2. AND-03 · Accessibility during exact sequential writesSeed medians; 16 fresh seeds and fixed 0.75-rad queries per old key. The old-only decoder controls added distractors. Focused vertical scale: 94–100%; exact values below.Source record (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/associative_neural_dynamics/AND03_report.md)
 
- AND-03 — Median query accuracy (%) 
+ Table VII.3. AND-03 — Median query accuracy (%) 
 
  | New writes | Old-only | Expanded
 
@@ -335,7 +435,25 @@ AND-03 · Accessibility during exact sequential writesSeed medians; 16 fresh see
 
  All 256 new writes achieved exact targets and preserved prior anchor outputs (maximum prior error \(1.166\times10^{-15}\)). The paired median old-only decline after 16 writes is −1.6602 pp (descriptive interval −1.8555 to −1.5137 pp), negative in all seeds. Some queries improve; the 452 old keys with lower sampled accuracy, 59 higher and 513 unchanged show heterogeneity. The effect is off-anchor interference under exact storage, not erasure of stored values. It is explained by established projection geometry.
 
+## Discussion
+
+ The two studies have a useful structural analogy: an aggregate statistic does not uniquely specify its components, and a set of anchor constraints does not uniquely specify the surrounding function. The first ambiguity is about observation; the second is about functional constraints. They must not be conflated. The exact projected-write formula predicts off-anchor drift from the overlap with the new residual direction, while the conditional sign law predicts only expected first-order work. Neither establishes a memory-repair policy.
+
+## Limitations
+
+ The bounded empirical finding is that intact global feedback can compound local harm while improving the mean. It is not forgetting, capacity, or evidence of a beneficial interference mechanism. Recovery horizons use different eligible event sets, and ordinary progress is not separated from regression to the mean. The AND feature map is fixed and aliases antipodal inputs; its synthetic random keys are not a pretrained language-model memory. Seed comparisons are descriptive and observations within a seed are nested.
+
+## Conclusion
+
+ Global improvement is compatible with local harm, and exact anchor retention is compatible with reduced accessibility. These findings justify measuring individual losses and query neighborhoods rather than interpreting mean loss or exact-key accuracy as sufficient evidence of memory health. Conventional inverse and projection methods account for the demonstrated effects.
+
+## References and reproducibility
+
+ VRA12A (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA12A_report.md) · VRA13A (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA13A_report.md).
+
  Source records: AND02 (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/associative_neural_dynamics/AND02_report.md) · AND03 (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/associative_neural_dynamics/AND03_report.md).
+
+ Related work: PCGrad (https://arxiv.org/abs/2001.06782); Personnaz et al., projection associative memory (https://doi.org/10.1103/PhysRevA.34.4217); recursive pseudoinverse (https://epubs.siam.org/doi/10.1137/S0895479801388194). Evidence and technical appendix (https://www.protimroy.com/pro-log/alopex-evidence/).
 
 ## Continue reading
 
@@ -364,11 +482,17 @@ Scientific synthesis, remaining questions and separation of future research prog
 
 Contents
 
-## What changed in the research question?
+## Abstract
+
+ Across the historical scaling, activation-space, compact-transport and dynamical investigations, consequence-driven learning has not demonstrated a competitive general-purpose alternative to backpropagation or a verified complementary advantage. The independent GCL and AND studies resolve important ambiguities through established estimation, filtering and associative-memory geometry. This synthesis separates established mechanisms from negative findings and defines the remaining hypothesis: whether consequences regulate the persistence of useful learned features in a way not explained by conventional controls.
+
+## Introduction
 
  The earlier investigations sought useful alternative credit assignment. The later VRA work examined how consequence-driven stochastic variation forms, organizes and modifies computation. This change is substantive: learning dynamics are not evaluated solely by their optimization speed, and a mechanistic result does not require an optimizer leaderboard.
 
- Evidence ledger 
+## Established results and negative evidence
+
+ Table IX.1. Evidence ledger 
 
  | Status | Claim | Boundary
 
@@ -382,29 +506,9 @@ Contents
 
  | Open | Novel feature acquisition, accessibility, useful correlative regulation | Requires specific predictions and prior-art controls
 
-## What is worth pursuing?
-
- The strongest remaining questions concern the regulation of productive variation and knowledge accessibility. There is no demonstrated complementary advantage for the recovered rule in ordinary end-to-end differentiable stationary learning. A restricted information regime may provide an independent role for observed consequences, but derivative-free optimization, reward-modulated perturbation and stochastic approximation already occupy that space.
-
- Ornstein–Uhlenbeck adaptation separates an exploratory parameter from an evolving mean; under a frozen mean and stationary Gaussian perturbation, its expected reward-displacement update has a smoothed-gradient interpretation under suitable assumptions. It is not automatically a mechanism for functional consolidation. See OUA (https://pmc.ncbi.nlm.nih.gov/articles/PMC11675197/) and Correlative Learning (https://doi.org/10.1002/9780470171455). Historical verification of Bia remains a live research task.
-
-## Separate research threads
-
- Associative Neural Dynamics studies the acquisition, organization, accessibility and reorganization of associations, motivated by the MLP-as-associative-memory perspective. General Correlative Learning is a separate question-driven theoretical inquiry into observation, eligibility and learning dynamics. Neither is evidence validating ALOPEX, and neither is constrained to extend the recovered rule.
-
- The VRA characterization campaign is closed, not the research subject. Further ALOPEX investigations should begin from a distinct scientific question, a clearly specified information regime, and appropriate conventional controls, rather than automatically modifying the optimizer.
-
-## Reproducibility and limitations
-
- The research source repository contains reports and some recorded results. Some executable archives and raw data remain local and are not independently replicated public releases. No experiment was rerun for this publication. The technical appendix (https://www.protimroy.com/pro-log/alopex-evidence/) identifies the evidence by investigation and makes these limits explicit. VRA_PHASE_I_SYNTHESIS (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA_PHASE_I_SYNTHESIS.md) · VRA_PHASE_II_SYNTHESIS (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA_PHASE_II_SYNTHESIS.md) · VRA_PHASE_III_SYNTHESIS (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA_PHASE_III_SYNTHESIS.md).
-
-## December 15 synthesis — What the independent controls resolved
-
- Technical update · December 15, 2026. Independent follow-up study; no new ALOPEX training.
-
  The research mission is a mechanistic understanding of how consequence-driven correlative learning influences the formation, organization and evolution of neural computation. The two independent programs introduced above have now completed their bounded investigations, GCL-01–07 and AND-01–06. These results do not establish a complementary advantage for ALOPEX. They clarify the hypotheses that must survive conventional alternatives.
 
- Evidence and decision ledger 
+ Table IX.2. Evidence and decision ledger 
 
  | Finding | Conventional explanation | Disposition
 
@@ -418,9 +522,35 @@ Contents
 
  | Synaptic movement persists without established plasticity | Fixed step size and conventional stochastic dynamics | VRA campaign remains closed
 
+## Discussion
+
+ The strongest remaining questions concern the regulation of productive variation and knowledge accessibility. There is no demonstrated complementary advantage for the recovered rule in ordinary end-to-end differentiable stationary learning. A restricted information regime may provide an independent role for observed consequences, but derivative-free optimization, reward-modulated perturbation and stochastic approximation already occupy that space.
+
+ Ornstein–Uhlenbeck adaptation separates an exploratory parameter from an evolving mean; under a frozen mean and stationary Gaussian perturbation, its expected reward-displacement update has a smoothed-gradient interpretation under suitable assumptions. It is not automatically a mechanism for functional consolidation. See OUA (https://pmc.ncbi.nlm.nih.gov/articles/PMC11675197/) and Correlative Learning (https://doi.org/10.1002/9780470171455). Historical verification of Bia remains a live research task.
+
+ The negative findings are compatible with many possible learning algorithms; they are evidence against particular tested mechanisms rather than a universal impossibility theorem. The central distinction is whether a consequence-driven rule supplies new observations under a real access constraint, or merely reorganizes information already available to a conventional learner. A claimed improvement in learning capacity needs a new-task test at comparable competence and cost, not continued parameter motion.
+
+## Separate research threads
+
+ Associative Neural Dynamics studies the acquisition, organization, accessibility and reorganization of associations, motivated by the MLP-as-associative-memory perspective. General Correlative Learning is a separate question-driven theoretical inquiry into observation, eligibility and learning dynamics. Neither is evidence validating ALOPEX, and neither is constrained to extend the recovered rule.
+
+ The VRA characterization campaign is closed, not the research subject. Further ALOPEX investigations should begin from a distinct scientific question, a clearly specified information regime, and appropriate conventional controls, rather than automatically modifying the optimizer.
+
+## Research question and falsification requirements
+
  The next scientifically relevant question is whether consequence-driven correlations can selectively regulate the persistence of useful learned features in a genuinely nonquadratic representation. This is a hypothesis, not a result or algorithm proposal. Prior work on reward-modulated Hebbian learning, metaplasticity, continual learning and feature selection must be audited before any intervention. Do not confuse regulation of a learning rate, activity magnitude or parameter mobility with preservation of task-relevant computation. Historical Bia full recurrence remains unresolved.
 
  Chapter VI (https://www.protimroy.com/pro-log/alopex-formation-of-computation/) reports the AND-06 negative mechanism audit. Chapter III (https://www.protimroy.com/pro-log/activation-space-alopex/) reports the GCL-07 conventional identification controls. The technical appendix (https://www.protimroy.com/pro-log/alopex-evidence/) maps the complete independent investigation registry to the present monograph. No new experiment is proposed merely to extend these closed branches.
+
+ A defensible future experiment would specify a measurable feature-persistence target, a baseline that uses the same information and budget, and a way to distinguish feature regulation from ordinary gradient-based adaptation, regularization and stochastic reinitialization. A null result under the strongest conventional control should close that mechanism; the report does not precommit to any new optimizer.
+
+## Limitations and reproducibility
+
+ The research source repository contains reports and some recorded results. Some executable archives and raw data remain local and are not independently replicated public releases. No experiment was rerun for this publication. The technical appendix (https://www.protimroy.com/pro-log/alopex-evidence/) identifies the evidence by investigation and makes these limits explicit. VRA_PHASE_I_SYNTHESIS (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA_PHASE_I_SYNTHESIS.md) · VRA_PHASE_II_SYNTHESIS (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA_PHASE_II_SYNTHESIS.md) · VRA_PHASE_III_SYNTHESIS (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA_PHASE_III_SYNTHESIS.md).
+
+## Conclusion
+
+ The mission is to understand how consequence-driven correlation influences neural computation, not to manufacture a role for the recovered ALOPEX rule. The completed studies delimit what feedback, representation and memory statistics identify. A complementary mechanism remains an open hypothesis. Further work should begin with independent literature and mathematical justification and preserve the closure of the tested stationary and quadratic branches.
 
 ## Continue reading
 
@@ -433,7 +563,7 @@ Contents
 
 ---
 
-# Centered measurement: 32, -0.07914
+# V — Consequence-Driven Dynamics
 
 Canonical URL: https://www.protimroy.com/pro-log/alopex-consequence-driven-dynamics/
 Author/site attribution: Protim Roy
@@ -447,25 +577,61 @@ Conditional stochastic dynamics, normalization, fixed-step diffusion and the lim
 
 Contents
 
-## The change in research objective
+## Abstract
+
+ The recovered fixed-amplitude ALOPEX rule is a history-conditioned binary transition process: the scalar consequence controls the partition between directional persistence and stochastic innovation while squared movement remains fixed. Exact conditional moments and quadratic finite-work identities delimit what the previous consequence can tell the learner. In independent stationary Gaussian exploration models, a running reward baseline attenuates and can rotate the expected correlation; delayed outcomes are correlated with states that did not directly cause them. These findings separate motion, observation history and adaptation, but do not establish a useful new optimizer or transfer the Gaussian result to ALOPEX.
+
+## Introduction
 
  The scaling and credit investigations do not justify using ALOPEX as a general replacement for backpropagation. This chapter instead treats the recovered rule as an experimental stochastic dynamical system. Which aspects of parameter variation does the consequence signal control?
 
-## Conditional law
+ We examine two distinct mechanisms. The VRA studies characterize the recovered binary rule itself; GCL-05 and GCL-06 isolate temporal filtering under stationary Gaussian exploration. They share a conceptual question about how history shapes correlation, not a common stochastic process.
 
- Let \(v=\delta y\) with preceding sign vector \(x\), and define \(p\) and \(m\) as in Chapter I. If \(h\) is the Hamming distance between \(x\) and \(y\), the probability of a particular next vector is \[ P(y\mid\mathcal H)=p^{d-h}(1-p)^h. \] Here \(\mathcal H\) denotes the full history. The conditional moments follow from independent sign draws: \[ \begin{aligned} \mathbb E[v\mid\mathcal H]&=\delta m x,\\ \operatorname{Cov}(v\mid\mathcal H)&=\delta^2(1-m^2)I. \end{aligned} \] \[ \begin{aligned} &\|\mathbb E[v\mid\mathcal H]\|^2\\ &+\operatorname{tr}\operatorname{Cov}(v\mid\mathcal H) =d\delta^2. \end{aligned} \] The last identity partitions squared step magnitude, not physical energy. Improvement encourages persistence; deterioration reversal; neutral feedback maximizes innovation. A common scalar creates a rank-one term in the uncentered second moment, not separately identified coordinate credit. Conditional independence need not imply independence across time.
+## Mathematical framework
 
-Figure 1. Theoretical squared-step partition.Directed fraction is m² and innovation fraction is 1 − m². The sign of m reverses the mean without changing these fractions.
+ For the recovered rule, condition on the full pre-step history, including the preceding direction and normalization state. Conditional independence is only a statement about the next coordinate draws. The first two subsections derive exact moments and finite work before interpreting neural trajectories.
+
+### Conditional law
+
+ Let \(v=\delta y\) with preceding sign vector \(x\), and define \(p\) and \(m\) as in Chapter I. If \(h\) is the Hamming distance between \(x\) and \(y\), the probability of a particular next vector is
+
+ Equation (V.1)
+
+ \[ P(y\mid\mathcal H)=p^{d-h}(1-p)^h. \]
+
+ Here \(\mathcal H\) denotes the full history. The conditional moments follow from independent sign draws:
+
+ Equation (V.2)
+
+ \[ \begin{aligned} \mathbb E[v\mid\mathcal H]&=\delta m x,\\ \operatorname{Cov}(v\mid\mathcal H)&=\delta^2(1-m^2)I. \end{aligned} \]
+
+ Equation (V.3)
+
+ \[ \begin{aligned} &\|\mathbb E[v\mid\mathcal H]\|^2\\ &+\operatorname{tr}\operatorname{Cov}(v\mid\mathcal H) =d\delta^2. \end{aligned} \]
+
+ The last identity partitions squared step magnitude, not physical energy. Improvement encourages persistence; deterioration reversal; neutral feedback maximizes innovation. A common scalar creates a rank-one term in the uncentered second moment, not separately identified coordinate credit. Conditional independence need not imply independence across time.
+
+Figure V.1. Theoretical squared-step partition.Directed fraction is m² and innovation fraction is 1 − m². The sign of m reverses the mean without changing these fractions.
 
  The kernel is exactly a history-conditioned binary mutation process. Matching its mean and covariance with Gaussian noise does not reproduce its full law. A constant nonzero step norm precludes convergence of the parameter iterates to a finite point; bounded trajectories, distributional convergence and stable functions are separate possibilities. An exactly flat objective yields independent signs and expected squared displacement \(td\delta^2\) after \(t\) steps. Relative normalization preserves the probability law under positive objective rescaling only when its state and floor are scaled consistently.
 
-## Finite work and curvature
+### Finite work and curvature
 
- For a quadratic loss with gradient \(g\) and Hessian \(H\) at the current state, \[ \begin{aligned} A&=\operatorname{tr}H,\\ B&=x^\top Hx-A,\\ \mathbb E[\Delta L\mid\mathcal H]&=\delta m g^\top x\\ &+\frac{\delta^2}{2}(A+m^2 B). \end{aligned} \] The prior scalar change does not generally specify the optimal persistence. Endpoint trapezoidal work is exact for quadratics, not for arbitrary smooth objectives. As a counterexample, the one-dimensional path \(L_a(t)=a(3t^2-2t^3)\) on \([0,1]\) has zero derivative at both endpoints but net change \(a\). Similar one-step probabilities do not guarantee identical trajectories: with common uniforms and two fixed probabilities \(p,q\), the expected number of differing sign decisions is \(d|p-q|\).
+ For a quadratic loss with gradient \(g\) and Hessian \(H\) at the current state,
 
-## Early screens and post-mastery dynamics
+ Equation (V.4)
 
- Bounded VRA screens 
+ \[ \begin{aligned} A&=\operatorname{tr}H,\\ B&=x^\top Hx-A,\\ \mathbb E[\Delta L\mid\mathcal H]&=\delta m g^\top x\\ &+\frac{\delta^2}{2}(A+m^2 B). \end{aligned} \]
+
+ The prior scalar change does not generally specify the optimal persistence. Endpoint trapezoidal work is exact for quadratics, not for arbitrary smooth objectives. As a counterexample, the one-dimensional path \(L_a(t)=a(3t^2-2t^3)\) on \([0,1]\) has zero derivative at both endpoints but net change \(a\). Similar one-step probabilities do not guarantee identical trajectories: with common uniforms and two fixed probabilities \(p,q\), the expected number of differing sign decisions is \(d|p-q|\).
+
+## Experimental evidence
+
+ We first assess the recovered rule using the recorded XOR continuation and earlier direction/work screens. We then compare the independent Gaussian models with exact predictions. The purpose of the latter is to distinguish the consequence filter from the exploratory transition law.
+
+### Early screens and post-mastery dynamics
+
+ Table V.1. Bounded VRA screens 
 
  | Record | Observation | Interpretation
 
@@ -487,19 +653,25 @@ Figure 1. Theoretical squared-step partition.Directed fraction is m² and innova
 
  VRA-09A cloned 24 mastered XOR states into six continuation arms, 1,500 additional steps, with the same coordinate amplitude 0.02 where applicable. Median margin reached 23.54 (intact), 11.63 (fixed denominator), 4.02 (IID), 69.73 (gradient signs), 22.94 (head-only intact) and 9.08 (frozen). Median absolute persistence was 0.444 intact and 0.124 fixed-denominator. The head-only arm shows substantial margin growth without hidden changes; gradient signs show historical consequence feedback is not necessary for margin growth. Different active coordinates and paths limit causal attribution. Binary cross-entropy continues to reward margins beyond perfect classification, and tanh saturation can suppress feature changes.
 
-## Conclusion
+### GCL-05 — Running reward baselines are temporal filters
 
- The recovered mechanism regulates directional coherence and stochastic innovation, not a separate memory-consolidation objective. Continuing to move does not establish useful exploration. VRA Phase I (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA_PHASE_I_SYNTHESIS.md) · VRA09A (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA09A_report.md).
+ Consider a frozen mean and stationary Gaussian vector exploration \(\epsilon_t=A\epsilon_{t-1}+\eta_t\), with stable \(A\) and independent innovations. Its stationary covariance satisfies \(C=ACA^\top+Q\). Let \(r_t=R(\mu+\epsilon_t)\), \(g=\mathbb E[\nabla R(\mu+\epsilon)]\), and the strictly lagged baseline be
 
-## GCL-05 — Running reward baselines are temporal filters
+ Equation (V.5)
 
- Technical update · December 15, 2026. Independent follow-up study; no new ALOPEX training.
+ \[ b_t=(1-\beta)\sum_{k\geq1}\beta^{k-1}r_{t-k}. \]
 
- Consider a frozen mean and stationary Gaussian vector exploration \(\epsilon_t=A\epsilon_{t-1}+\eta_t\), with stable \(A\) and independent innovations. Its stationary covariance satisfies \(C=ACA^\top+Q\). Let \(r_t=R(\mu+\epsilon_t)\), \(g=\mathbb E[\nabla R(\mu+\epsilon)]\), and the strictly lagged baseline be \( b_t=(1-\beta)\sum_{k\geq1}\beta^{k-1}r_{t-k}. \) Gaussian integration by parts gives \(\mathbb E[\epsilon_t r_{t-k}]=A^k Cg\). Summing the geometric series gives \( \begin{aligned} T&=(I-A)(I-\beta A)^{-1},\\ \mathbb E[\epsilon_t(r_t-b_t)]&=TCg. \end{aligned} \) For \(A=\rho I\), the attenuation is \((1-\rho)/(1-\beta\rho)\). In the scalar continuous-time OU limit it is \(\lambda/(\lambda+\kappa)\), for exploration and baseline rates \(\lambda,\kappa\). This is a stationary diagnostic, not the full moving-mean learning drift.
+ Gaussian integration by parts gives \(\mathbb E[\epsilon_t r_{t-k}]=A^k Cg\). Summing the geometric series gives
+
+ Equation (V.6)
+
+ \[ \begin{aligned} T&=(I-A)(I-\beta A)^{-1},\\ \mathbb E[\epsilon_t(r_t-b_t)]&=TCg. \end{aligned} \]
+
+ For \(A=\rho I\), the attenuation is \((1-\rho)/(1-\beta\rho)\). In the scalar continuous-time OU limit it is \(\lambda/(\lambda+\kappa)\), for exploration and baseline rates \(\lambda,\kappa\). This is a stationary diagnostic, not the full moving-mean learning drift.
 
  Sixteen fresh seeds, 200,000 retained time points each after a 2,000-point warmup, three independent Gaussian coordinates with identical marginal variances and distinct persistence. Reward \(R(\epsilon)=\sin(0.4+a^\top\epsilon)+0.1\|\epsilon\|^2\) with \(a=(0.6,0.6,0.6)\). Baseline retention \(\beta=0.9\). The raw theoretical correlation is 0.32204801 per coordinate.
 
- GCL-05 — Expected and measured centered correlation 
+ Table V.2. GCL-05 — Expected and measured centered correlation 
 
  | Persistence | Theory | Measured | Retained (%)
 
@@ -515,19 +687,25 @@ Persistence 0.952.63%
 
 Persistence 0.999.17%
 
-GCL-05 · Baseline-filtered signal retentionExact scalar attenuation for beta = 0.9. Fixed marginal covariance; increasing persistence changes innovation variance.Source record (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/general_correlative_learning/GCL05_theory.md)
+Figure V.2. GCL-05 · Baseline-filtered signal retentionExact scalar attenuation for beta = 0.9. Fixed marginal covariance; increasing persistence changes innovation variance.Source record (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/general_correlative_learning/GCL05_theory.md)
 
  All three centered measurements agree with prediction within 1.62 descriptive seed standard errors. Different coordinate rates rotate the theoretical update by 34.516 degrees despite identical marginal covariance and equal expected gradient components. The retained 3.2 million time points are dependent; the seed is the statistical unit.
 
 ### GCL-06 — Delayed consequences
 
- With scalar stationary exploration and fixed delay \(D=8\), let \(r_t=R(x_{t-D})\), \(g=\mathbb E[R'(x)]\). The uncentered lag correlation is \(g\rho^{|j-D|}\); define \(K(j,D)=\rho^{|j-D|}\). Then \( \begin{aligned} S_j&=K(j,D)\\ &\quad-(1-\beta)\sum_{k\geq1}\beta^{k-1}K(j,D+k),\\ \mathbb E[x_{t-j}(r_t-b_t)]&=gS_j. \end{aligned} \) A state observed after the rewarded event can be correlated with that event without causing it. Normalized independent innovation tags have zero expected raw correlation for \(j
+ With scalar stationary exploration and fixed delay \(D=8\) (here \(D\) denotes delay, not the ALOPEX normalization state), let \(r_t=R(x_{t-D})\), \(g=\mathbb E[R'(x)]\). The uncentered lag correlation is \(g\rho^{|j-D|}\); define \(K(j,D)=\rho^{|j-D|}\). Then
+
+ Equation (V.7)
+
+ \[ \begin{gathered} w_k=(1-\beta)\beta^{k-1},\\ B_j=\sum_{k\geq1}w_k K(j,D+k),\\ S_j=K(j,D)-B_j,\\ \mathbb E[x_{t-j}(r_t-b_t)]=gS_j. \end{gathered} \]
+
+ Here \(B_j\) is the contribution of the lagged baseline kernel, and the weights \(w_k\) sum to one. A state observed after the rewarded event can be correlated with that event without causing it. Normalized independent innovation tags have zero expected raw correlation for \(j\lt D\), and \(g\rho^{j-D}\) otherwise. Older tags can correlate with prior rewards in the baseline, changing sign; this is relative-reward credit, not universal gradient error.
 
 Raw theoryCentered theoryCentered measurement
 
-GCL-06 · Delayed reward and the baselineRecorded values at four sampled lags; line segments guide the eye, not additional measured points. Delay 8, persistence and baseline retention 0.9. Sixteen paired seeds.Source record (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/general_correlative_learning/GCL06_theory.md)
+Figure V.3. GCL-06 · Delayed reward and the baselineRecorded values at four sampled lags. Lines connect theoretical values; open circles denote measured centered correlations. Delay 8, persistence and baseline retention 0.9. Sixteen paired seeds.Source record (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/general_correlative_learning/GCL06_theory.md)
 
- GCL-06 — State correlation at persistence 0.9 
+ Table V.3. GCL-06 — State correlation at persistence 0.9 
 
  | Lag | Raw theory | Centered theory | Centered measured
 
@@ -541,7 +719,25 @@ GCL-06 · Delayed reward and the baselineRecorded values at four sampled lags; l
 
  At persistence 0.99, the current state retains 92.27% of the correctly aligned raw correlation. Across 16 seeds, three persistence levels and 9.6 million retained dependent time points, all 60 raw and centered summary quantities were within 2.20 descriptive seed standard errors of theory. No neural training, moving mean or adaptability test was performed. These are Gaussian covariance and temporal-filtering results, not new ALOPEX dynamics. The stationary identification controls in Chapter III resolve the linear multi-delay extension.
 
+## Discussion
+
+ The binary rule and the OU-inspired diagnostic illustrate different roles for history. Binary persistence changes the distribution of the next movement; a lagged reward baseline changes the observation paired with a movement. Both can change the expected update, but a correspondence between their first moments would not establish equivalence of trajectories. For GCL-06, persistent state correlations are not causal attribution; innovations supply a more specific observation only under the exogenous model and incur a variance cost. The stationary identification results in Chapter III show that established regression methods resolve that simplified observation problem.
+
+## Limitations
+
+ The recovered Bia-inspired law has fixed step amplitude and a specific normalization recurrence. Historical Bia equations remain unresolved. The XOR continuation compares active-coordinate regimes with different trajectories. GCL-05/06 use stationary Gaussian exploration, a frozen mean, known reward construction and no neural training; time observations are dependent, and the reported seed standard-error comparisons are descriptive, not multiplicity-adjusted inference. No full moving-mean drift, nonstationary objective or plasticity benefit was measured.
+
+## Conclusion
+
+ The recovered mechanism regulates directional coherence and stochastic innovation, not a separate memory-consolidation objective. Continuing to move does not establish useful exploration. Temporal filtering establishes that a consequence signal is conditional on how it is measured, not an unambiguous label of useful historical variation. Close the bounded stationary extension; reserve claims about learned-network adaptation for direct evidence.
+
+## References and reproducibility
+
+ VRA Phase I (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA_PHASE_I_SYNTHESIS.md) · VRA09A (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA09A_report.md).
+
  Source records: GCL05 (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/general_correlative_learning/GCL05_theory.md) · GCL06 (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/general_correlative_learning/GCL06_theory.md).
+
+ Evidence and technical appendix (https://www.protimroy.com/pro-log/alopex-evidence/).
 
 ## Continue reading
 
@@ -578,7 +774,7 @@ Contents
 
 ## Shared notation
 
- Notation 
+ Table A.1. Notation 
 
  | Symbol | Meaning
 
@@ -604,7 +800,7 @@ Contents
 
 ## Experiment registry
 
- Consequence-driven variation campaign 
+ Table A.2. Consequence-driven variation campaign 
 
  | Identifier | Question | Chapter
 
@@ -644,74 +840,9 @@ Contents
 
  Earlier ALOPEX and activation-space evidence is preserved at Chapter II (https://www.protimroy.com/pro-log/alopex-partial-negative-result/) and Chapter III (https://www.protimroy.com/pro-log/activation-space-alopex/); the frozen NMA v1 specification and separate Transformer diagnostic remain in Chapter IV (https://www.protimroy.com/pro-log/neural-manifold-alopex-v1/). The imported historical article includes its own extended mathematical appendix and evidence snapshot. Different cohorts must not be combined into one performance leaderboard.
 
-## Supplemental scaling audit
-
- The historical Chapter II reader is retained intact. The later verifier-gated and directional-credit investigations below supplement its original evidence snapshot.
-
- For a fixed nonzero gradient \(g\in\mathbb R^d\) and a vector of independent, equiprobable signs \(s\), the directional cosine \(c=g^\top s/(\|g\|\sqrt d)\) has mean zero and second moment \(1/d\). Thus its RMS magnitude is \(1/\sqrt d\), approximately 0.886% at \(d=12{,}730\). This is an isotropic random-direction reference, not a bound on adaptive, structured or gradient-conditioned directions. A better directional cosine alone is not a sufficient condition for a better finite step: for quadratic objectives the first-order work and directional curvature both enter the exact loss change (see Chapter V (https://www.protimroy.com/pro-log/alopex-consequence-driven-dynamics/)). A scalar consequence does not identify the separate coordinate derivatives.
-
- ALOPEX-U frozen Phase B null gate (December 2, 2026) 
-
- | Criterion | Observed | Decision
-
- | Fresh U probe events | 75 across five seeds | Pass
-
- | Accepted corrections | 0/75 | Pass
-
- | Frozen example-based compute proxy | 480 PE per run | Pass
-
- | Median relative loss degradation ≤1% | 51.421687% | Fail; archive
-
- The known-gradient arm executed 240 base steps, versus 120 base steps in the probe/verification arm. All five reported equal-step losses matched exactly, and the U coefficients and applied corrections were zero. This supports the fixed overhead explanation, not a general impossibility result about recovering hidden gradients. PE is the protocol's example-based proxy, not a wall-time or FLOP equivalence. The archived stop record transcribes the workstation audit; raw Parquet files and execution logs were not independently inspected. No later regimes or v0.1 release were authorized by that gate.
-
- Frozen stop decision and paired endpoints (https://github.com/protimroy/alopex_2026/blob/c76e64026d22565538d7930144b77e394d675ee6/alopex-u/docs/STOP_DECISION_2026-12-02.md) · Predeclared directional-estimation predictions and scope (https://github.com/protimroy/alopex_2026/blob/c76e64026d22565538d7930144b77e394d675ee6/alopex-u/docs/triage_diagnostic_predictions_2026-12-01.md).
-
-## Source records and reproducibility
-
--  VRA_PHASE_I_SYNTHESIS (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA_PHASE_I_SYNTHESIS.md) · VRA_PHASE_II_SYNTHESIS (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA_PHASE_II_SYNTHESIS.md) · VRA_PHASE_III_SYNTHESIS (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA_PHASE_III_SYNTHESIS.md).
--  Full consequence-driven variation report directory (https://github.com/protimroy/alopex_2026/tree/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/).
--  Research repository (https://github.com/protimroy/alopex_2026) and historical reader source (https://github.com/protimroy/alopex_article).
--  MSc thesis (https://hdl.handle.net/10214/27818), Bia 2001 abstract (https://pubmed.ncbi.nlm.nih.gov/11852435/), Haykin et al. 2004 (https://doi.org/10.1109/TSP.2004.831067), OUA (https://pmc.ncbi.nlm.nih.gov/articles/PMC11675197/).
-
- The historical Bia full recurrence has not been verified. Raw experimental archives and independent environment reproduction are not all publicly available. Do not equate the public reports with a complete reproducibility package. Frozen MLP RC1 and later NMA variants are separate mechanisms. This registry is a navigation and provenance aid, not a claim of complete historical coverage.
-
-## Editorial provenance
-
- December 14, 2026: nine-chapter consolidation. Preserve existing historical reader and article routes. New prose synthesizes recorded results and does not alter underlying experiments.
-
-## Supplemental scaling evidence — GCL-03 and GCL-04
-
- Technical update · December 15, 2026. Independent follow-up study; no new ALOPEX training.
-
- At a current point, a gradient is insufficient to predict arbitrary finite work. For a smooth loss the exact integral remainder is \[ \begin{aligned} \Delta L={}&g^\top s\\ &+\int_0^1(1-t)s^\top H(w+ts)s\,dt. \end{aligned} \] For quadratic loss, a symmetric finite difference identifies \(s^\top Hs\); a gradient secant identifies \(Hs\). An unrestricted symmetric Hessian in dimension \(d\) has \(d(d+1)/2\) independent entries. In GCL-03, two quadratics with identical gradient \((1,0,0)\) at the origin and Hessians \(\operatorname{diag}(1,1,1)\) and \(\operatorname{diag}(1,9,1)\) agree exactly on losses and gradients at 11 points along the first axis; a step \(0.2e_2\) changes loss by 0.02 versus 0.18. Six independent symmetric directional measurements recover the six Hessian coordinates in dimension three to \(2.22\times10^{-16}\). Historical observations limited to an old span cannot identify arbitrary transverse curvature.
-
- GCL-04 studies a fixed unknown Gaussian vector \(g\) with prior covariance \(P_0\), exogenous linear measurements \(y=Xg+\epsilon\) and known positive-definite Gaussian noise covariance \(R\). The posterior covariance and mutual information satisfy \[ \begin{aligned} P^{-1}&=P_0^{-1}+X^\top R^{-1}X,\\ M&=P_0^{1/2}X^\top R^{-1}XP_0^{1/2},\\ I(g;y)&=\tfrac12\log\det(I+M). \end{aligned} \] For a new independent measurement of variance \(\sigma^2\) along direction \(x\), the incremental information is \(\tfrac12\log(1+x^\top Px/\sigma^2)\). Correlated noise requires conditional innovations or the full covariance. Under an isotropic prior, fixed total design energy and independent isotropic noise, equally spread information eigenvalues maximize log determinant when feasible. Target-specific utility may differ.
-
- GCL-04 — Eight dimensions, 64 unit directions 
-
- | Design | Rank | IID information (nats) | AR(1) information (nats)
-
- | Repeated axis | 1 | 2.087194 | 0.835341
-
- | Balanced cycling | 8 | 8.788898 | 15.064680
-
- | Near-collinear | 8 | 2.317093 | 2.639661
-
-Repeated axis0.835 nats
-
-Balanced cycling15.065 nats
-
-Near-collinear2.640 nats
-
-GCL-04 · Information under correlated noiseExact Gaussian-design information with AR(1) observation noise correlation 0.9. Balanced cycling exploits low-noise contrasts; rank alone does not determine precision.Source record (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/general_correlative_learning/GCL04_theory.md)
-
- The near-collinear design has full rank but small minimum information eigenvalue (0.009977 in the IID case). Correlation is not uniformly detrimental: design and noise geometry interact. These deterministic Bayesian calculations do not model measured Bia noise or establish learning sample complexity. They supplement the historical scaling record without modifying its imported source.
-
- Source records: GCL03 (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/general_correlative_learning/GCL03_theory.md) · GCL04 (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/general_correlative_learning/GCL04_theory.md).
-
 ### Supplemental evidence registry — independent investigations
 
- GCL and AND coverage through December 15, 2026 
+ Table A.3. GCL and AND coverage through December 15, 2026 
 
  | Record | Question | Location | Evidence maturity
 
@@ -743,6 +874,83 @@ GCL-04 · Information under correlated noiseExact Gaussian-design information wi
 
  Pinned report index: GCL01 (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/general_correlative_learning/GCL01_theory.md) · GCL02 (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/general_correlative_learning/GCL02_theory.md) · GCL03 (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/general_correlative_learning/GCL03_theory.md) · GCL04 (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/general_correlative_learning/GCL04_theory.md) · GCL05 (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/general_correlative_learning/GCL05_theory.md) · GCL06 (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/general_correlative_learning/GCL06_theory.md) · GCL07 (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/general_correlative_learning/GCL07_theory.md) · AND01 (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/associative_neural_dynamics/AND01_report.md) · AND02 (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/associative_neural_dynamics/AND02_report.md) · AND03 (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/associative_neural_dynamics/AND03_report.md) · AND04 (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/associative_neural_dynamics/AND04_report.md) · AND05 (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/associative_neural_dynamics/AND05_report.md) · AND06 (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/associative_neural_dynamics/AND06/README.md). The executable result packages for GCL-07 (https://github.com/protimroy/alopex_2026/tree/635caedd580fdf4d406359fb8dd63f567757dd59/research/general_correlative_learning/GCL07) and AND-06 (https://github.com/protimroy/alopex_2026/tree/635caedd580fdf4d406359fb8dd63f567757dd59/research/associative_neural_dynamics/AND06) have same-seed reproduction records and exact local/CI CSV hash matches. Other reports summarize their recorded local archives; a full artifact release is not claimed. This editorial update publishes derived results and figures, not the private working archive. No new training or historical Bia verification was performed.
 
+## Supplemental scaling audit
+
+ The historical Chapter II reader is retained intact. The later verifier-gated and directional-credit investigations below supplement its original evidence snapshot.
+
+ For a fixed nonzero gradient \(g\in\mathbb R^d\) and a vector of independent, equiprobable signs \(s\), the directional cosine \(c=g^\top s/(\|g\|\sqrt d)\) has mean zero and second moment \(1/d\). Thus its RMS magnitude is \(1/\sqrt d\), approximately 0.886% at \(d=12{,}730\). This is an isotropic random-direction reference, not a bound on adaptive, structured or gradient-conditioned directions. A better directional cosine alone is not a sufficient condition for a better finite step: for quadratic objectives the first-order work and directional curvature both enter the exact loss change (see Chapter V (https://www.protimroy.com/pro-log/alopex-consequence-driven-dynamics/)). A scalar consequence does not identify the separate coordinate derivatives.
+
+ Table A.4. ALOPEX-U frozen Phase B null gate (December 2, 2026) 
+
+ | Criterion | Observed | Decision
+
+ | Fresh U probe events | 75 across five seeds | Pass
+
+ | Accepted corrections | 0/75 | Pass
+
+ | Frozen example-based compute proxy | 480 PE per run | Pass
+
+ | Median relative loss degradation ≤1% | 51.421687% | Fail; archive
+
+ The known-gradient arm executed 240 base steps, versus 120 base steps in the probe/verification arm. All five reported equal-step losses matched exactly, and the U coefficients and applied corrections were zero. This supports the fixed overhead explanation, not a general impossibility result about recovering hidden gradients. PE is the protocol's example-based proxy, not a wall-time or FLOP equivalence. The archived stop record transcribes the workstation audit; raw Parquet files and execution logs were not independently inspected. No later regimes or v0.1 release were authorized by that gate.
+
+ Frozen stop decision and paired endpoints (https://github.com/protimroy/alopex_2026/blob/c76e64026d22565538d7930144b77e394d675ee6/alopex-u/docs/STOP_DECISION_2026-12-02.md) · Predeclared directional-estimation predictions and scope (https://github.com/protimroy/alopex_2026/blob/c76e64026d22565538d7930144b77e394d675ee6/alopex-u/docs/triage_diagnostic_predictions_2026-12-01.md).
+
+### Supplemental scaling evidence — GCL-03 and GCL-04
+
+ At a current point, a gradient is insufficient to predict arbitrary finite work. For a smooth loss the exact integral remainder is
+
+ Equation (A.1)
+
+ \[ \begin{aligned} \Delta L={}&g^\top s\\ &+\int_0^1(1-t)s^\top H(w+ts)s\,dt. \end{aligned} \]
+
+ For quadratic loss, a symmetric finite difference identifies \(s^\top Hs\); a gradient secant identifies \(Hs\). An unrestricted symmetric Hessian in dimension \(d\) has \(d(d+1)/2\) independent entries. In GCL-03, two quadratics with identical gradient \((1,0,0)\) at the origin and Hessians \(\operatorname{diag}(1,1,1)\) and \(\operatorname{diag}(1,9,1)\) agree exactly on losses and gradients at 11 points along the first axis; a step \(0.2e_2\) changes loss by 0.02 versus 0.18. Six independent symmetric directional measurements recover the six Hessian coordinates in dimension three to \(2.22\times10^{-16}\). Historical observations limited to an old span cannot identify arbitrary transverse curvature.
+
+ GCL-04 studies a fixed unknown Gaussian vector \(g\) with prior covariance \(P_0\), exogenous linear measurements \(y=Xg+\epsilon\) and known positive-definite Gaussian noise covariance \(R\). The posterior covariance and mutual information satisfy
+
+ Equation (A.2)
+
+ \[ \begin{aligned} P^{-1}&=P_0^{-1}+X^\top R^{-1}X,\\ M&=P_0^{1/2}X^\top R^{-1}XP_0^{1/2},\\ I(g;y)&=\tfrac12\log\det(I+M). \end{aligned} \]
+
+ For a new independent measurement of variance \(\sigma^2\) along direction \(x\), the incremental information is \(\tfrac12\log(1+x^\top Px/\sigma^2)\). Correlated noise requires conditional innovations or the full covariance. Under an isotropic prior, fixed total design energy and independent isotropic noise, equally spread information eigenvalues maximize log determinant when feasible. Target-specific utility may differ.
+
+ Table A.5. GCL-04 — Eight dimensions, 64 unit directions 
+
+ | Design | Rank | IID information (nats) | AR(1) information (nats)
+
+ | Repeated axis | 1 | 2.087194 | 0.835341
+
+ | Balanced cycling | 8 | 8.788898 | 15.064680
+
+ | Near-collinear | 8 | 2.317093 | 2.639661
+
+Repeated axis0.835 nats
+
+Balanced cycling15.065 nats
+
+Near-collinear2.640 nats
+
+Figure A.1. GCL-04 · Information under correlated noiseExact Gaussian-design information with AR(1) observation noise correlation 0.9. Balanced cycling exploits low-noise contrasts; rank alone does not determine precision.Source record (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/general_correlative_learning/GCL04_theory.md)
+
+ The near-collinear design has full rank but small minimum information eigenvalue (0.009977 in the IID case). Correlation is not uniformly detrimental: design and noise geometry interact. These deterministic Bayesian calculations do not model measured Bia noise or establish learning sample complexity. They supplement the historical scaling record without modifying its imported source.
+
+ Source records: GCL03 (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/general_correlative_learning/GCL03_theory.md) · GCL04 (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/general_correlative_learning/GCL04_theory.md).
+
+## Source records and reproducibility
+
+-  VRA_PHASE_I_SYNTHESIS (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA_PHASE_I_SYNTHESIS.md) · VRA_PHASE_II_SYNTHESIS (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA_PHASE_II_SYNTHESIS.md) · VRA_PHASE_III_SYNTHESIS (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA_PHASE_III_SYNTHESIS.md).
+-  Full consequence-driven variation report directory (https://github.com/protimroy/alopex_2026/tree/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/).
+-  Research repository (https://github.com/protimroy/alopex_2026) and historical reader source (https://github.com/protimroy/alopex_article).
+-  MSc thesis (https://hdl.handle.net/10214/27818), Bia 2001 abstract (https://pubmed.ncbi.nlm.nih.gov/11852435/), Haykin et al. 2004 (https://doi.org/10.1109/TSP.2004.831067), OUA (https://pmc.ncbi.nlm.nih.gov/articles/PMC11675197/).
+
+ The historical Bia full recurrence has not been verified. Raw experimental archives and independent environment reproduction are not all publicly available. Do not equate the public reports with a complete reproducibility package. Frozen MLP RC1 and later NMA variants are separate mechanisms. This registry is a navigation and provenance aid, not a claim of complete historical coverage.
+
+## Editorial provenance
+
+ December 14, 2026: nine-chapter consolidation. Preserve existing historical reader and article routes. New prose synthesizes recorded results and does not alter underlying experiments.
+
+ December 15, 2026: independent GCL and AND records integrated by scientific question; report abstracts, conclusions, numbered derivations and figure captions audited. No underlying experiment was changed or rerun.
+
  Protim Roy (https://www.protimroy.com/) © 2026 · Built with Goku (https://github.com/sea-grass/goku)
 
 
@@ -762,15 +970,25 @@ Nonlinear feature formation, co-evolution and controls for generic stochastic mo
 
 Contents
 
-## Can consequence feedback form nonlinear computation?
+## Abstract
+
+ Can scalar consequence feedback form task-relevant nonlinear computation, and does evolving neural feature geometry explain an advantage that fixed learning geometry cannot reproduce? In the recovered-rule experiments, intact feedback learns XOR and a small multi-key mapping whereas disrupted-score controls fail; stochastic-gradient controls exhibit comparable turnover. In an independent 16-seed gated-quadratic associative-memory cohort, joint adaptation preserves more old-query accessibility than readout-only learning, but an initial-linearized Adam control retains 79.79% of the paired median gain and direct quadratic Adam matches that gain. Finite nonlinear interactions affect individual outputs and competence speed, yet are not necessary for most aggregate improvement in this restricted function class. These results support a bounded acquisition finding, not a special representational mechanism for correlative learning.
+
+## Introduction
 
  The central test is whether an intact scalar-feedback process constructs a task-relevant mapping, not whether it beats gradient-based learning. VRA-08A, 10A and 11A used a 17-parameter 2–4–1 tanh MLP on the full XOR table; VRA-12A extended this to a 52-parameter 3–6–4 MLP with eight bipolar keys and four values. The latter keys share labels in antipodal pairs. All inputs are observed during learning, so these are acquisition tests, not generalization or capacity benchmarks.
 
-## Controls
+ The independent AND experiments examine a different issue: whether the formation or reorganization of associative computation requires moving features rather than an ordinary fixed function-space parameterization. The motivation is the MLP-as-associative-memory perspective (https://hazyresearch.stanford.edu/blog/2026-07-22-mlps-are-hebbians); its application to pretrained networks remains a hypothesis. The first family tests consequence alignment, the second tests a conventional explanation for a feature-learning result. They are not evidence from a common intervention.
+
+## Study A — Consequence alignment and nonlinear acquisition
+
+ The experimental logic is to disrupt the association between experienced movement and its consequence while retaining aspects of the movement distribution. Derivative-informed controls distinguish generic stochastic feature dynamics from history-conditioned feedback.
+
+### Controls
 
  For the XOR experiments, compare intact feedback with independent signs, blockwise permutations or rotations of archived normalized scores, gradient-sign-biased movement, and full-batch SGD. Offline score schedules preserve blockwise marginals but not the full joint temporal law; gradient-biased controls have additional derivative information. Neither is a deployable equal-cost comparator.
 
- Acquisition at cross-entropy ≤ 0.1 (seed counts) 
+ Table VI.1. Acquisition at cross-entropy ≤ 0.1 (seed counts) 
 
  | Cohort | Intact | Rotated / permuted | IID | SGD
 
@@ -782,13 +1000,19 @@ Contents
 
  In VRA-12A intact and rotated controls had the same median mean absolute persistence (0.446363) and similar lag-one movement cosine (0.062949 vs 0.063747), yet only intact feedback learned. Thus the alignment of feedback with experienced movement matters beyond aggregate persistence.
 
-## Feature and readout co-evolution
+### Feature and readout co-evolution
 
- On XOR, write the parity coefficient of the logit as \(c=a^\top k\), where \(k\) contains hidden-feature parity coefficients and \(a\) is the readout. The finite midpoint identity is \[ \Delta c=\bar a^\top\Delta k+\bar k^\top\Delta a. \] It is exact but coordinate dependent, descriptive rather than causal allocation. At matched BCE 0.1 in VRA-10A, median net feature contributions were 2.037 intact vs 1.936 SGD; readout contributions 2.703 vs 2.698. Intact cumulative feature path/net ratio was 3.954 versus 1 for SGD. From identical early states after 300 additional steps, median BCE was 0.126 intact, 0.247 head-only, 0.332 hidden-only, 0.618 disrupted-feedback, 0.499 frozen. Changing both blocks was useful in these forks, not universally necessary or unique to ALOPEX.
+ On XOR, write the parity coefficient of the logit as \(c=a^\top k\), where \(k\) contains hidden-feature parity coefficients and \(a\) is the readout. The finite midpoint identity is
 
-## Is feature turnover special?
+ Equation (VI.1)
 
- Matched-loss feature turnover (median per seed) 
+ \[ \Delta c=\bar a^\top\Delta k+\bar k^\top\Delta a. \]
+
+ It is exact but coordinate dependent, descriptive rather than causal allocation. At matched BCE 0.1 in VRA-10A, median net feature contributions were 2.037 intact vs 1.936 SGD; readout contributions 2.703 vs 2.698. Intact cumulative feature path/net ratio was 3.954 versus 1 for SGD. From identical early states after 300 additional steps, median BCE was 0.126 intact, 0.247 head-only, 0.332 hidden-only, 0.618 disrupted-feedback, 0.499 frozen. Changing both blocks was useful in these forks, not universally necessary or unique to ALOPEX.
+
+### Is feature turnover special?
+
+ Table VI.2. Matched-loss feature turnover (median per seed) 
 
  | Cohort | Measure | Intact | Stochastic gradient signs | SGD
 
@@ -800,19 +1024,23 @@ Contents
 
  Intact feedback traversed a more nonmonotonic formation path than SGD, but turnover per update was comparable to the stochastic-gradient control on the multi-key task. VRA-08A found both intact and SGD networks ended with 92 of 96 hidden units exhibiting a 3:1 sign pattern; neither contained a single-unit XOR sign pattern. Shared motifs are consistent with task and architecture, not an exclusive feature type. Comparing at matched loss does not match path length or training time.
 
-## Evidence boundaries
+## Study B — Learned associations and conventional controls
 
- The nonlinear mappings form under intact consequence feedback, and disrupted controls fail in these settings. This establishes mechanism-specific feedback alignment relative to those controls, not a universal property of stochastic dynamics. No observed feature motif establishes better storage, generalization, or future adaptability. VRA08A (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA08A_report.md) · VRA10A (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA10A_report.md) · VRA11A (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA11A_report.md) · VRA12A (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA12A_report.md) · VRA_PHASE_II_SYNTHESIS (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA_PHASE_II_SYNTHESIS.md).
+ The second family trains with backpropagation-compatible Adam only. Its question is not whether ALOPEX trains the network, but whether the apparent role of joint feature/readout adaptation survives a change of parameterization. AND-06 reuses the AND-05 cohort and defines a diagnostic threshold (retain at least 75% of the paired median gain and a median gap within one percentage point); it is not an equivalence test.
 
-## AND-05 and AND-06 — Feature learning versus learning geometry
-
- Technical update · December 15, 2026. Independent follow-up study; no new ALOPEX training.
+### AND-05 and AND-06 — Feature learning versus learning geometry
 
  The Associative Neural Dynamics (AND) track asks how stored knowledge becomes accessible. It is independent of the recovered ALOPEX rule. AND-05 trained a gated quadratic MLP with input/value dimension 16, width 128, and 6,144 parameters. The 32 original random unit keys and values were followed by eight new associations; all 40 exact keys are replayed. Sixteen seeds, shared checkpoints, Adam 0.01 with fresh optimizer state at adaptation, maximum 1,500 steps. Stop when the old and new mean squared vector errors are each at most 0.0009. Query labels are never used for training. The primary evaluation uses 32 fixed tangent queries per old key at angular displacement 0.75 rad and an old-only cosine decoder.
 
- If \(F_0,F_1\) denote the initial and final feature matrices and \(B_0,B_1\) the readouts, the exact midpoint identity is \( \begin{aligned} \Delta Y={}&(F_1-F_0)(B_1+B_0)/2\\ &+(F_1+F_0)(B_1-B_0)/2. \end{aligned} \) For joint adaptation, the seed-median RMS components are 0.039344 (feature) and 0.092946 (readout), with positive doubled cross moment 0.001390 in the median and positive in all seeds. This is an uncentered inner-product statistic, not Pearson correlation or cancellation. Mixed endpoints are descriptive and basis-dependent. Feature-only adaptation changes accessibility without changing the readout.
+ If \(F_0,F_1\) denote the initial and final feature matrices and \(B_0,B_1\) the readouts, the exact midpoint identity is
 
- AND-05 — Matched competence at primary angle 
+ Equation (VI.2)
+
+ \[ \begin{aligned} \Delta Y={}&(F_1-F_0)(B_1+B_0)/2\\ &+(F_1+F_0)(B_1-B_0)/2. \end{aligned} \]
+
+ For joint adaptation, the seed-median RMS components are 0.039344 (feature) and 0.092946 (readout), with positive doubled cross moment 0.001390 in the median and positive in all seeds. This is an uncentered inner-product statistic, not Pearson correlation or cancellation. Mixed endpoints are descriptive and basis-dependent. Feature-only adaptation changes accessibility without changing the readout.
+
+ Table VI.3. AND-05 — Matched competence at primary angle 
 
  | Arm | Accuracy (%) | RMS drift | Steps
 
@@ -828,7 +1056,13 @@ Contents
 
 ### AND-06 — Conventional controls
 
- The model has a homogeneous quadratic function class: \( \begin{aligned} f(x)&=((xA)\odot(xG))B/\sqrt{128},\\ f_l(x)&=x^\top H_lx. \end{aligned} \) A symmetric lift with diagonal features \(x_i^2\) and off-diagonal features \(\sqrt{2}x_ix_j\) has 136 coordinates; Euclidean coefficient norm corresponds to symmetric-matrix Frobenius norm. The initial-linearized model \(f_0(x)+J_0(x)\Delta\theta\) fixes the Jacobian and uses Adam on the displacement. The direct quadratic model trains the lifted coefficients with Adam. These are not equivalent optimizer geometries. All sixteen AND-05 checkpoints were exactly reconstructed and reused; no independent cohort. At first competence, both controls fit all seeds. At the joint step budget, only 5/16 linearized and 0/16 lifted runs fit; do not describe the primary comparison as compute-matched.
+ The model has a homogeneous quadratic function class:
+
+ Equation (VI.3)
+
+ \[ \begin{aligned} f(x)&=((xA)\odot(xG))B/\sqrt{128},\\ f_l(x)&=x^\top H_lx. \end{aligned} \]
+
+ A symmetric lift with diagonal features \(x_i^2\) and off-diagonal features \(\sqrt{2}x_ix_j\) has 136 coordinates; Euclidean coefficient norm corresponds to symmetric-matrix Frobenius norm. The initial-linearized model \(f_0(x)+J_0(x)\Delta\theta\) fixes the Jacobian and uses Adam on the displacement. The direct quadratic model trains the lifted coefficients with Adam. These are not equivalent optimizer geometries. All sixteen AND-05 checkpoints were exactly reconstructed and reused; no independent cohort. At first competence, both controls fit all seeds. At the joint step budget, only 5/16 linearized and 0/16 lifted runs fit; do not describe the primary comparison as compute-matched.
 
 Frozen59.18%
 
@@ -840,9 +1074,9 @@ Initial-linearized Adam52.29%
 
 Lifted quadratic Adam53.08%
 
-AND-06 · Old-query accessibility at first competenceMedian accuracy at 0.75 rad; frozen is an untrained reference, not a competent acquisition arm. Same 16 seeds as AND-05.Source record (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/associative_neural_dynamics/AND06/README.md)
+Figure VI.1. AND-06 · Old-query accessibility at first competenceMedian accuracy at 0.75 rad; frozen is an untrained reference, not a competent acquisition arm. Same 16 seeds as AND-05.Source record (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/associative_neural_dynamics/AND06/README.md)
 
- AND-06 — Full primary-angle comparison 
+ Table VI.4. AND-06 — Full primary-angle comparison 
 
  | Arm | Accuracy (%) | Hits/16 | Steps | RMS drift | Relative joint residual
 
@@ -882,13 +1116,29 @@ Fixed-readout oracle50.24%
 
 Initial-Jacobian oracle51.66%
 
-AND-06 · Equal anchor outputs, unequal accessibilityAll four outputs agree at the 40 exact anchors to less than 3e−15 maximum error. The lifted oracle uses the actual joint endpoints; not a deployable competitor.Source record (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/associative_neural_dynamics/AND06/README.md)
+Figure VI.2. AND-06 · Equal anchor outputs, unequal accessibilityAll four outputs agree at the 40 exact anchors to less than 3e−15 maximum error. The lifted oracle uses the actual joint endpoints; not a deployable competitor.Source record (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/associative_neural_dynamics/AND06/README.md)
 
  The lifted oracle preserves accessibility better in 14/16 seeds; its paired median gain over joint is 2.9297 pp. The Taylor expansion evaluated at the actual nonlinear parameter displacement fails competence in all 16 seeds, although it captures much of the output displacement. Therefore finite nonlinear interactions affect the details, but evolving the feature factorization is not necessary for most of the aggregate accuracy improvement in this restricted function class.
 
- Decision: close the synthetic quadratic branch. No correlative intervention was used. A next hypothesis must be independently motivated in a genuinely nonquadratic or learned representation, not another sweep seeking a positive result.
+## Discussion
+
+ The VRA acquisition tests establish that correctly coupled consequence feedback matters in the tested sign process. They do not establish a distinctive learned feature type. The AND study then asks whether measured accessibility requires a changing feature map; the fixed-Jacobian and explicit-lift controls show that ordinary learning geometry is sufficient for much of the measured gain. Endpoint-matched oracles further demonstrate that matching stored-key outputs leaves the behavior at nearby queries underdetermined. These are complementary observations about formation and access, not causal evidence linking ALOPEX to the AND gain.
+
+## Limitations
+
+ The nonlinear mappings form under intact consequence feedback, and disrupted controls fail in these settings. This establishes mechanism-specific feedback alignment relative to those controls, not a universal property of stochastic dynamics. No observed feature motif establishes better storage, generalization, or future adaptability. The AND models use random synthetic keys and a homogeneous quadratic function class. The linearized comparison is competence-matched rather than compute-matched; all trained models lose median accessibility relative to frozen, and the endpoint oracles use additional information. Same-seed CI reproduction is not independent replication.
+
+## Conclusion
+
+ Intact consequence feedback can construct the tested nonlinear mappings. The apparent advantage of joint feature adaptation in the separate associative cohort does not require a uniquely nonlinear reorganization mechanism. close the synthetic quadratic branch. No correlative intervention was used. A next hypothesis must be independently motivated in a genuinely nonquadratic or learned representation, not another sweep seeking a positive result. Any investigation of selective feature persistence must start from a nonquadratic or independently learned representation and a well-specified intervention.
+
+## References and reproducibility
+
+ VRA08A (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA08A_report.md) · VRA10A (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA10A_report.md) · VRA11A (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA11A_report.md) · VRA12A (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA12A_report.md) · VRA_PHASE_II_SYNTHESIS (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA_PHASE_II_SYNTHESIS.md).
 
  Source records: AND05 (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/associative_neural_dynamics/AND05_report.md) · AND06 (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/associative_neural_dynamics/AND06/README.md). Executable and 528 verified seed-arm-angle records (https://github.com/protimroy/alopex_2026/tree/635caedd580fdf4d406359fb8dd63f567757dd59/research/associative_neural_dynamics/AND06).
+
+ Related controls: Jacot et al. (2018), neural tangent kernel (https://papers.nips.cc/paper/2018/hash/5a4be1fa34e62bb8a6ec6b91d2462f5a-Abstract.html); Lee et al. (2019), linearized networks (https://proceedings.neurips.cc/paper/2019/hash/0d1a9651497a38d8b1c3871c84528bd4-Abstract.html); Chizat et al. (2019), lazy training (https://proceedings.neurips.cc/paper/2019/hash/ae614c557843b1df326cb29c57225459-Abstract.html). Evidence and technical appendix (https://www.protimroy.com/pro-log/alopex-evidence/).
 
 ## Continue reading
 
@@ -917,13 +1167,17 @@ Historical lineages, exact update conventions, and the distinction between corre
 
 Contents
 
-## The original question
+## Abstract
+
+ Correlative learning links observed consequences to exploratory changes. This chapter asks what those observations identify and what they regulate. We distinguish classical logistic ALOPEX, the recovered Bia-inspired transition, local eligibility rules and Ornstein–Uhlenbeck (OU) adaptation. Under matched scales and independent coordinate draws, two logistic sign formulations share a conditional transition kernel; under stationary Gaussian exploration a reward–displacement correlation instead yields a covariance-weighted smoothed gradient. Neither equivalence identifies Bia's historical recurrence or demonstrates an advantage over backpropagation. The resulting distinction between measurement, exploration and adaptation provides the mathematical basis for the subsequent reports.
+
+## Introduction
 
  Can a neural system learn by correlating its own changes with experienced consequences? ALOPEX began as a correlation-based approach to experimental measurement, and later became a neural learning family. This research follows the neural-learning line without treating all formulations as interchangeable. The original question was whether consequence measurements could supply useful credit without exact reverse derivatives; the later question is what such feedback actually regulates.
 
 ## Historical evidence
 
- Historical lineages 
+ Table I.1. Historical lineages 
 
  | Work | Contribution | Evidence boundary
 
@@ -937,27 +1191,37 @@ Contents
 
  Sources: Unnikrishnan & Venugopal, 1994 (https://dblp.uni-trier.de/rec/journals/neco/UnnikrishnanV94.html), Bia, 2001 (https://pubmed.ncbi.nlm.nih.gov/11852435/), Haykin et al., 2004 (https://doi.org/10.1109/TSP.2004.831067), thesis (https://hdl.handle.net/10214/27818). See the full historical account and mathematical appendix in Chapter II (https://www.protimroy.com/pro-log/alopex-partial-negative-result/).
 
-## What is being correlated?
+## Mathematical framework
 
- Use loss minimization, a fixed coordinate displacement magnitude \(\delta>0\), a preceding direction \(x_i\in\{-1,1\}\), and a measured same-objective difference \(e=L(w_t)-L(w_{t-1})\). One conventional logistic form uses \(C_i=\delta x_i e\) and \(P(y_i=-1)=\sigma(C_i/T)\), where \(T>0\) is a scale. The recovered rule studied in Chapters V–VIII instead expresses the transition as independent keep-or-flip decisions: \[ \begin{aligned}p&=\sigma(-e/D),\\m&=2p-1\\&=-\tanh(e/(2D)).\end{aligned} \] Here \(D>0\) is a lagged adaptive normalization state. The next direction \(y_i\) equals \(x_i\) with probability \(p\). Conditional on the same history, the two logistic kernels coincide when \(T=\delta D\) and their coordinate draws are independent. Equality of one-step kernels is not proof of historical identity; the scale recurrence and initial state matter.
+ We use loss minimization for ALOPEX and reward maximization for OU adaptation. These are opposite objective conventions, not different evidence about optimization. The comparisons below are conditional identities under specified observation laws, rather than a comparison of complete training algorithms.
+
+### What is being correlated?
+
+ Use loss minimization, a fixed coordinate displacement magnitude \(\delta\gt 0\), a preceding direction \(x_i\in\{-1,1\}\), and a measured same-objective difference \(e=L(w_t)-L(w_{t-1})\). One conventional logistic form uses \(C_i=\delta x_i e\) and \(P(y_i=-1)=\sigma(C_i/T)\), where \(T\gt 0\) is a scale. The recovered rule studied in Chapters V–VIII instead expresses the transition as independent keep-or-flip decisions:
+
+ Equation (I.1)
+
+ \[ \begin{aligned}p&=\sigma(-e/D),\\m&=2p-1\\&=-\tanh(e/(2D)).\end{aligned} \]
+
+ Here \(D\gt 0\) is a lagged adaptive normalization state. The next direction \(y_i\) equals \(x_i\) with probability \(p\). Conditional on the same history, the two logistic kernels coincide when \(T=\delta D\) and their coordinate draws are independent. Equality of one-step kernels is not proof of historical identity; the scale recurrence and initial state matter.
 
  In the recovered VRA implementation the denominator is a positive lagged exponential average with coefficient 0.5, floor \(10^{-12}\), and normalized score clipping at \(\pm 50\). The ideal formulas below assume the score is not clipped, or use the clipped score in place of \(e/D\). This is not a verified reconstruction of Bia's original recurrence. The archived notebook has a different denominator expression and reset behavior. We retain the label recovered Bia-inspired rule throughout.
 
-## Credit is not the same as motion
+### Credit is not the same as motion
 
- Backpropagation computes derivatives of a differentiable objective. Consequence feedback measures finite work along an actual path. With a smooth loss, \[ L(w+s)-L(w)=\int_0^1\nabla L(w+ts)^\top s\,dt. \] A scalar work observation need not identify a high-dimensional gradient or assign individual association credit. Conversely a derivative at one endpoint need not identify all finite consequences. These differences motivate the experimental program rather than establishing superiority of either approach.
+ Backpropagation computes derivatives of a differentiable objective. Consequence feedback measures finite work along an actual path. With a smooth loss,
 
-## Scope of the evidence
+ Equation (I.2)
 
- The research includes historical reconstructions, synthetic experiments, offline controls, and same-state counterfactuals. None is interchangeable with a modern language-model training result. The two main lines — approximate credit (Chapters III–IV) and stochastic dynamics (V–VIII) — deliberately ask different questions. Phase I record (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA_PHASE_I_SYNTHESIS.md).
+ \[ L(w+s)-L(w)=\int_0^1\nabla L(w+ts)^\top s\,dt. \]
 
-## GCL-01 — A comparative learning mechanism
+ A scalar work observation need not identify a high-dimensional gradient or assign individual association credit. Conversely a derivative at one endpoint need not identify all finite consequences. These differences motivate the experimental program rather than establishing superiority of either approach.
 
- Technical update · December 15, 2026. Independent follow-up study; no new ALOPEX training.
+### GCL-01 — A comparative learning mechanism
 
  An independent General Correlative Learning (GCL) investigation separates the observation, eligibility, exploratory state and persistent state. Correlative learning is already a broad established family; the taxonomy is not a novelty claim. A three-factor description is not an equivalence theorem. The original Bia recurrence remains unverified, so the recovered binary rule in this chapter must not be silently identified with the historical algorithm.
 
- Mechanism and information access 
+ Table I.2. Mechanism and information access 
 
  | Mechanism | Local quantity | Consequence / update target
 
@@ -969,11 +1233,47 @@ Contents
 
  | OU adaptation | Deviation from persistent mean | Reward relative to baseline shifts persistent mean
 
- In Ornstein–Uhlenbeck (OU) adaptation, the exploratory state \(\theta\) and the persistent mean \(\mu\) obey \( \begin{aligned} d\theta&=\lambda(\mu-\theta)dt+\Sigma dW,\\ d\mu&=\eta(r-\bar r)(\theta-\mu)dt,\\ d\bar r&=\kappa(r-\bar r)dt. \end{aligned} \) For frozen \(\mu\), stationary Gaussian deviation \(\epsilon=\theta-\mu\) and scalar rate \(\lambda>0\), the covariance is \(C=\Sigma\Sigma^\top/(2\lambda)\). Gaussian integration by parts, with a constant baseline independent of the deviation, gives \( \begin{aligned} \widetilde R(\mu)&=\mathbb E[R(\mu+\epsilon)],\\ \mathbb E[(r-\bar r)\epsilon]&=C\nabla_\mu\widetilde R(\mu). \end{aligned} \) Adequate smoothness and integrability are assumed. The result identifies a covariance-weighted smoothed reward gradient; it does not prove a non-gradient mechanism for consolidation. Under a flat reward and a matching baseline, the mean is fixed and the OU deviation has bounded stationary variance, unlike the fixed-amplitude neutral random walk in Chapter V. In the full adaptive process the moving mean and baseline can depend on exploration. The independence assumption is removed for a frozen mean in GCL-05 (Chapter V).
+ In Ornstein–Uhlenbeck (OU) adaptation, the exploratory state \(\theta\) and the persistent mean \(\mu\) obey
 
- A separate exact check uses independent symmetric signs \(s\) and a quadratic loss \(L\): \( \frac{\mathbb E[(L(w+\delta s)-L(w))s]}{\delta} =\nabla L(w). \) The linear term survives because \(\mathbb E[ss^\top]=I\); cubic sign moments vanish, eliminating the quadratic contribution to the correlation. Selected historical directions need not satisfy these assumptions. This is an established perturbation identity, not a claim of unbiased credit for ALOPEX's history-conditioned transition.
+ Equation (I.3)
+
+ \[ \begin{aligned} d\theta&=\lambda(\mu-\theta)dt+\Sigma dW,\\ d\mu&=\eta(r-\bar r)(\theta-\mu)dt,\\ d\bar r&=\kappa(r-\bar r)dt. \end{aligned} \]
+
+ For frozen \(\mu\), stationary Gaussian deviation \(\epsilon=\theta-\mu\) and scalar rate \(\lambda\gt 0\), the covariance is \(C=\Sigma\Sigma^\top/(2\lambda)\). Gaussian integration by parts, with a constant baseline independent of the deviation, gives
+
+ Equation (I.4)
+
+ \[ \begin{aligned} \widetilde R(\mu)&=\mathbb E[R(\mu+\epsilon)],\\ \mathbb E[(r-\bar r)\epsilon]&=C\nabla_\mu\widetilde R(\mu). \end{aligned} \]
+
+ Adequate smoothness and integrability are assumed. The result identifies a covariance-weighted smoothed reward gradient; it does not prove a non-gradient mechanism for consolidation. Under a flat reward and a matching baseline, the mean is fixed and the OU deviation has bounded stationary variance, unlike the fixed-amplitude neutral random walk in Chapter V. In the full adaptive process the moving mean and baseline can depend on exploration. The independence assumption is removed for a frozen mean in GCL-05 (Chapter V).
+
+ A separate exact check uses independent symmetric signs \(s\) and a quadratic loss \(L\):
+
+ Equation (I.5)
+
+ \[ \frac{\mathbb E[(L(w+\delta s)-L(w))s]}{\delta} =\nabla L(w). \]
+
+ The linear term survives because \(\mathbb E[ss^\top]=I\); cubic sign moments vanish, eliminating the quadratic contribution to the correlation. Selected historical directions need not satisfy these assumptions. This is an established perturbation identity, not a claim of unbiased credit for ALOPEX's history-conditioned transition.
+
+## Discussion
+
+ The exact sign-kernel equivalence shows that renaming the actuator does not by itself create a new source of credit. In contrast, OU adaptation explicitly separates the exploratory state from the persistent mean. Its stationary identity explains why a correlation can behave like a gradient estimator without using reverse derivatives. The distinction between the exploratory and persistent states is mechanistic; it is not evidence that the stored computation is better consolidated. Chapter V relaxes baseline independence, while Chapter III investigates which latent contributions can be distinguished from the available measurements.
+
+## Limitations
+
+ The research includes historical reconstructions, synthetic experiments, offline controls, and same-state counterfactuals. None is interchangeable with a modern language-model training result. The two main lines — approximate credit (Chapters III–IV) and stochastic dynamics (V–VIII) — deliberately ask different questions. Historical temperature and denominator schedules, moving-mean dynamics and the effects of correlated observations fall outside the exact identities above. The original Bia full equations have not been verified.
+
+## Conclusion
+
+ Correlative feedback is a broad mechanism family, not a single algorithm. In the recovered fixed-amplitude rule it controls directional persistence and innovation; under a different stationary law it may encode a smoothed gradient. We therefore assess each observation operator, eligibility rule and actuator separately.
+
+## References and reproducibility
+
+ Sources: Unnikrishnan & Venugopal, 1994 (https://dblp.uni-trier.de/rec/journals/neco/UnnikrishnanV94.html), Bia, 2001 (https://pubmed.ncbi.nlm.nih.gov/11852435/), Haykin et al., 2004 (https://doi.org/10.1109/TSP.2004.831067), thesis (https://hdl.handle.net/10214/27818). See the full historical account and mathematical appendix in Chapter II (https://www.protimroy.com/pro-log/alopex-partial-negative-result/).
 
  Source records: GCL01 (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/general_correlative_learning/GCL01_theory.md). Primary context: Correlative Learning (2007) (https://doi.org/10.1002/9780470171455), OU adaptation (https://pmc.ncbi.nlm.nih.gov/articles/PMC11675197/), reward-modulated recurrent learning (https://elifesciences.org/articles/20899).
+
+ Phase I record (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA_PHASE_I_SYNTHESIS.md).. Evidence and technical appendix (https://www.protimroy.com/pro-log/alopex-evidence/).
 
 ## Continue reading
 
@@ -998,6 +1298,18 @@ Rendered public text (figures and interactive behavior may be omitted):
 From correlative neural learning to an unresolved small-language-model scale test.
 
 Contents
+
+## Abstract
+
+ This report reconstructs the progression from global consequence feedback to local activation measurements and learned hidden-credit maps. The evidence establishes limited learning and parameter-scale execution, but not competitive convergence at small-language-model scale. Later verifier-gated and inverse-problem controls sharpen the explanation: a direction measurement is not a full gradient, finite work depends on curvature, and evaluation overhead can erase the value of an otherwise safe correction. We retain the original historical reader as the primary evidence record and interpret its results against these subsequent controls.
+
+## Interpretation of the scaling evidence
+
+ The comparison must distinguish three questions: does the update contain useful credit; does the resulting finite movement improve the objective; and does the improvement justify the observation and actuator cost? For an isotropic independent sign probe in dimension 12,730, the RMS cosine to a fixed gradient is about 0.886%. This is a reference for random coverage, not an upper bound on structured or adaptive probes. GCL-03 shows that even exact loss and gradient observations along an old subspace leave transverse curvature undetermined; GCL-04 shows that repeated observations can improve precision within a span without identifying its complement.
+
+ The later ALOPEX-U null gate (five paired seeds, 75 probe events) accepted zero corrections and matched all reported equal-step losses exactly, yet its compute-proxy-matched median loss was 51.42% worse because fewer base updates fit the budget. This was a workstation-audit transcription with an example-count proxy, not an independently verified wall-time benchmark. It closes the tested residual mechanism, not all complementary learning rules.
+
+ The derivations, comparison table, source records and information-gain figure are in the supplemental scaling audit (https://www.protimroy.com/pro-log/alopex-evidence/#supplemental-scaling-audit). Chapter III examines local credit and Chapter IV compact transport. The full historical report below retains its original section sequence, equation index, interactive results and bibliography.
 
 ###### Constrain the claim before scaling again
 
@@ -3290,7 +3602,7 @@ Primary record ↗ (https://arxiv.org/abs/2608.16798)primary-source-checkedcited
 
 ---
 
-# Write norm / anchor-only norm: 6, 6.869697
+# VIII — Stability and Adaptability
 
 Canonical URL: https://www.protimroy.com/pro-log/alopex-stability-adaptability/
 Author/site attribution: Protim Roy
@@ -3304,15 +3616,31 @@ Functional sensitivity, stale feedback and learned-state remapping: why movement
 
 Contents
 
-## Three distinct questions
+## Abstract
+
+ Continued parameter movement is not evidence of functional stability or capacity for future learning. Same-state sensitivity tests on the recovered ALOPEX acquisition cohort do not establish special robustness or selection of insensitive directions. After an objective switch, inherited consequence feedback can be strongly misaligned; fresh SGD remapping tests do not isolate superior feature plasticity. Independent alignment and constrained-write studies further separate unchanged stored memory from accessible queries, and quantify the acquisition cost of exact neighborhood protection. The combined evidence rejects treating mobility, retention and adaptability as interchangeable, while leaving selective feature persistence an open question.
+
+## Introduction
 
  Continued parameter movement, preservation of computation, and capacity for new learning are not equivalent. VRA-14A–17A reuse the 16-seed VRA-12A cohort rather than provide four independent acquisition replications. The first two studies distinguish intrinsic geometry from direction-conditioned variation; the latter two distinguish inherited optimizer state from learned-network adaptation.
 
-## Intrinsic and direction-conditioned sensitivity
+ Stability concerns changes in an observable under perturbation; retention concerns a previously learned mapping; accessibility concerns queries to that mapping; plasticity concerns the capacity to acquire new computation under a defined learning budget. The experiments below distinguish these endpoints rather than infer any of them from nonzero synaptic movement.
 
- For a differentiable observable with Jacobian \(J\), the linearized conditional squared output change is \[ \begin{aligned} \mathbb E[\|Jv\|^2\mid\mathcal H] &=\delta^2(1-m^2)\|J\|_F^2\\ &+\delta^2m^2\|Jx\|^2. \end{aligned} \] For a fixed state and magnitude of \(m\), reversing its sign changes first-order objective work but not this squared sensitivity. The equation is exact for the linearized observable, not arbitrary finite nonlinear steps.
+## Study A — Sensitivity and functional stability
 
- Matched competence and late-state diagnostics 
+ The conditional second-moment decomposition tests the contribution of direction selection separately from the local Jacobian. The interventions in VRA-14A and VRA-15A reuse previously acquired states.
+
+### Intrinsic and direction-conditioned sensitivity
+
+ For a differentiable observable with Jacobian \(J\), the linearized conditional squared output change is
+
+ Equation (VIII.1)
+
+ \[ \begin{aligned} \mathbb E[\|Jv\|^2\mid\mathcal H] &=\delta^2(1-m^2)\|J\|_F^2\\ &+\delta^2m^2\|Jx\|^2. \end{aligned} \]
+
+ For a fixed state and magnitude of \(m\), reversing its sign changes first-order objective work but not this squared sensitivity. The equation is exact for the linearized observable, not arbitrary finite nonlinear steps.
+
+ Table VIII.1. Matched competence and late-state diagnostics 
 
  | Study | Measure | Intact | Reference | Boundary
 
@@ -3326,47 +3654,11 @@ Contents
 
  Neither intrinsic reduced sensitivity nor systematic selection of insensitive directions was demonstrated. Saturation may reduce changes to probabilities while larger readout weights amplify changes to logits. Small changes along a trajectory do not imply arbitrary perturbation robustness.
 
-## The objective-switch problem
+## Study B — Retention and query neighborhoods
 
- A change of objective from A to B can make a historical consequence irrelevant or harmful: \[ \begin{aligned} e&=L_B(w_t)-L_A(w_{t-1}),\\ \Delta_B&=L_B(w_t)-L_B(w_{t-1}),\\ b&=L_B(w_{t-1})-L_A(w_{t-1}),\\ e&=\Delta_B+b. \end{aligned} \] The term \(b\) is objective drift, not movement consequence. Even an additive offset can contaminate cross-objective differences. This is a restriction of the observation, not a universal impossibility for adaptive learning.
+ The separate AND-01 and AND-04 constructed-memory studies do not use the recovered sign learner. They test how accessibility changes without erasure and how exact protection changes the space of possible new writes.
 
- VRA-16A evaluated 384 state/swap conditions nested within 64 late network states, four arms and 128 shared draws per condition (196,608 candidates). Inherited expected first-order movement was uphill in 58.59% of conditions, fresh-sign movement in 1.30%. Re-evaluation of the previous movement on the new objective requires additional access; holding the old persistence magnitude is a diagnostic, not a fair deployable algorithm.
-
- VRA-16A finite objective work after a switch 
-
- | Condition | Median seed-mean loss change
-
- | Inherited | +0.001432
-
- | Reset | −0.000629
-
- | Fresh sign | −0.009933
-
- Paired inherited minus fresh median +0.01158, descriptive interval +0.00867 to +0.01763; positive in all 16 seeds. This is an initial misalignment effect, not a measured adaptation delay.
-
-## Does learned organization help subsequent learning?
-
- VRA-17A discarded optimizer state and ran fresh SGD for 600 steps from matched CE 0.1 checkpoints. Six pairwise value-label swaps, three acquisition rules and three interventions yield 864 continuations (not independent seeds). The metric is time-averaged new-task cross-entropy.
-
- VRA-17A median seed-level adaptation loss 
-
- | Condition | Intact-trained | Stochastic-gradient-trained | SGD-trained
-
- | Retained readout | 0.190766 | 0.197847 | 0.193185
-
- | Zeroed readout | 0.189602 | 0.189919 | 0.193366
-
- | Zeroed readout, frozen features | 0.209950 | 0.204100 | 0.214502
-
- The retained-readout contrast with stochastic-gradient signs favored intact (paired median −0.015385; interval −0.031646 to −0.003441), but initial new-task loss also differed. Both zero-readout comparisons were inconclusive. For \(z=Ah+b\), a class permutation \(P\) is exactly implementable as \(z'=PAh+Pb\). This tests reassignment, not new feature acquisition; six swaps are redundant when the readout starts at zero.
-
-## Decision
-
- Close the bounded stability and remapping investigations. Nonvanishing synaptic movement is established by the fixed-amplitude rule; functional plasticity is not. These findings neither demonstrate equivalence nor rule out every other correlative mechanism. VRA14A (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA14A_report.md) · VRA15A (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA15A_report.md) · VRA16A (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA16A_report.md) · VRA17A (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA17A_report.md) · VRA_PHASE_III_SYNTHESIS (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA_PHASE_III_SYNTHESIS.md).
-
-## AND-01 and AND-04 — Accessibility protection is not plasticity
-
- Technical update · December 15, 2026. Independent follow-up study; no new ALOPEX training.
+### AND-01 and AND-04 — Accessibility protection is not plasticity
 
  AND-01 isolates a query-side mechanism: 64 exact stored pairs with fixed gated Hebbian readout, 16 independent seeds, a shared imposed rotation and tangent noise. An orthogonal Procrustes alignment is fitted using 96 separate paired anchors (additional information, no fact labels). The memory weights never change. At rotation 1 rad and noise 0.25, median raw accuracy falls to 40.625%, and correctly aligned independent anchors recover 100%; shuffled anchors give 1.5625%, exact inverse rotation gives 100%. All 1,024 exact-key retrievals remain correct. This is an expected synthetic alignment calibration, not a pretrained dark-memory replication.
 
@@ -3378,15 +3670,21 @@ Shuffled anchors1.56%
 
 Exact inverse100.00%
 
-AND-01 · Retrieval with the same stored memory16 seed medians, 1-rad rotation with 0.25 angular noise. Readout hashes unchanged; fitted anchors supply extra information.Source record (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/associative_neural_dynamics/AND01_report.md)
+Figure VIII.1. AND-01 · Retrieval with the same stored memory16 seed medians, 1-rad rotation with 0.25 angular noise. Readout hashes unchanged; fitted anchors supply extra information.Source record (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/associative_neural_dynamics/AND01_report.md)
 
 ### AND-04 — The cost of exact neighborhood protection
 
- With old feature rows \(F\) and protection-query rows \(Q\), exact protection restricts new writes to the null space of the stacked matrix. If \(P\) is the orthogonal projector onto that null space, the minimum-norm exact write has Frobenius norm \( \|\Delta W\|_F=\|r\|/\|Pa\|. \) Nested constraints cannot increase \(\|Pa\|\). When \(Pa=0\) and \(r\ne0\), exact acquisition is infeasible. In a homogeneous quadratic function class, exact vector protection on an open spherical cap implies the polynomial difference is zero everywhere (extend to an open cone by homogeneity). This is not a classification-margin impossibility.
+ With old feature rows \(F\) and protection-query rows \(Q\), exact protection restricts new writes to the null space of the stacked matrix. If \(P\) is the orthogonal projector onto that null space, \(a\) is the new feature column and \(r\) is the residual new value, the minimum-norm exact write has Frobenius norm
+
+ Equation (VIII.2)
+
+ \[ \|\Delta W\|_F=\|r\|/\|Pa\|. \]
+
+ Nested constraints cannot increase \(\|Pa\|\). When \(Pa=0\) and \(r\ne0\), exact acquisition is infeasible. In a homogeneous quadratic function class, exact vector protection on an open spherical cap implies the polynomial difference is zero everywhere (extend to an open cone by homogeneity). This is not a classification-margin impossibility.
 
  AND-04 used 16 fresh seeds, 64 old keys, eight candidate new keys per seed, 512 fixed features and independent protection/held-out tangent queries at 0.75 rad. Candidate writes fork from the same original memory, not sequentially. There are 128 candidate writes per arm.
 
- AND-04 — Hard protection 
+ Table VIII.2. AND-04 — Hard protection 
 
  | Queries/key | Remaining dimensions | Feasible/128 | Write norm ratio | Held-out RMS drift
 
@@ -3406,13 +3704,79 @@ AND-01 · Retrieval with the same stored memory16 seed medians, 1-rad rotation w
 
 Write norm / anchor-only norm
 
-AND-04 · Cost of exact protected writesSeed means then cohort medians. At seven and eight samples per key no candidate write was feasible; omitted from the curve, not treated as zero.Source record (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/associative_neural_dynamics/AND04_report.md)
+Figure VIII.2. AND-04 · Cost of exact protected writesSeed means then cohort medians. At seven and eight samples per key no candidate write was feasible; omitted from the curve, not treated as zero.Source record (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/associative_neural_dynamics/AND04_report.md)
 
- The soft covariance control constrains exact old/new anchors and minimizes a quadratic drift penalty. Let \(U\) be an old-null orthonormal basis, \(b=U^\top a\), \(M=U^\top\mathbb E[\phi\phi^\top]U+\lambda I\); the constrained solution is \( \Delta W= \frac{UM^{-1}br^\top}{b^\top M^{-1}b}. \) At the fixed 0.1 regularization ratio to the mean covariance eigenvalue, all 128 candidates are feasible; median held-out RMS drift is 0.009890 versus 0.011700 anchor-only, with paired median ratio 0.837089 (descriptive interval 0.831720–0.843414), lower in all seeds. Write norm rises 1.609635×; there is no demonstrated substantial accuracy gain. This uses additional covariance information and is standard constrained regression, not an ALOPEX-specific consolidation mechanism.
+ The soft covariance control constrains exact old/new anchors and minimizes a quadratic drift penalty. Let \(U\) be an old-null orthonormal basis, \(b=U^\top a\), \(M=U^\top\mathbb E[\phi\phi^\top]U+\lambda I\); the constrained solution is
 
- Together the studies separate exact retention, query alignment, neighborhood stability and new acquisition. They do not establish that synaptic mobility or consequence-driven adaptation improves any of them in real learned networks.
+ Equation (VIII.3)
+
+ \[ \Delta W= \frac{UM^{-1}br^\top}{b^\top M^{-1}b}. \]
+
+ At the fixed 0.1 regularization ratio to the mean covariance eigenvalue, all 128 candidates are feasible; median held-out RMS drift is 0.009890 versus 0.011700 anchor-only, with paired median ratio 0.837089 (descriptive interval 0.831720–0.843414), lower in all seeds. Write norm rises 1.609635×; there is no demonstrated substantial accuracy gain. This uses additional covariance information and is standard constrained regression, not an ALOPEX-specific consolidation mechanism.
+
+## Study C — Objective drift and subsequent acquisition
+
+ We return to the VRA cohort. The first intervention tests immediate misalignment of the inherited consequence; the second discards optimizer state and compares subsequent learning. They address separate mechanisms and timescales.
+
+### The objective-switch problem
+
+ A change of objective from A to B can make a historical consequence irrelevant or harmful:
+
+ Equation (VIII.4)
+
+ \[ \begin{aligned} e&=L_B(w_t)-L_A(w_{t-1}),\\ \Delta_B&=L_B(w_t)-L_B(w_{t-1}),\\ b&=L_B(w_{t-1})-L_A(w_{t-1}),\\ e&=\Delta_B+b. \end{aligned} \]
+
+ The term \(b\) is objective drift, not movement consequence. Even an additive offset can contaminate cross-objective differences. This is a restriction of the observation, not a universal impossibility for adaptive learning.
+
+ VRA-16A evaluated 384 state/swap conditions nested within 64 late network states, four arms and 128 shared draws per condition (196,608 candidates). Inherited expected first-order movement was uphill in 58.59% of conditions, fresh-sign movement in 1.30%. Re-evaluation of the previous movement on the new objective requires additional access; holding the old persistence magnitude is a diagnostic, not a fair deployable algorithm.
+
+ Table VIII.3. VRA-16A finite objective work after a switch 
+
+ | Condition | Median seed-mean loss change
+
+ | Inherited | +0.001432
+
+ | Reset | −0.000629
+
+ | Fresh sign | −0.009933
+
+ Paired inherited minus fresh median +0.01158, descriptive interval +0.00867 to +0.01763; positive in all 16 seeds. This is an initial misalignment effect, not a measured adaptation delay.
+
+### Does learned organization help subsequent learning?
+
+ VRA-17A discarded optimizer state and ran fresh SGD for 600 steps from matched CE 0.1 checkpoints. Six pairwise value-label swaps, three acquisition rules and three interventions yield 864 continuations (not independent seeds). The metric is time-averaged new-task cross-entropy.
+
+ Table VIII.4. VRA-17A median seed-level adaptation loss 
+
+ | Condition | Intact-trained | Stochastic-gradient-trained | SGD-trained
+
+ | Retained readout | 0.190766 | 0.197847 | 0.193185
+
+ | Zeroed readout | 0.189602 | 0.189919 | 0.193366
+
+ | Zeroed readout, frozen features | 0.209950 | 0.204100 | 0.214502
+
+ The retained-readout contrast with stochastic-gradient signs favored intact (paired median −0.015385; interval −0.031646 to −0.003441), but initial new-task loss also differed. Both zero-readout comparisons were inconclusive. For \(z=Ah+b\), a class permutation \(P\) is exactly implementable as \(z'=PAh+Pb\). This tests reassignment, not new feature acquisition; six swaps are redundant when the readout starts at zero.
+
+## Discussion
+
+ Together the studies separate exact retention, query alignment, neighborhood stability and new acquisition. They do not establish that synaptic mobility or consequence-driven adaptation improves any of them in real learned networks. Query-side rotation demonstrates that accessibility can change without changing a memory. Hard neighborhood protection restricts available write directions; the soft covariance control trades drift against movement norm. Neither is a demonstration of plasticity. The objective-switch result concerns stale observations, whereas the remapping result concerns learned initialization; conflating these would assign a cause that the interventions do not isolate.
+
+## Limitations
+
+ The VRA sensitivity and remapping studies reuse the same acquisition cohort. Class swaps can be implemented by a readout permutation and therefore do not test acquisition of genuinely new features. Initial loss differs in a reported comparison, and zero-readout contrasts are inconclusive. AND alignment uses additional paired anchors, and the protection analysis applies to fixed homogeneous quadratic features and exact vector constraints, not arbitrary neural representations or class margins.
+
+## Conclusion
+
+ Close the bounded stability and remapping investigations. Nonvanishing synaptic movement is established by the fixed-amplitude rule; functional plasticity is not. These findings neither demonstrate equivalence nor rule out every other correlative mechanism. Close the bounded VRA stability/remapping and fixed-feature protection branches; a future plasticity claim needs a genuinely new task and an independently justified measure of feature persistence.
+
+## References and reproducibility
+
+ VRA14A (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA14A_report.md) · VRA15A (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA15A_report.md) · VRA16A (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA16A_report.md) · VRA17A (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA17A_report.md) · VRA_PHASE_III_SYNTHESIS (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA_PHASE_III_SYNTHESIS.md).
 
  Source records: AND01 (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/associative_neural_dynamics/AND01_report.md) · AND04 (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/associative_neural_dynamics/AND04_report.md). Related constrained memory editing and continual learning: EMMET (https://aclanthology.org/2024.findings-emnlp.903/), orthogonal gradient descent (https://proceedings.mlr.press/v108/farajtabar20a.html).
+
+ Evidence and technical appendix (https://www.protimroy.com/pro-log/alopex-evidence/).
 
 ## Continue reading
 
@@ -3444,7 +3808,7 @@ Contents
 
  What can consequence-driven correlative learning reveal about credit assignment, stochastic neural dynamics, the formation of computation and the evolution of learned representations?
 
- The original investigation asked whether perturbation-based correlation could supply useful credit without exact reverse derivatives. The later investigation asks what the learning mechanism actually regulates. This monograph preserves the three original articles at their established URLs and integrates six new chapters. The chapters are distinct pieces of evidence, not independent confirmations of a training breakthrough.
+ The original investigation asked whether perturbation-based correlation could supply useful credit without exact reverse derivatives. The later investigation asks what the learning mechanism actually regulates. The nine reports organize the evidence around observation, credit transport, dynamics, formation, interference and adaptability. They are distinct pieces of evidence, not independent confirmations of a training breakthrough.
 
 ## Chapters
 
@@ -3460,7 +3824,7 @@ Contents
 
 ## How the question evolved
 
- Research stages 
+ Table T.1. Research stages 
 
  | Chapters | Scientific objective
 
@@ -3472,9 +3836,9 @@ Contents
 
  | IX | Identify defensible open questions
 
-## Technical update — December 15, 2026
+## Principal findings
 
- The nine-chapter structure and the historical reader are unchanged. This revision integrates the completed independent GCL-01–07 and AND-01–06 investigations into the relevant chapters, with source-linked derivations, exact-value tables and quantitative figures. The stationary temporal-identification and synthetic quadratic branches are closed; neither demonstrated a unique correlative-learning benefit. See the evidence registry (https://www.protimroy.com/pro-log/alopex-evidence/) for the record-to-chapter map.
+ Observation: scalar consequences do not identify unrestricted individual credit; exact local measurements do not recover unobserved directions. Dynamics: the recovered sign transition controls persistence and innovation, while temporal filtering can distort the correlations used by other learners. Computation and memory: intact feedback forms the tested nonlinear maps, but ordinary learning geometry explains much of the independent quadratic cohort's accessibility result. Exact retention, accessible retrieval and future plasticity are distinct. Neither the stationary temporal-identification nor synthetic quadratic branch demonstrated a unique correlative-learning benefit. See the evidence registry (https://www.protimroy.com/pro-log/alopex-evidence/) for the record-to-chapter map.
 
 ## Evidence and limitations
 
@@ -3487,7 +3851,7 @@ Contents
 
 ---
 
-# NMA reference learning pipeline
+# Neural Manifold ALOPEX
 
 Canonical URL: https://www.protimroy.com/pro-log/neural-manifold-alopex-v1/
 Author/site attribution: Protim Roy
@@ -3501,7 +3865,11 @@ A frozen correlative learner, its MLP benchmarks, and the credit-transport failu
 
 Contents
 
-## The question
+## Abstract
+
+ Neural Manifold ALOPEX (NMA) uses supervised vector feedback, passive compact regression and a stochastic signed actuator to approximate hidden-layer credit. The frozen MLP reference is reproducible in the archived environment; its initial 180-run study improves over an adapted scalar-feedback control but not over the strongest backpropagation comparator in most groups. In a tiny Transformer, query-only transport omits task-relevant off-query credit. Later shared-state compression studies show that capturing activity variance is not equivalent to capturing credit, and that estimation and lifting can cost more than exact factored transport. The evidence supports a frozen reference and a negative compression/transport gate, not a production optimizer.
+
+## Introduction
 
  Can correlative learning become a useful learning mechanism if the credit-assignment problem is reformulated in activation space rather than in the full space of synaptic weights?
 
@@ -3521,13 +3889,29 @@ MLP reference rank fraction50%
 
  The initial basis is estimated from training-only, label-dependent approximate preactivation credit derived from a direct logit regression. Subsequent early-layer refreshes use preactivation PCA on the ordinary minibatch; the final hidden basis remains credit-aware. Bases are refreshed every 200 updates. Compact feedback maps are ridge regressions from reduced post-activation representations (with an intercept) to the next reduced preactivation or output logits. Their sufficient statistics use exponential averaging with coefficient 0.5 and are transported between changing bases.
 
- The output error is \(E=\mathrm{softmax}(O)-Y\). With \(Q_L=E\) at the output (and no output basis required), approximate hidden credit is propagated recursively: \[ Q_l=\left[(Q_{l+1}F_l^\top U_l^\top)\odot \phi'(Z_l)\right]U_l. \] Here \(F_l\) is the corresponding learned compact map. Reduced synaptic credit is \(G_l=H_{l-1}^\top Q_l/B\). This recursion is approximate reverse credit transmission, not a purely forward computational schedule.
+ The output error is \(E=\mathrm{softmax}(O)-Y\). With \(Q_L=E\) at the output (and no output basis required), approximate hidden credit is propagated recursively:
 
- The Bia-inspired actuator samples a sign for each compact synaptic coordinate. For a credit coordinate \(g\), \[ a(g)=\eta_l\frac{|g|}{\mathrm{RMS}(G_l)+\epsilon}, \qquad p_-=\sigma\left(\frac{g}{D_l+\epsilon}\right). \] \(D_l\) is an exponentially averaged mean absolute credit. The signed compact update \(M_l\) is lifted as \(\Delta W_l=M_l U_l^\top\). The output head uses a local supervised SGD update. The deterministic control rescales the conditional mean direction to the nominal stochastic movement norm.
+ Equation (IV.1)
 
-Figure 1. Frozen MLP learning path.Conceptual schematic, not an experimental plot. Exact hidden gradients are excluded from the candidate; local output and activation derivatives are retained.
+ \[ Q_l=\left[(Q_{l+1}F_l^\top U_l^\top)\odot \phi'(Z_l)\right]U_l. \]
 
-## What v1 demonstrates
+ Here \(F_l\) is the corresponding learned compact map. Reduced synaptic credit is \(G_l=H_{l-1}^\top Q_l/B\). This recursion is approximate reverse credit transmission, not a purely forward computational schedule.
+
+ The Bia-inspired actuator samples a sign for each compact synaptic coordinate. For a credit coordinate \(g\),
+
+ Equation (IV.2)
+
+ \[ a(g)=\eta_l\frac{|g|}{\mathrm{RMS}(G_l)+\epsilon}, \qquad p_-=\sigma\left(\frac{g}{D_l+\epsilon}\right). \]
+
+ \(D_l\) is an exponentially averaged mean absolute credit. The signed compact update \(M_l\) is lifted as \(\Delta W_l=M_l U_l^\top\). The output head uses a local supervised SGD update. The deterministic control rescales the conditional mean direction to the nominal stochastic movement norm.
+
+Figure IV.1. Frozen MLP learning path.Conceptual schematic, not an experimental plot. Exact hidden gradients are excluded from the candidate; local output and activation derivatives are retained.
+
+## Experimental design and results
+
+ The reference is a tanh MLP with local supervised output updates. The comparator suite distinguishes the stochastic actuator from its deterministic counterpart, approximate credit from conventional gradient learning, and update-matched from CPU-budget-matched comparisons. Subsequent Transformer and v2 interventions are separate diagnostics; they do not modify RC1.
+
+### What v1 demonstrates
 
  The initial benchmark (BENCH-01) comprised 180 paired runs over Digits, synthetic multiclass classification and Breast Cancer Wisconsin tabular classification, two depths, three seeds, five arms, and equal-update and CPU-budget modes. Eighteen timing pilots are separate. NMA improved mean budget-matched test cross-entropy over the adapted scalar-feedback Bia control in all six dataset/depth groups; that control was not a faithful or tuned historical reproduction. The best backpropagation comparator remained better in five of six groups. The deterministic NMA variant improved over stochastic NMA in five groups. This is evidence of a functioning approximate-credit learner, not of a unique stochastic advantage.
 
@@ -3545,7 +3929,7 @@ Figure 1. Frozen MLP learning path.Conceptual schematic, not an experimental plo
 
  NMA's equal-time loss was lower in this cohort, but SGD retained better accuracy and the training schedules differed. The result does not establish general compute superiority. CPU timings are affected by process concurrency and are not GPU benchmarks.
 
-## Compression is not the same as useful credit
+### Compression is not the same as useful credit
 
  SCALE-P0 evaluated a compensated rank cap of 32, at 800 updates on CIFAR-10 validation data (two seeds). At width 256, reference NMA took 13.72 CPU seconds with CE 1.68930. The compensated cap took 5.36 seconds with CE 1.70618. SGD took 4.76 seconds with CE 1.64792. These are equal-update results, not equal-compute comparisons. The cap passed the short pilot gate, but sustained rank-cap performance remains unconfirmed.
 
@@ -3557,11 +3941,11 @@ BP + SGD4.76 s · CE 1.64792
 
 0 s14 CPU s
 
-Figure 2. Short-horizon compression trade-off.800 updates, width 256, two seeds. Cap compensation matches nominal Frobenius movement, not functional movement. The cap is an experimental configuration, not RC1.Source: SCALE-P0 (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/neural_manifold/nma_v1/SCALE_P0_report.md).
+Figure IV.2. Short-horizon compression trade-off.800 updates, width 256, two seeds. Cap compensation matches nominal Frobenius movement, not functional movement. The cap is an experimental configuration, not RC1.Source: SCALE-P0 (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/neural_manifold/nma_v1/SCALE_P0_report.md).
 
  A later shared-state diagnostic (SCALE-A4-D1) exposed a further limitation. The cached direct-logit basis increased early-layer credit coverage from 34.60% to 48.10% and expected Bia movement cosine from 0.3939 to 0.5748. Yet the independent monitor's realized one-step loss decrease became smaller. The experiment involved a single refresh event, three existing seeds and cloned states. The nonlinear remainder includes higher-order and head interactions; it is not a pure Hessian measurement. Improved alignment alone is therefore insufficient evidence of improved sustained learning.
 
-## A Transformer exposes the missing pathway
+### A Transformer exposes the missing pathway
 
  A separate hybrid port used a 16,640-trainable-parameter, two-block causal Transformer on synthetic associative recall. It retained exact within-block vector-Jacobian products and replaced cross-block credit with query-position-only passive manifold feedback. This is not a fully backpropagation-free Transformer. In ARCH-03-P0 the stochastic hybrid reached 54.10% accuracy; BP+Bia and BP+AdamW both reached 100%. Freezing the first block actually improved hybrid accuracy to 60.77%.
 
@@ -3581,39 +3965,23 @@ Full exact100.00%
 
 0%100% accuracy
 
-Figure 3. Token-credit support determines retrieval performance.Three paired seeds. The value-position and key-position masks were post-hoc exact-credit oracles. Token positions are not the internal attention V and K derivative channels.Source: ARCH-03-D1 (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/neural_manifold/nma_v1/ARCH03_D1_report.md) · raw results (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/neural_manifold/nma_v1/ARCH03_D1_results.csv).
+Figure IV.3. Token-credit support determines retrieval performance.Three paired seeds. The value-position and key-position masks were post-hoc exact-credit oracles. Token positions are not the internal attention V and K derivative channels.Source: ARCH-03-D1 (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/neural_manifold/nma_v1/ARCH03_D1_report.md) · raw results (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/neural_manifold/nma_v1/ARCH03_D1_results.csv).
 
  At initialization, 96.71% of first-block boundary credit energy was concentrated at the query token. By step 599 this had fallen to 46.81%. Exact credit at the correct value-token position alone grew from 0.41% to 26.31%.
 
- For an attention-dependent block the exact input credit at token \(j\) is \[ \delta_j=\sum_i J_{ij}^\top\delta_i^{\mathrm{out}}, \qquad J_{ij}=\frac{\partial h_i^{\mathrm{out}}}{\partial h_j}. \] Compressing features need not eliminate token dependencies. A query-only estimator sets off-query credit to zero regardless of its importance. The oracle result establishes the importance of these missing pathways in this task, not that attention weights alone recover credit or that the same mask suffices on language modeling.
+ For an attention-dependent block the exact input credit at token \(j\) is
 
-## The freeze decision
+ Equation (IV.3)
 
- NMA v1.0 RC1 is a frozen NumPy CPU reference of the nominal MECH37 MLP learner. Its deterministic control is retained. The archive was checked for integrity and its learner SHA-256 matched the recorded value:
+ \[ \delta_j=\sum_i J_{ij}^\top\delta_i^{\mathrm{out}}, \qquad J_{ij}=\frac{\partial h_i^{\mathrm{out}}}{\partial h_j}. \]
 
-a8abb493f217902da3dc6ee8e7607719e7a20db4ef92db72288e0e86e07c8ef1
+ Compressing features need not eliminate token dependencies. A query-only estimator sets off-query credit to zero regardless of its importance. The oracle result establishes the importance of these missing pathways in this task, not that attention weights alone recover credit or that the same mask suffices on language modeling.
 
- The original 24 fixed-step weight hashes were reproduced in the recorded environment; different numerical libraries may not reproduce bitwise results. The repository README and reports document the freeze, but the original learner source was not present at the expected repository path when checked. The verified archive remains the reference; a permanent public source release is still outstanding.
-
- The rank-capped configuration is unpromoted. The tiny Transformer is an archived hybrid diagnostic, not part of the frozen learner. GPU scaling, matched-tuning comparisons and sustained rank-cap validation remain open. No claim of backpropagation replacement, Noise eligibility, priority, or general efficiency is supported. In particular, recurring approximate feedback is not Noise-compliant.
-
- For v2, the immediate scope is economical and structurally complete credit transport across tokens and layers. Spectral shaping, preconditioning and norm regulation are deferred until the credit mechanism warrants them. Continual learning and plasticity are independent scientific questions. This separation prevents a useful negative result from turning into an open-ended optimizer search.
-
-## Evidence and references
-
--  Frozen reference documentation (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/neural_manifold/nma_v1/README.md) and BENCH-01 (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/neural_manifold/nma_v1/BENCH01_report.md): initial benchmarks and parity.
--  BENCH-03B-S1 (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/neural_manifold/nma_v1/BENCH03B_S1_report.md): sustained CIFAR-10.
--  SCALE-P0 (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/neural_manifold/nma_v1/SCALE_P0_report.md) and SCALE-A4-D1 (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/neural_manifold/nma_v1/SCALE_A4_D1_report.md): compression and shared-state geometry.
--  ARCH-03-P0 (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/neural_manifold/nma_v1/ARCH03_P0_report.md) and ARCH-03-D1 (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/neural_manifold/nma_v1/ARCH03_D1_report.md): separate Transformer hybrid and exact-credit controls.
--  Kang et al., Neural Manifold Noise Correlation (https://proceedings.mlr.press/v306/kang26n.html), ICML 2026: related activation-manifold credit identification via controlled noise. The passive regression approach here should not be confused with that perturbation-based mechanism.
-
- All numerical claims above are retrospective summaries of the recorded cohorts. No new training or source-mechanism modification was performed for this article.
-
-## Subsequent investigations — December 14, 2026
+### Subsequent investigations — credit transport and compression
 
  The preceding specification and cohorts are the frozen v1 record. The following diagnostics are separate from RC1 and do not change its algorithm. They test credit transport and compression rather than treating every intervention as a new NMA version.
 
- Subsequent NMA diagnostics 
+ Table IV.1. Subsequent NMA diagnostics 
 
  | Investigation | Measured result | Decision / limitation
 
@@ -3629,22 +3997,60 @@ a8abb493f217902da3dc6ee8e7607719e7a20db4ef92db72288e0e86e07c8ef1
 
  | V2-05A | All 18 exact/identity runs reached 100% across depths 2, 4, 8 | Depth-only screen did not establish necessity of FFN estimator; not equivalence
 
- The cost of estimating, refreshing, transporting and lifting a compact credit representation must be counted against the strongest exact factored comparator. The tested compact operators do not establish a general training benefit. The later evidence concerns separate shared-state audits and small retrieval tasks, not language-model scaling. Detailed public reports: V2-02 (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/neural_manifold/nma_v2/V2_02_report.md), V2-03 (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/neural_manifold/nma_v2/V2_03_report.md), V1/V2 bridge (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/neural_manifold/nma_v2/V1_V2_bridge_report.md), V2-04 (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/neural_manifold/nma_v2/V2_04_report.md), V2-05A (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/neural_manifold/nma_v2/V2_05A_report.md). SCALE-P1 is a partial local archival record; a permanent public raw-data release remains outstanding.
+ The cost of estimating, refreshing, transporting and lifting a compact credit representation must be counted against the strongest exact factored comparator. The tested compact operators do not establish a general training benefit. The later evidence concerns separate shared-state audits and small retrieval tasks, not language-model scaling.
 
- Decision: keep RC1 frozen, do not automatically resume scaling or approximate credit development. The research question changes in Chapter V (https://www.protimroy.com/pro-log/alopex-consequence-driven-dynamics/) from credit engineering to consequence-driven dynamics. See the evidence appendix (https://www.protimroy.com/pro-log/alopex-evidence/).
+### Technical comparison — Compressing activity versus credit
 
-## Technical comparison — Compressing activity versus credit
-
- Technical update · December 15, 2026. Independent follow-up study; no new ALOPEX training.
-
- The independent GCL studies clarify why a low-dimensional observation basis is not automatically an economical credit representation. Activity variance, task-conditioned credit energy, and identification precision are distinct. The later NMA V2-02 shared-state screen measures this directly; the comparison below visualizes its already-recorded evidence, not a new experiment.
+ The independent GCL studies clarify why a low-dimensional observation basis is not automatically an economical credit representation. Activity variance, task-conditioned credit energy, and identification precision are distinct. The rank-16 V2-02 shared-state screen in the preceding table provides a direct comparison.
 
 Activity basis81.51%
 
 Oracle basis97.31%
 
-NMA V2-02 · Rank-16 credit energy capturedMedian measured credit energy in the respective rank-16 bases; oracle uses additional credit information. Compact speedup was 0.418× versus dense, not an efficiency gain.Source record (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/neural_manifold/nma_v2/V2_02_report.md)
+Figure IV.4. NMA V2-02 · Rank-16 credit energy capturedMedian measured credit energy in the respective rank-16 bases; oracle uses additional credit information. Compact speedup was 0.418× versus dense, not an efficiency gain.Source record (https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/neural_manifold/nma_v2/V2_02_report.md)
 
  At the tested dimensions, exact factored operators are a stronger reference than an unnecessarily dense implementation. V2-03 found zero of 30 fresh-projection cells reaching its 1.2× gate. Neither the GCL population inverse nor the quadratic AND controls introduce a new credit-transport mechanism. The frozen RC1 and the separate later diagnostic decisions are unchanged. See the temporal-identifiability comparison in Chapter III (https://www.protimroy.com/pro-log/activation-space-alopex/) and the evidence appendix (https://www.protimroy.com/pro-log/alopex-evidence/).
+
+## Discussion
+
+ The MLP and Transformer results indicate distinct failure modes. A compact basis can miss relevant directions within a token, while a query-only transport operator can miss entire token pathways. Increasing coverage can improve alignment without improving finite loss reduction. The proper comparator is the complete cost and functional output of the strongest exact factored operator, not an artificially dense reference. The deterministic control further weakens any attribution of MLP performance to stochasticity itself.
+
+## Limitations
+
+ The rank-capped configuration is unpromoted. The tiny Transformer is an archived hybrid diagnostic, not part of the frozen learner. GPU scaling, matched-tuning comparisons and sustained rank-cap validation remain open. No claim of backpropagation replacement, Noise eligibility, priority, or general efficiency is supported. In particular, recurring approximate feedback is not Noise-compliant.
+
+ For v2, the immediate scope is economical and structurally complete credit transport across tokens and layers. Spectral shaping, preconditioning and norm regulation are deferred until the credit mechanism warrants them. Continual learning and plasticity are independent scientific questions. This separation prevents a useful negative result from turning into an open-ended optimizer search.
+
+ NMA v1.0 RC1 is a frozen NumPy CPU reference of the nominal MECH37 MLP learner. Its deterministic control is retained. The archive was checked for integrity and its learner SHA-256 matched the recorded value:
+
+a8abb493f217902da3dc6ee8e7607719e7a20db4ef92db72288e0e86e07c8ef1
+
+ The original 24 fixed-step weight hashes were reproduced in the recorded environment; different numerical libraries may not reproduce bitwise results. The repository README and reports document the freeze, but the original learner source was not present at the expected repository path when checked. The verified archive remains the reference; a permanent public source release is still outstanding.
+
+## Conclusion
+
+ keep RC1 frozen, do not automatically resume scaling or approximate credit development. The research question changes in Chapter V (https://www.protimroy.com/pro-log/alopex-consequence-driven-dynamics/) from credit engineering to consequence-driven dynamics. See the evidence appendix (https://www.protimroy.com/pro-log/alopex-evidence/). The study does not establish a general efficiency or accuracy advantage for compact approximate credit. The shift to consequence-driven dynamics is a new scientific question, not a promotion of the NMA variant.
+
+## References and reproducibility
+
+-  Frozen reference documentation (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/neural_manifold/nma_v1/README.md) and BENCH-01 (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/neural_manifold/nma_v1/BENCH01_report.md): initial benchmarks and parity.
+-  BENCH-03B-S1 (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/neural_manifold/nma_v1/BENCH03B_S1_report.md): sustained CIFAR-10.
+-  SCALE-P0 (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/neural_manifold/nma_v1/SCALE_P0_report.md) and SCALE-A4-D1 (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/neural_manifold/nma_v1/SCALE_A4_D1_report.md): compression and shared-state geometry.
+-  ARCH-03-P0 (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/neural_manifold/nma_v1/ARCH03_P0_report.md) and ARCH-03-D1 (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/neural_manifold/nma_v1/ARCH03_D1_report.md): separate Transformer hybrid and exact-credit controls.
+-  Kang et al., Neural Manifold Noise Correlation (https://proceedings.mlr.press/v306/kang26n.html), ICML 2026: related activation-manifold credit identification via controlled noise. The passive regression approach here should not be confused with that perturbation-based mechanism.
+
+ All numerical claims above are retrospective summaries of the recorded cohorts. No new training or source-mechanism modification was performed for this article.
+
+ Detailed public reports: V2-02 (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/neural_manifold/nma_v2/V2_02_report.md), V2-03 (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/neural_manifold/nma_v2/V2_03_report.md), V1/V2 bridge (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/neural_manifold/nma_v2/V1_V2_bridge_report.md), V2-04 (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/neural_manifold/nma_v2/V2_04_report.md), V2-05A (https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/neural_manifold/nma_v2/V2_05A_report.md). SCALE-P1 is a partial local archival record; a permanent public raw-data release remains outstanding.
+
+ Evidence and technical appendix (https://www.protimroy.com/pro-log/alopex-evidence/).
+
+## Continue reading
+
+ Previous: III — Activation-Space ALOPEX (https://www.protimroy.com/pro-log/activation-space-alopex/).
+
+ Next: V — Consequence-Driven Dynamics (https://www.protimroy.com/pro-log/alopex-consequence-driven-dynamics/).
+
+ Complete research thread (https://www.protimroy.com/pro-log/alopex-thread/) · Evidence and technical appendix (https://www.protimroy.com/pro-log/alopex-evidence/).
 
  Protim Roy (https://www.protimroy.com/) © 2026 · Built with Goku (https://github.com/sea-grass/goku)

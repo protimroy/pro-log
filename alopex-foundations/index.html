@@ -5,10 +5,10 @@
     <title>I — Foundations of Correlative Learning</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" type="text/css" href="/pro-log/bulma.css" />
-    <style>.goku-table-scroll{max-width:100%;overflow-x:auto;margin:1.25rem 0}.goku-table-scroll:focus-visible{outline:2px solid currentColor;outline-offset:2px}.goku-table-scroll>.goku-data-table{display:table;width:100%;max-width:none;border-collapse:collapse;margin:0;color:inherit}.goku-data-table th,.goku-data-table td{border-bottom:1px solid var(--article-line,var(--bulma-border,currentColor));padding:.5rem .65rem;vertical-align:top}.goku-data-table th{font-weight:600}.goku-data-table [style*=right]{font-variant-numeric:tabular-nums;white-space:nowrap}.scientific-figure{margin:1.5rem 0;max-width:100%}.scientific-figure img,.scientific-figure svg,.scientific-figure video{max-width:100%;height:auto}.scientific-figure audio{max-width:100%;width:100%}.scientific-figure figcaption{font-size:.9em;line-height:1.5;margin-top:.5rem}.katex-display{max-width:100%;overflow-x:auto;overflow-y:hidden}</style><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.css" integrity="sha384-hIoBPJpTUs74eN9mteA94ppIqhzyapMI2vlA38nSxrdbidK4USsfx8bVsgcuyo6S" crossorigin="anonymous">
+    <style>.goku-table-scroll{max-width:100%;overflow-x:auto;margin:1.25rem 0}.goku-table-scroll:focus-visible{outline:2px solid currentColor;outline-offset:2px}.goku-table-scroll>.goku-data-table{display:table;width:100%;max-width:none;border-collapse:collapse;margin:0;color:inherit}.goku-data-table th,.goku-data-table td{border-bottom:1px solid var(--article-line,var(--bulma-border,currentColor));padding:.5rem .65rem;vertical-align:top}.goku-data-table th{font-weight:600}.goku-data-table [style*=right]{font-variant-numeric:tabular-nums;white-space:nowrap}.scientific-figure{margin:1.5rem 0;max-width:100%}.scientific-figure img,.scientific-figure svg,.scientific-figure video{max-width:100%;height:auto}.scientific-figure audio{max-width:100%;width:100%}.scientific-figure figcaption{font-size:.9em;line-height:1.5;margin-top:.5rem}.katex-display{max-width:100%;overflow-x:auto;overflow-y:hidden}</style><link rel="stylesheet" href="/pro-log/assets/katex-0.16.10/katex.min.css">
     <link rel="stylesheet" type="text/css" href="/pro-log/component.css" />
     <style>.navbar-menu { box-shadow: none; }</style>
-    <link rel="stylesheet" href="/pro-log/assets/scientific-publishing-c3f4b564bc3c.css">
+    <link rel="stylesheet" href="/pro-log/assets/scientific-publishing-314619618984.css">
     <link rel="stylesheet" href="/pro-log/assets/site-design-966723ed3373.css">
   
 <!-- goku-discovery:start -->
@@ -59,19 +59,22 @@
         <div class="article-content">
           <details class="article-toc" open>
             <summary>Contents</summary>
-            <div class="toc-inner"><nav class="table-of-contents"><p class="menu-label">Contents</p><ul class="menu-list"><li class="toc-level-2"><a href="#the-original-question">The original question</a></li><li class="toc-level-2"><a href="#historical-evidence">Historical evidence</a></li><li class="toc-level-2"><a href="#what-is-being-correlated">What is being correlated?</a></li><li class="toc-level-2"><a href="#credit-is-not-the-same-as-motion">Credit is not the same as motion</a></li><li class="toc-level-2"><a href="#scope-of-the-evidence">Scope of the evidence</a></li><li class="toc-level-2"><a href="#gcl-01-a-comparative-learning-mechanism">GCL-01 — A comparative learning mechanism</a></li><li class="toc-level-2"><a href="#continue-reading">Continue reading</a></li></ul></nav></div>
+            <div class="toc-inner"><nav class="table-of-contents"><p class="menu-label">Contents</p><ul class="menu-list"><li class="toc-level-2"><a href="#abstract">Abstract</a></li><li class="toc-level-2"><a href="#introduction">Introduction</a></li><li class="toc-level-2"><a href="#historical-evidence">Historical evidence</a></li><li class="toc-level-2"><a href="#mathematical-framework">Mathematical framework</a></li><li class="toc-level-3"><a href="#what-is-being-correlated">What is being correlated?</a></li><li class="toc-level-3"><a href="#credit-is-not-the-same-as-motion">Credit is not the same as motion</a></li><li class="toc-level-3"><a href="#gcl-01-a-comparative-learning-mechanism">GCL-01 — A comparative learning mechanism</a></li><li class="toc-level-2"><a href="#discussion">Discussion</a></li><li class="toc-level-2"><a href="#limitations">Limitations</a></li><li class="toc-level-2"><a href="#conclusion">Conclusion</a></li><li class="toc-level-2"><a href="#references-and-reproducibility">References and reproducibility</a></li><li class="toc-level-2"><a href="#continue-reading">Continue reading</a></li></ul></nav></div>
           </details>
           <section class="content" style="font-size:75%;" >
             <nav class="research-thread-nav" aria-label="ALOPEX research series">
 <a href="/pro-log/alopex-thread/">ALOPEX research thread</a> · <a href="/pro-log/alopex-evidence/">Evidence and technical appendix</a>
 <span class="research-thread-meta">Chapter I of IX · December 14, 2026</span>
 </nav>
-<h2 id="the-original-question">The original question</h2>
+<h2 id="abstract">Abstract</h2>
+<p>
+Correlative learning links observed consequences to exploratory changes. This chapter asks what those observations identify and what they regulate. We distinguish classical logistic ALOPEX, the recovered Bia-inspired transition, local eligibility rules and Ornstein–Uhlenbeck (OU) adaptation. Under matched scales and independent coordinate draws, two logistic sign formulations share a conditional transition kernel; under stationary Gaussian exploration a reward–displacement correlation instead yields a covariance-weighted smoothed gradient. Neither equivalence identifies Bia's historical recurrence or demonstrates an advantage over backpropagation. The resulting distinction between measurement, exploration and adaptation provides the mathematical basis for the subsequent reports.</p><p>
+<span id="the-original-question"></span></p><h2 id="introduction">Introduction</h2>
 <p>
 Can a neural system learn by correlating its own changes with experienced consequences? ALOPEX began as a correlation-based approach to experimental measurement, and later became a neural learning family. This research follows the neural-learning line without treating all formulations as interchangeable. The original question was whether consequence measurements could supply useful credit without exact reverse derivatives; the later question is what such feedback actually regulates.</p><h2 id="historical-evidence">Historical evidence</h2>
 <div class="scientific-table-scroll" role="region" aria-label="Historical lineages" tabindex="0" style="overflow-x:auto">
 <table class="scientific-data-table" style="font-variant-numeric:tabular-nums">
-<caption>Historical lineages</caption>
+<caption>Table I.1. Historical lineages</caption>
 <thead><tr><th scope="col">Work</th><th scope="col">Contribution</th><th scope="col">Evidence boundary</th></tr></thead>
 <tbody>
 <tr><th scope="row">Unnikrishnan &amp; Venugopal (1994)</th><td>Neural ALOPEX for feedforward and recurrent networks</td><td>Original neural formulation; not the same as every later variant</td></tr>
@@ -81,23 +84,24 @@ Can a neural system learn by correlating its own changes with experienced conseq
 </tbody></table>
 </div>
 <p>
-Sources: <a href="https://dblp.uni-trier.de/rec/journals/neco/UnnikrishnanV94.html">Unnikrishnan &amp; Venugopal, 1994</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/11852435/">Bia, 2001</a>, <a href="https://doi.org/10.1109/TSP.2004.831067">Haykin et al., 2004</a>, <a href="https://hdl.handle.net/10214/27818">thesis</a>. See the full historical account and mathematical appendix in <a href="/pro-log/alopex-partial-negative-result/">Chapter II</a>.</p><h2 id="what-is-being-correlated">What is being correlated?</h2>
+Sources: <a href="https://dblp.uni-trier.de/rec/journals/neco/UnnikrishnanV94.html">Unnikrishnan &amp; Venugopal, 1994</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/11852435/">Bia, 2001</a>, <a href="https://doi.org/10.1109/TSP.2004.831067">Haykin et al., 2004</a>, <a href="https://hdl.handle.net/10214/27818">thesis</a>. See the full historical account and mathematical appendix in <a href="/pro-log/alopex-partial-negative-result/">Chapter II</a>.</p><h2 id="mathematical-framework">Mathematical framework</h2>
 <p>
-Use loss minimization, a fixed coordinate displacement magnitude \(\delta>0\), a preceding direction \(x_i\in\{-1,1\}\), and a measured same-objective difference \(e=L(w_t)-L(w_{t-1})\). One conventional logistic form uses \(C_i=\delta x_i e\) and \(P(y_i=-1)=\sigma(C_i/T)\), where \(T>0\) is a scale. The recovered rule studied in Chapters V–VIII instead expresses the transition as independent keep-or-flip decisions:
-\[ \begin{aligned}p&=\sigma(-e/D),\\m&=2p-1\\&=-\tanh(e/(2D)).\end{aligned} \]
-Here \(D>0\) is a lagged adaptive normalization state. The next direction \(y_i\) equals \(x_i\) with probability \(p\). Conditional on the same history, the two logistic kernels coincide when \(T=\delta D\) and their coordinate draws are independent. Equality of one-step kernels is not proof of historical identity; the scale recurrence and initial state matter.</p><p>
-In the recovered VRA implementation the denominator is a positive lagged exponential average with coefficient 0.5, floor \(10^{-12}\), and normalized score clipping at \(\pm 50\). The ideal formulas below assume the score is not clipped, or use the clipped score in place of \(e/D\). This is not a verified reconstruction of Bia's original recurrence. The archived notebook has a different denominator expression and reset behavior. We retain the label <strong>recovered Bia-inspired rule</strong> throughout.</p><h2 id="credit-is-not-the-same-as-motion">Credit is not the same as motion</h2>
+We use loss minimization for ALOPEX and reward maximization for OU adaptation. These are opposite objective conventions, not different evidence about optimization. The comparisons below are conditional identities under specified observation laws, rather than a comparison of complete training algorithms.</p><h3 id="what-is-being-correlated">What is being correlated?</h3>
 <p>
-Backpropagation computes derivatives of a differentiable objective. Consequence feedback measures finite work along an actual path. With a smooth loss,
-\[ L(w+s)-L(w)=\int_0^1\nabla L(w+ts)^\top s\,dt. \]
-A scalar work observation need not identify a high-dimensional gradient or assign individual association credit. Conversely a derivative at one endpoint need not identify all finite consequences. These differences motivate the experimental program rather than establishing superiority of either approach.</p><h2 id="scope-of-the-evidence">Scope of the evidence</h2>
+Use loss minimization, a fixed coordinate displacement magnitude \(\delta\gt 0\), a preceding direction \(x_i\in\{-1,1\}\), and a measured same-objective difference \(e=L(w_t)-L(w_{t-1})\). One conventional logistic form uses \(C_i=\delta x_i e\) and \(P(y_i=-1)=\sigma(C_i/T)\), where \(T\gt 0\) is a scale. The recovered rule studied in Chapters V–VIII instead expresses the transition as independent keep-or-flip decisions:</p><p>
+<span class="cnd-equation-number" id="eq-i-1">Equation (I.1)</span></p><p>
+\[ \begin{aligned}p&=\sigma(-e/D),\\m&=2p-1\\&=-\tanh(e/(2D)).\end{aligned} \]</p><p>
+Here \(D\gt 0\) is a lagged adaptive normalization state. The next direction \(y_i\) equals \(x_i\) with probability \(p\). Conditional on the same history, the two logistic kernels coincide when \(T=\delta D\) and their coordinate draws are independent. Equality of one-step kernels is not proof of historical identity; the scale recurrence and initial state matter.</p><p>
+In the recovered VRA implementation the denominator is a positive lagged exponential average with coefficient 0.5, floor \(10^{-12}\), and normalized score clipping at \(\pm 50\). The ideal formulas below assume the score is not clipped, or use the clipped score in place of \(e/D\). This is not a verified reconstruction of Bia's original recurrence. The archived notebook has a different denominator expression and reset behavior. We retain the label <strong>recovered Bia-inspired rule</strong> throughout.</p><h3 id="credit-is-not-the-same-as-motion">Credit is not the same as motion</h3>
 <p>
-The research includes historical reconstructions, synthetic experiments, offline controls, and same-state counterfactuals. None is interchangeable with a modern language-model training result. The two main lines — approximate credit (Chapters III–IV) and stochastic dynamics (V–VIII) — deliberately ask different questions. <a href="https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA_PHASE_I_SYNTHESIS.md">Phase I record</a>.</p><h2 id="gcl-01-a-comparative-learning-mechanism">GCL-01 — A comparative learning mechanism</h2>
+Backpropagation computes derivatives of a differentiable objective. Consequence feedback measures finite work along an actual path. With a smooth loss,</p><p>
+<span class="cnd-equation-number" id="eq-i-2">Equation (I.2)</span></p><p>
+\[ L(w+s)-L(w)=\int_0^1\nabla L(w+ts)^\top s\,dt. \]</p><p>
+A scalar work observation need not identify a high-dimensional gradient or assign individual association credit. Conversely a derivative at one endpoint need not identify all finite consequences. These differences motivate the experimental program rather than establishing superiority of either approach.</p><h3 id="gcl-01-a-comparative-learning-mechanism">GCL-01 — A comparative learning mechanism</h3>
 <p>
-<em>Technical update · December 15, 2026. Independent follow-up study; no new ALOPEX training.</em></p><p>
 An independent General Correlative Learning (GCL) investigation separates the observation, eligibility, exploratory state and persistent state. Correlative learning is already a broad established family; the taxonomy is not a novelty claim. A three-factor description is not an equivalence theorem. The original Bia recurrence remains unverified, so the recovered binary rule in this chapter must not be silently identified with the historical algorithm.</p><div class="scientific-table-scroll" role="region" aria-label="Mechanism and information access" tabindex="0" style="overflow-x:auto">
 <table class="scientific-data-table" style="font-variant-numeric:tabular-nums">
-<caption>Mechanism and information access</caption>
+<caption>Table I.2. Mechanism and information access</caption>
 <thead><tr><th scope="col">Mechanism</th><th scope="col">Local quantity</th><th scope="col">Consequence / update target</th></tr></thead>
 <tbody>
 <tr><th scope="row">Plain Hebbian memory</th><td>Key and value activity</td><td>Outer-product storage; no scalar reward required</td></tr>
@@ -107,15 +111,28 @@ An independent General Correlative Learning (GCL) investigation separates the ob
 </tbody></table>
 </div>
 <p>
-In Ornstein–Uhlenbeck (OU) adaptation, the exploratory state \(\theta\) and the persistent mean \(\mu\) obey
-\( \begin{aligned} d\theta&=\lambda(\mu-\theta)dt+\Sigma dW,\\ d\mu&=\eta(r-\bar r)(\theta-\mu)dt,\\ d\bar r&=\kappa(r-\bar r)dt. \end{aligned} \)
-For frozen \(\mu\), stationary Gaussian deviation \(\epsilon=\theta-\mu\) and scalar rate \(\lambda>0\), the covariance is \(C=\Sigma\Sigma^\top/(2\lambda)\). Gaussian integration by parts, with a constant baseline independent of the deviation, gives
-\( \begin{aligned} \widetilde R(\mu)&=\mathbb E[R(\mu+\epsilon)],\\ \mathbb E[(r-\bar r)\epsilon]&=C\nabla_\mu\widetilde R(\mu). \end{aligned} \)
+In Ornstein–Uhlenbeck (OU) adaptation, the exploratory state \(\theta\) and the persistent mean \(\mu\) obey</p><p>
+<span class="cnd-equation-number" id="eq-i-3">Equation (I.3)</span></p><p>
+\[ \begin{aligned} d\theta&=\lambda(\mu-\theta)dt+\Sigma dW,\\ d\mu&=\eta(r-\bar r)(\theta-\mu)dt,\\ d\bar r&=\kappa(r-\bar r)dt. \end{aligned} \]</p><p>
+For frozen \(\mu\), stationary Gaussian deviation \(\epsilon=\theta-\mu\) and scalar rate \(\lambda\gt 0\), the covariance is \(C=\Sigma\Sigma^\top/(2\lambda)\). Gaussian integration by parts, with a constant baseline independent of the deviation, gives</p><p>
+<span class="cnd-equation-number" id="eq-i-4">Equation (I.4)</span></p><p>
+\[ \begin{aligned} \widetilde R(\mu)&=\mathbb E[R(\mu+\epsilon)],\\ \mathbb E[(r-\bar r)\epsilon]&=C\nabla_\mu\widetilde R(\mu). \end{aligned} \]</p><p>
 Adequate smoothness and integrability are assumed. The result identifies a covariance-weighted smoothed reward gradient; it does not prove a non-gradient mechanism for consolidation. Under a flat reward and a matching baseline, the mean is fixed and the OU deviation has bounded stationary variance, unlike the fixed-amplitude neutral random walk in Chapter V. In the full adaptive process the moving mean and baseline can depend on exploration. The independence assumption is removed for a frozen mean in GCL-05 (Chapter V).</p><p>
-A separate exact check uses independent symmetric signs \(s\) and a quadratic loss \(L\):
-\( \frac{\mathbb E[(L(w+\delta s)-L(w))s]}{\delta} =\nabla L(w). \)
-The linear term survives because \(\mathbb E[ss^\top]=I\); cubic sign moments vanish, eliminating the quadratic contribution to the correlation. Selected historical directions need not satisfy these assumptions. This is an established perturbation identity, not a claim of unbiased credit for ALOPEX's history-conditioned transition.</p><p>
-Source records: <a href="https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/general_correlative_learning/GCL01_theory.md">GCL01</a>. Primary context: <a href="https://doi.org/10.1002/9780470171455">Correlative Learning (2007)</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11675197/">OU adaptation</a>, <a href="https://elifesciences.org/articles/20899">reward-modulated recurrent learning</a>.</p><h2 id="continue-reading">Continue reading</h2>
+A separate exact check uses independent symmetric signs \(s\) and a quadratic loss \(L\):</p><p>
+<span class="cnd-equation-number" id="eq-i-5">Equation (I.5)</span></p><p>
+\[ \frac{\mathbb E[(L(w+\delta s)-L(w))s]}{\delta} =\nabla L(w). \]</p><p>
+The linear term survives because \(\mathbb E[ss^\top]=I\); cubic sign moments vanish, eliminating the quadratic contribution to the correlation. Selected historical directions need not satisfy these assumptions. This is an established perturbation identity, not a claim of unbiased credit for ALOPEX's history-conditioned transition.</p><h2 id="discussion">Discussion</h2>
+<p>
+The exact sign-kernel equivalence shows that renaming the actuator does not by itself create a new source of credit. In contrast, OU adaptation explicitly separates the exploratory state from the persistent mean. Its stationary identity explains why a correlation can behave like a gradient estimator without using reverse derivatives. The distinction between the exploratory and persistent states is mechanistic; it is not evidence that the stored computation is better consolidated. Chapter V relaxes baseline independence, while Chapter III investigates which latent contributions can be distinguished from the available measurements.</p><p>
+<span id="scope-of-the-evidence"></span></p><h2 id="limitations">Limitations</h2>
+<p>
+The research includes historical reconstructions, synthetic experiments, offline controls, and same-state counterfactuals. None is interchangeable with a modern language-model training result. The two main lines — approximate credit (Chapters III–IV) and stochastic dynamics (V–VIII) — deliberately ask different questions. Historical temperature and denominator schedules, moving-mean dynamics and the effects of correlated observations fall outside the exact identities above. The original Bia full equations have not been verified.</p><h2 id="conclusion">Conclusion</h2>
+<p>
+Correlative feedback is a broad mechanism family, not a single algorithm. In the recovered fixed-amplitude rule it controls directional persistence and innovation; under a different stationary law it may encode a smoothed gradient. We therefore assess each observation operator, eligibility rule and actuator separately.</p><h2 id="references-and-reproducibility">References and reproducibility</h2>
+<p>
+Sources: <a href="https://dblp.uni-trier.de/rec/journals/neco/UnnikrishnanV94.html">Unnikrishnan &amp; Venugopal, 1994</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/11852435/">Bia, 2001</a>, <a href="https://doi.org/10.1109/TSP.2004.831067">Haykin et al., 2004</a>, <a href="https://hdl.handle.net/10214/27818">thesis</a>. See the full historical account and mathematical appendix in <a href="/pro-log/alopex-partial-negative-result/">Chapter II</a>.</p><p>
+Source records: <a href="https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/general_correlative_learning/GCL01_theory.md">GCL01</a>. Primary context: <a href="https://doi.org/10.1002/9780470171455">Correlative Learning (2007)</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11675197/">OU adaptation</a>, <a href="https://elifesciences.org/articles/20899">reward-modulated recurrent learning</a>.</p><p>
+<a href="https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA_PHASE_I_SYNTHESIS.md">Phase I record</a>.. <a href="/pro-log/alopex-evidence/">Evidence and technical appendix</a>.</p><h2 id="continue-reading">Continue reading</h2>
 <p>
 Next: <a href="/pro-log/alopex-partial-negative-result/">II — ALOPEX: A Partial Negative Result</a>.</p><p>
 <a href="/pro-log/alopex-thread/">Complete research thread</a> · <a href="/pro-log/alopex-evidence/">Evidence and technical appendix</a>.</p>
@@ -163,7 +180,7 @@ Next: <a href="/pro-log/alopex-partial-negative-result/">II — ALOPEX: A Partia
       })();
     </script>
     <script src="/pro-log/htmx.js"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.js" crossorigin="anonymous"></script><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script><script>document.addEventListener('DOMContentLoaded', function () { var root = document.getElementById('content') || document.querySelector('main .content') || document.querySelector('main'); if (window.renderMathInElement && root) { window.renderMathInElement(root, { delimiters: [{left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}] }); } });</script>
+    <script defer src="/pro-log/assets/katex-0.16.10/katex.min.js"></script><script defer src="/pro-log/assets/katex-0.16.10/contrib/auto-render.min.js"></script><script>document.addEventListener('DOMContentLoaded', function () { var root = document.getElementById('content') || document.querySelector('main .content') || document.querySelector('main'); if (window.renderMathInElement && root) { window.renderMathInElement(root, { delimiters: [{left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}] }); } });</script>
     <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@observablehq/plot@0.6.17/dist/plot.umd.min.js"></script>
     <script src="/pro-log/component.js"></script>

@@ -31,7 +31,7 @@
       "type": "TechArticle"
     },
     {
-      "title": "Expanded decoder: 16, 96.3867",
+      "title": "VII — Associative Interference",
       "url": "https://www.protimroy.com/pro-log/alopex-associative-interference/",
       "markdown": "https://www.protimroy.com/pro-log/alopex-associative-interference/index.md",
       "description": "",
@@ -49,7 +49,7 @@
       "type": "TechArticle"
     },
     {
-      "title": "Centered measurement: 32, -0.07914",
+      "title": "V — Consequence-Driven Dynamics",
       "url": "https://www.protimroy.com/pro-log/alopex-consequence-driven-dynamics/",
       "markdown": "https://www.protimroy.com/pro-log/alopex-consequence-driven-dynamics/index.md",
       "description": "",
@@ -94,7 +94,7 @@
       "type": "TechArticle"
     },
     {
-      "title": "Write norm / anchor-only norm: 6, 6.869697",
+      "title": "VIII — Stability and Adaptability",
       "url": "https://www.protimroy.com/pro-log/alopex-stability-adaptability/",
       "markdown": "https://www.protimroy.com/pro-log/alopex-stability-adaptability/index.md",
       "description": "",
@@ -112,7 +112,7 @@
       "type": "CollectionPage"
     },
     {
-      "title": "NMA reference learning pipeline",
+      "title": "Neural Manifold ALOPEX",
       "url": "https://www.protimroy.com/pro-log/neural-manifold-alopex-v1/",
       "markdown": "https://www.protimroy.com/pro-log/neural-manifold-alopex-v1/index.md",
       "description": "",
