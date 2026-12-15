@@ -28,7 +28,7 @@ Contents
 
  | Unnikrishnan & Venugopal (1994) | Neural ALOPEX for feedforward and recurrent networks | Original neural formulation; not the same as every later variant
 
- | Bia (2001) | ALOPEX-B; derivative-free learning without annealing, as described in the abstract | Full original equations not verified
+ | Bia (2001) | ALOPEX-B; derivative-free learning without annealing, as described in the abstract | Local re-audit identifies Eq. (19) smoothing; full algorithm fidelity unestablished
 
  | Haykin, Chen & Becker (2004) | Stochastic correlative learning algorithms | Broader family; description of B differs from Bia's abstract
 
@@ -72,7 +72,7 @@ Contents
 
 ### GCL-01 — A comparative learning mechanism
 
- An independent General Correlative Learning (GCL) investigation separates the observation, eligibility, exploratory state and persistent state. Correlative learning is already a broad established family; the taxonomy is not a novelty claim. A three-factor description is not an equivalence theorem. The original Bia recurrence remains unverified, so the recovered binary rule in this chapter must not be silently identified with the historical algorithm.
+ An independent General Correlative Learning (GCL) investigation separates the observation, eligibility, exploratory state and persistent state. Correlative learning is already a broad established family; the taxonomy is not a novelty claim. A three-factor description is not an equivalence theorem. Full historical Bia algorithm fidelity remains unestablished, so the recovered binary rule in this chapter must not be silently identified with the historical algorithm.
 
  Table I.2. Mechanism and information access 
 

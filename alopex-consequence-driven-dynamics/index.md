@@ -196,7 +196,7 @@ Figure V.3. GCL-06 · Delayed reward and the baselineRecorded values at four sam
 
 ## Limitations
 
- The recovered Bia-inspired law has fixed step amplitude and a specific normalization recurrence. Historical Bia equations remain unresolved. The XOR continuation compares active-coordinate regimes with different trajectories. GCL-05/06 use stationary Gaussian exploration, a frozen mean, known reward construction and no neural training; time observations are dependent, and the reported seed standard-error comparisons are descriptive, not multiplicity-adjusted inference. No full moving-mean drift, nonstationary objective or plasticity benefit was measured.
+ The recovered Bia-inspired law has fixed step amplitude and a specific normalization recurrence. The local re-audit identifies the positive-decay EMA in Bia's Eq. (19); full historical algorithm fidelity remains unestablished, and the current-error notebook score differs from the recovered lagged score. The XOR continuation compares active-coordinate regimes with different trajectories. GCL-05/06 use stationary Gaussian exploration, a frozen mean, known reward construction and no neural training; time observations are dependent, and the reported seed standard-error comparisons are descriptive, not multiplicity-adjusted inference. No full moving-mean drift, nonstationary objective or plasticity benefit was measured.
 
 ## Conclusion
 
