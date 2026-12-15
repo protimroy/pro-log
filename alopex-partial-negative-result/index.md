@@ -1327,7 +1327,7 @@ K. P. Unnikrishnan, K. P. Venugopal · Neural Computation
 
 Parameter/error correlations support an ALOPEX formulation for feedforward and recurrent networks.
 
-Primary record ↗ (https://doi.org/10.1162/neco.1994.6.3.469)abstract-metadata-checkedcited in article
+Primary record ↗ (https://doi.org/10.1162/neco.1994.6.3.469)Archived PDF ↗ (https://github.com/protimroy/alopex_2026/blob/5a2780df1ff2398fec5a274b68dd6e0835d37ccc/reference/alopex-94.pdf)Full-text reference available; local source auditcited in article
 
 ↩1 (https://www.protimroy.com/pro-log/alopex-partial-negative-result/#citation-unnikrishnan1994alopex-1)
 - 
@@ -1342,7 +1342,7 @@ Alejandro Bia · International Journal of Neural Systems
 
 ALOPEX-B simplifies the stochastic training rule and removes its annealing schedule.
 
-Primary record ↗ (https://doi.org/10.1142/S0129065701000928)abstract-metadata-checkedcited in article
+Primary record ↗ (https://doi.org/10.1142/S0129065701000928)Archived PDF ↗ (https://github.com/protimroy/alopex_2026/blob/5a2780df1ff2398fec5a274b68dd6e0835d37ccc/reference/alopex-b.pdf)Full-text equations locally audited; replication untestedcited in article
 
 ↩1 (https://www.protimroy.com/pro-log/alopex-partial-negative-result/#citation-bia2001alopexb-1)
 - 
