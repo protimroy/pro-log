@@ -1,7 +1,7 @@
 ---
 slug: /
 title: Pro-Log
-description: Research notes on neural computation, mechanistic interpretability, and machine learning.
+description: Technical reports on correlative learning, neural computation and associative memory.
 canonical_url: "https://www.protimroy.com/pro-log/"
 allow_html: true
 template: page.html
@@ -13,7 +13,7 @@ template: page.html
       <td>
         <span class="research-series-label">Research series</span>
         <span class="post_title"><a href="/pro-log/alopex-thread/">ALOPEX</a></span>
-        <span class="post_text">From correlative learning to neural dynamics — nine research chapters; GCL and AND technical results integrated</span>
+        <span class="post_text">Nine technical reports on correlative learning, credit assignment and neural dynamics.</span>
         <time class="post_date" datetime="2026-12-15">Updated December 15, 2026</time>
       </td>
     </tr>
@@ -62,13 +62,13 @@ template: page.html
     <tr class="postcontainer research-series-chapter">
       <td>
         <span class="post_title"><a href="/pro-log/alopex-stability-adaptability/">VIII — Stability and Adaptability</a></span>
-        <span class="post_text">Functional sensitivity, stale feedback and remapping.</span>
+        <span class="post_text">Functional sensitivity, stale feedback, remapping and the 24-seed feature-rotation study.</span>
       </td>
     </tr>
     <tr class="postcontainer research-series-chapter">
       <td>
         <span class="post_title"><a href="/pro-log/alopex-beyond/">IX — Beyond ALOPEX</a></span>
-        <span class="post_text">Synthesis and independent future research questions.</span>
+        <span class="post_text">What the strongest controls explain and how to test future feature reuse.</span>
       </td>
     </tr>
     <tr class="postcontainer research-series-chapter">

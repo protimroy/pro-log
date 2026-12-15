@@ -1,11 +1,11 @@
 {
-  "base": "dda0a6b8486598b9cc72cb80a31464a8387b2311",
-  "notes": "Editorial synthesis only; no new experiments. Historical Chapter II HTML retained verbatim. Original tables and plots preserved, with caption numbering on non-historical pages. Old dated addenda are thematic report sections. Source math and browser annotations checked. Equation numbers are external accessible labels; TeX annotations are checked against the exact source. Display containers confine long math locally. Inline inequalities use TeX relation commands instead of angle brackets; browser audits source inline formula annotations as well as displays. Equation V.7 is algebraically regrouped into a baseline kernel and normalized weights for narrow screens. Same-origin KaTeX 0.16.10 assets are vendored from the pinned package during the production build.",
+  "base": "427c88c38244f1b674fdbcd938dcef65cabd1dc2",
+  "notes": "Technical report expansion and one-shot feature study. Editorial synthesis only; no new experiments. Historical Chapter II HTML retained verbatim. Original tables and plots preserved, with caption numbering on non-historical pages. Old dated addenda are thematic report sections. Source math and browser annotations checked. Equation numbers are external accessible labels; TeX annotations are checked against the exact source. Display containers confine long math locally. Inline inequalities use TeX relation commands instead of angle brackets; browser audits source inline formula annotations as well as displays. Equation V.7 is algebraically regrouped into a baseline kernel and normalized weights for narrow screens. Same-origin KaTeX 0.16.10 assets are vendored from the pinned package during the production build.",
   "pages": {
     "alopex-foundations": {
       "equations": 5,
       "figure_ids": [],
-      "table_rows": 10,
+      "table_rows": 16,
       "abstract": true,
       "original_equations_preserved": 5,
       "numbered_tags": [
@@ -60,13 +60,16 @@
         "C=\\Sigma\\Sigma^\\top/(2\\lambda)",
         "s",
         "L",
-        "\\mathbb E[ss^\\top]=I"
+        "\\mathbb E[ss^\\top]=I",
+        "L(w)=2w_1+w_2",
+        "(2,1)",
+        "(3,3)"
       ]
     },
     "alopex-partial-negative-result": {
       "equations": 0,
       "figure_ids": [],
-      "table_rows": 67,
+      "table_rows": 73,
       "abstract": true,
       "original_equations_preserved": 0,
       "numbered_tags": []
@@ -76,7 +79,7 @@
       "figure_ids": [
         "gcl07-persistent"
       ],
-      "table_rows": 13,
+      "table_rows": 16,
       "abstract": true,
       "original_equations_preserved": 4,
       "numbered_tags": [
@@ -156,7 +159,8 @@
     "neural-manifold-alopex-v1": {
       "equations": 3,
       "figure_ids": [
-        "nma-energy"
+        "nma-energy",
+        "nma-checkpoints"
       ],
       "table_rows": 12,
       "abstract": true,
@@ -200,7 +204,7 @@
         "gcl05-retention",
         "gcl06-delay"
       ],
-      "table_rows": 18,
+      "table_rows": 25,
       "abstract": true,
       "original_equations_preserved": 7,
       "numbered_tags": [
@@ -291,7 +295,7 @@
         "and06-accuracy",
         "and06-oracles"
       ],
-      "table_rows": 25,
+      "table_rows": 29,
       "abstract": true,
       "original_equations_preserved": 3,
       "numbered_tags": [
@@ -392,19 +396,20 @@
       ]
     },
     "alopex-stability-adaptability": {
-      "equations": 4,
+      "equations": 5,
       "figure_ids": [
         "and01-alignment",
         "and04-norm"
       ],
-      "table_rows": 21,
+      "table_rows": 31,
       "abstract": true,
       "original_equations_preserved": 4,
       "numbered_tags": [
         "VIII.1",
         "VIII.2",
         "VIII.3",
-        "VIII.4"
+        "VIII.4",
+        "VIII.5"
       ],
       "formulas": [
         {
@@ -422,6 +427,10 @@
         {
           "tag": "VIII.4",
           "tex": "\\begin{aligned}\ne&=L_B(w_t)-L_A(w_{t-1}),\\\\\n\\Delta_B&=L_B(w_t)-L_B(w_{t-1}),\\\\\nb&=L_B(w_{t-1})-L_A(w_{t-1}),\\\\\ne&=\\Delta_B+b.\n\\end{aligned}"
+        },
+        {
+          "tag": "VIII.5",
+          "tex": "\\Delta L_i=2d_i r^\\top b_i+d_i^2\\lVert b_i\\rVert^2."
         }
       ],
       "inline_formulas": [
@@ -441,12 +450,18 @@
         "b",
         "z=Ah+b",
         "P",
-        "z'=PAh+Pb"
+        "z'=PAh+Pb",
+        "r",
+        "b_i",
+        "i",
+        "d_i"
       ]
     },
     "alopex-beyond": {
       "equations": 0,
-      "figure_ids": [],
+      "figure_ids": [
+        "feature-selection-wins"
+      ],
       "table_rows": 12,
       "abstract": true,
       "original_equations_preserved": 0,
@@ -458,7 +473,7 @@
       "figure_ids": [
         "gcl04-information"
       ],
-      "table_rows": 52,
+      "table_rows": 58,
       "abstract": false,
       "original_equations_preserved": 2,
       "numbered_tags": [

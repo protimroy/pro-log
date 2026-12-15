@@ -74,6 +74,25 @@ It is exact but coordinate dependent, descriptive rather than causal allocation.
 
 Intact feedback traversed a more nonmonotonic formation path than SGD, but turnover per update was comparable to the stochastic-gradient control on the multi-key task. VRA-08A found both intact and SGD networks ended with 92 of 96 hidden units exhibiting a 3:1 sign pattern; neither contained a single-unit XOR sign pattern. Shared motifs are consistent with task and architecture, not an exclusive feature type. Comparing at matched loss does not match path length or training time.
 
+### How long did feature formation take?
+
+The [VRA-12A](https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/consequence_driven_variation/VRA12A_report.md) task assigns the same class to opposite corners of a three-dimensional cube. A linear function of the inputs changes sign under inversion, whereas pairwise products retain their sign. This symmetry motivates tracking the fraction of hidden activity in the pair-product terms. The statistic is defined on the eight observed inputs. It tells us which functions appear in the representation, while the readout determines whether the classifier uses them.
+
+Eight pilot seeds tested coordinate amplitudes 0.02, 0.05 and 0.10. Every pilot reached the loss threshold at each amplitude. We fixed the smallest amplitude before the 16 main seeds. In each seed, five arms started from shared weights and ran for 6,000 steps. The rotation control shifted the recorded scores halfway around each 100-step block. It preserved the distribution of scores inside the block while breaking their timing relative to the learner’s own movements.
+
+<div class="scientific-table-scroll" role="region" aria-label="Table VI.3. First crossing of mean cross-entropy 0.1 on eight keys. Medians over 16 seeds." tabindex="0" style="overflow-x:auto">
+<table class="scientific-data-table" style="font-variant-numeric:tabular-nums">
+<caption>Table VI.3. First crossing of mean cross-entropy 0.1 on eight keys. Medians over 16 seeds.</caption>
+<thead><tr><th scope="col">Acquisition rule</th><th scope="col" style="text-align:right">Updates</th><th scope="col" style="text-align:right">Pair-product energy fraction</th><th scope="col" style="text-align:right">Hidden sign changes</th><th scope="col" style="text-align:right">Changes per 100 updates</th></tr></thead>
+<tbody>
+<tr><th scope="row">Intact feedback</th><td style="text-align:right;white-space:nowrap">1,300.5</td><td style="text-align:right;white-space:nowrap">0.2488</td><td style="text-align:right;white-space:nowrap">332.5</td><td style="text-align:right;white-space:nowrap">24.98</td></tr>
+<tr><th scope="row">Stochastic gradient signs</th><td style="text-align:right;white-space:nowrap">178</td><td style="text-align:right;white-space:nowrap">0.2669</td><td style="text-align:right;white-space:nowrap">49</td><td style="text-align:right;white-space:nowrap">25.50</td></tr>
+<tr><th scope="row">Full-batch SGD</th><td style="text-align:right;white-space:nowrap">455.5</td><td style="text-align:right;white-space:nowrap">0.2627</td><td style="text-align:right;white-space:nowrap">14</td><td style="text-align:right;white-space:nowrap">2.83</td></tr>
+</tbody></table>
+</div>
+
+The intact runs accumulated nearly seven times as many hidden sign changes as the stochastic gradient runs. They also took much longer to reach the same loss. Counting changes per 100 updates reverses the ordering slightly. Each column summarizes the seed-level statistic separately. Dividing two displayed medians need not recover the median rate. The independent-sign and rotated arms never reached the threshold, so their matched-loss rates are undefined.
+
 ## Study B — Learned associations and conventional controls
 
 The second family trains with backpropagation-compatible Adam only. Its question is not whether ALOPEX trains the network, but whether the apparent role of joint feature/readout adaptation survives a change of parameterization. AND-06 reuses the AND-05 cohort and defines a diagnostic threshold (retain at least 75% of the paired median gain and a median gap within one percentage point); it is not an equivalence test.
@@ -97,7 +116,7 @@ For joint adaptation, the seed-median RMS components are 0.039344 (feature) and 
 
 <div class="scientific-table-scroll" role="region" aria-label="AND-05 — Matched competence at primary angle" tabindex="0" style="overflow-x:auto">
 <table class="scientific-data-table" style="font-variant-numeric:tabular-nums">
-<caption>Table VI.3. AND-05 — Matched competence at primary angle</caption>
+<caption>Table VI.4. AND-05 — Matched competence at primary angle</caption>
 <thead><tr><th scope="col">Arm</th><th scope="col" style="text-align:right">Accuracy (%)</th><th scope="col" style="text-align:right">RMS drift</th><th scope="col" style="text-align:right">Steps</th></tr></thead>
 <tbody>
 <tr><th scope="row">Frozen</th><td style="text-align:right;white-space:nowrap">59.18</td><td style="text-align:right;white-space:nowrap">0</td><td style="text-align:right;white-space:nowrap">0</td></tr>
@@ -135,7 +154,7 @@ A symmetric lift with diagonal features $x_i^2$ and off-diagonal features $\sqrt
 
 <div class="scientific-table-scroll" role="region" aria-label="AND-06 — Full primary-angle comparison" tabindex="0" style="overflow-x:auto">
 <table class="scientific-data-table" style="font-variant-numeric:tabular-nums">
-<caption>Table VI.4. AND-06 — Full primary-angle comparison</caption>
+<caption>Table VI.5. AND-06 — Full primary-angle comparison</caption>
 <thead><tr><th scope="col">Arm</th><th scope="col" style="text-align:right">Accuracy (%)</th><th scope="col" style="text-align:right">Hits/16</th><th scope="col" style="text-align:right">Steps</th><th scope="col" style="text-align:right">RMS drift</th><th scope="col" style="text-align:right">Relative joint residual</th></tr></thead>
 <tbody>
 <tr><th scope="row">Frozen</th><td style="text-align:right;white-space:nowrap">59.18</td><td style="text-align:right;white-space:nowrap">0</td><td style="text-align:right;white-space:nowrap">0</td><td style="text-align:right;white-space:nowrap">0.00000</td><td style="text-align:right;white-space:nowrap">1.00000</td></tr>
@@ -153,6 +172,12 @@ A symmetric lift with diagonal features $x_i^2$ and off-diagonal features $\sqrt
 </div>
 
 The paired median improvement over readout-only is 4.5898 pp joint, 3.6621 pp linearized, and 4.5898 pp direct quadratic. Linearized Adam retains 79.79% of the original paired median gain; its paired median gap from joint is −0.4395 pp (interval −0.7812 to −0.0488). The direct lifted gap is +0.5371 pp (interval −1.0742 to +1.5625). The specified diagnostic threshold passes, not an equivalence test. The relative output discrepancy is 18.24% for linearization and 81.72% for the direct lift; comparable accuracy does not imply comparable individual outputs.
+
+### How much of the gain needed moving features?
+
+For each seed we subtracted readout-only accuracy from joint accuracy and from initial-linearized accuracy. We then took the median of each set of paired changes. Dividing 3.6621 by 4.5898 gives the 79.79% retained gain. Subtracting the unpaired medians in Table VI.5 would answer a different question. The diagnostic required at least 75% retained gain and a paired median gap within one percentage point of joint training. Both thresholds were met. [Paired comparisons](https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/associative_neural_dynamics/AND06/paired.csv)
+
+The linearized fit optimized a new parameter displacement with a frozen Jacobian. The Taylor control instead inserted the displacement that the nonlinear learner actually took. A step chosen for the nonlinear model can depend on interactions absent from its linearization. This explains how the optimized linearization could reach competence in all 16 seeds while the Taylor evaluation of the original step missed it in all 16.
 
 ### Endpoint-matched minimum-change references
 
@@ -180,11 +205,11 @@ The nonlinear mappings form under intact consequence feedback, and disrupted con
 
 ## Conclusion
 
-Intact consequence feedback can construct the tested nonlinear mappings. The apparent advantage of joint feature adaptation in the separate associative cohort does not require a uniquely nonlinear reorganization mechanism. close the synthetic quadratic branch. No correlative intervention was used. A next hypothesis must be independently motivated in a genuinely nonquadratic or learned representation, not another sweep seeking a positive result. Any investigation of selective feature persistence must start from a nonquadratic or independently learned representation and a well-specified intervention.
+Intact consequence feedback acquired the tested nonlinear mappings. In the separate Adam-trained associative model, initial linearization recovered most of the advantage of joint training over readout adaptation. The remaining difference is specific to this task and optimization protocol. Chapter VII asks what a successful average can hide about individual associations. Chapter VIII tests a finite intervention in a learned tanh representation.
 
 ## References and reproducibility
 
-[VRA08A](https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA08A_report.md) · [VRA10A](https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA10A_report.md) · [VRA11A](https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA11A_report.md) · [VRA12A](https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA12A_report.md) · [VRA_PHASE_II_SYNTHESIS](https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA_PHASE_II_SYNTHESIS.md).
+[VRA08A](https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/consequence_driven_variation/VRA08A_report.md) · [VRA10A](https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/consequence_driven_variation/VRA10A_report.md) · [VRA11A](https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/consequence_driven_variation/VRA11A_report.md) · [VRA12A](https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/consequence_driven_variation/VRA12A_report.md) · [VRA_PHASE_II_SYNTHESIS](https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/consequence_driven_variation/VRA_PHASE_II_SYNTHESIS.md).
 
 Source records: <a href="https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/associative_neural_dynamics/AND05_report.md">AND05</a> · <a href="https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/associative_neural_dynamics/AND06/README.md">AND06</a>. <a href="https://github.com/protimroy/alopex_2026/tree/635caedd580fdf4d406359fb8dd63f567757dd59/research/associative_neural_dynamics/AND06">Executable and 528 verified seed-arm-angle records</a>.
 

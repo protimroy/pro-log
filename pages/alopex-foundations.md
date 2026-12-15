@@ -122,6 +122,35 @@ $$
 
 The linear term survives because $\mathbb E[ss^\top]=I$; cubic sign moments vanish, eliminating the quadratic contribution to the correlation. Selected historical directions need not satisfy these assumptions. This is an established perturbation identity, not a claim of unbiased credit for ALOPEX's history-conditioned transition.
 
+## What a single observation can tell us
+
+Suppose two weights both moved upward. In an additive model, a loss decrease of one unit is consistent with the first weight helping by two units while the second cost one. Exchanging their roles gives the same total. The recovered rule assigns the same probability of keeping each sign in both cases. Even a perfectly measured decrease leaves the identity of the helpful coordinate unresolved.
+
+### A two-coordinate check
+
+Take the linear loss $L(w)=2w_1+w_2$ and start at the origin. With a unit step, the table enumerates all possible sign pairs. Its last two columns multiply the loss change by each sign, as in Equation (I.5). This is a worked example with an exact gradient of $(2,1)$.
+
+<div class="scientific-table-scroll" role="region" aria-label="Table I.3. Exact enumeration under independent, equally likely signs" tabindex="0" style="overflow-x:auto">
+<table class="scientific-data-table" style="font-variant-numeric:tabular-nums">
+<caption>Table I.3. Exact enumeration under independent, equally likely signs</caption>
+<thead><tr><th scope="col">First sign</th><th scope="col" style="text-align:right">Second sign</th><th scope="col" style="text-align:right">Loss change</th><th scope="col" style="text-align:right">First product</th><th scope="col" style="text-align:right">Second product</th></tr></thead>
+<tbody>
+<tr><th scope="row">+1</th><td style="text-align:right;white-space:nowrap">+1</td><td style="text-align:right;white-space:nowrap">+3</td><td style="text-align:right;white-space:nowrap">+3</td><td style="text-align:right;white-space:nowrap">+3</td></tr>
+<tr><th scope="row">+1</th><td style="text-align:right;white-space:nowrap">−1</td><td style="text-align:right;white-space:nowrap">+1</td><td style="text-align:right;white-space:nowrap">+1</td><td style="text-align:right;white-space:nowrap">−1</td></tr>
+<tr><th scope="row">−1</th><td style="text-align:right;white-space:nowrap">+1</td><td style="text-align:right;white-space:nowrap">−1</td><td style="text-align:right;white-space:nowrap">+1</td><td style="text-align:right;white-space:nowrap">−1</td></tr>
+<tr><th scope="row">−1</th><td style="text-align:right;white-space:nowrap">−1</td><td style="text-align:right;white-space:nowrap">−3</td><td style="text-align:right;white-space:nowrap">+3</td><td style="text-align:right;white-space:nowrap">+3</td></tr>
+<tr><th scope="row">Mean</th><td style="text-align:right;white-space:nowrap">—</td><td style="text-align:right;white-space:nowrap">0</td><td style="text-align:right;white-space:nowrap">2</td><td style="text-align:right;white-space:nowrap">1</td></tr>
+</tbody></table>
+</div>
+
+Averaging all four rows recovers the gradient. Sampling only the first and last rows with equal probability keeps both coordinates individually balanced, yet the same calculation gives $(3,3)$. Both signs always move together. The probe covariance has rank one and loses the direction in which the two coordinates move oppositely.
+
+This example isolates the role of the sampling law. For independent resampling, the four outcomes each carry probability one quarter. Conditional on a previous direction in the keep-or-flip process, their probabilities depend on the last loss change. A proof that averages over the first law cannot certify the second. The relevant empirical questions become which directions the learner visits, and how its feedback changes the next visit.
+
+### Checks on the derivation
+
+GCL-01 checked the logistic transitions on 100 random histories with matched scales. It separately enumerated binary perturbations for a quadratic loss and used Gaussian quadrature for a quadratic reward. These checks can catch a sign error or an inconsistent normalization. They have no training set, accuracy endpoint or independent model replicates. Chapter III returns to the information lost when individual examples share one loss signal.
+
 ## Discussion
 
 The exact sign-kernel equivalence shows that renaming the actuator does not by itself create a new source of credit. In contrast, OU adaptation explicitly separates the exploratory state from the persistent mean. Its stationary identity explains why a correlation can behave like a gradient estimator without using reverse derivatives. The distinction between the exploratory and persistent states is mechanistic; it is not evidence that the stored computation is better consolidated. Chapter V relaxes baseline independence, while Chapter III investigates which latent contributions can be distinguished from the available measurements.
@@ -142,7 +171,7 @@ Sources: [Unnikrishnan & Venugopal, 1994](https://dblp.uni-trier.de/rec/journals
 
 Source records: <a href="https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/general_correlative_learning/GCL01_theory.md">GCL01</a>. Primary context: <a href="https://doi.org/10.1002/9780470171455">Correlative Learning (2007)</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11675197/">OU adaptation</a>, <a href="https://elifesciences.org/articles/20899">reward-modulated recurrent learning</a>.
 
-[Phase I record](https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA_PHASE_I_SYNTHESIS.md).. <a href="/pro-log/alopex-evidence/">Evidence and technical appendix</a>.
+[Phase I record](https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/consequence_driven_variation/VRA_PHASE_I_SYNTHESIS.md). <a href="/pro-log/alopex-evidence/">Evidence and technical appendix</a>.
 
 ## Continue reading
 

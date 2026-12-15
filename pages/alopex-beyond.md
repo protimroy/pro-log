@@ -16,7 +16,7 @@ template: article.html
 
 ## Abstract
 
-Across the historical scaling, activation-space, compact-transport and dynamical investigations, consequence-driven learning has not demonstrated a competitive general-purpose alternative to backpropagation or a verified complementary advantage. The independent GCL and AND studies resolve important ambiguities through established estimation, filtering and associative-memory geometry. This synthesis separates established mechanisms from negative findings and defines the remaining hypothesis: whether consequences regulate the persistence of useful learned features in a way not explained by conventional controls.
+Can consequences measured during learning guide a decision that a conventional learner would otherwise get wrong? The historical studies show that feedback coupled to a network’s own movements can support acquisition. Later controls explain much of the observed behavior through ordinary credit transport, stochastic dynamics and memory geometry. In a 24-seed test on learned tanh features, measuring the full consequence of a rotation improved the choice over a uniform baseline in every seed. The median gain over a second-order prediction was zero. The remaining question concerns the predictive value of a history of consequences when the task changes.
 
 <span id="what-changed-in-the-research-question"></span>
 
@@ -41,7 +41,7 @@ The earlier investigations sought useful alternative credit assignment. The late
 </tbody></table>
 </div>
 
-The research mission is a mechanistic understanding of how consequence-driven correlative learning influences the formation, organization and evolution of neural computation. The two independent programs introduced above have now completed their bounded investigations, GCL-01–07 and AND-01–06. These results do not establish a complementary advantage for ALOPEX. They clarify the hypotheses that must survive conventional alternatives.
+The research mission is a mechanistic understanding of how consequence-driven correlative learning influences the formation, organization and evolution of neural computation. The General Correlative Learning studies (GCL-01–07) and Associative Neural Dynamics studies (AND-01–06) tested specific explanations for these findings. These results do not establish a complementary advantage for ALOPEX. They clarify the hypotheses that must survive conventional alternatives.
 
 <div class="scientific-table-scroll" role="region" aria-label="Evidence and decision ledger" tabindex="0" style="overflow-x:auto">
 <table class="scientific-data-table" style="font-variant-numeric:tabular-nums">
@@ -57,6 +57,23 @@ The research mission is a mechanistic understanding of how consequence-driven co
 </div>
 
 <span id="what-is-worth-pursuing"></span>
+
+## What changes when the comparator gets stronger?
+
+The same selection rule can look effective or unnecessary depending on the alternative available to the learner. In the feature experiment, direct scoring uses the old targets to evaluate all 64 proposed changes. A uniformly random choice ignores those targets. First-order prediction uses local slopes. Second-order prediction also uses the curvature along the proposed change. The no-change reference asks whether any intervention is warranted if old recall is the only objective.
+
+<figure class="scientific-figure cnd-figure" data-cnd-figure="feature-selection-wins" aria-label="How often did direct scoring reduce held-out error?">
+<div class="cnd-bars" role="list" aria-label="How often did direct scoring reduce held-out error?, scale from zero to 24 / 24">
+<div class="cnd-bar-row" role="listitem" data-value="24"><div class="cnd-bar-label"><span>Uniform selection</span><strong>24 / 24</strong></div><div class="cnd-bar-track" aria-hidden="true"><div class="cnd-bar-fill" style="width:100.00000000%"></div></div></div>
+<div class="cnd-bar-row" role="listitem" data-value="23"><div class="cnd-bar-label"><span>First order</span><strong>23 / 24</strong></div><div class="cnd-bar-track" aria-hidden="true"><div class="cnd-bar-fill" style="width:95.83333333%"></div></div></div>
+<div class="cnd-bar-row" role="listitem" data-value="8"><div class="cnd-bar-label"><span>Second order</span><strong>8 / 24</strong></div><div class="cnd-bar-track" aria-hidden="true"><div class="cnd-bar-fill" style="width:33.33333333%"></div></div></div>
+<div class="cnd-bar-row" role="listitem" data-value="15"><div class="cnd-bar-label"><span>Ablation</span><strong>15 / 24</strong></div><div class="cnd-bar-track" aria-hidden="true"><div class="cnd-bar-fill" style="width:62.50000000%"></div></div></div>
+<div class="cnd-bar-row" role="listitem" data-value="4"><div class="cnd-bar-label"><span>No change</span><strong>4 / 24</strong></div><div class="cnd-bar-track" aria-hidden="true"><div class="cnd-bar-fill" style="width:16.66666667%"></div></div></div>
+</div><figcaption><span class="figure-label">Figure IX.1. How often did direct scoring reduce held-out error?</span><span class="figure-explanation">Strict wins over each reference at 0.80 radians. Ties count separately from losses in Table VIII.6. The same 24 networks appear in every row. The uniform reference is the mean across all possible choices.</span><span class="figure-source"><a href="/pro-log/alopex-evidence/#feature-persistence-record">Source record</a></span></figcaption></figure>
+
+Two comparisons constrain the interpretation. Against second order, 15 of the 24 decisions were identical. Among the nine disagreements, the measured consequence gave lower error eight times. A median of zero is compatible with useful information in some cases. The subset is identifiable only after computing both scores, so it offers no demonstrated way to decide in advance when measuring all candidates is worthwhile.
+
+Against leaving the network alone, direct scoring won just four times. Choosing a less damaging change and improving on the original model are different objectives. The experiment supplies no acquisition benefit to offset that damage. [Full design and paired outcomes](/pro-log/alopex-stability-adaptability/#feature-rotation-study)
 
 ## Discussion
 
@@ -74,21 +91,27 @@ The VRA characterization campaign is closed, not the research subject. Further A
 
 ## Research question and falsification requirements
 
-The next scientifically relevant question is whether consequence-driven correlations can selectively regulate the persistence of useful learned features in a genuinely nonquadratic representation. This is a hypothesis, not a result or algorithm proposal. Prior work on reward-modulated Hebbian learning, metaplasticity, continual learning and feature selection must be audited before any intervention. Do not confuse regulation of a learning rate, activity magnitude or parameter mobility with preservation of task-relevant computation. Historical Bia full recurrence remains unresolved.
+### Proposed study of future feature reuse
 
-<a href="/pro-log/alopex-formation-of-computation/">Chapter VI</a> reports the AND-06 negative mechanism audit. <a href="/pro-log/activation-space-alopex/">Chapter III</a> reports the GCL-07 conventional identification controls. <a href="/pro-log/alopex-evidence/">The technical appendix</a> maps the complete independent investigation registry to the present monograph. No new experiment is proposed merely to extend these closed branches.
+Does a feature’s history of responses to perturbations predict when preserving it will accelerate learning of a later task? [Utility-based perturbed gradient descent](https://arxiv.org/abs/2404.00781) already uses estimates of feature or weight importance to regulate change. A new test needs to isolate the information added by a history of measured consequences beyond the corresponding history of local derivatives.
 
-A defensible future experiment would specify a measurable feature-persistence target, a baseline that uses the same information and budget, and a way to distinguish feature regulation from ordinary gradient-based adaptation, regularization and stochastic reinitialization. A null result under the strongest conventional control should close that mechanism; the report does not precommit to any new optimizer.
+Consider a sequence in which the next task draws four of sixteen feature groups uniformly and independently of the past. Any ranking based only on past observations then has an expected hit fraction of one quarter among the groups it protects. That follows by symmetry for each selected group. Even an exact history of past consequences cannot predict the independent draw. This is a useful negative control for information leakage.
 
-<span id="reproducibility-and-limitations"></span>
+In the main condition, tasks would reuse a recurring subset of features. We would vary how much of the input representation recurs separately from how similar the output mappings are. The distinction matters because the same useful representation can be paired with incompatible labels. [Lee, Goldt and Saxe](https://proceedings.mlr.press/v139/lee21e.html) and [Hiratani](https://papers.nips.cc/paper_files/paper/2024/hash/05cdc7feee41e3572a9a3f4acb773891-Abstract-Conference.html) study these interactions in teacher–student models.
+
+### What would change the conclusion?
+
+The selection rule would commit to a protected subset before seeing the final task. Comparators would use accumulated second-order utility, shuffled historical feedback and the last available score, each with the same number of protected features. The last-score comparison isolates the value of history. An oracle with access to future feature identities would test whether protecting the right subset can help at all.
+
+The primary comparison would measure examples required to reach a fixed new-task target at comparable old-task retention. We would also count the evaluations used to gather the history. If the oracle fails, the benchmark has little power to evaluate protection. If the oracle helps and the measured history ties the derivative history, the case for paying for those measurements weakens. This study remains a proposal.
 
 ## Limitations and reproducibility
 
-The research source repository contains reports and some recorded results. Some executable archives and raw data remain local and are not independently replicated public releases. No experiment was rerun for this publication. The <a href="/pro-log/alopex-evidence/">technical appendix</a> identifies the evidence by investigation and makes these limits explicit. [VRA_PHASE_I_SYNTHESIS](https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA_PHASE_I_SYNTHESIS.md) · [VRA_PHASE_II_SYNTHESIS](https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA_PHASE_II_SYNTHESIS.md) · [VRA_PHASE_III_SYNTHESIS](https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA_PHASE_III_SYNTHESIS.md).
+The research source repository contains reports and some recorded results. Some executable archives and raw data remain local and are not independently replicated public releases. The feature-rotation study includes a same-environment replay. The historical experiments are reported from their archived results. The <a href="/pro-log/alopex-evidence/">technical appendix</a> identifies the evidence by investigation and makes these limits explicit. [VRA_PHASE_I_SYNTHESIS](https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/consequence_driven_variation/VRA_PHASE_I_SYNTHESIS.md) · [VRA_PHASE_II_SYNTHESIS](https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/consequence_driven_variation/VRA_PHASE_II_SYNTHESIS.md) · [VRA_PHASE_III_SYNTHESIS](https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/consequence_driven_variation/VRA_PHASE_III_SYNTHESIS.md).
 
 ## Conclusion
 
-The mission is to understand how consequence-driven correlation influences neural computation, not to manufacture a role for the recovered ALOPEX rule. The completed studies delimit what feedback, representation and memory statistics identify. A complementary mechanism remains an open hypothesis. Further work should begin with independent literature and mathematical justification and preserve the closure of the tested stationary and quadratic branches.
+The recovered rule couples a scalar outcome to the persistence of the next movement. We saw that coupling support nonlinear acquisition and compound local harm on the same task. The independent memory studies show how access can change even when stored outputs are preserved. For the tested tanh intervention, direct scoring fell short of its prespecified criteria against second order. A claim about improved future learning still requires evidence from learning a new task.
 
 ## Continue reading
 

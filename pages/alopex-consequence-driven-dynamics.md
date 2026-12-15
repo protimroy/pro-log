@@ -105,18 +105,40 @@ We first assess the recovered rule using the recorded XOR continuation and earli
 <caption>Table V.1. Bounded VRA screens</caption>
 <thead><tr><th scope="col">Record</th><th scope="col">Observation</th><th scope="col">Interpretation</th></tr></thead>
 <tbody>
-<tr><th scope="row"><a href="https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA01_report.md">VRA-01</a></th><td>0/576 orientation disagreements with trapezoidal work at each radius; 3 seeds</td><td>Simplified global reversal, not coordinatewise keep/flip</td></tr>
-<tr><th scope="row"><a href="https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA02A_report.md">VRA-02A</a></th><td>Historical finite drift 0.000315 vs current JVP 0.000317; 0/5 joint adaptation utility passes</td><td>Old associations incompletely fitted; primary incremental-information gate failed</td></tr>
-<tr><th scope="row"><a href="https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA03A_report.md">VRA-03A</a></th><td>Mean endpoint CE 0.206138 intact hybrid, 0.206975 BP, 0.208573 replay</td><td>1.17% gain vs replay missed 2% gate; pure arm near chance</td></tr>
-<tr><th scope="row"><a href="https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA04_report.md">VRA-04</a></th><td>Exact binary kernel and quadratic moment identity; endpoint-gradient counterexample</td><td>Theoretical equivalence, not a historical reproduction</td></tr>
-<tr><th scope="row"><a href="https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA05_report.md">VRA-05</a></th><td>Mean final layer-2 1−CKA to BP: 0.000854 intact, 0.000883 yoke</td><td>Ten paired seeds; coarse organization gate failed, not equivalence</td></tr>
-<tr><th scope="row"><a href="https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA06A_report.md">VRA-06A</a></th><td>Same-state first-order contrast negative in 5/10 seeds; primary required ≥8/10</td><td>Descriptive across-state drift accounted for 75.4% of mean signed-work difference; not causal mediation; post-hoc extension cannot rescue primary gate</td></tr>
-<tr><th scope="row"><a href="https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA07A_report.md">VRA-07A</a></th><td>Corrected sparse-diagonal analytic test MSE 0.562723 intact vs 0.548971 BP</td><td>No useful truth recovery; null diffusion lower than IID in direct sparse setting</td></tr>
-<tr><th scope="row"><a href="https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA09A_report.md">VRA-09A</a></th><td>24/24 intact margin growth greater than fixed-denominator control</td><td>Adaptive normalization sustains relative feedback; not evidence of plasticity</td></tr>
+<tr><th scope="row"><a href="https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/consequence_driven_variation/VRA01_report.md">VRA-01</a></th><td>0/576 orientation disagreements with trapezoidal work at each radius; 3 seeds</td><td>Simplified global reversal, not coordinatewise keep/flip</td></tr>
+<tr><th scope="row"><a href="https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/consequence_driven_variation/VRA02A_report.md">VRA-02A</a></th><td>Historical finite drift 0.000315 vs current JVP 0.000317; 0/5 joint adaptation utility passes</td><td>Old associations incompletely fitted; primary incremental-information gate failed</td></tr>
+<tr><th scope="row"><a href="https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/consequence_driven_variation/VRA03A_report.md">VRA-03A</a></th><td>Mean endpoint CE 0.206138 intact hybrid, 0.206975 BP, 0.208573 replay</td><td>1.17% gain vs replay missed 2% gate; pure arm near chance</td></tr>
+<tr><th scope="row"><a href="https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/consequence_driven_variation/VRA04_report.md">VRA-04</a></th><td>Exact binary kernel and quadratic moment identity; endpoint-gradient counterexample</td><td>Theoretical equivalence, not a historical reproduction</td></tr>
+<tr><th scope="row"><a href="https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/consequence_driven_variation/VRA05_report.md">VRA-05</a></th><td>Mean final layer-2 1−CKA to BP: 0.000854 intact, 0.000883 yoke</td><td>Ten paired seeds; coarse organization gate failed, not equivalence</td></tr>
+<tr><th scope="row"><a href="https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/consequence_driven_variation/VRA06A_report.md">VRA-06A</a></th><td>Same-state first-order contrast negative in 5/10 seeds; primary required ≥8/10</td><td>Descriptive across-state drift accounted for 75.4% of mean signed-work difference; not causal mediation; post-hoc extension cannot rescue primary gate</td></tr>
+<tr><th scope="row"><a href="https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/consequence_driven_variation/VRA07A_report.md">VRA-07A</a></th><td>Corrected sparse-diagonal analytic test MSE 0.562723 intact vs 0.548971 BP</td><td>No useful truth recovery; null diffusion lower than IID in direct sparse setting</td></tr>
+<tr><th scope="row"><a href="https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/consequence_driven_variation/VRA09A_report.md">VRA-09A</a></th><td>24/24 intact margin growth greater than fixed-denominator control</td><td>Adaptive normalization sustains relative feedback; not evidence of plasticity</td></tr>
 </tbody></table>
 </div>
 
 VRA-09A cloned 24 mastered XOR states into six continuation arms, 1,500 additional steps, with the same coordinate amplitude 0.02 where applicable. Median margin reached 23.54 (intact), 11.63 (fixed denominator), 4.02 (IID), 69.73 (gradient signs), 22.94 (head-only intact) and 9.08 (frozen). Median absolute persistence was 0.444 intact and 0.124 fixed-denominator. The head-only arm shows substantial margin growth without hidden changes; gradient signs show historical consequence feedback is not necessary for margin growth. Different active coordinates and paths limit causal attribution. Binary cross-entropy continues to reward margins beyond perfect classification, and tanh saturation can suppress feature changes.
+
+### What continued to change after XOR was solved?
+
+The test in [VRA-09A](https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/consequence_driven_variation/VRA09A_report.md) starts after the last classification error has disappeared. All 24 networks met both the all-correct criterion and a binary cross-entropy threshold of 0.01. The experiment cloned each network together with its last signs, normalization state and feedback. The six continuations therefore share a starting point within each seed. Replaying the intact continuation reproduced the uninterrupted final weights exactly.
+
+<div class="scientific-table-scroll" role="region" aria-label="Table V.2. XOR after 1,500 additional updates. Margins and net distances are seed medians." tabindex="0" style="overflow-x:auto">
+<table class="scientific-data-table" style="font-variant-numeric:tabular-nums">
+<caption>Table V.2. XOR after 1,500 additional updates. Margins and net distances are seed medians.</caption>
+<thead><tr><th scope="col">Continuation</th><th scope="col" style="text-align:right">Minimum signed margin</th><th scope="col" style="text-align:right">Distance from fork</th><th scope="col" style="text-align:right">Always correct</th></tr></thead>
+<tbody>
+<tr><th scope="row">Frozen</th><td style="text-align:right;white-space:nowrap">9.08</td><td style="text-align:right;white-space:nowrap">0</td><td style="text-align:right;white-space:nowrap">24/24</td></tr>
+<tr><th scope="row">Independent signs</th><td style="text-align:right;white-space:nowrap">4.02</td><td style="text-align:right;white-space:nowrap">3.11</td><td style="text-align:right;white-space:nowrap">16/24</td></tr>
+<tr><th scope="row">Fixed denominator</th><td style="text-align:right;white-space:nowrap">11.63</td><td style="text-align:right;white-space:nowrap">4.17</td><td style="text-align:right;white-space:nowrap">24/24</td></tr>
+<tr><th scope="row">Adaptive denominator</th><td style="text-align:right;white-space:nowrap">23.54</td><td style="text-align:right;white-space:nowrap">14.16</td><td style="text-align:right;white-space:nowrap">24/24</td></tr>
+<tr><th scope="row">Readout only</th><td style="text-align:right;white-space:nowrap">22.94</td><td style="text-align:right;white-space:nowrap">14.82</td><td style="text-align:right;white-space:nowrap">24/24</td></tr>
+<tr><th scope="row">Gradient signs</th><td style="text-align:right;white-space:nowrap">69.73</td><td style="text-align:right;white-space:nowrap">84.45</td><td style="text-align:right;white-space:nowrap">24/24</td></tr>
+</tbody></table>
+</div>
+
+The signed margin is positive when a logit lies on the correct side of the decision boundary. The minimum picks the weakest of the four examples. Cross-entropy keeps rewarding larger margins after accuracy reaches 100%, so a constant accuracy curve can hide substantial changes.
+
+Holding the denominator at its fork value lowered median mean absolute persistence from 0.444 to 0.124. The adaptive rule produced a larger final margin in all 24 pairs. Yet updating just the five readout parameters also raised the median margin to 22.94. Substantial growth was possible with every hidden feature fixed. The full and readout-only paths had different lengths, and the gradient-sign arm had derivative access. These comparisons isolate possible explanations for margin growth without ranking training efficiency.
 
 ### GCL-05 — Running reward baselines are temporal filters
 
@@ -145,7 +167,7 @@ Sixteen fresh seeds, 200,000 retained time points each after a 2,000-point warmu
 
 <div class="scientific-table-scroll" role="region" aria-label="GCL-05 — Expected and measured centered correlation" tabindex="0" style="overflow-x:auto">
 <table class="scientific-data-table" style="font-variant-numeric:tabular-nums">
-<caption>Table V.2. GCL-05 — Expected and measured centered correlation</caption>
+<caption>Table V.3. GCL-05 — Expected and measured centered correlation</caption>
 <thead><tr><th scope="col">Persistence</th><th scope="col" style="text-align:right">Theory</th><th scope="col" style="text-align:right">Measured</th><th scope="col" style="text-align:right">Retained (%)</th></tr></thead>
 <tbody>
 <tr><th scope="row">0</th><td style="text-align:right;white-space:nowrap">.322048</td><td style="text-align:right;white-space:nowrap">.322211</td><td style="text-align:right;white-space:nowrap">100.00</td></tr>
@@ -187,7 +209,7 @@ Here $B_j$ is the contribution of the lagged baseline kernel, and the weights $w
 
 <div class="scientific-table-scroll" role="region" aria-label="GCL-06 — State correlation at persistence 0.9" tabindex="0" style="overflow-x:auto">
 <table class="scientific-data-table" style="font-variant-numeric:tabular-nums">
-<caption>Table V.3. GCL-06 — State correlation at persistence 0.9</caption>
+<caption>Table V.4. GCL-06 — State correlation at persistence 0.9</caption>
 <thead><tr><th scope="col">Lag</th><th scope="col" style="text-align:right">Raw theory</th><th scope="col" style="text-align:right">Centered theory</th><th scope="col" style="text-align:right">Centered measured</th></tr></thead>
 <tbody>
 <tr><th scope="row">0</th><td style="text-align:right;white-space:nowrap">0.198704</td><td style="text-align:right;white-space:nowrap">0.104581</td><td style="text-align:right;white-space:nowrap">0.104955</td></tr>
@@ -213,7 +235,7 @@ The recovered mechanism regulates directional coherence and stochastic innovatio
 
 ## References and reproducibility
 
-[VRA Phase I](https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA_PHASE_I_SYNTHESIS.md) · [VRA09A](https://github.com/protimroy/alopex_2026/blob/research/manifold-credit-synthesis-2026-12-11/research/consequence_driven_variation/VRA09A_report.md).
+[VRA Phase I](https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/consequence_driven_variation/VRA_PHASE_I_SYNTHESIS.md) · [VRA09A](https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/consequence_driven_variation/VRA09A_report.md).
 
 Source records: <a href="https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/general_correlative_learning/GCL05_theory.md">GCL05</a> · <a href="https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/general_correlative_learning/GCL06_theory.md">GCL06</a>.
 

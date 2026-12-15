@@ -24,8 +24,8 @@ The original investigation asked whether perturbation-based correlation could su
 <li><strong><a href="/pro-log/alopex-consequence-driven-dynamics/">V — Consequence-Driven Dynamics</a></strong> — Conditional moments, normalization, persistence and diffusion.</li>
 <li><strong><a href="/pro-log/alopex-formation-of-computation/">VI — Formation of Neural Computation</a></strong> — Nonlinear feature acquisition and co-evolution.</li>
 <li><strong><a href="/pro-log/alopex-associative-interference/">VII — Associative Interference</a></strong> — Global improvement and local conflict.</li>
-<li><strong><a href="/pro-log/alopex-stability-adaptability/">VIII — Stability and Adaptability</a></strong> — Functional sensitivity, stale feedback and remapping.</li>
-<li><strong><a href="/pro-log/alopex-beyond/">IX — Beyond ALOPEX</a></strong> — Synthesis and independent future research questions.</li>
+<li><strong><a href="/pro-log/alopex-stability-adaptability/">VIII — Stability and Adaptability</a></strong> — Functional sensitivity, stale feedback, remapping and the 24-seed feature-rotation study.</li>
+<li><strong><a href="/pro-log/alopex-beyond/">IX — Beyond ALOPEX</a></strong> — What the strongest controls explain and how to test future feature reuse.</li>
 </ol>
 
 ## How the question evolved
@@ -47,6 +47,12 @@ The original investigation asked whether perturbation-based correlation could su
 ## Principal findings
 
 **Observation:** scalar consequences do not identify unrestricted individual credit; exact local measurements do not recover unobserved directions. **Dynamics:** the recovered sign transition controls persistence and innovation, while temporal filtering can distort the correlations used by other learners. **Computation and memory:** intact feedback forms the tested nonlinear maps, but ordinary learning geometry explains much of the independent quadratic cohort's accessibility result. Exact retention, accessible retrieval and future plasticity are distinct. Neither the stationary temporal-identification nor synthetic quadratic branch demonstrated a unique correlative-learning benefit. See <a href="/pro-log/alopex-evidence/">the evidence registry</a> for the record-to-chapter map.
+
+### When does measuring the full consequence help?
+
+In a separate test we trained 24 tanh networks to recall associations, then asked which of 64 candidate feature rotations would best preserve retrieval. Scoring each change directly gave lower error than uniform selection in every seed. A local second-order estimate picked the same feature as direct scoring in 15 seeds. The paired median gain over that estimate was zero. Even the directly chosen change left 20 of the 24 networks worse off than leaving them alone.
+
+[Chapter VIII](/pro-log/alopex-stability-adaptability/#feature-rotation-study) reports the protocol, uncertainty and decision. [Chapter IX](/pro-log/alopex-beyond/) explains why preserving an old response and learning a new association need separate tests.
 
 ## Evidence and limitations
 

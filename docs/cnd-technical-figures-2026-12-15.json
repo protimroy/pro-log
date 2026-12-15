@@ -1,6 +1,6 @@
 {
   "source_commit": "635caedd580fdf4d406359fb8dd63f567757dd59",
-  "notes": "Data from pinned research reports or recorded CSVs; GCL-05 attenuation calculated from exact equation. No new experimental measurements. Values in figure source are embedded in generated pages. Line segments connect recorded discrete points, not interpolated data.",
+  "notes": "Data from pinned research reports or recorded CSVs; GCL-05 attenuation calculated from exact equation. No new experimental measurements. Values in figure source are embedded in generated pages. Line segments connect recorded discrete points, not interpolated data. The checkpoint chart uses the V2-02 report. Feature-selection counts come from the paired summary identified in the evidence appendix.",
   "figures": {
     "gcl07-persistent": {
       "type": "bar",
@@ -362,6 +362,64 @@
       "max": 16,
       "unit": " nats",
       "source": "https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/general_correlative_learning/GCL04_theory.md"
+    },
+    "nma-checkpoints": {
+      "type": "bar",
+      "title": "Activity-based credit coverage changed during exact training",
+      "rows": [
+        [
+          "Step 0",
+          49.4864
+        ],
+        [
+          "Step 99",
+          78.6128
+        ],
+        [
+          "Step 199",
+          81.5131
+        ],
+        [
+          "Step 299",
+          90.8715
+        ],
+        [
+          "Step 599",
+          93.2228
+        ]
+      ],
+      "max": 100,
+      "unit": "%",
+      "source": "https://github.com/protimroy/alopex_2026/blob/635caedd580fdf4d406359fb8dd63f567757dd59/research/neural_manifold/nma_v2/V2_02_report.md"
+    },
+    "feature-selection-wins": {
+      "type": "bar",
+      "title": "How often did direct scoring reduce held-out error?",
+      "rows": [
+        [
+          "Uniform selection",
+          24
+        ],
+        [
+          "First order",
+          23
+        ],
+        [
+          "Second order",
+          8
+        ],
+        [
+          "Ablation",
+          15
+        ],
+        [
+          "No change",
+          4
+        ]
+      ],
+      "max": 24,
+      "unit": " / 24",
+      "source": "/pro-log/alopex-evidence/#feature-persistence-record"
     }
   }
 }
