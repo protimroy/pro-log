@@ -164,7 +164,7 @@ Source records: <a href="https://github.com/protimroy/alopex_2026/blob/635caedd5
 
 ## Feature persistence record
 
-[Chapter VIII](/pro-log/alopex-stability-adaptability/#feature-rotation-study) reports the one-shot retention test. [Chapter IX](/pro-log/alopex-beyond/) uses its comparisons to motivate a proposed study of future reuse. This experiment used fresh task seeds 50620–50643 and an Adam-trained tanh model. It is independent of the VRA acquisition cohort and the AND-05/06 quadratic networks.
+<a href="/pro-log/alopex-stability-adaptability/#feature-rotation-study">Chapter VIII</a> reports the one-shot retention test. <a href="/pro-log/alopex-beyond/">Chapter IX</a> uses its comparisons to motivate a proposed study of future reuse. This experiment used fresh task seeds 50620–50643 and an Adam-trained tanh model. It is independent of the VRA acquisition cohort and the AND-05/06 quadratic networks.
 
 ### Replication details
 

@@ -73,7 +73,7 @@ The same selection rule can look effective or unnecessary depending on the alter
 
 Two comparisons constrain the interpretation. Against second order, 15 of the 24 decisions were identical. Among the nine disagreements, the measured consequence gave lower error eight times. A median of zero is compatible with useful information in some cases. The subset is identifiable only after computing both scores, so it offers no demonstrated way to decide in advance when measuring all candidates is worthwhile.
 
-Against leaving the network alone, direct scoring won just four times. Choosing a less damaging change and improving on the original model are different objectives. The experiment supplies no acquisition benefit to offset that damage. [Full design and paired outcomes](/pro-log/alopex-stability-adaptability/#feature-rotation-study)
+Against leaving the network alone, direct scoring won just four times. Choosing a less damaging change and improving on the original model are different objectives. The experiment supplies no acquisition benefit to offset that damage. <a href="/pro-log/alopex-stability-adaptability/#feature-rotation-study">Full design and paired outcomes</a>
 
 ## Discussion
 

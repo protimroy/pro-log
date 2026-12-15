@@ -52,7 +52,7 @@ The original investigation asked whether perturbation-based correlation could su
 
 In a separate test we trained 24 tanh networks to recall associations, then asked which of 64 candidate feature rotations would best preserve retrieval. Scoring each change directly gave lower error than uniform selection in every seed. A local second-order estimate picked the same feature as direct scoring in 15 seeds. The paired median gain over that estimate was zero. Even the directly chosen change left 20 of the 24 networks worse off than leaving them alone.
 
-[Chapter VIII](/pro-log/alopex-stability-adaptability/#feature-rotation-study) reports the protocol, uncertainty and decision. [Chapter IX](/pro-log/alopex-beyond/) explains why preserving an old response and learning a new association need separate tests.
+<a href="/pro-log/alopex-stability-adaptability/#feature-rotation-study">Chapter VIII</a> reports the protocol, uncertainty and decision. <a href="/pro-log/alopex-beyond/">Chapter IX</a> explains why preserving an old response and learning a new association need separate tests.
 
 ## Evidence and limitations
 

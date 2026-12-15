@@ -234,7 +234,7 @@ At the small control rotation of 0.10 radians, the exact and second-order rules 
 
 The protocol required lower test error on at least 18 seeds, a median reduction of at least 0.10 after scaling by each seed’s mean absolute candidate effect, and a median cosine-margin gain of at least 0.002. The margin measures the correct value’s cosine similarity minus that of the strongest competitor. We observed eight wins, zero median scaled improvement and zero median margin gain. None of the three criteria passed.
 
-The comparison with doing nothing matters. Even the directly selected rotation increased error on 20 seeds. A reason to accept a costly change would be faster learning of something new. This experiment presented no new task. It tested a single decision with exhaustive access to candidate consequences and old targets. [Protocol, evidence and replay checks](/pro-log/alopex-evidence/#feature-persistence-record)
+The comparison with doing nothing matters. Even the directly selected rotation increased error on 20 seeds. A reason to accept a costly change would be faster learning of something new. This experiment presented no new task. It tested a single decision with exhaustive access to candidate consequences and old targets. <a href="/pro-log/alopex-evidence/#feature-persistence-record">Protocol, evidence and replay checks</a>
 
 ## Discussion
 
